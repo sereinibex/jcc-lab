@@ -1,0 +1,198 @@
+import { describe, expect, it } from 'vitest';
+import s19DataRaw from '../../data/s19-data.json';
+import type { S19Data } from '../../types/s19';
+import {
+  activeList,
+  assignEmblems,
+  buildSolverModel,
+  countTraits,
+  decodeTeamCode,
+  deriveEnsemble,
+  encodeTeamCode,
+  recommend,
+  solveAdd,
+  solvePivot,
+} from '../smeechSolver';
+import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
+
+const data = s19DataRaw as S19Data;
+const model = buildSolverModel(data);
+
+describe('S19 Data & Solver Model', () => {
+  it('loads 94 units, 32 unlockables, 48 traits, 40 ensemble lineups, 22 emblems', () => {
+    expect(data.units.length).toBe(94);
+    expect(data.units.filter((u) => u.needUnlock).length).toBe(32);
+    expect(data.traits.length).toBe(48);
+    expect(data.ensemble.lineups.length).toBe(40);
+    expect(data.emblems.length).toBe(22);
+    expect(model.self?.name).toBe('史密奇');
+    expect(model.byName['史密奇']).toBeUndefined();
+  });
+
+  it('excludes unique traits and 神秘乐器 while keeping non-unique min=1 traits (心之钢, R&B)', () => {
+    expect(model.traits['8比特音乐']).toBeUndefined();
+    expect(model.traits['神秘乐器']).toBeUndefined();
+    expect(model.traits['心之钢']?.min).toBe(1);
+    expect(model.traits['R&B']?.min).toBe(1);
+  });
+});
+
+describe('Smeech Solver (Add & Pivot)', () => {
+  it('solves 9 non-unique traits from an empty board within 9 slots', () => {
+    const out = recommend(model, { maxSlots: 9, timeBudgetMs: 4000 });
+    expect(out.picks.length).toBeGreaterThan(0);
+    const top = out.picks[0];
+    expect(top.active.length).toBeGreaterThanOrEqual(9);
+    expect(top.slots).toBeLessThanOrEqual(9);
+  });
+
+  it('solves 9 traits with partial owned units', () => {
+    const out = recommend(model, {
+      owned: [{ name: '伊莉丝' }, { name: '俄洛伊' }],
+      maxSlots: 9,
+      timeBudgetMs: 4000,
+    });
+    expect(out.picks.length).toBeGreaterThan(0);
+    const top = out.picks[0];
+    expect(top.board.some((u) => u.name === '伊莉丝')).toBe(true);
+    expect(top.board.some((u) => u.name === '俄洛伊')).toBe(true);
+    expect(top.active.length).toBeGreaterThanOrEqual(9);
+  });
+
+  it('counts K/DA by star level sum', () => {
+    const ahri = model.byName['阿狸'];
+    const seraphine = model.byName['卡莎'];
+    expect(ahri).toBeDefined();
+    expect(seraphine).toBeDefined();
+    // 2★ + 1★ K/DA = 3★ activates K/DA (min 3)
+    const counts = countTraits(model, [
+      { unit: ahri, star: 2 },
+      { unit: seraphine, star: 1 },
+    ]);
+    const kdaIdx = model.traitIndex['K/DA'];
+    expect(counts[kdaIdx]).toBe(3);
+    expect(activeList(model, counts)).toContain(kdaIdx);
+  });
+
+  it('activates 合奏 when ensemble lineup + 娑娜 reach 3 units', () => {
+    const lu = data.ensemble.lineups[0];
+    const derived = deriveEnsemble(model, lu.units);
+    expect(derived.ensembleDerived).toBe(true);
+    expect(derived.traits['合奏']?.min).toBe(3);
+
+    const sampleBoard = lu.units.slice(0, 2).map((name) => ({
+      unit: derived.byName[name],
+      star: 1,
+    }));
+    sampleBoard.push({ unit: derived.byName['娑娜'], star: 1 });
+    const counts = countTraits(derived, sampleBoard);
+    const ensIdx = derived.traitIndex['合奏'];
+    expect(counts[ensIdx]).toBe(3);
+    expect(activeList(derived, counts)).toContain(ensIdx);
+  });
+
+  it('validates emblem holder rules (no duplicate trait, max 3 items per unit)', () => {
+    const elise = model.byName['伊莉丝']; // 离子火花, 主唱
+    const zoe = model.byName['佐伊']; // 海之歌, 法师
+    // Give 离子火花 emblem: Elise already has 离子火花, so Zoe must hold it
+    const assigned = assignEmblems(
+      [
+        { unit: elise, star: 1 },
+        { unit: zoe, star: 1 },
+      ],
+      ['离子火花']
+    );
+    expect(assigned).toEqual([{ emblem: '离子火花', holder: '佐伊' }]);
+
+    // 7 emblems on 2 units exceeds 2*3=6 capacity -> impossible
+    const impossible = assignEmblems(
+      [
+        { unit: elise, star: 1 },
+        { unit: zoe, star: 1 },
+      ],
+      ['K/DA', '五杀乐队', '古典乐', '摇滚恶魔', '爵士乐', '护卫', '舞者']
+    );
+    expect(impossible).toBeNull();
+  });
+
+  it('accounts for 纳什男爵 taking 2 board slots', () => {
+    const baron = model.byName['纳什男爵'];
+    expect(baron.slots).toBe(2);
+    const out = solveAdd(model, {
+      owned: [{ name: '纳什男爵', core: true }],
+      unlocked: ['纳什男爵'],
+      maxSlots: 9,
+      limit: 5,
+      timeBudgetMs: 4000,
+    });
+    for (const r of out.results) {
+      expect(r.slots).toBeLessThanOrEqual(9);
+      const baronInBoard = r.board.find((b) => b.name === '纳什男爵');
+      expect(baronInBoard?.slots).toBe(2);
+    }
+  });
+
+  it('solvePivot preserves locked units and finds valid swaps', () => {
+    // Give an inefficient single-trait heavy comp of 9 units and lock 1 unit
+    const comp = [
+      { name: '奥拉夫' },
+      { name: '纳尔' },
+      { name: '铁男' in model.byName ? '铁男' : '卡莎' },
+      { name: '卡尔萨斯' },
+      { name: '约里克' },
+      { name: '凯隐' },
+      { name: '佛耶戈' },
+      { name: '波比' },
+      { name: '妮蔻' },
+    ].filter((c) => Boolean(model.byName[c.name]));
+
+    const pivot = solvePivot(model, {
+      comp,
+      locked: ['奥拉夫'],
+      maxSlots: 9,
+      maxDepth: 3,
+      timeBudgetMs: 4000,
+    });
+    expect(pivot.alreadyOk).toBe(false);
+    expect(pivot.picks.length).toBeGreaterThan(0);
+    for (const p of pivot.picks) {
+      expect(p.drop).not.toContain('奥拉夫');
+      expect(p.board.some((b) => b.name === '奥拉夫')).toBe(true);
+      expect(p.active.length).toBeGreaterThanOrEqual(9);
+      expect(p.slots).toBeLessThanOrEqual(9);
+    }
+  });
+
+  it('round-trips TFTSet19 team planner codes with and without 史密奇', () => {
+    const units = [model.byName['伊莉丝'], model.byName['安妮'], model.byName['佐伊']];
+    const code = encodeTeamCode(units, true, model.self?.tftCode);
+    expect(code).toMatch(/^02[0-9a-f]{30}TFTSet19$/i);
+
+    const decoded = decodeTeamCode(code, model);
+    expect(decoded.map((u) => u.name)).toEqual(['伊莉丝', '安妮', '佐伊', '史密奇']);
+  });
+});
+
+describe('Unlock Evaluator', () => {
+  it('returns all 32 unlockable heroes with tips', () => {
+    const list = getUnlockMetaList(data);
+    expect(list.length).toBe(32);
+    expect(list.every((item) => item.tip.length > 0)).toBe(true);
+  });
+
+  it('evaluates live board unlock progress accurately', () => {
+    const unitByName = Object.fromEntries(data.units.map((u) => [u.name, u]));
+    const board = [
+      { unit: unitByName['阿狸'], star: 2 },
+      { unit: unitByName['伊莉丝'], star: 1 },
+      { unit: unitByName['卡莎'], star: 1 },
+      { unit: unitByName['萨勒芬妮'], star: 1 },
+      { unit: unitByName['妮蔻'], star: 2 },
+    ];
+    const progress = evaluateBoardUnlocks(board, 9, 9);
+    const smeech = progress.find((p) => p.unitName === '史密奇');
+    const evelynn = progress.find((p) => p.unitName === '伊芙琳');
+    expect(smeech?.met).toBe(true);
+    expect(evelynn?.met).toBe(true);
+  });
+});

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #0b0f1a;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on focus */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 10px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cost border rings */
+.cost-ring-1 {
+  border-color: #64748b;
+}
+.cost-ring-2 {
+  border-color: #22c55e;
+}
+.cost-ring-3 {
+  border-color: #3b82f6;
+}
+.cost-ring-4 {
+  border-color: #a855f7;
+}
+.cost-ring-5 {
+  border-color: #f59e0b;
+}
+.cost-ring-7 {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.cost-badge-1 {
+  background-color: #475569;
+  color: #f8fafc;
+}
+.cost-badge-2 {
+  background-color: #16a34a;
+  color: #f8fafc;
+}
+.cost-badge-3 {
+  background-color: #2563eb;
+  color: #f8fafc;
+}
+.cost-badge-4 {
+  background-color: #9333ea;
+  color: #f8fafc;
+}
+.cost-badge-5 {
+  background-color: #d97706;
+  color: #0b0f1a;
+}
+.cost-badge-7 {
+  background: linear-gradient(135deg, #38bdf8, #c8a45c, #f472b6);
+  color: #0b0f1a;
+}
