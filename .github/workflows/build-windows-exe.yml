@@ -1,0 +1,47 @@
+name: Build Windows Portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'public/data/s19-meta.json'
+      - 'src/data/s19-meta.json'
+    tags:
+      - 'v*'
+
+jobs:
+  build-win-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install web deps and build dist
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Electron desktop deps and package Windows portable EXE
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:win
+
+      - name: Verify portable EXE exists
+        shell: pwsh
+        run: Get-ChildItem -Path desktop/release/*.exe | Select-Object Name, Length
+
+      - name: Upload Windows Portable EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: S19UnlockHelper-Win-Portable-exe
+          path: desktop/release/S19UnlockHelper-Win-Portable.exe
+          retention-days: 30

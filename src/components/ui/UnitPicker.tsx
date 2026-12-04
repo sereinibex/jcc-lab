@@ -39,19 +39,19 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
   return (
     <div className="space-y-2.5">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="搜弈子 / 羁绊 / 拼音（如：莎弥拉、K/DA、jiansheng）"
-          className="w-full rounded-xl border border-slate-700/80 bg-[#0d1322] py-2.5 pl-9 pr-9 text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
+          placeholder="搜索弈子 / 羁绊 / 拼音"
+          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 pl-9 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:bg-[var(--bg-surface)] focus:outline-none"
         />
         {search && (
           <button
             type="button"
             onClick={() => setSearch('')}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-slate-200"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             aria-label="清除搜索"
           >
             <X className="h-4 w-4" />
@@ -70,10 +70,10 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
                 setCostTab(c);
                 if (search) setSearch('');
               }}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 active
-                  ? 'bg-[#c8a45c] text-slate-950 shadow'
-                  : 'border border-slate-800 bg-slate-900/80 text-slate-300'
+                  ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)] shadow-xs'
+                  : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
               }`}
             >
               {c === 'all' ? '全部' : `${c}费`}
@@ -94,8 +94,8 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
               onClick={() => onSelectUnit(u)}
               className={`relative flex flex-col items-center rounded-xl border p-1.5 transition active:scale-95 ${
                 selected
-                  ? 'border-[#c8a45c] bg-[#c8a45c]/15 ring-1 ring-[#c8a45c]/50'
-                  : 'border-slate-800/90 bg-[#131a2a] hover:border-slate-700'
+                  ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)]'
               }`}
             >
               <span
@@ -106,10 +106,10 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
                 {u.cost}
               </span>
               <UnitAvatar unit={u} size="md" isEnsemble={isEns} locked={isLocked && !selected} />
-              <span className="mt-1 w-full truncate text-center text-[11px] font-medium text-slate-100">
+              <span className="mt-1 w-full truncate text-center text-[11px] font-medium text-[var(--text-primary)]">
                 {u.name}
               </span>
-              <span className="w-full truncate text-center text-[9px] text-slate-400">
+              <span className="w-full truncate text-center text-[9px] text-[var(--text-muted)]">
                 {u.traits.slice(0, 2).join('·')}
               </span>
             </button>
@@ -118,7 +118,7 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 py-8 text-center text-xs text-slate-500">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-8 text-center text-xs text-[var(--text-muted)]">
           未找到匹配的 S19 弈子
         </div>
       )}

@@ -10,6 +10,7 @@ import {
   FlaskConical,
   Lock,
   Music,
+  Pin,
   ShieldAlert,
   Sparkles,
   Trash2,
@@ -46,6 +47,8 @@ interface SmeechTabProps {
   metaData: S19MetaData;
   state: PersistedState;
   setState: React.Dispatch<React.SetStateAction<PersistedState>>;
+  isDesktop?: boolean;
+  onPinCard?: (index: number) => void;
   onToggleUnlocked: (name: string) => void;
   onEnsureUnlocked: (name: string) => void;
   onResetUnlocked: () => void;
@@ -59,6 +62,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
   metaData,
   state,
   setState,
+  isDesktop = false,
+  onPinCard,
   onToggleUnlocked,
   onEnsureUnlocked,
   onResetUnlocked,
@@ -115,7 +120,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
 
   const maxSlots = state.crown ? 10 : 9;
 
-  // Live board stats for the sticky HUD
   const currentBoardStats = useMemo(() => {
     const entries = state.owned
       .map((name) => {
@@ -236,7 +240,10 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
     setState((s) => ({
       ...s,
       owned: filtered.map((u) => u.name),
-      locked: s.smeechMode === 'pivot' ? s.locked.filter((n) => filtered.some((u) => u.name === n)) : s.locked,
+      locked:
+        s.smeechMode === 'pivot'
+          ? s.locked.filter((n) => filtered.some((u) => u.name === n))
+          : s.locked,
       unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
     }));
     onToast(`已导入 ${filtered.length} 个弈子`);
@@ -281,46 +288,48 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
     return (
       <article
         key={`${card.label}-${idx}`}
-        className="rounded-2xl border border-slate-800 bg-[#131a2a] p-3.5 shadow-lg"
+        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-card)]"
       >
-        <div className="mb-2 flex items-start justify-between gap-2">
+        <div className="mb-2.5 flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <span
-                className={`rounded-lg px-2 py-0.5 text-xs font-bold ${
+                className={`rounded-lg px-2 py-0.5 text-xs font-semibold ${
                   idx === 0
-                    ? 'bg-[#c8a45c] text-slate-950'
-                    : 'bg-slate-800 text-[#f3d186] border border-[#c8a45c]/30'
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
                 }`}
               >
                 {card.label}
               </span>
               <span
-                className={`rounded-lg px-2 py-0.5 text-[11px] font-bold ${
+                className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold ${
                   card.strengthGrade === 'S+'
-                    ? 'bg-gradient-to-r from-rose-500/90 to-amber-400 text-slate-950'
+                    ? 'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
                     : card.strengthGrade === 'S'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                      ? 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
                       : card.strengthGrade === 'A'
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                        : 'bg-slate-800 text-slate-300'
+                        ? 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+                        : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                 }`}
               >
-                战力 {card.strengthGrade} · {card.strengthScore}分
+                战力 {card.strengthGrade} · {card.strengthScore}
               </span>
-              <span className="text-xs font-semibold text-emerald-400">
+              <span className="text-xs font-medium text-[var(--accent-emerald)]">
                 {card.active.length} 羁绊
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[var(--text-muted)]">
                 {card.slots}/{maxSlots} 人口
               </span>
               {card.buyCost > 0 && (
-                <span className="text-xs text-amber-300">补牌 {card.buyCost} 金</span>
+                <span className="text-xs text-[var(--text-secondary)]">补 {card.buyCost} 金</span>
               )}
             </div>
-            {card.why && <p className="mt-1 text-[11px] text-slate-400">{card.why}</p>}
+            {card.why && (
+              <p className="mt-1 text-[11px] text-[var(--text-secondary)]">{card.why}</p>
+            )}
             {card.matchedMeta && (
-              <div className="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-200">
+              <div className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-[var(--accent-blue-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-blue)]">
                 <span>
                   贴合 [{card.matchedMeta.tier}] {card.matchedMeta.name}（重合{' '}
                   {card.matchedMeta.overlap}/{card.matchedMeta.total}
@@ -332,13 +341,23 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               </div>
             )}
           </div>
+          {isDesktop && onPinCard && (
+            <button
+              type="button"
+              onClick={() => onPinCard(idx)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+            >
+              <Pin className="h-3 w-3" />
+              置顶
+            </button>
+          )}
         </div>
 
         {/* Pivot Diff Strip */}
         {pivotCard && (pivotCard.drop.length > 0 || pivotCard.add.length > 0) && (
-          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/75 p-2.5 text-xs">
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5 text-xs">
             <div className="flex flex-wrap items-center gap-1">
-              <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
+              <span className="rounded bg-[var(--accent-rose-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-rose)]">
                 下掉
               </span>
               {pivotCard.drop.map((name) => {
@@ -346,7 +365,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 return (
                   <span
                     key={name}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-950/60 px-1.5 py-0.5 text-[11px] text-rose-200 line-through"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] text-[var(--text-muted)] line-through"
                   >
                     {u && <UnitAvatar unit={u} size="xs" />}
                     {name}
@@ -354,15 +373,15 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 );
               })}
             </div>
-            <ArrowRight className="h-3.5 w-3.5 text-slate-500" />
+            <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
             <div className="flex flex-wrap items-center gap-1">
-              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+              <span className="rounded bg-[var(--accent-emerald-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-emerald)]">
                 换上
               </span>
               {pivotCard.add.map((u) => (
                 <span
                   key={u.name}
-                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-950/50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-200"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
                 >
                   <UnitAvatar unit={u} size="xs" />
                   {u.name}
@@ -381,12 +400,12 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 key={u.name}
                 className={`relative flex flex-col items-center rounded-xl border p-1 ${
                   isNew
-                    ? 'border-emerald-500/70 bg-emerald-500/10'
-                    : 'border-slate-800/80 bg-slate-900/60'
+                    ? 'border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
                 }`}
               >
                 {isNew && (
-                  <span className="absolute -top-1.5 right-0.5 z-10 rounded bg-emerald-500 px-1 text-[8px] font-bold text-slate-950">
+                  <span className="absolute -top-1.5 right-0.5 z-10 rounded bg-[var(--accent-emerald)] px-1 text-[8px] font-bold text-white">
                     补
                   </span>
                 )}
@@ -395,11 +414,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                   size="sm"
                   isEnsemble={ensembleSet.has(u.name) || u.name === '娑娜'}
                 />
-                <span className="mt-1 w-full truncate text-center text-[10px] font-medium text-slate-200">
+                <span className="mt-1 w-full truncate text-center text-[10px] font-medium text-[var(--text-primary)]">
                   {u.name}
                 </span>
                 {u.star > 1 && (
-                  <span className="text-[9px] font-bold text-amber-300">★{u.star}</span>
+                  <span className="text-[9px] font-bold text-[var(--accent-amber)]">★{u.star}</span>
                 )}
               </div>
             );
@@ -413,11 +432,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
             return (
               <span
                 key={t.name}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#c8a45c]/35 bg-[#c8a45c]/10 px-2 py-0.5 text-[11px] font-medium text-[#f3d186]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
               >
                 {tr && <TraitIcon trait={tr} className="h-3.5 w-3.5" />}
                 <span>{t.name}</span>
-                <span className="text-[10px] text-amber-200/80">
+                <span className="text-[10px] text-[var(--text-muted)]">
                   {t.count}/{t.min}
                 </span>
               </span>
@@ -425,9 +444,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           })}
         </div>
 
-        {/* Emblem & Wildcard assignment notes */}
         {card.emblems.length > 0 && (
-          <div className="mb-3 rounded-xl border border-amber-500/20 bg-amber-500/5 px-2.5 py-2 text-[11px] text-amber-200">
+          <div className="mb-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--accent-amber-soft)] px-2.5 py-2 text-[11px] text-[var(--accent-amber)]">
             <span className="font-semibold">纹章分配：</span>
             {card.emblems
               .map(
@@ -438,12 +456,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           </div>
         )}
 
-        {/* Card Actions */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/90 pt-2.5">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2.5">
           <button
             type="button"
             onClick={() => copyTeamCode(card.board, false)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-2 text-xs font-medium text-slate-200 active:scale-95"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] active:scale-95"
           >
             <Copy className="h-3.5 w-3.5" />
             复制阵容码
@@ -451,7 +468,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           <button
             type="button"
             onClick={() => copyTeamCode(card.board, true)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-[#c8a45c]/50 bg-[#c8a45c]/15 px-2.5 py-2 text-xs font-semibold text-[#f3d186] active:scale-95"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
           >
             <Sparkles className="h-3.5 w-3.5" />
             含史密奇复制
@@ -469,8 +486,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               }
               onSendToSandbox(entries, embMap);
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300 active:scale-95"
-            title="带入自由试算器"
+            className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] active:scale-95"
+            title="带入试算器"
           >
             <FlaskConical className="h-3.5 w-3.5" />
           </button>
@@ -481,28 +498,28 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
 
   return (
     <div className="space-y-3 pb-6">
-      {/* Hero Banner */}
-      <div className="flex items-center gap-3 rounded-2xl border border-[#c8a45c]/30 bg-gradient-to-r from-[#171f33] to-[#121827] p-3">
+      {/* Compact Hero */}
+      <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
         {baseModel.self && <UnitAvatar unit={baseModel.self} size="lg" />}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#f3d186]">史密奇 9 羁绊求解器</h2>
-            <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">史密奇 9 羁绊求解</h2>
+            <span className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
               S19
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
-            9级同时激活 9 个非独占羁绊即可永久解锁（K/DA按总星级、纳什占2格、独占羁绊不计）。
+          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+            9级激活 9 个非独占羁绊（K/DA 按总星级 · 纳什占 2 格 · 独占不计）
           </p>
         </div>
       </div>
 
       {/* Mode Tabs */}
-      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-[#0f1524] p-1">
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1">
         {(
           [
-            ['add', '补牌模式', '保留现有弈子，求最优补牌'],
-            ['pivot', '改阵模式', '阵容已定，求下谁换谁'],
+            ['add', '补牌模式', '保留场上棋子求补牌'],
+            ['pivot', '改阵模式', '阵容已定求下谁换谁'],
           ] as [SmeechMode, string, string][]
         ).map(([m, title, desc]) => {
           const on = state.smeechMode === m;
@@ -513,25 +530,23 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               onClick={() => setState((s) => ({ ...s, smeechMode: m }))}
               className={`rounded-xl px-3 py-2 text-left transition ${
                 on
-                  ? 'bg-[#c8a45c] text-slate-950 shadow'
-                  : 'text-slate-300 hover:bg-slate-800/50'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <div className="text-xs font-bold">{title}</div>
-              <div className={`text-[10px] ${on ? 'text-slate-900/80' : 'text-slate-400'}`}>
-                {desc}
-              </div>
+              <div className="text-xs font-semibold">{title}</div>
+              <div className="text-[10px] text-[var(--text-muted)]">{desc}</div>
             </button>
           );
         })}
       </div>
 
-      {/* Priority Toggle: Strength vs Effort */}
+      {/* Priority Toggle */}
       <div className="grid grid-cols-2 gap-2">
         {(
           [
-            ['strength', '强度优先（金铲铲大数据）', Flame],
-            ['effort', '好凑优先（少买低费）', Zap],
+            ['strength', '强度优先推荐', Flame],
+            ['effort', '好凑优先推荐', Zap],
           ] as [SmeechSortBy, string, typeof Flame][]
         ).map(([sortKey, label, Icon]) => {
           const on = state.smeechSortBy === sortKey;
@@ -540,42 +555,42 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               key={sortKey}
               type="button"
               onClick={() => setState((s) => ({ ...s, smeechSortBy: sortKey }))}
-              className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition active:scale-95 ${
+              className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-medium transition active:scale-95 ${
                 on
-                  ? sortKey === 'strength'
-                    ? 'border-rose-500/60 bg-gradient-to-r from-rose-500/20 to-amber-500/20 text-amber-200'
-                    : 'border-sky-500/60 bg-sky-500/15 text-sky-200'
-                  : 'border-slate-800 bg-[#131a2a] text-slate-400'
+                  ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
               }`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">{label}</span>
+              <span>{label}</span>
             </button>
           );
         })}
       </div>
 
       {/* Sticky Status HUD */}
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-slate-700/80 bg-[#0f1628]/95 px-3 py-2 backdrop-blur-md shadow-md">
-        <div className="flex items-center gap-3 text-xs">
+      <div className="sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-2 backdrop-blur-md shadow-[var(--shadow-card)]">
+        <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
           <span>
             人口{' '}
             <b
               className={
-                currentBoardStats.slots > maxSlots ? 'text-rose-400' : 'text-slate-100'
+                currentBoardStats.slots > maxSlots
+                  ? 'text-[var(--accent-rose)]'
+                  : 'text-[var(--text-primary)]'
               }
             >
               {currentBoardStats.slots}/{maxSlots}
             </b>
           </span>
-          <span className="text-slate-600">|</span>
+          <span className="text-[var(--border-strong)]">|</span>
           <span>
             非单人羁绊{' '}
             <b
               className={
                 currentBoardStats.activeNonUnique >= 9
-                  ? 'text-emerald-400'
-                  : 'text-[#f3d186]'
+                  ? 'text-[var(--accent-emerald)]'
+                  : 'text-[var(--accent-blue)]'
               }
             >
               {currentBoardStats.activeNonUnique}/9
@@ -590,22 +605,22 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               .getElementById('smeech-results')
               ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
-          className="inline-flex items-center gap-1 rounded-xl bg-[#c8a45c]/20 px-2.5 py-1 text-xs font-semibold text-[#f3d186] border border-[#c8a45c]/40 active:scale-95"
+          className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
         >
           {solving ? '计算中...' : `方案 (${resultCount})`}
           <ArrowDown className="h-3 w-3" />
         </button>
       </div>
 
-      {/* Quick Settings Strip */}
+      {/* Quick Config Strip */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <button
           type="button"
           onClick={() => setState((s) => ({ ...s, crown: !s.crown }))}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
             state.crown
-              ? 'border-[#c8a45c] bg-[#c8a45c]/20 text-[#f3d186]'
-              : 'border-slate-800 bg-[#131a2a] text-slate-300'
+              ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
           }`}
         >
           <Crown className="h-3.5 w-3.5" />
@@ -617,8 +632,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           onClick={() => setEnsembleOpen(true)}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
             activeEnsembleUnits
-              ? 'border-fuchsia-500/70 bg-fuchsia-500/20 text-fuchsia-200'
-              : 'border-slate-800 bg-[#131a2a] text-slate-300'
+              ? 'border-[var(--accent-purple)] bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]'
+              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
           }`}
         >
           <Music className="h-3.5 w-3.5" />
@@ -630,8 +645,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           onClick={() => setEmblemOpen(true)}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
             totalEmblemItems > 0
-              ? 'border-amber-500/70 bg-amber-500/20 text-amber-200'
-              : 'border-slate-800 bg-[#131a2a] text-slate-300'
+              ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
+              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
           }`}
         >
           纹章/铲锅 {totalEmblemItems > 0 ? `(${totalEmblemItems})` : ''}
@@ -642,8 +657,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           onClick={() => setUnlockedOpen(true)}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
             state.unlocked.length > 0
-              ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200'
-              : 'border-slate-800 bg-[#131a2a] text-slate-300'
+              ? 'border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
+              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
           }`}
         >
           <Lock className="h-3.5 w-3.5" />
@@ -653,21 +668,21 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         <button
           type="button"
           onClick={() => setImportOpen(true)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-800 bg-[#131a2a] px-3 py-2 text-xs font-medium text-slate-300 active:scale-95"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] active:scale-95"
         >
           <Upload className="h-3.5 w-3.5" />
           导入码
         </button>
       </div>
 
-      {/* Selected Units Chips */}
-      <div className="rounded-2xl border border-slate-800 bg-[#131a2a] p-3">
+      {/* Selected Units */}
+      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
         <div className="mb-2 flex items-center justify-between">
-          <div className="text-xs font-semibold text-slate-300">
+          <div className="text-xs font-semibold text-[var(--text-primary)]">
             {state.smeechMode === 'pivot' ? '当前最终阵容' : '已有 / 必留棋子'}
             {state.smeechMode === 'pivot' && state.owned.length > 0 && (
-              <span className="ml-2 font-normal text-[11px] text-slate-400">
-                点🔒锁定核心不被下掉
+              <span className="ml-2 font-normal text-[11px] text-[var(--text-muted)]">
+                点「锁」保留核心不被下掉
               </span>
             )}
           </div>
@@ -675,7 +690,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
             <button
               type="button"
               onClick={() => setState((s) => ({ ...s, owned: [], locked: [] }))}
-              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-rose-400"
+              className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
             >
               <Trash2 className="h-3 w-3" />
               清空
@@ -684,10 +699,10 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         </div>
 
         {state.owned.length === 0 ? (
-          <p className="py-2 text-xs text-slate-500">
+          <p className="py-2 text-xs text-[var(--text-muted)]">
             {state.smeechMode === 'pivot'
-              ? '从下方点选你的最终阵容（或点上方「导入码」），自动计算最少换几张。'
-              : '暂未选棋子：下方直接查看空场最优 9 羁绊方案；也可点选你场上的牌定制补牌。'}
+              ? '从下方点选最终阵容（或导入阵容码），自动计算最少换几张。'
+              : '未选棋子时直接展示最优 9 羁绊方案；也可点选场上已有棋子定制补牌。'}
           </p>
         ) : (
           <div className="flex flex-wrap gap-2">
@@ -702,8 +717,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                   key={name}
                   className={`flex items-center gap-1.5 rounded-xl border px-2 py-1 ${
                     isLocked
-                      ? 'border-amber-500/70 bg-amber-500/15'
-                      : 'border-slate-700 bg-slate-900/90'
+                      ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
                   }`}
                 >
                   <UnitAvatar
@@ -711,13 +726,12 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                     size="xs"
                     isEnsemble={ensembleSet.has(u.name) || u.name === '娑娜'}
                   />
-                  <span className="text-xs font-medium text-slate-100">{name}</span>
+                  <span className="text-xs font-medium text-[var(--text-primary)]">{name}</span>
                   {isKda && (
                     <button
                       type="button"
                       onClick={() => handleCycleStar(name)}
-                      className="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-bold text-fuchsia-200"
-                      title="K/DA按总星级计，点击切换星级"
+                      className="rounded bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-purple)]"
                     >
                       ★{star}
                     </button>
@@ -728,8 +742,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                       onClick={() => handleToggleLock(name)}
                       className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                         isLocked
-                          ? 'bg-amber-500 text-slate-950'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[var(--accent-amber)] text-white'
+                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-hairline)]'
                       }`}
                     >
                       {isLocked ? '已锁' : '锁'}
@@ -738,7 +752,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSelectUnit(u)}
-                    className="ml-0.5 rounded p-0.5 text-slate-400 hover:text-rose-400"
+                    className="ml-0.5 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
                     aria-label={`移除${name}`}
                   >
                     ✕
@@ -750,20 +764,20 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         )}
       </div>
 
-      {/* Collapsible Unit Picker */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111726] p-3">
+      {/* Collapsible Picker */}
+      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
         <button
           type="button"
           onClick={() => setPickerOpen((v) => !v)}
           className="flex w-full items-center justify-between text-left"
         >
-          <span className="text-xs font-semibold text-slate-200">
-            点选弈子（93 张可选，点击头像添加/移除）
+          <span className="text-xs font-semibold text-[var(--text-primary)]">
+            点选弈子（93 张可选）
           </span>
           {pickerOpen ? (
-            <ChevronUp className="h-4 w-4 text-slate-400" />
+            <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
           ) : (
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
           )}
         </button>
         {pickerOpen && (
@@ -780,28 +794,26 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         )}
       </div>
 
-      {/* Results Section */}
+      {/* Results */}
       <section id="smeech-results" className="space-y-3 pt-1">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-100">
-            {state.smeechMode === 'pivot' ? '改阵建议' : '补牌推荐方案'}
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">
+            {state.smeechMode === 'pivot' ? '改阵方案' : '补牌方案'}
           </h3>
-          <span className="text-[11px] text-slate-400">
-            {solving ? '正在搜索最优解…' : `耗时 ${elapsedMs}ms`}
+          <span className="text-[11px] text-[var(--text-muted)]">
+            {solving ? '计算中…' : `${elapsedMs}ms`}
           </span>
         </div>
 
         {state.smeechMode === 'add' && (
           <>
             {!solving && (!addResult || addResult.picks.length === 0) && (
-              <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--accent-rose-soft)] p-4 text-xs text-[var(--accent-rose)]">
                 <div className="mb-1 flex items-center gap-1.5 font-semibold">
                   <ShieldAlert className="h-4 w-4" />
                   当前条件在 {maxSlots} 人口内找不到 9 羁绊解
                 </div>
-                <p className="text-rose-200/80">
-                  请尝试：切换到「改阵模式」下掉多余同羁绊棋子、开启「冠冕 +1」、选定本局「合奏」或添加纹章。
-                </p>
+                <p>可尝试切换到「改阵模式」、开启「冠冕 +1」、选定本局「合奏」或添加纹章。</p>
               </div>
             )}
             {addResult?.picks.map((pick, i) => renderCard(pick, i, false))}
@@ -811,22 +823,20 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         {state.smeechMode === 'pivot' && (
           <>
             {state.owned.length === 0 ? (
-              <div className="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 text-center text-xs text-slate-400">
-                请先在上方点选或导入你的最终阵容。
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-center text-xs text-[var(--text-muted)]">
+                请先在上方点选或导入最终阵容。
               </div>
             ) : pivotResult?.alreadyOk ? (
-              <div className="rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 text-xs text-emerald-200">
-                <div className="mb-1 text-sm font-bold text-emerald-300">
-                  无需改阵！当前阵容已激活 {pivotResult.current.activeCount} 个非单人羁绊
+              <div className="rounded-2xl border border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)] p-4 text-xs text-[var(--text-primary)]">
+                <div className="mb-1 text-sm font-bold text-[var(--accent-emerald)]">
+                  无需改阵！当前已激活 {pivotResult.current.activeCount} 个非单人羁绊
                 </div>
-                <p className="mb-3 text-emerald-200/80">
-                  9 级直接上这套即可解锁史密奇。
-                </p>
-                <div className="flex flex-wrap gap-1.5 mb-3">
+                <p className="mb-3 text-[var(--text-secondary)]">9 级直接上这套即可解锁史密奇。</p>
+                <div className="mb-3 flex flex-wrap gap-1.5">
                   {pivotResult.current.active.map((t) => (
                     <span
                       key={t.name}
-                      className="rounded-lg bg-emerald-500/20 px-2 py-0.5 text-[11px] font-medium text-emerald-200"
+                      className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium"
                     >
                       {t.name} {t.count}/{t.min}
                     </span>
@@ -835,20 +845,20 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 <button
                   type="button"
                   onClick={() => copyTeamCode(pivotResult.current.board, true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-2 text-xs font-bold text-slate-950"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-3 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   复制阵容码（含史密奇）
                 </button>
               </div>
             ) : !solving && (!pivotResult || pivotResult.picks.length === 0) ? (
-              <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--accent-rose-soft)] p-4 text-xs text-[var(--accent-rose)]">
                 <div className="mb-1 flex items-center gap-1.5 font-semibold">
                   <ShieldAlert className="h-4 w-4" />
-                  在最多下掉 3 张且不换已锁定核心的条件下无解
+                  在最多下掉 3 张且保留已锁定核心的条件下无解
                 </div>
-                <p className="text-rose-200/80">
-                  当前仅激活 {pivotResult?.current.activeCount ?? 0} 个非单人羁绊。请尝试解锁部分核心棋子或开启「冠冕 +1」。
+                <p>
+                  当前激活 {pivotResult?.current.activeCount ?? 0} 个非单人羁绊，请尝试取消部分锁定或开启「冠冕 +1」。
                 </p>
               </div>
             ) : (
@@ -858,7 +868,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         )}
       </section>
 
-      {/* Modals */}
       <EmblemSheet
         open={emblemOpen}
         onClose={() => setEmblemOpen(false)}

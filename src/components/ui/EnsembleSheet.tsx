@@ -41,7 +41,7 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
       open={open}
       onClose={onClose}
       title="选择本局合奏组合（40 选 1）"
-      subtitle="每局从 40 组中随机抽取 1 组，选中后组内 6 人 + 娑娜将额外获得「合奏(3)」羁绊并参与计算。"
+      subtitle="选中后组内 6 人 + 娑娜将额外获得「合奏(3)」羁绊并参与计算。"
     >
       <div className="space-y-3">
         <div className="flex items-center gap-2">
@@ -49,8 +49,8 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="输入弈子名/外号筛选（如 凯南、赛娜）"
-            className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
+            placeholder="输入弈子名/外号筛选"
+            className="flex-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
           />
           <button
             type="button"
@@ -58,7 +58,7 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
               onSelect(null);
               onClose();
             }}
-            className="shrink-0 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-medium text-slate-300"
+            className="shrink-0 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)]"
           >
             不计入
           </button>
@@ -78,14 +78,14 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
                 }}
                 className={`w-full rounded-xl border p-2.5 text-left transition active:scale-[0.99] ${
                   isSelected
-                    ? 'border-fuchsia-500/80 bg-fuchsia-500/15'
-                    : 'border-slate-800 bg-slate-900/70 hover:border-slate-700'
+                    ? 'border-[var(--accent-purple)] bg-[var(--accent-purple-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)]'
                 }`}
               >
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-fuchsia-300">{lu.label}</span>
+                  <span className="text-xs font-semibold text-[var(--accent-purple)]">{lu.label}</span>
                   {isSelected && (
-                    <span className="rounded-full bg-fuchsia-500/30 px-2 py-0.5 text-[10px] font-bold text-fuchsia-200">
+                    <span className="rounded-full bg-[var(--accent-purple)] px-2 py-0.5 text-[10px] font-bold text-white">
                       本局已选
                     </span>
                   )}
@@ -98,9 +98,9 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
                         {u ? (
                           <UnitAvatar unit={u} size="sm" />
                         ) : (
-                          <div className="h-9 w-9 rounded-lg bg-slate-800" />
+                          <div className="h-9 w-9 rounded-lg bg-[var(--bg-hover)]" />
                         )}
-                        <span className="w-full truncate text-center text-[10px] text-slate-300">
+                        <span className="w-full truncate text-center text-[10px] text-[var(--text-secondary)]">
                           {uName}
                         </span>
                       </div>
@@ -111,7 +111,7 @@ export const EnsembleSheet: React.FC<EnsembleSheetProps> = ({
             );
           })}
           {filteredLineups.length === 0 && (
-            <div className="py-8 text-center text-xs text-slate-500">没有匹配的合奏组合</div>
+            <div className="py-8 text-center text-xs text-[var(--text-muted)]">没有匹配的合奏组合</div>
           )}
         </div>
       </div>

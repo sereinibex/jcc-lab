@@ -4,6 +4,8 @@ import type { MetaComp } from '../types/s19';
 export type AppTab = 'smeech' | 'comps' | 'unlocks' | 'sandbox';
 export type SmeechMode = 'add' | 'pivot';
 export type SmeechSortBy = 'strength' | 'effort';
+export type ThemeMode = 'light' | 'dark';
+export type PinnedCardType = 'smeech' | 'comps' | 'unlocks';
 
 export interface SandboxEntry {
   name: string;
@@ -11,6 +13,7 @@ export interface SandboxEntry {
 }
 
 export interface PersistedState {
+  theme: ThemeMode;
   tab: AppTab;
   // Shared across tabs
   unlocked: string[];
@@ -33,11 +36,17 @@ export interface PersistedState {
   sandboxLevel: number;
   sandboxBoard: SandboxEntry[];
   sandboxEmblems: Record<string, number>;
+  // Desktop overlay preferences
+  overlayOpacity: number;
+  pinnedCardType: PinnedCardType;
+  pinnedCompId: string | null;
+  pinnedSmeechIndex: number;
 }
 
 const STORAGE_KEY = 'jcc_s19_helper_v1';
 
 const DEFAULT_STATE: PersistedState = {
+  theme: 'light',
   tab: 'smeech',
   unlocked: [],
   ensemble: null,
@@ -56,6 +65,10 @@ const DEFAULT_STATE: PersistedState = {
   sandboxLevel: 9,
   sandboxBoard: [],
   sandboxEmblems: {},
+  overlayOpacity: 0.95,
+  pinnedCardType: 'comps',
+  pinnedCompId: null,
+  pinnedSmeechIndex: 0,
 };
 
 function loadInitialState(): PersistedState {
@@ -66,6 +79,7 @@ function loadInitialState(): PersistedState {
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      theme: parsed.theme === 'dark' ? 'dark' : 'light',
       smeechSortBy: parsed.smeechSortBy === 'effort' ? 'effort' : 'strength',
       unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
       owned: Array.isArray(parsed.owned) ? parsed.owned : [],
@@ -79,6 +93,21 @@ function loadInitialState(): PersistedState {
         parsed.sandboxEmblems && typeof parsed.sandboxEmblems === 'object'
           ? parsed.sandboxEmblems
           : {},
+      overlayOpacity:
+        typeof parsed.overlayOpacity === 'number' &&
+        parsed.overlayOpacity >= 0.55 &&
+        parsed.overlayOpacity <= 1
+          ? parsed.overlayOpacity
+          : 0.95,
+      pinnedCardType:
+        parsed.pinnedCardType === 'smeech' ||
+        parsed.pinnedCardType === 'unlocks' ||
+        parsed.pinnedCardType === 'comps'
+          ? parsed.pinnedCardType
+          : 'comps',
+      pinnedCompId: typeof parsed.pinnedCompId === 'string' ? parsed.pinnedCompId : null,
+      pinnedSmeechIndex:
+        typeof parsed.pinnedSmeechIndex === 'number' ? parsed.pinnedSmeechIndex : 0,
     };
   } catch {
     return DEFAULT_STATE;
@@ -87,6 +116,18 @@ function loadInitialState(): PersistedState {
 
 export function useAppStore() {
   const [state, setState] = useState<PersistedState>(loadInitialState);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = state.theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', state.theme === 'dark' ? '#0f1115' : '#f6f7f9');
+    }
+    const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (statusMeta) {
+      statusMeta.setAttribute('content', state.theme === 'dark' ? 'black-translucent' : 'default');
+    }
+  }, [state.theme]);
 
   useEffect(() => {
     try {
@@ -98,6 +139,10 @@ export function useAppStore() {
 
   const setTab = useCallback((tab: AppTab) => {
     setState((s) => ({ ...s, tab }));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setState((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }));
   }, []);
 
   const toggleUnlocked = useCallback((name: string) => {
@@ -140,6 +185,7 @@ export function useAppStore() {
     state,
     setState,
     setTab,
+    toggleTheme,
     toggleUnlocked,
     ensureUnlocked,
     resetUnlocked,

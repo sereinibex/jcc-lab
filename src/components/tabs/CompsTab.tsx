@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react';
 import {
   BookmarkPlus,
   Copy,
-  ExternalLink,
   FlaskConical,
   Lock,
+  Pin,
   RefreshCw,
   Search,
   Sparkles,
@@ -21,6 +21,8 @@ interface CompsTabProps {
   metaData: S19MetaData;
   customComps: MetaComp[];
   refreshing: boolean;
+  isDesktop?: boolean;
+  onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onAddCustomComp: (comp: MetaComp) => void;
   onRemoveCustomComp: (id: string) => void;
@@ -34,27 +36,13 @@ type CompFilter = 'all' | 'strong' | 'smeech' | 'fast8' | 'reroll' | 'custom';
 function tierBadgeStyle(tier: string): string {
   switch (tier.toUpperCase()) {
     case 'S':
-      return 'bg-gradient-to-br from-rose-500 to-amber-500 text-slate-950 font-black';
+      return 'bg-[var(--accent-rose)] text-white font-bold';
     case 'A':
-      return 'bg-amber-500/90 text-slate-950 font-extrabold';
+      return 'bg-[var(--accent-amber)] text-white font-bold';
     case 'B':
-      return 'bg-sky-500/25 text-sky-200 border border-sky-500/40 font-bold';
+      return 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold';
     default:
-      return 'bg-slate-800 text-slate-300 font-bold';
-  }
-}
-
-function formatUpdatedAt(iso: string): string {
-  try {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const hh = String(d.getHours()).padStart(2, '0');
-    const min = String(d.getMinutes()).padStart(2, '0');
-    return `${mm}-${dd} ${hh}:${min}`;
-  } catch {
-    return iso;
+      return 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] font-semibold';
   }
 }
 
@@ -63,6 +51,8 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   metaData,
   customComps,
   refreshing,
+  isDesktop = false,
+  onPinComp,
   onRefreshMeta,
   onAddCustomComp,
   onRemoveCustomComp,
@@ -162,73 +152,48 @@ export const CompsTab: React.FC<CompsTabProps> = ({
 
   return (
     <div className="space-y-3 pb-6">
-      {/* Header & Live Sync Bar */}
-      <div className="rounded-2xl border border-[#c8a45c]/30 bg-gradient-to-r from-[#171f33] to-[#121827] p-3.5 space-y-2.5">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-[#f3d186]">金铲铲 S19 上分阵容</h2>
-              <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                {metaData.meta.version}
-              </span>
-            </div>
-            <p className="mt-0.5 text-[11px] text-slate-400">
-              数据源：jcc.datatft.com · 同步时间 {formatUpdatedAt(metaData.meta.updatedAt)}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onRefreshMeta}
-            disabled={refreshing}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#c8a45c]/50 bg-[#c8a45c]/15 px-3 py-2 text-xs font-semibold text-[#f3d186] active:scale-95 disabled:opacity-60"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-            {refreshing ? '同步中' : '刷新最新'}
-          </button>
+      {/* Sleek Single-Row Toolbar */}
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="搜阵容名或核心棋子"
+            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2 pl-9 pr-8 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)]"
+              aria-label="清除搜索"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSaveOpen(true)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 active:scale-95"
-          >
-            <BookmarkPlus className="h-3.5 w-3.5 text-emerald-400" />
-            导入收藏新阵容
-          </button>
-          <a
-            href="https://jcc.datatft.com/comps"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-sky-300"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            前往原站查看
-          </a>
-        </div>
-      </div>
+        <button
+          type="button"
+          onClick={() => setSaveOpen(true)}
+          className="inline-flex h-9.5 shrink-0 items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] active:scale-95"
+        >
+          <BookmarkPlus className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
+          收藏
+        </button>
 
-      {/* Search */}
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="搜阵容名或核心棋子（如：娑娜、薇恩、泽丽、高能）"
-          className="w-full rounded-xl border border-slate-700/80 bg-[#0d1322] py-2.5 pl-9 pr-9 text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
-        />
-        {search && (
-          <button
-            type="button"
-            onClick={() => setSearch('')}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400"
-            aria-label="清除搜索"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={onRefreshMeta}
+          disabled={refreshing}
+          className="inline-flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] active:scale-95 disabled:opacity-50"
+          title="同步最新阵容"
+          aria-label="同步最新阵容"
+        >
+          <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
+        </button>
       </div>
 
       {/* Filter Pills */}
@@ -240,17 +205,17 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             ['smeech', '含史密奇'],
             ['fast8', '速升8级'],
             ['reroll', '追三星'],
-            ['custom', `我的收藏 (${customComps.length})`],
+            ['custom', `收藏 (${customComps.length})`],
           ] as [CompFilter, string][]
         ).map(([k, label]) => (
           <button
             key={k}
             type="button"
             onClick={() => setFilter(k)}
-            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
               filter === k
-                ? 'bg-[#c8a45c] text-slate-950'
-                : 'border border-slate-800 bg-slate-900 text-slate-300'
+                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)] shadow-xs'
+                : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
             }`}
           >
             {label}
@@ -269,33 +234,35 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           return (
             <article
               key={comp.id}
-              className="rounded-2xl border border-slate-800 bg-[#131a2a] p-3.5 shadow-lg space-y-3"
+              className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-card)] space-y-3"
             >
               {/* Title Row */}
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm ${tierBadgeStyle(
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs ${tierBadgeStyle(
                       comp.tier
                     )}`}
                   >
                     {comp.source === 'custom' ? '藏' : comp.tier}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-bold text-slate-100">{comp.name}</h3>
+                    <h3 className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                      {comp.name}
+                    </h3>
                     <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px]">
                       {comp.playstyle && (
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
+                        <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                           {comp.playstyle}
                         </span>
                       )}
                       {comp.difficulty && (
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-400">
+                        <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
                           {comp.difficulty}
                         </span>
                       )}
                       {comp.hasSmeech && (
-                        <span className="rounded bg-sky-500/20 px-1.5 py-0.5 font-semibold text-sky-300">
+                        <span className="rounded bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-semibold text-[var(--accent-blue)]">
                           带史密奇
                         </span>
                       )}
@@ -303,42 +270,55 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                   </div>
                 </div>
 
-                {comp.source === 'custom' && (
-                  <button
-                    type="button"
-                    onClick={() => onRemoveCustomComp(comp.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:text-rose-400"
-                    aria-label="删除收藏"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                )}
+                <div className="flex items-center gap-1 shrink-0">
+                  {isDesktop && onPinComp && (
+                    <button
+                      type="button"
+                      onClick={() => onPinComp(comp.id)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                      title="置顶显示在游戏页面上"
+                    >
+                      <Pin className="h-3 w-3" />
+                      置顶
+                    </button>
+                  )}
+                  {comp.source === 'custom' && (
+                    <button
+                      type="button"
+                      onClick={() => onRemoveCustomComp(comp.id)}
+                      className="rounded-lg p-1.5 text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
+                      aria-label="删除收藏"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
               </div>
 
-              {/* 4-Column Stats */}
+              {/* 4-Column Tabular Stats */}
               {(comp.avgRank != null || comp.top4Rate != null || comp.top1Rate != null) && (
-                <div className="grid grid-cols-4 gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/70 px-2 py-2 text-center">
+                <div className="grid grid-cols-4 gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-2 text-center tabular-nums">
                   <div>
-                    <div className="text-[10px] text-slate-400">平均排名</div>
-                    <div className="text-xs font-bold text-[#f3d186]">
+                    <div className="text-[10px] text-[var(--text-muted)]">平均排名</div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">
                       {comp.avgRank != null ? comp.avgRank.toFixed(2) : '-'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">前四率</div>
-                    <div className="text-xs font-bold text-emerald-400">
+                    <div className="text-[10px] text-[var(--text-muted)]">前四率</div>
+                    <div className="text-xs font-bold text-[var(--accent-emerald)]">
                       {comp.top4Rate != null ? `${(comp.top4Rate * 100).toFixed(1)}%` : '-'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">登顶率</div>
-                    <div className="text-xs font-bold text-amber-300">
+                    <div className="text-[10px] text-[var(--text-muted)]">登顶率</div>
+                    <div className="text-xs font-bold text-[var(--accent-amber)]">
                       {comp.top1Rate != null ? `${(comp.top1Rate * 100).toFixed(1)}%` : '-'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">出场率</div>
-                    <div className="text-xs font-semibold text-slate-200">
+                    <div className="text-[10px] text-[var(--text-muted)]">出场率</div>
+                    <div className="text-xs font-semibold text-[var(--text-secondary)]">
                       {comp.playRate != null ? `${(comp.playRate * 100).toFixed(2)}%` : '-'}
                     </div>
                   </div>
@@ -355,17 +335,17 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                       key={cu.name}
                       className={`relative flex flex-col items-center rounded-xl border p-1 ${
                         cu.isCarry
-                          ? 'border-[#c8a45c]/70 bg-[#c8a45c]/10'
-                          : 'border-slate-800/80 bg-slate-900/50'
+                          ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
                       }`}
                     >
                       {cu.isCarry && (
-                        <span className="absolute -top-1.5 right-0.5 z-10 rounded bg-[#c8a45c] px-1 text-[8px] font-black text-slate-950">
+                        <span className="absolute -top-1.5 right-0.5 z-10 rounded bg-[var(--accent-amber)] px-1 text-[8px] font-bold text-white">
                           C
                         </span>
                       )}
                       <UnitAvatar unit={u} size="sm" />
-                      <span className="mt-1 w-full truncate text-center text-[10px] font-medium text-slate-200">
+                      <span className="mt-1 w-full truncate text-center text-[10px] font-medium text-[var(--text-primary)]">
                         {cu.name}
                       </span>
                     </div>
@@ -375,11 +355,11 @@ export const CompsTab: React.FC<CompsTabProps> = ({
 
               {/* Unlockable Units Inline Helper */}
               {comp.unlockUnits.length > 0 && (
-                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-2 space-y-1.5">
+                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[var(--text-secondary)]">
                       <Lock className="h-3 w-3" />
-                      含解锁卡（点击看条件）：
+                      需解锁：
                     </span>
                     {comp.unlockUnits.map((uName) => {
                       const active = unlockInfoOpenKey === uName;
@@ -390,10 +370,10 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                           onClick={() =>
                             setExpandedUnlockKey(active ? null : `${comp.id}:${uName}`)
                           }
-                          className={`rounded-lg px-2 py-0.5 text-[10px] font-semibold transition ${
+                          className={`rounded-lg px-2 py-0.5 text-[10px] font-medium transition ${
                             active
-                              ? 'bg-amber-400 text-slate-950'
-                              : 'bg-slate-800 text-amber-200 border border-amber-500/30'
+                              ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                              : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
                           }`}
                         >
                           {uName}
@@ -402,8 +382,8 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                     })}
                   </div>
                   {activeUnlockUnit && (
-                    <div className="rounded-lg bg-slate-950/70 px-2.5 py-1.5 text-[11px] text-slate-200">
-                      <b className="text-amber-300">{activeUnlockUnit.name}：</b>
+                    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[11px] text-[var(--text-primary)]">
+                      <b className="text-[var(--accent-blue)]">{activeUnlockUnit.name}：</b>
                       {activeUnlockUnit.unlockDesc}
                     </div>
                   )}
@@ -411,21 +391,19 @@ export const CompsTab: React.FC<CompsTabProps> = ({
               )}
 
               {/* Actions */}
-              <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-2.5">
+              <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2.5">
                 <button
                   type="button"
                   onClick={() => handleCopyCode(comp)}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-2 text-xs font-medium text-slate-200 active:scale-95"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] active:scale-95"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   复制阵容码
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    onSendCompToPivot(comp.units.map((u) => u.name))
-                  }
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-[#c8a45c]/50 bg-[#c8a45c]/15 px-2.5 py-2 text-xs font-semibold text-[#f3d186] active:scale-95"
+                  onClick={() => onSendCompToPivot(comp.units.map((u) => u.name))}
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   改阵解锁史密奇
@@ -433,11 +411,9 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 <button
                   type="button"
                   onClick={() =>
-                    onSendCompToSandbox(
-                      comp.units.map((u) => ({ name: u.name, star: 1 }))
-                    )
+                    onSendCompToSandbox(comp.units.map((u) => ({ name: u.name, star: 1 })))
                   }
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300 active:scale-95"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] active:scale-95"
                   title="带入试算器"
                 >
                   <FlaskConical className="h-3.5 w-3.5" />
@@ -448,7 +424,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
         })}
 
         {filtered.length === 0 && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/50 py-10 text-center text-xs text-slate-500">
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-10 text-center text-xs text-[var(--text-muted)]">
             没有符合条件的 S19 阵容
           </div>
         )}
@@ -458,12 +434,12 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       <BottomSheet
         open={saveOpen}
         onClose={() => setSaveOpen(false)}
-        title="导入收藏阵容码"
-        subtitle="从 jcc.datatft.com 或游戏内复制阵容码，永久保存到「我的收藏」。"
+        title="收藏阵容码"
+        subtitle="粘贴阵容码，永久保存到「收藏」。"
       >
         <form onSubmit={handleSaveCustom} className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
               阵容名称（选填）
             </label>
             <input
@@ -471,11 +447,11 @@ export const CompsTab: React.FC<CompsTabProps> = ({
               value={saveName}
               onChange={(e) => setSaveName(e.target.value)}
               placeholder="例如：自用九五娑娜"
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
               阵容码（02...TFTSet19）
             </label>
             <textarea
@@ -486,10 +462,10 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 if (saveErr) setSaveErr('');
               }}
               placeholder="粘贴阵容码"
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 font-mono text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
             />
           </div>
-          {saveErr && <p className="text-xs text-rose-400">{saveErr}</p>}
+          {saveErr && <p className="text-xs text-[var(--accent-rose)]">{saveErr}</p>}
           <div className="flex justify-end gap-2">
             <button
               type="button"
@@ -501,13 +477,13 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                   // ignore
                 }
               }}
-              className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-slate-200"
+              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
             >
               读取剪贴板
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#c8a45c] px-5 py-2 text-xs font-bold text-slate-950"
+              className="rounded-xl bg-[var(--accent-solid)] px-5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
             >
               保存收藏
             </button>

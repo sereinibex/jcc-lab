@@ -28,7 +28,7 @@ export const ImportCodeSheet: React.FC<ImportCodeSheetProps> = ({ open, onClose,
       open={open}
       onClose={onClose}
       title="导入 S19 阵容码"
-      subtitle="支持金铲铲 / 云顶之弈队伍规划器代码（02...TFTSet19），自动剔除史密奇。"
+      subtitle="支持队伍规划器代码（02...TFTSet19），自动剔除史密奇。"
     >
       <form onSubmit={handleSubmit} className="space-y-3">
         <textarea
@@ -39,9 +39,9 @@ export const ImportCodeSheet: React.FC<ImportCodeSheetProps> = ({ open, onClose,
             if (err) setErr('');
           }}
           placeholder="粘贴阵容码，例如：023fd40f...TFTSet19"
-          className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#c8a45c] focus:outline-none"
+          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 font-mono text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
         />
-        {err && <p className="text-xs text-rose-400">{err}</p>}
+        {err && <p className="text-xs text-[var(--accent-rose)]">{err}</p>}
         <div className="flex justify-end gap-2">
           <button
             type="button"
@@ -53,13 +53,13 @@ export const ImportCodeSheet: React.FC<ImportCodeSheetProps> = ({ open, onClose,
                 // ignore clipboard permission denied
               }
             }}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-medium text-slate-200"
+            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
           >
             读取剪贴板
           </button>
           <button
             type="submit"
-            className="rounded-xl bg-[#c8a45c] px-5 py-2.5 text-xs font-bold text-slate-950"
+            className="rounded-xl bg-[var(--accent-solid)] px-5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
           >
             解析导入
           </button>

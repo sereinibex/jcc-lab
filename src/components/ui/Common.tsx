@@ -59,7 +59,7 @@ export const UnitAvatar: React.FC<{
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden border-2 bg-[#161e31] ${costRingClass(unit.cost)} ${sizeClass} ${className}`}
+      className={`relative shrink-0 overflow-hidden border-2 bg-[var(--bg-subtle)] ${costRingClass(unit.cost)} ${sizeClass} ${className}`}
     >
       {!imgError && unit.icon ? (
         <img
@@ -70,20 +70,20 @@ export const UnitAvatar: React.FC<{
           className="h-full w-full object-cover"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center font-bold text-slate-300">
+        <div className="flex h-full w-full items-center justify-center font-bold text-[var(--text-secondary)]">
           {unit.name.slice(0, 2)}
         </div>
       )}
       {isEnsemble && (
         <span
           title="合奏成员"
-          className="absolute bottom-0 right-0 flex h-3.5 w-3.5 items-center justify-center rounded-tl bg-fuchsia-600/95 text-[8px] font-bold text-white shadow"
+          className="absolute bottom-0 right-0 flex h-3.5 w-3.5 items-center justify-center rounded-tl bg-[var(--accent-purple)] text-[8px] font-bold text-white shadow"
         >
           奏
         </span>
       )}
       {locked && (
-        <span className="absolute inset-0 flex items-center justify-center bg-slate-950/60 text-[11px]">
+        <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-[11px]">
           🔒
         </span>
       )}
@@ -103,7 +103,7 @@ export const TraitIcon: React.FC<{
         alt={trait.name}
         loading="lazy"
         onError={() => setErr(true)}
-        className={`shrink-0 object-contain ${className}`}
+        className={`shrink-0 object-contain brightness-90 dark:brightness-100 ${className}`}
       />
     );
   }
@@ -141,20 +141,20 @@ export const BottomSheet: React.FC<{
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/45 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-2xl border border-slate-700/70 bg-[#111827] shadow-2xl sm:rounded-2xl">
-        <div className="flex items-start justify-between border-b border-slate-800 px-4 py-3.5">
+      <div className="relative z-10 flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-2xl">
+        <div className="flex items-start justify-between border-b border-[var(--border-hairline)] px-4 py-3.5">
           <div>
-            <h3 className="text-base font-semibold text-slate-100">{title}</h3>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">{title}</h3>
+            {subtitle && <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800/80 text-slate-300 active:scale-95"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] active:scale-95"
             aria-label="关闭"
           >
             ✕
