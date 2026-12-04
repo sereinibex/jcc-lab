@@ -47,6 +47,14 @@ export function shouldAutoRefresh(): boolean {
 }
 
 async function fetchJsonText(url: string): Promise<unknown> {
+  if (window.desktopAPI?.fetchJson) {
+    const res = await window.desktopAPI.fetchJson(url);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return JSON.parse(res.text);
+  }
+
   if (Capacitor.isNativePlatform()) {
     const res = await CapacitorHttp.get({
       url,

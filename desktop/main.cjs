@@ -1,4 +1,4 @@
-const { app, BrowserWindow, globalShortcut, ipcMain, protocol, screen, shell } = require('electron');
+const { app, BrowserWindow, globalShortcut, ipcMain, net, protocol, screen, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -38,16 +38,76 @@ protocol.registerSchemesAsPrivileged([
 
 let mainWin = null;
 let isOverlay = false;
-let savedNormalBounds = { width: 980, height: 760 };
+let isCollapsed = false;
+let savedNormalBounds = { width: 1180, height: 780 };
+let savedOverlayBounds = null;
 let savedOverlayOpacity = 0.95;
+let saveBoundsTimer = null;
+
+function overlayBoundsFile() {
+  return path.join(app.getPath('userData'), 'overlay-bounds.json');
+}
+
+function loadOverlayBounds() {
+  try {
+    const raw = fs.readFileSync(overlayBoundsFile(), 'utf-8');
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.width === 'number' &&
+      typeof parsed.height === 'number' &&
+      typeof parsed.x === 'number' &&
+      typeof parsed.y === 'number'
+    ) {
+      return parsed;
+    }
+  } catch {
+    // ignore missing or corrupt file
+  }
+  const workArea = screen.getPrimaryDisplay().workArea;
+  const width = 410;
+  const height = Math.min(620, workArea.height - 60);
+  const x = Math.max(workArea.x, workArea.x + workArea.width - width - 20);
+  const y = workArea.y + 36;
+  return { x, y, width, height };
+}
+
+function clampBoundsToScreen(bounds) {
+  const display = screen.getDisplayMatching(bounds);
+  const wa = display.workArea;
+  const width = Math.max(300, Math.min(bounds.width, wa.width));
+  const height = Math.max(220, Math.min(bounds.height, wa.height));
+  const x = Math.max(wa.x, Math.min(bounds.x, wa.x + wa.width - width));
+  const y = Math.max(wa.y, Math.min(bounds.y, wa.y + wa.height - height));
+  return { x, y, width, height };
+}
+
+function scheduleSaveOverlayBounds() {
+  if (!mainWin || !isOverlay || isCollapsed) return;
+  if (saveBoundsTimer) clearTimeout(saveBoundsTimer);
+  saveBoundsTimer = setTimeout(() => {
+    if (!mainWin || !isOverlay || isCollapsed) return;
+    const b = mainWin.getBounds();
+    savedOverlayBounds = b;
+    try {
+      fs.writeFileSync(overlayBoundsFile(), JSON.stringify(b), 'utf-8');
+    } catch {
+      // ignore write failure
+    }
+  }, 250);
+}
 
 function createWindow() {
+  savedOverlayBounds = loadOverlayBounds();
+
   mainWin = new BrowserWindow({
-    width: 980,
-    height: 760,
-    minWidth: 340,
-    minHeight: 50,
+    width: savedNormalBounds.width,
+    height: savedNormalBounds.height,
+    minWidth: 760,
+    minHeight: 540,
     frame: false,
+    thickFrame: true,
+    resizable: true,
     backgroundColor: '#f6f7f9',
     show: false,
     webPreferences: {
@@ -61,6 +121,9 @@ function createWindow() {
   mainWin.once('ready-to-show', () => {
     mainWin?.show();
   });
+
+  mainWin.on('resize', scheduleSaveOverlayBounds);
+  mainWin.on('move', scheduleSaveOverlayBounds);
 
   mainWin.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('http://') || url.startsWith('https://')) {
@@ -130,17 +193,19 @@ ipcMain.handle('desktop:setOverlayMode', (_ev, enabled) => {
       mainWin.unmaximize();
     }
     isOverlay = true;
-    const workArea = screen.getPrimaryDisplay().workArea;
-    const width = 372;
-    const height = Math.min(580, workArea.height - 60);
-    const x = Math.max(workArea.x, workArea.x + workArea.width - width - 20);
-    const y = workArea.y + 36;
+    isCollapsed = false;
+    const targetBounds = clampBoundsToScreen(savedOverlayBounds || loadOverlayBounds());
+    mainWin.setMinimumSize(300, 220);
+    mainWin.setResizable(true);
     mainWin.setAlwaysOnTop(true, 'screen-saver');
     mainWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-    mainWin.setBounds({ x, y, width, height }, false);
+    mainWin.setBounds(targetBounds, false);
     mainWin.setOpacity(savedOverlayOpacity);
   } else {
     isOverlay = false;
+    isCollapsed = false;
+    mainWin.setResizable(true);
+    mainWin.setMinimumSize(760, 540);
     mainWin.setAlwaysOnTop(false);
     mainWin.setVisibleOnAllWorkspaces(false);
     mainWin.setOpacity(1);
@@ -151,15 +216,31 @@ ipcMain.handle('desktop:setOverlayMode', (_ev, enabled) => {
 
 ipcMain.handle('desktop:setCollapsed', (_ev, collapsed) => {
   if (!mainWin || !isOverlay) return;
-  const bounds = mainWin.getBounds();
-  if (collapsed) {
-    mainWin.setBounds({ x: bounds.x, y: bounds.y, width: 372, height: 52 }, false);
+  const next = Boolean(collapsed);
+  if (next === isCollapsed) return;
+  const cur = mainWin.getBounds();
+  if (next) {
+    savedOverlayBounds = cur;
+    try {
+      fs.writeFileSync(overlayBoundsFile(), JSON.stringify(cur), 'utf-8');
+    } catch {
+      // ignore
+    }
+    isCollapsed = true;
+    mainWin.setMinimumSize(280, 48);
+    mainWin.setResizable(false);
+    mainWin.setBounds({ x: cur.x, y: cur.y, width: cur.width, height: 48 }, false);
   } else {
-    const workArea = screen.getPrimaryDisplay().workArea;
-    mainWin.setBounds(
-      { x: bounds.x, y: bounds.y, width: 372, height: Math.min(580, workArea.height - 60) },
-      false
-    );
+    isCollapsed = false;
+    const target = clampBoundsToScreen({
+      x: cur.x,
+      y: cur.y,
+      width: cur.width,
+      height: savedOverlayBounds ? savedOverlayBounds.height : 600,
+    });
+    mainWin.setResizable(true);
+    mainWin.setMinimumSize(300, 220);
+    mainWin.setBounds(target, false);
   }
 });
 
@@ -194,5 +275,25 @@ ipcMain.handle('desktop:close', () => {
 ipcMain.handle('desktop:openExternal', (_ev, url) => {
   if (typeof url === 'string' && (url.startsWith('http://') || url.startsWith('https://'))) {
     return shell.openExternal(url);
+  }
+});
+
+ipcMain.handle('desktop:fetchJson', async (_ev, url) => {
+  if (typeof url !== 'string' || !url.startsWith('https://')) {
+    return { ok: false, status: 400, text: '' };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await net.fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, text };
+  } catch {
+    return { ok: false, status: 0, text: '' };
+  } finally {
+    clearTimeout(timer);
   }
 });

@@ -6,6 +6,7 @@ import {
   Minus,
   Moon,
   Pin,
+  RefreshCw,
   Sparkles,
   Sun,
   Trophy,
@@ -66,7 +67,10 @@ export const App: React.FC = () => {
   }, []);
 
   const enterOverlay = useCallback(
-    async (cardType?: 'smeech' | 'comps' | 'unlocks', opts?: { compId?: string; smeechIdx?: number }) => {
+    async (
+      cardType?: 'smeech' | 'comps' | 'unlocks',
+      opts?: { compId?: string; smeechIdx?: number }
+    ) => {
       if (!window.desktopAPI) return;
       setState((s) => ({
         ...s,
@@ -98,7 +102,7 @@ export const App: React.FC = () => {
           showToast(`已同步最新阵容（${res.data.comps.length} 套）`);
         }
       } else if (!silent) {
-        showToast('当前离线，已显示本地缓存阵容');
+        showToast('同步失败，当前显示本地缓存阵容');
       }
     },
     [refreshingMeta, state.customMetaUrl, showToast]
@@ -230,10 +234,32 @@ export const App: React.FC = () => {
           metaData={metaData}
           state={state}
           setState={setState}
+          refreshing={refreshingMeta}
+          onRefreshMeta={() => void handleRefreshMeta(false)}
           onToggleTheme={toggleTheme}
           onToggleUnlocked={toggleUnlocked}
+          onEnsureUnlocked={ensureUnlocked}
+          onResetUnlocked={resetUnlocked}
+          onSelectEnsemble={setEnsemble}
           onExitOverlay={() => void exitOverlay()}
-          onSendCompToPivot={handleSendCompToPivot}
+          onSendCompToPivot={(unitNames) => {
+            const filtered = unitNames.filter((n) => n !== '史密奇');
+            const unlockedAdds = filtered.filter((name) => {
+              const u = s19Data.units.find((x) => x.name === name);
+              return Boolean(u && u.needUnlock);
+            });
+            setState((s) => ({
+              ...s,
+              smeechMode: 'pivot',
+              smeechSortBy: 'strength',
+              owned: filtered,
+              locked: [],
+              pinnedCardType: 'smeech',
+              pinnedSmeechIndex: 0,
+              unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
+            }));
+            showToast('已切到悬浮史密奇改阵');
+          }}
           onToast={showToast}
         />
         {toastMsg && (
@@ -245,27 +271,27 @@ export const App: React.FC = () => {
     );
   }
 
-  const tabs: { id: AppTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'smeech', label: '史密奇', icon: <Sparkles className="h-4 w-4" /> },
-    { id: 'comps', label: '上分阵容', icon: <Trophy className="h-4 w-4" /> },
-    { id: 'unlocks', label: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },
-    { id: 'sandbox', label: '试算器', icon: <FlaskConical className="h-4 w-4" /> },
+  const tabs: { id: AppTab; label: string; desktopLabel: string; icon: React.ReactNode }[] = [
+    { id: 'smeech', label: '史密奇', desktopLabel: '史密奇求解', icon: <Sparkles className="h-4 w-4" /> },
+    { id: 'comps', label: '上分阵容', desktopLabel: '上分阵容', icon: <Trophy className="h-4 w-4" /> },
+    { id: 'unlocks', label: '解锁速查', desktopLabel: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },
+    { id: 'sandbox', label: '试算器', desktopLabel: '羁绊试算器', icon: <FlaskConical className="h-4 w-4" /> },
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
-      {/* Minimal Antigravity Top Header */}
+    <div className="h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-hidden">
+      {/* Full-Width Minimal Top Bar */}
       <header
-        className={`safe-top sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-glass)] backdrop-blur-md ${
+        className={`safe-top shrink-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
           isDesktop ? 'drag-region' : ''
         }`}
       >
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 pb-2.5">
+        <div className="flex h-11 items-center justify-between px-4">
           <div className="flex items-center gap-2.5">
             <img
               src="./icons/icon-192.png"
               alt="S19"
-              className="h-7 w-7 rounded-lg border border-[var(--border-hairline)]"
+              className="h-6 w-6 rounded-md border border-[var(--border-hairline)]"
             />
             <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
               S19 阵容助手
@@ -273,6 +299,17 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 no-drag">
+            <button
+              type="button"
+              onClick={() => void handleRefreshMeta(false)}
+              disabled={refreshingMeta}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95 disabled:opacity-50"
+              title="同步最新阵容"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshingMeta ? 'animate-spin' : ''}`} />
+              <span className="hidden sm:inline">同步阵容</span>
+            </button>
+
             {isDesktop && (
               <button
                 type="button"
@@ -285,8 +322,8 @@ export const App: React.FC = () => {
                         : 'comps'
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
-                title="切换为桌面悬浮置顶卡片，覆盖在游戏界面上"
+                className="inline-flex h-8 items-center gap-1 rounded-lg bg-[var(--accent-solid)] px-2.5 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
+                title="切换为悬浮置顶卡片，覆盖在游戏页面上方"
               >
                 <Pin className="h-3.5 w-3.5" />
                 悬浮置顶
@@ -296,7 +333,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] active:scale-95"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] active:scale-95"
               title={state.theme === 'light' ? '切换深色模式' : '切换浅色模式'}
               aria-label="切换主题"
             >
@@ -339,70 +376,127 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Scrollable Content */}
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3.5 pt-3 pb-24">
-        {state.tab === 'smeech' && (
-          <SmeechTab
-            data={s19Data}
-            metaData={metaData}
-            state={state}
-            setState={setState}
-            isDesktop={isDesktop}
-            onPinCard={(idx) => void enterOverlay('smeech', { smeechIdx: idx })}
-            onToggleUnlocked={toggleUnlocked}
-            onEnsureUnlocked={ensureUnlocked}
-            onResetUnlocked={resetUnlocked}
-            onSelectEnsemble={setEnsemble}
-            onSendToSandbox={handleSendToSandbox}
-            onToast={showToast}
-          />
-        )}
-        {state.tab === 'comps' && (
-          <CompsTab
-            data={s19Data}
-            metaData={metaData}
-            customComps={state.customComps}
-            refreshing={refreshingMeta}
-            isDesktop={isDesktop}
-            onPinComp={(compId) => void enterOverlay('comps', { compId })}
-            onRefreshMeta={() => void handleRefreshMeta(false)}
-            onAddCustomComp={handleAddCustomComp}
-            onRemoveCustomComp={handleRemoveCustomComp}
-            onSendCompToPivot={handleSendCompToPivot}
-            onSendCompToSandbox={handleSendCompToSandbox}
-            onToast={showToast}
-          />
-        )}
-        {state.tab === 'unlocks' && (
-          <UnlocksTab
-            data={s19Data}
-            unlocked={state.unlocked}
-            ensembleUnits={state.ensemble && state.ensembleOn ? state.ensemble : null}
-            onToggleUnlocked={toggleUnlocked}
-            onResetUnlocked={resetUnlocked}
-            onJumpToSmeech={() => {
-              setTab('smeech');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onJumpToSandbox={handleJumpToSandboxFromUnlocks}
-          />
-        )}
-        {state.tab === 'sandbox' && (
-          <SandboxTab
-            data={s19Data}
-            state={state}
-            setState={setState}
-            onSelectEnsemble={setEnsemble}
-            onSendToSmeech={handleSendToSmeechFromSandbox}
-            onToast={showToast}
-          />
-        )}
-      </main>
+      {/* Body: Left Sidebar (Desktop lg+) + Full-Width Workspace */}
+      <div className="flex flex-1 min-h-0">
+        <aside className="hidden lg:flex w-48 shrink-0 flex-col justify-between border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+          <div className="space-y-1">
+            {tabs.map((t) => {
+              const active = state.tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
+                    active
+                      ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold border border-[var(--border-hairline)]'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {t.icon}
+                  <span>{t.desktopLabel}</span>
+                </button>
+              );
+            })}
+          </div>
 
-      {/* Fixed Bottom Navigation */}
+          <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2.5">
+            <div className="flex items-center justify-between px-1 text-[11px] text-[var(--text-muted)]">
+              <span>阵容库 · {metaData.comps.length} 套</span>
+              <button
+                type="button"
+                onClick={() => void handleRefreshMeta(false)}
+                disabled={refreshingMeta}
+                className="rounded p-1 hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                title="立即同步"
+              >
+                <RefreshCw className={`h-3 w-3 ${refreshingMeta ? 'animate-spin' : ''}`} />
+              </button>
+            </div>
+            {isDesktop && (
+              <button
+                type="button"
+                onClick={() =>
+                  void enterOverlay(
+                    state.tab === 'smeech'
+                      ? 'smeech'
+                      : state.tab === 'unlocks'
+                        ? 'unlocks'
+                        : 'comps'
+                  )
+                }
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              >
+                <Pin className="h-3.5 w-3.5" />
+                缩成悬浮置顶卡
+              </button>
+            )}
+          </div>
+        </aside>
+
+        <main className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
+          <div className="mx-auto w-full max-w-[1440px]">
+            {state.tab === 'smeech' && (
+              <SmeechTab
+                data={s19Data}
+                metaData={metaData}
+                state={state}
+                setState={setState}
+                isDesktop={isDesktop}
+                onPinCard={(idx) => void enterOverlay('smeech', { smeechIdx: idx })}
+                onToggleUnlocked={toggleUnlocked}
+                onEnsureUnlocked={ensureUnlocked}
+                onResetUnlocked={resetUnlocked}
+                onSelectEnsemble={setEnsemble}
+                onSendToSandbox={handleSendToSandbox}
+                onToast={showToast}
+              />
+            )}
+            {state.tab === 'comps' && (
+              <CompsTab
+                data={s19Data}
+                metaData={metaData}
+                customComps={state.customComps}
+                refreshing={refreshingMeta}
+                isDesktop={isDesktop}
+                onPinComp={(compId) => void enterOverlay('comps', { compId })}
+                onRefreshMeta={() => void handleRefreshMeta(false)}
+                onAddCustomComp={handleAddCustomComp}
+                onRemoveCustomComp={handleRemoveCustomComp}
+                onSendCompToPivot={handleSendCompToPivot}
+                onSendCompToSandbox={handleSendCompToSandbox}
+                onToast={showToast}
+              />
+            )}
+            {state.tab === 'unlocks' && (
+              <UnlocksTab
+                data={s19Data}
+                unlocked={state.unlocked}
+                ensembleUnits={state.ensemble && state.ensembleOn ? state.ensemble : null}
+                onToggleUnlocked={toggleUnlocked}
+                onResetUnlocked={resetUnlocked}
+                onJumpToSmeech={() => setTab('smeech')}
+                onJumpToSandbox={handleJumpToSandboxFromUnlocks}
+              />
+            )}
+            {state.tab === 'sandbox' && (
+              <SandboxTab
+                data={s19Data}
+                state={state}
+                setState={setState}
+                onSelectEnsemble={setEnsemble}
+                onSendToSmeech={handleSendToSmeechFromSandbox}
+                onToast={showToast}
+              />
+            )}
+          </div>
+        </main>
+      </div>
+
+      {/* Mobile-Only Fixed Bottom Navigation */}
       <nav
         aria-label="主导航"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-glass)] backdrop-blur-md safe-bottom"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-glass)] backdrop-blur-md safe-bottom"
       >
         <div className="mx-auto grid max-w-3xl grid-cols-4 gap-1 px-2 pt-1.5">
           {tabs.map((t) => {
@@ -431,7 +525,7 @@ export const App: React.FC = () => {
 
       {/* Toast */}
       {toastMsg && (
-        <div className="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-4 py-2 text-xs font-medium text-[var(--accent-solid-fg)] shadow-xl">
+        <div className="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-4 py-2 text-xs font-medium text-[var(--accent-solid-fg)] shadow-xl">
           {toastMsg}
         </div>
       )}

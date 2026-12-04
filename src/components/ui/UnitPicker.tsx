@@ -82,7 +82,7 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
         })}
       </div>
 
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 xl:grid-cols-7">
         {filtered.map((u) => {
           const selected = selectedNames.has(u.name);
           const isLocked = u.needUnlock && !unlockedNames.has(u.name) && u.name !== '史密奇';

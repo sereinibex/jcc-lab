@@ -497,309 +497,318 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
   };
 
   return (
-    <div className="space-y-3 pb-6">
-      {/* Compact Hero */}
-      <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
-        {baseModel.self && <UnitAvatar unit={baseModel.self} size="lg" />}
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-[var(--text-primary)]">史密奇 9 羁绊求解</h2>
-            <span className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
-              S19
-            </span>
-          </div>
-          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            9级激活 9 个非独占羁绊（K/DA 按总星级 · 纳什占 2 格 · 独占不计）
-          </p>
-        </div>
-      </div>
-
-      {/* Mode Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1">
-        {(
-          [
-            ['add', '补牌模式', '保留场上棋子求补牌'],
-            ['pivot', '改阵模式', '阵容已定求下谁换谁'],
-          ] as [SmeechMode, string, string][]
-        ).map(([m, title, desc]) => {
-          const on = state.smeechMode === m;
-          return (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setState((s) => ({ ...s, smeechMode: m }))}
-              className={`rounded-xl px-3 py-2 text-left transition ${
-                on
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              <div className="text-xs font-semibold">{title}</div>
-              <div className="text-[10px] text-[var(--text-muted)]">{desc}</div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Priority Toggle */}
-      <div className="grid grid-cols-2 gap-2">
-        {(
-          [
-            ['strength', '强度优先推荐', Flame],
-            ['effort', '好凑优先推荐', Zap],
-          ] as [SmeechSortBy, string, typeof Flame][]
-        ).map(([sortKey, label, Icon]) => {
-          const on = state.smeechSortBy === sortKey;
-          return (
-            <button
-              key={sortKey}
-              type="button"
-              onClick={() => setState((s) => ({ ...s, smeechSortBy: sortKey }))}
-              className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-medium transition active:scale-95 ${
-                on
-                  ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold'
-                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Sticky Status HUD */}
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-2 backdrop-blur-md shadow-[var(--shadow-card)]">
-        <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
-          <span>
-            人口{' '}
-            <b
-              className={
-                currentBoardStats.slots > maxSlots
-                  ? 'text-[var(--accent-rose)]'
-                  : 'text-[var(--text-primary)]'
-              }
-            >
-              {currentBoardStats.slots}/{maxSlots}
-            </b>
-          </span>
-          <span className="text-[var(--border-strong)]">|</span>
-          <span>
-            非单人羁绊{' '}
-            <b
-              className={
-                currentBoardStats.activeNonUnique >= 9
-                  ? 'text-[var(--accent-emerald)]'
-                  : 'text-[var(--accent-blue)]'
-              }
-            >
-              {currentBoardStats.activeNonUnique}/9
-            </b>
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            document
-              .getElementById('smeech-results')
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
-          className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
-        >
-          {solving ? '计算中...' : `方案 (${resultCount})`}
-          <ArrowDown className="h-3 w-3" />
-        </button>
-      </div>
-
-      {/* Quick Config Strip */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button
-          type="button"
-          onClick={() => setState((s) => ({ ...s, crown: !s.crown }))}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
-            state.crown
-              ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-          }`}
-        >
-          <Crown className="h-3.5 w-3.5" />
-          冠冕 {state.crown ? '10人口' : '+1'}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setEnsembleOpen(true)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
-            activeEnsembleUnits
-              ? 'border-[var(--accent-purple)] bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-          }`}
-        >
-          <Music className="h-3.5 w-3.5" />
-          合奏：{ensembleLabel}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setEmblemOpen(true)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
-            totalEmblemItems > 0
-              ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-          }`}
-        >
-          纹章/铲锅 {totalEmblemItems > 0 ? `(${totalEmblemItems})` : ''}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setUnlockedOpen(true)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition active:scale-95 ${
-            state.unlocked.length > 0
-              ? 'border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-          }`}
-        >
-          <Lock className="h-3.5 w-3.5" />
-          已解锁 ({state.unlocked.length})
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setImportOpen(true)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] active:scale-95"
-        >
-          <Upload className="h-3.5 w-3.5" />
-          导入码
-        </button>
-      </div>
-
-      {/* Selected Units */}
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
-        <div className="mb-2 flex items-center justify-between">
-          <div className="text-xs font-semibold text-[var(--text-primary)]">
-            {state.smeechMode === 'pivot' ? '当前最终阵容' : '已有 / 必留棋子'}
-            {state.smeechMode === 'pivot' && state.owned.length > 0 && (
-              <span className="ml-2 font-normal text-[11px] text-[var(--text-muted)]">
-                点「锁」保留核心不被下掉
+    <div className="lg:grid lg:grid-cols-[minmax(420px,1.08fr)_minmax(420px,1fr)] lg:gap-4 lg:items-start pb-6 space-y-3 lg:space-y-0">
+      {/* Left Column: Controls, Selected Units & Picker */}
+      <div className="space-y-3">
+        {/* Compact Hero */}
+        <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
+          {baseModel.self && <UnitAvatar unit={baseModel.self} size="lg" />}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-bold text-[var(--text-primary)]">史密奇 9 羁绊求解</h2>
+              <span className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                S19
               </span>
-            )}
+            </div>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              9级激活 9 个非独占羁绊（K/DA 按总星级 · 纳什占 2 格 · 独占不计）
+            </p>
           </div>
-          {state.owned.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setState((s) => ({ ...s, owned: [], locked: [] }))}
-              className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
-            >
-              <Trash2 className="h-3 w-3" />
-              清空
-            </button>
-          )}
         </div>
 
-        {state.owned.length === 0 ? (
-          <p className="py-2 text-xs text-[var(--text-muted)]">
-            {state.smeechMode === 'pivot'
-              ? '从下方点选最终阵容（或导入阵容码），自动计算最少换几张。'
-              : '未选棋子时直接展示最优 9 羁绊方案；也可点选场上已有棋子定制补牌。'}
-          </p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {state.owned.map((name) => {
-              const u = unitsByName[name];
-              if (!u) return null;
-              const isKda = u.traits.includes('K/DA');
-              const isLocked = state.smeechMode === 'pivot' && state.locked.includes(name);
-              const star = state.stars[name] || 1;
+        {/* Mode + Priority Toggles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1">
+            {(
+              [
+                ['add', '补牌模式'],
+                ['pivot', '改阵模式'],
+              ] as [SmeechMode, string][]
+            ).map(([m, title]) => {
+              const on = state.smeechMode === m;
               return (
-                <div
-                  key={name}
-                  className={`flex items-center gap-1.5 rounded-xl border px-2 py-1 ${
-                    isLocked
-                      ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setState((s) => ({ ...s, smeechMode: m }))}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                    on
+                      ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <UnitAvatar
-                    unit={u}
-                    size="xs"
-                    isEnsemble={ensembleSet.has(u.name) || u.name === '娑娜'}
-                  />
-                  <span className="text-xs font-medium text-[var(--text-primary)]">{name}</span>
-                  {isKda && (
-                    <button
-                      type="button"
-                      onClick={() => handleCycleStar(name)}
-                      className="rounded bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-purple)]"
-                    >
-                      ★{star}
-                    </button>
-                  )}
-                  {state.smeechMode === 'pivot' && (
-                    <button
-                      type="button"
-                      onClick={() => handleToggleLock(name)}
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                        isLocked
-                          ? 'bg-[var(--accent-amber)] text-white'
-                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-hairline)]'
-                      }`}
-                    >
-                      {isLocked ? '已锁' : '锁'}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => handleSelectUnit(u)}
-                    className="ml-0.5 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
-                    aria-label={`移除${name}`}
-                  >
-                    ✕
-                  </button>
-                </div>
+                  {title}
+                </button>
               );
             })}
           </div>
-        )}
-      </div>
 
-      {/* Collapsible Picker */}
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
-        <button
-          type="button"
-          onClick={() => setPickerOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-left"
-        >
-          <span className="text-xs font-semibold text-[var(--text-primary)]">
-            点选弈子（93 张可选）
-          </span>
-          {pickerOpen ? (
-            <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
-          )}
-        </button>
-        {pickerOpen && (
-          <div className="mt-3">
-            <UnitPicker
-              units={data.units}
-              selectedNames={selectedSet}
-              unlockedNames={unlockedSet}
-              ensembleSet={ensembleSet}
-              excludeSelf
-              onSelectUnit={handleSelectUnit}
-            />
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1">
+            {(
+              [
+                ['strength', '强度优先', Flame],
+                ['effort', '好凑优先', Zap],
+              ] as [SmeechSortBy, string, typeof Flame][]
+            ).map(([sortKey, label, Icon]) => {
+              const on = state.smeechSortBy === sortKey;
+              return (
+                <button
+                  key={sortKey}
+                  type="button"
+                  onClick={() => setState((s) => ({ ...s, smeechSortBy: sortKey }))}
+                  className={`flex items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                    on
+                      ? 'bg-[var(--bg-surface)] text-[var(--accent-blue)] shadow-xs'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
           </div>
-        )}
+        </div>
+
+        {/* Mobile Sticky Status HUD */}
+        <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-2 backdrop-blur-md shadow-[var(--shadow-card)]">
+          <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
+            <span>
+              人口{' '}
+              <b
+                className={
+                  currentBoardStats.slots > maxSlots
+                    ? 'text-[var(--accent-rose)]'
+                    : 'text-[var(--text-primary)]'
+                }
+              >
+                {currentBoardStats.slots}/{maxSlots}
+              </b>
+            </span>
+            <span className="text-[var(--border-strong)]">|</span>
+            <span>
+              非单人羁绊{' '}
+              <b
+                className={
+                  currentBoardStats.activeNonUnique >= 9
+                    ? 'text-[var(--accent-emerald)]'
+                    : 'text-[var(--accent-blue)]'
+                }
+              >
+                {currentBoardStats.activeNonUnique}/9
+              </b>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              document
+                .getElementById('smeech-results')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
+          >
+            {solving ? '计算中...' : `方案 (${resultCount})`}
+            <ArrowDown className="h-3 w-3" />
+          </button>
+        </div>
+
+        {/* Quick Config Strip */}
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button
+            type="button"
+            onClick={() => setState((s) => ({ ...s, crown: !s.crown }))}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
+              state.crown
+                ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+            }`}
+          >
+            <Crown className="h-3.5 w-3.5" />
+            冠冕 {state.crown ? '10人口' : '+1'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setEnsembleOpen(true)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
+              activeEnsembleUnits
+                ? 'border-[var(--accent-purple)] bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+            }`}
+          >
+            <Music className="h-3.5 w-3.5" />
+            合奏：{ensembleLabel}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setEmblemOpen(true)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
+              totalEmblemItems > 0
+                ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+            }`}
+          >
+            纹章/铲锅 {totalEmblemItems > 0 ? `(${totalEmblemItems})` : ''}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setUnlockedOpen(true)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
+              state.unlocked.length > 0
+                ? 'border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+            }`}
+          >
+            <Lock className="h-3.5 w-3.5" />
+            已解锁 ({state.unlocked.length})
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setImportOpen(true)}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] active:scale-95"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            导入码
+          </button>
+        </div>
+
+        {/* Selected Units */}
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[var(--text-primary)]">
+              {state.smeechMode === 'pivot' ? '当前最终阵容' : '已有 / 必留棋子'}
+              {state.smeechMode === 'pivot' && state.owned.length > 0 && (
+                <span className="ml-2 font-normal text-[11px] text-[var(--text-muted)]">
+                  点「锁」保留核心不被下掉
+                </span>
+              )}
+            </div>
+            {state.owned.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setState((s) => ({ ...s, owned: [], locked: [] }))}
+                className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
+              >
+                <Trash2 className="h-3 w-3" />
+                清空
+              </button>
+            )}
+          </div>
+
+          {state.owned.length === 0 ? (
+            <p className="py-2 text-xs text-[var(--text-muted)]">
+              {state.smeechMode === 'pivot'
+                ? '从下方点选最终阵容（或导入阵容码），自动计算最少换几张。'
+                : '未选棋子时直接展示最优 9 羁绊方案；也可点选场上已有棋子定制补牌。'}
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {state.owned.map((name) => {
+                const u = unitsByName[name];
+                if (!u) return null;
+                const isKda = u.traits.includes('K/DA');
+                const isLocked = state.smeechMode === 'pivot' && state.locked.includes(name);
+                const star = state.stars[name] || 1;
+                return (
+                  <div
+                    key={name}
+                    className={`flex items-center gap-1.5 rounded-xl border px-2 py-1 ${
+                      isLocked
+                        ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
+                    }`}
+                  >
+                    <UnitAvatar
+                      unit={u}
+                      size="xs"
+                      isEnsemble={ensembleSet.has(u.name) || u.name === '娑娜'}
+                    />
+                    <span className="text-xs font-medium text-[var(--text-primary)]">{name}</span>
+                    {isKda && (
+                      <button
+                        type="button"
+                        onClick={() => handleCycleStar(name)}
+                        className="rounded bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-purple)]"
+                      >
+                        ★{star}
+                      </button>
+                    )}
+                    {state.smeechMode === 'pivot' && (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleLock(name)}
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          isLocked
+                            ? 'bg-[var(--accent-amber)] text-white'
+                            : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-hairline)]'
+                        }`}
+                      >
+                        {isLocked ? '已锁' : '锁'}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectUnit(u)}
+                      className="ml-0.5 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
+                      aria-label={`移除${name}`}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Collapsible Picker */}
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
+          <button
+            type="button"
+            onClick={() => setPickerOpen((v) => !v)}
+            className="flex w-full items-center justify-between text-left"
+          >
+            <span className="text-xs font-semibold text-[var(--text-primary)]">
+              点选弈子（93 张可选）
+            </span>
+            {pickerOpen ? (
+              <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
+            )}
+          </button>
+          {pickerOpen && (
+            <div className="mt-3">
+              <UnitPicker
+                units={data.units}
+                selectedNames={selectedSet}
+                unlockedNames={unlockedSet}
+                ensembleSet={ensembleSet}
+                excludeSelf
+                onSelectUnit={handleSelectUnit}
+              />
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Results */}
-      <section id="smeech-results" className="space-y-3 pt-1">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-[var(--text-primary)]">
-            {state.smeechMode === 'pivot' ? '改阵方案' : '补牌方案'}
-          </h3>
+      {/* Right Column: Live Results */}
+      <section id="smeech-results" className="space-y-3 lg:sticky lg:top-0">
+        <div className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 shadow-[var(--shadow-card)]">
+          <div className="flex items-center gap-3">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
+              {state.smeechMode === 'pivot' ? '改阵方案' : '补牌方案'}
+            </h3>
+            <span className="hidden lg:inline text-xs text-[var(--text-secondary)]">
+              当前 {currentBoardStats.slots}/{maxSlots} 人口 · 非单人羁绊{' '}
+              <b className="text-[var(--accent-blue)]">{currentBoardStats.activeNonUnique}/9</b>
+            </span>
+          </div>
           <span className="text-[11px] text-[var(--text-muted)]">
             {solving ? '计算中…' : `${elapsedMs}ms`}
           </span>

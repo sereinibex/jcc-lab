@@ -1,12 +1,12 @@
 {
   "name": "s19-unlock-helper-desktop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "S19 阵容助手 Windows 桌面悬浮置顶版",
+  "description": "S19 阵容助手 Windows 桌面端",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win portable --x64"
+    "build:win": "electron-builder --win zip nsis --x64"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -30,12 +30,26 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "zip",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
           "arch": ["x64"]
         }
       ],
       "icon": "../public/icons/app.ico",
-      "artifactName": "S19UnlockHelper-Win-Portable.exe"
+      "artifactName": "S19UnlockHelper-Win64.${ext}"
+    },
+    "nsis": {
+      "artifactName": "S19UnlockHelper-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "S19 阵容助手",
+      "uninstallDisplayName": "S19 阵容助手",
+      "language": "2052"
     }
   }
 }

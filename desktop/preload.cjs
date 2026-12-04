@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('desktopAPI', {
   toggleMaximize: () => ipcRenderer.invoke('desktop:toggleMaximize'),
   close: () => ipcRenderer.invoke('desktop:close'),
   openExternal: (url) => ipcRenderer.invoke('desktop:openExternal', url),
+  fetchJson: (url) => ipcRenderer.invoke('desktop:fetchJson', String(url)),
   onOverlayChange: (cb) => {
     const handler = (_ev, enabled) => cb(Boolean(enabled));
     ipcRenderer.on('desktop:overlayChanged', handler);

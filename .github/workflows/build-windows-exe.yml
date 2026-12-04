@@ -1,4 +1,4 @@
-name: Build Windows Portable EXE
+name: Build Windows App
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
       - 'v*'
 
 jobs:
-  build-win-exe:
+  build-win:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -29,19 +29,26 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install Electron desktop deps and package Windows portable EXE
+      - name: Install Electron desktop deps and package Windows zip + setup
         working-directory: desktop
         run: |
           npm install
           npm run build:win
 
-      - name: Verify portable EXE exists
+      - name: Verify release outputs
         shell: pwsh
-        run: Get-ChildItem -Path desktop/release/*.exe | Select-Object Name, Length
+        run: Get-ChildItem -Path desktop/release/* | Where-Object { $_.Extension -in '.zip', '.exe' } | Select-Object Name, Length
 
-      - name: Upload Windows Portable EXE artifact
+      - name: Upload Windows Pre-installed ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: S19UnlockHelper-Win-Portable-exe
-          path: desktop/release/S19UnlockHelper-Win-Portable.exe
+          name: S19UnlockHelper-Win64-zip
+          path: desktop/release/S19UnlockHelper-Win64.zip
+          retention-days: 30
+
+      - name: Upload Windows Setup Installer EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: S19UnlockHelper-Win-Setup-exe
+          path: desktop/release/S19UnlockHelper-Setup-1.2.0.exe
           retention-days: 30

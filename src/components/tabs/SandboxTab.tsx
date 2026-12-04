@@ -220,8 +220,9 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
   );
 
   return (
-    <div className="space-y-3 pb-6">
-      {/* Top HUD */}
+    <div className="lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-4 lg:items-start space-y-3 lg:space-y-0 pb-6">
+      <div className="space-y-3">
+        {/* Top HUD */}
       <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -392,6 +393,20 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
         )}
       </div>
 
+      {/* Picker */}
+      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
+        <UnitPicker
+          units={data.units}
+          selectedNames={selectedNames}
+          unlockedNames={unlockedNames}
+          ensembleSet={ensembleSet}
+          onSelectUnit={handleToggleBoardUnit}
+        />
+      </div>
+      </div>
+
+      {/* Right Column: Live Trait Breakdown + Unlock Tracker */}
+      <div className="space-y-3 lg:sticky lg:top-0">
       {/* Live Trait Breakdown */}
       <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)] space-y-2.5">
         <div className="flex items-center justify-between">
@@ -514,15 +529,6 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
         )}
       </div>
 
-      {/* Picker */}
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
-        <UnitPicker
-          units={data.units}
-          selectedNames={selectedNames}
-          unlockedNames={unlockedNames}
-          ensembleSet={ensembleSet}
-          onSelectUnit={handleToggleBoardUnit}
-        />
       </div>
 
       <EmblemSheet

@@ -224,7 +224,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       </div>
 
       {/* Comp Cards */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
         {filtered.map((comp) => {
           const unlockInfoOpenKey = expandedUnlockKey?.startsWith(`${comp.id}:`)
             ? expandedUnlockKey.slice(comp.id.length + 1)
@@ -326,7 +326,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
               )}
 
               {/* Unit Grid */}
-              <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+              <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10 xl:grid-cols-5">
                 {comp.units.map((cu) => {
                   const u = unitsByName[cu.name];
                   if (!u) return null;
