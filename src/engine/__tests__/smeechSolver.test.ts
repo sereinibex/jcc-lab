@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import s19DataRaw from '../../data/s19-data.json';
-import type { S19Data } from '../../types/s19';
+import s19MetaRaw from '../../data/s19-meta.json';
+import type { S19Data, S19MetaData } from '../../types/s19';
 import {
   activeList,
   assignEmblems,
   buildSolverModel,
+  buildStrengthContext,
   countTraits,
   decodeTeamCode,
   deriveEnsemble,
@@ -16,7 +18,9 @@ import {
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 
 const data = s19DataRaw as S19Data;
+const metaData = s19MetaRaw as S19MetaData;
 const model = buildSolverModel(data);
+const strengthContext = buildStrengthContext(metaData);
 
 describe('S19 Data & Solver Model', () => {
   it('loads 94 units, 32 unlockables, 48 traits, 40 ensemble lineups, 22 emblems', () => {
@@ -161,6 +165,58 @@ describe('Smeech Solver (Add & Pivot)', () => {
       expect(p.active.length).toBeGreaterThanOrEqual(9);
       expect(p.slots).toBeLessThanOrEqual(9);
     }
+  });
+
+  it('supports strength-priority recommendation and pivot with JCC meta data', () => {
+    expect(metaData.comps.length).toBeGreaterThanOrEqual(15);
+    for (const c of metaData.comps) {
+      for (const u of c.units) {
+        expect(data.units.some((x) => x.name === u.name)).toBe(true);
+      }
+    }
+
+    const strengthOut = recommend(model, {
+      maxSlots: 9,
+      sortBy: 'strength',
+      strengthContext,
+      timeBudgetMs: 4000,
+    });
+    expect(strengthOut.picks.length).toBeGreaterThan(0);
+    expect(strengthOut.picks[0].label).toBe('强度最高');
+    expect(strengthOut.picks[0].strengthScore).toBeGreaterThanOrEqual(70);
+    expect(['S+', 'S', 'A', 'B']).toContain(strengthOut.picks[0].strengthGrade);
+
+    const effortOut = recommend(model, {
+      maxSlots: 9,
+      sortBy: 'effort',
+      strengthContext,
+      timeBudgetMs: 4000,
+    });
+    expect(effortOut.picks[0].label).toBe('推荐');
+
+    const comp = [
+      { name: '奥拉夫' },
+      { name: '纳尔' },
+      { name: '卡尔萨斯' },
+      { name: '约里克' },
+      { name: '凯隐' },
+      { name: '佛耶戈' },
+      { name: '波比' },
+      { name: '妮蔻' },
+      { name: '卡莎' },
+    ];
+    const pivotStrength = solvePivot(model, {
+      comp,
+      locked: ['奥拉夫'],
+      sortBy: 'strength',
+      strengthContext,
+      maxSlots: 9,
+      maxDepth: 3,
+      timeBudgetMs: 4000,
+    });
+    expect(pivotStrength.picks.length).toBeGreaterThan(0);
+    expect(pivotStrength.picks[0].label).toBe('最强改阵');
+    expect(pivotStrength.picks[0].strengthScore).toBeGreaterThanOrEqual(60);
   });
 
   it('round-trips TFTSet19 team planner codes with and without 史密奇', () => {

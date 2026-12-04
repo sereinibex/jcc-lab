@@ -1,4 +1,4 @@
-import type { S19Data, S19Trait } from '../types/s19';
+import type { S19Data, S19MetaData, S19Trait } from '../types/s19';
 
 export const TARGET_TRAITS = 9;
 export const SELF_NAME = '史密奇';
@@ -78,6 +78,26 @@ export interface SolverModel {
   _ensCache?: Record<string, SolverModel>;
 }
 
+export type SortMode = 'strength' | 'effort';
+
+export interface StrengthContext {
+  unitStrength: Record<string, number>;
+  metaComps: {
+    name: string;
+    tier: string;
+    avgRank: number | null;
+    unitNames: string[];
+  }[];
+}
+
+export interface MatchedMetaInfo {
+  name: string;
+  tier: string;
+  avgRank: number | null;
+  overlap: number;
+  total: number;
+}
+
 export interface OwnedInput {
   name: string;
   star?: number;
@@ -101,6 +121,8 @@ export interface SolveQuery {
   effortWindow?: number;
   targetTraits?: number;
   ensemble?: string[] | null;
+  sortBy?: SortMode;
+  strengthContext?: StrengthContext;
 }
 
 export interface BoardUnitResult {
@@ -138,6 +160,9 @@ export interface SolverResultItem {
   buyCost: number;
   cheapBuys: number;
   near: ActiveTraitResult[];
+  strengthScore: number;
+  strengthGrade: 'S+' | 'S' | 'A' | 'B';
+  matchedMeta?: MatchedMetaInfo;
 }
 
 export interface RecommendationCard extends SolverResultItem {
@@ -418,9 +443,116 @@ export function activeList(model: SolverModel, counts: number[]): number[] {
   return out;
 }
 
+const COST_BASE_STRENGTH: Record<number, number> = {
+  1: 42,
+  2: 50,
+  3: 58,
+  4: 68,
+  5: 78,
+  7: 88,
+};
+
+export function buildStrengthContext(metaData: S19MetaData): StrengthContext {
+  const unitStrength: Record<string, number> = {};
+  for (const [name, info] of Object.entries(metaData.unitStrength || {})) {
+    unitStrength[name] = info.score;
+  }
+  const metaComps = (metaData.comps || []).map((c) => ({
+    name: c.name,
+    tier: c.tier,
+    avgRank: c.avgRank,
+    unitNames: c.units.map((u) => u.name).filter((n) => n !== SELF_NAME),
+  }));
+  return { unitStrength, metaComps };
+}
+
+export function computeBoardStrength(
+  board: { name: string; cost: number; star: number }[],
+  activeCount: number,
+  ctx?: StrengthContext
+): {
+  strengthScore: number;
+  strengthGrade: 'S+' | 'S' | 'A' | 'B';
+  matchedMeta?: MatchedMetaInfo;
+} {
+  if (!board.length) {
+    return { strengthScore: 50, strengthGrade: 'B' };
+  }
+
+  let weightedSum = 0;
+  let weightTotal = 0;
+  const boardNames = new Set<string>();
+  for (const b of board) {
+    boardNames.add(b.name);
+    const base = ctx?.unitStrength[b.name] ?? COST_BASE_STRENGTH[b.cost] ?? 55;
+    const starBonus = Math.max(0, (b.star || 1) - 1) * 3;
+    const w = b.cost >= 5 ? 1.4 : b.cost === 4 ? 1.25 : 1.0;
+    weightedSum += (base + starBonus) * w;
+    weightTotal += w;
+  }
+  const unitAvg = weightedSum / Math.max(1, weightTotal);
+
+  let bestOverlap = 0;
+  let bestMeta: MatchedMetaInfo | undefined;
+  let overlapBonus = 0;
+
+  if (ctx?.metaComps?.length) {
+    for (const mc of ctx.metaComps) {
+      if (!mc.unitNames.length) continue;
+      let overlap = 0;
+      for (const n of mc.unitNames) {
+        if (boardNames.has(n)) overlap++;
+      }
+      if (
+        overlap >= 4 &&
+        (overlap > bestOverlap ||
+          (overlap === bestOverlap &&
+            (mc.avgRank ?? 9) < (bestMeta?.avgRank ?? 9)))
+      ) {
+        bestOverlap = overlap;
+        bestMeta = {
+          name: mc.name,
+          tier: mc.tier,
+          avgRank: mc.avgRank,
+          overlap,
+          total: mc.unitNames.length,
+        };
+      }
+    }
+    if (bestMeta) {
+      const tierBonus = bestMeta.tier === 'S' ? 4 : bestMeta.tier === 'A' ? 2 : 0;
+      const rankBonus =
+        bestMeta.avgRank != null && bestMeta.avgRank < 3 ? 3 : 0;
+      overlapBonus = Math.min(18, (bestMeta.overlap - 3) * 3 + tierBonus + rankBonus);
+    }
+  }
+
+  const extraTraitsBonus = Math.min(6, Math.max(0, activeCount - TARGET_TRAITS) * 2);
+  const strengthScore = Math.min(
+    99,
+    Math.max(40, Math.round(unitAvg * 0.88 + overlapBonus + extraTraitsBonus))
+  );
+  const strengthGrade: 'S+' | 'S' | 'A' | 'B' =
+    strengthScore >= 86
+      ? 'S+'
+      : strengthScore >= 76
+        ? 'S'
+        : strengthScore >= 66
+          ? 'A'
+          : 'B';
+
+  return {
+    strengthScore,
+    strengthGrade,
+    ...(bestMeta ? { matchedMeta: bestMeta } : {}),
+  };
+}
+
 export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOutput {
   const query = rawQuery || {};
   const model = deriveEnsemble(baseModel, query.ensemble);
+  const sortBy: SortMode = query.sortBy || 'effort';
+  const strengthCtx = query.strengthContext;
 
   const owned: InternalEntry[] = (query.owned || [])
     .map((o): InternalEntry | null => {
@@ -450,7 +582,7 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
   for (const n of query.exclude || []) exclude[n] = true;
 
   const maxCost = Number(query.maxCost) || 5;
-  const limit = Number(query.limit) || 400;
+  const limit = Number(query.limit) || (sortBy === 'strength' ? 600 : 400);
   const deadline = Date.now() + (Number(query.timeBudgetMs) || 4000);
   const targetTraits = Number(query.targetTraits) || model.targetTraits || TARGET_TRAITS;
 
@@ -475,12 +607,26 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
   for (const p of pool) {
     p.effort = p.buy ? EFFORT_BY_COST[p.unit.cost] ?? 2 : 0;
   }
-  pool.sort(
-    (a, b) =>
-      b.unit.tidx.length - a.unit.tidx.length ||
-      (a.effort ?? 0) - (b.effort ?? 0) ||
-      b.unit.cost - a.unit.cost
-  );
+  if (sortBy === 'strength') {
+    pool.sort((a, b) => {
+      const sa =
+        strengthCtx?.unitStrength[a.unit.name] ?? COST_BASE_STRENGTH[a.unit.cost] ?? 50;
+      const sb =
+        strengthCtx?.unitStrength[b.unit.name] ?? COST_BASE_STRENGTH[b.unit.cost] ?? 50;
+      return (
+        b.unit.tidx.length - a.unit.tidx.length ||
+        sb - sa ||
+        (a.effort ?? 0) - (b.effort ?? 0)
+      );
+    });
+  } else {
+    pool.sort(
+      (a, b) =>
+        b.unit.tidx.length - a.unit.tidx.length ||
+        (a.effort ?? 0) - (b.effort ?? 0) ||
+        b.unit.cost - a.unit.cost
+    );
+  }
 
   const mins = model.traitNames.map((n) => model.traits[n].min);
   const wild = spatula + pan;
@@ -517,8 +663,11 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
       slots: b.unit.slots,
     });
 
+    const boardUnits = board.map(toResultUnit);
+    const strength = computeBoardStrength(boardUnits, act.length, strengthCtx);
+
     return {
-      board: board.map(toResultUnit),
+      board: boardUnits,
       buy: chosen.filter((c) => (c.buy ?? 0) > 0).map(toResultUnit),
       active: act.map((ti) => ({
         name: model.traitNames[ti],
@@ -535,6 +684,7 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
       near: model.traitNames
         .map((n, ti) => ({ name: n, count: counts[ti], min: mins[ti] }))
         .filter((t) => t.count > 0 && t.count < t.min),
+      ...strength,
     };
   }
 
@@ -732,7 +882,17 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
     if (timedOut) break;
   }
 
-  results.sort((a, b) => a.effort - b.effort || a.slots - b.slots || a.buyCost - b.buyCost);
+  if (sortBy === 'strength') {
+    results.sort(
+      (a, b) =>
+        b.strengthScore - a.strengthScore ||
+        a.slots - b.slots ||
+        a.effort - b.effort ||
+        a.buyCost - b.buyCost
+    );
+  } else {
+    results.sort((a, b) => a.effort - b.effort || a.slots - b.slots || a.buyCost - b.buyCost);
+  }
   return { results, minAdd, fixedSlots, maxSlots, timedOut };
 }
 
@@ -745,6 +905,7 @@ function boardKey(r: SolverResultItem): string {
 
 export function recommend(model: SolverModel, rawQuery?: SolveQuery): RecommendOutput {
   const query = rawQuery || {};
+  const sortBy: SortMode = query.sortBy || 'effort';
   const res = solveAdd(model, {
     extraDepth: 1,
     ...query,
@@ -768,15 +929,38 @@ export function recommend(model: SolverModel, rawQuery?: SolveQuery): RecommendO
   const useEns = Boolean(query.ensemble && query.ensemble.length);
   const hasEnsemble = (r: SolverResultItem) => r.active.some((t) => t.name === ENSEMBLE_NAME);
 
-  const first = add(list[0], '推荐', '最好凑：优先使用 3~5 费牌，减少回头找 1、2 费');
+  let first: RecommendationCard | null = null;
+  if (sortBy === 'strength') {
+    const topMetaText = list[0]?.matchedMeta
+      ? `贴合金铲铲「${list[0].matchedMeta.name}」，后期战力上限最高`
+      : '高费核心与主流强卡最多，后期战力最强';
+    first = add(list[0], '强度最高', topMetaText);
+  } else {
+    first = add(list[0], '推荐', '最好凑：优先使用 3~5 费牌，减少回头找 1、2 费');
+  }
   if (!first) return { picks, result: res };
   if (useEns && hasEnsemble(first)) {
-    first.why = '最好凑，且已激活本局合奏——合奏计入 9 羁绊之一';
+    first.why =
+      sortBy === 'strength'
+        ? '战力领先，且已激活本局合奏——合奏计入 9 羁绊之一'
+        : '最好凑，且已激活本局合奏——合奏计入 9 羁绊之一';
+  }
+
+  if (sortBy === 'strength') {
+    const easiest = list
+      .filter((r) => !used[boardKey(r)])
+      .sort((a, b) => a.effort - b.effort || a.slots - b.slots || a.buyCost - b.buyCost)[0];
+    add(easiest, '最好凑', '优先使用 3~5 费牌，成型最快');
+  } else {
+    const strongest = list
+      .filter((r) => !used[boardKey(r)] && r.strengthScore > first.strengthScore)
+      .sort((a, b) => b.strengthScore - a.strengthScore || a.effort - b.effort)[0];
+    add(strongest, '强度最高', '高费强卡与主流阵容重合度更高');
   }
 
   const tight = list
     .filter((r) => !used[boardKey(r)] && r.slots < first.slots)
-    .sort((a, b) => a.slots - b.slots || a.effort - b.effort)[0];
+    .sort((a, b) => a.slots - b.slots || b.strengthScore - a.strengthScore)[0];
   add(tight, '最省人口', tight ? `仅需 ${tight.slots} 人口即可解锁` : '');
 
   const cheap = list
@@ -787,7 +971,7 @@ export function recommend(model: SolverModel, rawQuery?: SolveQuery): RecommendO
         r.cheapBuys <= first.cheapBuys + 1 &&
         r.slots <= first.slots + 1
     )
-    .sort((a, b) => a.buyCost - b.buyCost || a.effort - b.effort)[0];
+    .sort((a, b) => a.buyCost - b.buyCost || b.strengthScore - a.strengthScore)[0];
   add(cheap, '最省经济', cheap ? `比首推少花 ${first.buyCost - cheap.buyCost} 金币` : '');
 
   const baseTraits = new Set(first.active.map((t) => t.name));
@@ -798,7 +982,13 @@ export function recommend(model: SolverModel, rawQuery?: SolveQuery): RecommendO
       const shared = r.board.filter(
         (b) => !b.owned && first.board.some((f) => f.name === b.name)
       ).length;
-      return { r, score: diffTraits * 3 + (r.buy.length - shared) - r.effort };
+      return {
+        r,
+        score:
+          diffTraits * 3 +
+          (r.buy.length - shared) +
+          (sortBy === 'strength' ? r.strengthScore * 0.2 : -r.effort),
+      };
     })
     .sort((a, b) => b.score - a.score)[0];
   if (alt) add(alt.r, '换条路线', '换一组弈子与羁绊，推荐牌刷不到时备用');
@@ -833,6 +1023,7 @@ function forEachCombo<T>(arr: T[], k: number, fn: (combo: T[]) => void) {
 export function solvePivot(baseModel: SolverModel, rawQuery?: PivotQuery): PivotOutput {
   const query = rawQuery || { comp: [] };
   const model = deriveEnsemble(baseModel, query.ensemble);
+  const sortBy: SortMode = query.sortBy || 'effort';
 
   const compMap: Record<string, { unit: ModelUnit; star: number }> = {};
   for (const o of query.comp || []) {
@@ -965,13 +1156,23 @@ export function solvePivot(baseModel: SolverModel, rawQuery?: PivotQuery): Pivot
     if (minDrops >= 0 && d >= minDrops + 1) break;
   }
 
-  allSolutions.sort(
-    (a, b) =>
-      a.drop.length - b.drop.length ||
-      a.add.length - b.add.length ||
-      a.effort - b.effort ||
-      a.buyCost - b.buyCost
-  );
+  if (sortBy === 'strength') {
+    allSolutions.sort(
+      (a, b) =>
+        a.drop.length - b.drop.length ||
+        b.strengthScore - a.strengthScore ||
+        a.add.length - b.add.length ||
+        a.effort - b.effort
+    );
+  } else {
+    allSolutions.sort(
+      (a, b) =>
+        a.drop.length - b.drop.length ||
+        a.add.length - b.add.length ||
+        a.effort - b.effort ||
+        a.buyCost - b.buyCost
+    );
+  }
 
   const picks: PivotCard[] = [];
   const usedKeys = new Set<string>();
@@ -991,13 +1192,22 @@ export function solvePivot(baseModel: SolverModel, rawQuery?: PivotQuery): Pivot
 
   const first = addPick(
     allSolutions[0],
-    '推荐改阵',
+    sortBy === 'strength' ? '最强改阵' : '推荐改阵',
     allSolutions[0]
-      ? `下 ${allSolutions[0].drop.length} 张换 ${allSolutions[0].add.length} 张，最稳妥开启 9 羁绊`
+      ? sortBy === 'strength'
+        ? `下 ${allSolutions[0].drop.length} 张换 ${allSolutions[0].add.length} 张，保留最高阵容战力`
+        : `下 ${allSolutions[0].drop.length} 张换 ${allSolutions[0].add.length} 张，最稳妥开启 9 羁绊`
       : ''
   );
 
   if (first) {
+    if (sortBy === 'strength') {
+      const easiest = allSolutions
+        .filter((s) => !usedKeys.has(`${s.drop.slice().sort().join(',')}->${boardKey(s)}`))
+        .sort((a, b) => a.drop.length - b.drop.length || a.effort - b.effort)[0];
+      if (easiest) addPick(easiest, '最好凑', '换入的牌更容易搜到');
+    }
+
     const cheap = allSolutions
       .filter((s) => !usedKeys.has(`${s.drop.slice().sort().join(',')}->${boardKey(s)}`) && s.buyCost < first.buyCost)
       .sort((a, b) => a.buyCost - b.buyCost || a.drop.length - b.drop.length)[0];

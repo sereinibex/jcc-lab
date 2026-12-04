@@ -1,0 +1,43 @@
+name: Sync JCC S19 Meta Comps
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每天北京时间 06:00 与 18:00 自动同步一次金铲铲最新大数据
+    - cron: '0 22 * * *'
+    - cron: '0 10 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-meta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+
+      - name: Scrape latest S19 comps from jcc.datatft.com
+        run: node scripts/sync-jcc-meta.mjs
+
+      - name: Commit and push updated meta JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/s19-meta.json src/data/s19-meta.json
+          if git diff --staged --quiet; then
+            echo "No changes to s19-meta.json"
+          else
+            git commit -m "chore(data): auto-sync jcc.datatft.com S19 meta [skip ci]"
+            git push
+          fi

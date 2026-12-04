@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { MetaComp } from '../types/s19';
 
-export type AppTab = 'smeech' | 'unlocks' | 'sandbox';
+export type AppTab = 'smeech' | 'comps' | 'unlocks' | 'sandbox';
 export type SmeechMode = 'add' | 'pivot';
+export type SmeechSortBy = 'strength' | 'effort';
 
 export interface SandboxEntry {
   name: string;
@@ -16,6 +18,7 @@ export interface PersistedState {
   ensembleOn: boolean;
   // Tab 1: Smeech solver
   smeechMode: SmeechMode;
+  smeechSortBy: SmeechSortBy;
   owned: string[];
   locked: string[];
   stars: Record<string, number>;
@@ -23,6 +26,9 @@ export interface PersistedState {
   spatula: number;
   pan: number;
   crown: boolean;
+  // Tab 2: Comps custom saves & optional custom meta URL
+  customComps: MetaComp[];
+  customMetaUrl: string;
   // Tab 3: Sandbox
   sandboxLevel: number;
   sandboxBoard: SandboxEntry[];
@@ -37,6 +43,7 @@ const DEFAULT_STATE: PersistedState = {
   ensemble: null,
   ensembleOn: true,
   smeechMode: 'add',
+  smeechSortBy: 'strength',
   owned: [],
   locked: [],
   stars: {},
@@ -44,6 +51,8 @@ const DEFAULT_STATE: PersistedState = {
   spatula: 0,
   pan: 0,
   crown: false,
+  customComps: [],
+  customMetaUrl: '',
   sandboxLevel: 9,
   sandboxBoard: [],
   sandboxEmblems: {},
@@ -57,11 +66,14 @@ function loadInitialState(): PersistedState {
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      smeechSortBy: parsed.smeechSortBy === 'effort' ? 'effort' : 'strength',
       unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
       owned: Array.isArray(parsed.owned) ? parsed.owned : [],
       locked: Array.isArray(parsed.locked) ? parsed.locked : [],
       stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
       emblems: parsed.emblems && typeof parsed.emblems === 'object' ? parsed.emblems : {},
+      customComps: Array.isArray(parsed.customComps) ? parsed.customComps : [],
+      customMetaUrl: typeof parsed.customMetaUrl === 'string' ? parsed.customMetaUrl : '',
       sandboxBoard: Array.isArray(parsed.sandboxBoard) ? parsed.sandboxBoard : [],
       sandboxEmblems:
         parsed.sandboxEmblems && typeof parsed.sandboxEmblems === 'object'

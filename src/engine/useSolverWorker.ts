@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import type { S19Data } from '../types/s19';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { S19Data, S19MetaData } from '../types/s19';
 import {
   buildSolverModel,
+  buildStrengthContext,
   recommend,
   solvePivot,
   type PivotOutput,
@@ -21,6 +22,7 @@ export interface UseSolverWorkerState {
 
 export function useSolverWorker(
   data: S19Data,
+  metaData: S19MetaData,
   mode: 'add' | 'pivot',
   query: SolveQuery | PivotQuery
 ): UseSolverWorkerState {
@@ -34,6 +36,8 @@ export function useSolverWorker(
   const workerRef = useRef<Worker | null>(null);
   const fallbackModelRef = useRef<SolverModel | null>(null);
   const reqIdRef = useRef(0);
+
+  const strengthContext = useMemo(() => buildStrengthContext(metaData), [metaData]);
 
   useEffect(() => {
     let worker: Worker | null = null;
@@ -62,7 +66,14 @@ export function useSolverWorker(
     };
   }, []);
 
-  const queryKey = JSON.stringify({ mode, query });
+  // Push live meta updates into the running worker
+  useEffect(() => {
+    if (workerRef.current) {
+      workerRef.current.postMessage({ type: 'updateMeta', meta: metaData } as WorkerRequest);
+    }
+  }, [metaData]);
+
+  const queryKey = JSON.stringify({ mode, query, updatedAt: metaData.meta.updatedAt });
 
   useEffect(() => {
     const reqId = ++reqIdRef.current;
@@ -76,18 +87,23 @@ export function useSolverWorker(
             : { id: reqId, mode: 'add', query: query as SolveQuery };
         workerRef.current.postMessage(payload);
       } else {
-        // Fallback for environments where Worker fails
         if (!fallbackModelRef.current) {
           fallbackModelRef.current = buildSolverModel(data);
         }
         const t0 = Date.now();
         if (mode === 'pivot') {
-          const result = solvePivot(fallbackModelRef.current, query as PivotQuery);
+          const result = solvePivot(fallbackModelRef.current, {
+            ...(query as PivotQuery),
+            strengthContext,
+          });
           if (reqId === reqIdRef.current) {
             setState({ solving: false, elapsedMs: Date.now() - t0, addResult: null, pivotResult: result });
           }
         } else {
-          const result = recommend(fallbackModelRef.current, query as SolveQuery);
+          const result = recommend(fallbackModelRef.current, {
+            ...(query as SolveQuery),
+            strengthContext,
+          });
           if (reqId === reqIdRef.current) {
             setState({ solving: false, elapsedMs: Date.now() - t0, addResult: result, pivotResult: null });
           }
@@ -98,7 +114,7 @@ export function useSolverWorker(
     return () => {
       window.clearTimeout(timer);
     };
-  }, [data, mode, queryKey]);
+  }, [data, strengthContext, mode, queryKey]);
 
   return state;
 }

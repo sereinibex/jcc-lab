@@ -1,0 +1,528 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const S19_DATA_PATH = path.join(ROOT, 'src/data/s19-data.json');
+const OUT_SRC_PATH = path.join(ROOT, 'src/data/s19-meta.json');
+const OUT_PUBLIC_PATH = path.join(ROOT, 'public/data/s19-meta.json');
+const DATATFT_H5_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
+const JCC_COMPS_URL = 'https://jcc.datatft.com/comps';
+
+const SEED_JCC_COMPS = [
+  {
+    name: '合奏十七 娑娜',
+    tier: 'S',
+    playstyle: '速升8级',
+    difficulty: '困难',
+    avgRank: 1.81,
+    top4Rate: 0.953,
+    top1Rate: 0.582,
+    playRate: 0.0047,
+    units: ['斯维因', '奎桑提', '加里奥', '盖伦', '蕾欧娜', '阿狸', '梅尔', '蒙多医生', '史密奇', '娑娜'],
+    carries: ['娑娜', '史密奇'],
+  },
+  {
+    name: '爵士乐薇恩',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 2.63,
+    top4Rate: 0.87,
+    top1Rate: 0.315,
+    playRate: 0.0001,
+    units: ['莎弥拉', '卡蜜尔', '加里奥', '斯维因', '薇恩', '芮尔', '派克', '弗拉基米尔', '史密奇'],
+    carries: ['薇恩', '史密奇'],
+  },
+  {
+    name: '七摇滚薇恩',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 4.56,
+    top4Rate: 0.515,
+    top1Rate: 0.049,
+    playRate: 0.0032,
+    units: ['奥拉夫', '韦鲁斯', '卡蜜尔', '斯维因', '希瓦娜', '洛克', '薇恩', '派克', '崔斯特'],
+    carries: ['薇恩', '派克'],
+  },
+  {
+    name: '爵士乐泽丽',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '困难',
+    avgRank: 2.71,
+    top4Rate: 0.853,
+    top1Rate: 0.284,
+    playRate: 0.0049,
+    units: ['奎桑提', '加里奥', '巴德', '蕾欧娜', '芮尔', '蒙多医生', '努努和威朗普', '泽丽', '史密奇'],
+    carries: ['泽丽', '史密奇'],
+  },
+  {
+    name: '拼多多阿狸梅尔',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 3.0,
+    top4Rate: 0.805,
+    top1Rate: 0.211,
+    playRate: 0.0009,
+    units: ['奎桑提', '加里奥', '斯维因', '蕾欧娜', '盖伦', '梅尔', '阿狸', '蒙多医生', '史密奇'],
+    carries: ['阿狸', '梅尔'],
+  },
+  {
+    name: '高能流行吉格斯',
+    tier: 'A',
+    playstyle: '4/5级追三星',
+    difficulty: '简单',
+    avgRank: 2.33,
+    top4Rate: 0.918,
+    top1Rate: 0.326,
+    playRate: 0.002,
+    units: ['可酷伯', '吉格斯', '崔丝塔娜', '璐璐', '萨勒芬妮', '斯维因', '盖伦', '提莫'],
+    carries: ['吉格斯', '提莫'],
+  },
+  {
+    name: '德莱文佛耶戈',
+    tier: 'A',
+    playstyle: '7/8级追三星',
+    difficulty: '适中',
+    avgRank: 2.3,
+    top4Rate: 0.934,
+    top1Rate: 0.23,
+    playRate: 0.0001,
+    units: ['纳尔', '布隆', '德莱文', '佛耶戈', '盖伦', '约里克', '永恩'],
+    carries: ['德莱文', '佛耶戈'],
+  },
+  {
+    name: '艾克玛尔扎哈',
+    tier: 'A',
+    playstyle: '7/8级追三星',
+    difficulty: '适中',
+    avgRank: 4.86,
+    top4Rate: 0.415,
+    top1Rate: 0.065,
+    playRate: 0.0031,
+    units: ['妮蔻', '拉克丝', '艾克', '布隆', '玛尔扎哈', '蕾欧娜', '悠米', '拉露恩'],
+    carries: ['艾克', '玛尔扎哈'],
+  },
+  {
+    name: '古典乐 烬',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 2.89,
+    top4Rate: 0.852,
+    top1Rate: 0.205,
+    playRate: 0.0014,
+    units: ['内瑟斯', '卢锡安', '加里奥', '奎桑提', '锤石', '烬', '梅尔', '弗拉基米尔', '史密奇'],
+    carries: ['烬', '史密奇'],
+  },
+  {
+    name: '爆梗重拳瑟提',
+    tier: 'A',
+    playstyle: '4/5级追三星',
+    difficulty: '适中',
+    avgRank: 2.94,
+    top4Rate: 0.864,
+    top1Rate: 0.121,
+    playRate: 0.0001,
+    units: ['伊莉丝', '瑟提', '凯隐', '奎桑提', '蕾欧娜', '永恩', '拉露恩'],
+    carries: ['瑟提'],
+  },
+  {
+    name: '牛头阿萝拉',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 3.25,
+    top4Rate: 0.797,
+    top1Rate: 0.135,
+    playRate: 0.0002,
+    units: ['斯维因', '加里奥', '巴德', '洛克', '阿利斯塔', '梅尔', '阿萝拉', '派克'],
+    carries: ['阿萝拉', '阿利斯塔'],
+  },
+  {
+    name: '爵士乐猫咪金克丝',
+    tier: 'A',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 2.79,
+    top4Rate: 0.873,
+    top1Rate: 0.165,
+    playRate: 0.0004,
+    units: ['安妮', '卢锡安', '加里奥', '布隆', '希瓦娜', '悠米', '梅尔', '金克丝', '史密奇'],
+    carries: ['金克丝', '史密奇'],
+  },
+  {
+    name: '四射德莱文',
+    tier: 'B',
+    playstyle: '7/8级追三星',
+    difficulty: '适中',
+    avgRank: 2.81,
+    top4Rate: 0.825,
+    top1Rate: 0.238,
+    playRate: 0.0012,
+    units: ['纳尔', '古拉加斯', '俄洛伊', '布隆', '阿木木', '德莱文', '卡莎', '崔斯特'],
+    carries: ['德莱文'],
+  },
+  {
+    name: '主宰格雷福斯',
+    tier: 'B',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: null,
+    top4Rate: null,
+    top1Rate: null,
+    playRate: null,
+    units: ['塔里克', '奥拉夫', '约里克', '扎克', '格雷福斯', '洛克', '凯尔', '派克'],
+    carries: ['格雷福斯'],
+  },
+  {
+    name: '6护卫烈娜塔',
+    tier: 'B',
+    playstyle: '6级追三星',
+    difficulty: '简单',
+    avgRank: 4.78,
+    top4Rate: 0.434,
+    top1Rate: 0.026,
+    playRate: 0.0018,
+    units: ['莉莉娅', '凯南', '内瑟斯', '烈娜塔·戈拉斯克', '贾克斯', '奎桑提', '蕾欧娜', '盖伦'],
+    carries: ['烈娜塔·戈拉斯克'],
+  },
+  {
+    name: '4安可伊泽瑞尔',
+    tier: 'B',
+    playstyle: '6级追三星',
+    difficulty: '简单',
+    avgRank: 5.9,
+    top4Rate: 0.176,
+    top1Rate: 0.005,
+    playRate: 0.0018,
+    units: ['瑟提', '妮蔻', '内瑟斯', '伊泽瑞尔', '卢锡安', '加里奥', '奎桑提', '烬'],
+    carries: ['伊泽瑞尔'],
+  },
+  {
+    name: '雷克顿专属强化',
+    tier: 'B',
+    playstyle: '6级追三星',
+    difficulty: '适中',
+    avgRank: 3.0,
+    top4Rate: 1.0,
+    top1Rate: null,
+    playRate: null,
+    units: ['佐伊', '雷克顿', '艾希', '斯维因', '加里奥', '巴德', '希瓦娜'],
+    carries: ['雷克顿'],
+  },
+  {
+    name: '凯南强化',
+    tier: 'B',
+    playstyle: '4/5级追三星',
+    difficulty: '适中',
+    avgRank: 4.33,
+    top4Rate: 0.667,
+    top1Rate: null,
+    playRate: null,
+    units: ['莉莉娅', '凯南', '内瑟斯', '贾克斯', '艾克', '奎桑提', '赛娜', '蕾欧娜'],
+    carries: ['凯南'],
+  },
+  {
+    name: '国风霞',
+    tier: 'B',
+    playstyle: '速升8级',
+    difficulty: '适中',
+    avgRank: 2.69,
+    top4Rate: 0.869,
+    top1Rate: 0.294,
+    playRate: 0.0014,
+    units: ['孙悟空', '蕾欧娜', '拉露恩', '霞', '芮尔', '蒙多医生', '厄运小姐', '李青', '迦娜'],
+    carries: ['霞', '李青'],
+  },
+  {
+    name: '狂斧渐强音 奥拉夫',
+    tier: 'C',
+    playstyle: '4/5级追三星',
+    difficulty: '适中',
+    avgRank: 3.67,
+    top4Rate: 0.667,
+    top1Rate: null,
+    playRate: null,
+    units: ['奥拉夫', '纳尔', '安妮', '艾克', '布隆', '约里克', '扎克'],
+    carries: ['奥拉夫'],
+  },
+];
+
+const TIER_RANK_MAP = { S: 1, A: 2, B: 3, C: 4, D: 5 };
+const COST_BASE_POWER = { 1: 42, 2: 50, 3: 58, 4: 68, 5: 78, 7: 88 };
+
+function parsePercent(raw, isPlayRate = false) {
+  const s = String(raw || '').trim();
+  if (!s || s === '-') return null;
+  const num = parseFloat(s.replace('%', ''));
+  if (!Number.isFinite(num)) return null;
+  if (s.includes('%')) return Number((num / 100).toFixed(4));
+  // Note: statictics-data-2 omits '%' on 出场率 (e.g. "0.47" means 0.47%)
+  if (isPlayRate) return Number((num / 100).toFixed(4));
+  return num > 1 ? Number((num / 100).toFixed(4)) : num;
+}
+
+function parseNumber(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s === '-') return null;
+  const num = parseFloat(s);
+  return Number.isFinite(num) ? num : null;
+}
+
+function resolveCanonicalName(rawName, chessId, unitByName, chessIdMap) {
+  if (chessId && chessIdMap.has(String(chessId))) {
+    return chessIdMap.get(String(chessId));
+  }
+  const clean = String(rawName || '').trim();
+  if (unitByName.has(clean)) return clean;
+  if (clean === '努努') return '努努和威朗普';
+  if (clean === '烈娜塔') return '烈娜塔·戈拉斯克';
+  if (clean === '阿卡丽') return '阿卡丽 (K/DA)';
+  for (const [name, u] of unitByName.entries()) {
+    if (name.startsWith(clean) || (u.aliases && u.aliases.includes(clean))) {
+      return name;
+    }
+  }
+  return null;
+}
+
+async function buildChessIdMap() {
+  const map = new Map();
+  try {
+    const res = await fetch(DATATFT_H5_URL);
+    if (!res.ok) return map;
+    const data = await res.json();
+    for (const h of data.heros19 || []) {
+      const key = String(h.key || '');
+      let name = String(h.displayName || '').trim();
+      if (name === '阿卡丽') {
+        if (key.includes('KDA')) name = '阿卡丽 (K/DA)';
+        else if (key.includes('TrueDamage')) name = '阿卡丽 (真实伤害)';
+      }
+      if (h.chessId) map.set(String(h.chessId), name);
+    }
+  } catch {
+    // Fallback gracefully if h5 json cannot be fetched
+  }
+  return map;
+}
+
+async function scrapeLiveJccComps(unitByName, chessIdMap) {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(JCC_COMPS_URL, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.waitForSelector('.comp-component', { timeout: 30000 });
+    await page.waitForTimeout(1500);
+
+    // Scroll once to ensure any lazy cards render
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(1000);
+
+    const rawComps = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll('.comp-component'));
+      return cards.map((card) => {
+        const tierEl = card.querySelector('.comp-avatar .map-item-level');
+        let tier = tierEl ? tierEl.textContent.trim().toUpperCase() : '';
+        if (!tier && tierEl) {
+          const m = /tier-([a-z])/i.exec(tierEl.className || '');
+          if (m) tier = m[1].toUpperCase();
+        }
+        const name = (card.querySelector('.comp-details .comp-title')?.textContent || '').trim();
+        const tags = Array.from(card.querySelectorAll('.comp-details .comp-tags .comp-tag')).map(
+          (el) => el.textContent.trim()
+        );
+        const statsBox =
+          card.querySelector('.statictics-data-2') ||
+          card.querySelector('.statictics-data-1') ||
+          card.querySelector('.statictics-data');
+        const stats = {};
+        if (statsBox) {
+          for (const item of statsBox.querySelectorAll('.statictics-item')) {
+            const label = (item.querySelector('.statictics-item-label')?.textContent || '').trim();
+            const val = (item.querySelector('.statictics-item-num')?.textContent || '').trim();
+            if (label) stats[label] = val;
+          }
+        }
+        const heroes = Array.from(card.querySelectorAll('.hero-wrapper > .hero-item-wrapper')).map(
+          (hw) => {
+            const heroName = (hw.querySelector('.hero-name')?.textContent || '').trim();
+            const imgSrc = hw.querySelector('img.hero-img')?.getAttribute('src') || '';
+            const idMatch = /\/(\d+)\.(?:jpg|png|webp)/i.exec(imgSrc);
+            return { name: heroName, chessId: idMatch ? idMatch[1] : '' };
+          }
+        );
+        return {
+          name,
+          tier: tier || 'B',
+          playstyle: tags[0] || '',
+          difficulty: tags[1] || '',
+          stats,
+          heroes,
+        };
+      });
+    });
+
+    if (rawComps.length < 5) {
+      throw new Error(`Scraped only ${rawComps.length} comps from jcc.datatft.com`);
+    }
+
+    const mapped = [];
+    for (const rc of rawComps) {
+      if (!rc.name || !rc.heroes.length) continue;
+      const units = [];
+      for (const h of rc.heroes) {
+        const canonical = resolveCanonicalName(h.name, h.chessId, unitByName, chessIdMap);
+        if (!canonical) {
+          throw new Error(`Unknown hero in JCC comp "${rc.name}": ${h.name} (id=${h.chessId})`);
+        }
+        if (!units.includes(canonical)) units.push(canonical);
+      }
+      // Infer carry units: heroes whose name appears in comp title, plus highest cost unit(s)
+      const carries = units.filter((uName) => rc.name.includes(uName.replace(/\s*\(.*\)/, '')));
+      if (!carries.length && units.length) {
+        const sortedByCost = [...units].sort(
+          (a, b) => (unitByName.get(b)?.cost || 0) - (unitByName.get(a)?.cost || 0)
+        );
+        carries.push(sortedByCost[0]);
+      }
+
+      mapped.push({
+        name: rc.name,
+        tier: ['S', 'A', 'B', 'C', 'D'].includes(rc.tier) ? rc.tier : 'B',
+        playstyle: rc.playstyle,
+        difficulty: rc.difficulty,
+        avgRank: parseNumber(rc.stats['平均排名']),
+        top4Rate: parsePercent(rc.stats['前四率'], false),
+        top1Rate: parsePercent(rc.stats['登顶率'], false),
+        playRate: parsePercent(rc.stats['出场率'], true),
+        units,
+        carries,
+      });
+    }
+    return mapped;
+  } finally {
+    await browser.close();
+  }
+}
+
+function buildMetaPayload(rawList, unitByName) {
+  const comps = rawList.map((c, idx) => {
+    const carrySet = new Set(c.carries || []);
+    const units = c.units.map((uName) => {
+      if (!unitByName.has(uName)) {
+        throw new Error(`Invalid unit "${uName}" in comp "${c.name}"`);
+      }
+      return {
+        name: uName,
+        ...(carrySet.has(uName) ? { isCarry: true } : {}),
+      };
+    });
+    const unlockUnits = c.units.filter((uName) => Boolean(unitByName.get(uName)?.needUnlock));
+    return {
+      id: `jcc_${idx + 1}`,
+      name: c.name,
+      source: 'jcc',
+      tier: c.tier,
+      tierRank: TIER_RANK_MAP[c.tier] || 4,
+      avgRank: c.avgRank,
+      top4Rate: c.top4Rate,
+      top1Rate: c.top1Rate,
+      playRate: c.playRate,
+      playstyle: c.playstyle || '',
+      difficulty: c.difficulty || '',
+      units,
+      hasSmeech: c.units.includes('史密奇'),
+      unlockUnits,
+    };
+  });
+
+  // Sort by tierRank asc, then avgRank asc (null last)
+  comps.sort(
+    (a, b) =>
+      a.tierRank - b.tierRank ||
+      (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+      (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+  );
+
+  // Compute unitStrength across all 94 units
+  const unitStrength = {};
+  for (const [uName, u] of unitByName.entries()) {
+    const base = COST_BASE_POWER[u.cost] ?? 50;
+    let bonus = 0;
+    let metaCount = 0;
+    let bestCompName;
+    let bestScoreWeight = -1;
+
+    for (const c of comps) {
+      const entry = c.units.find((x) => x.name === uName);
+      if (!entry) continue;
+      metaCount++;
+      const tierWeight = c.tier === 'S' ? 9 : c.tier === 'A' ? 5.5 : c.tier === 'B' ? 2.5 : 1;
+      const rankBonus = c.avgRank != null ? Math.max(0, (4.5 - c.avgRank) * 4) : 1;
+      const carryBonus = entry.isCarry ? 5 : 0;
+      const compContrib = tierWeight + rankBonus * 0.5 + carryBonus;
+      bonus += compContrib * 0.55;
+      if (compContrib > bestScoreWeight) {
+        bestScoreWeight = compContrib;
+        bestCompName = c.name;
+      }
+    }
+
+    const score = Math.min(99, Math.max(35, Math.round(base + Math.min(24, bonus))));
+    const tier = score >= 82 ? 'S' : score >= 68 ? 'A' : score >= 54 ? 'B' : 'C';
+    unitStrength[uName] = {
+      score,
+      tier,
+      metaCount,
+      ...(bestCompName ? { bestCompName } : {}),
+    };
+  }
+
+  return {
+    meta: {
+      updatedAt: new Date().toISOString(),
+      source: 'jcc.datatft.com',
+      version: '19.1',
+      compCount: comps.length,
+    },
+    comps,
+    unitStrength,
+  };
+}
+
+async function main() {
+  const useSeed = process.argv.includes('--seed');
+  const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
+  const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
+
+  let rawList;
+  if (useSeed) {
+    rawList = SEED_JCC_COMPS;
+    console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
+  } else {
+    console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
+    const chessIdMap = await buildChessIdMap();
+    rawList = await scrapeLiveJccComps(unitByName, chessIdMap);
+    console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
+  }
+
+  const payload = buildMetaPayload(rawList, unitByName);
+  const jsonText = JSON.stringify(payload, null, 2) + '\n';
+
+  fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
+  fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
+  fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
+  console.log(
+    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored) to src/data and public/data.`
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

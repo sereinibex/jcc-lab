@@ -71,3 +71,44 @@ export interface S19Data {
   ensemble: S19EnsembleData;
   emblems: S19Emblem[];
 }
+
+export interface MetaCompUnit {
+  name: string;
+  isCarry?: boolean;
+  items?: string[];
+}
+
+export interface MetaComp {
+  id: string;
+  name: string;
+  source: 'jcc' | 'custom';
+  tier: string;
+  tierRank: number;
+  avgRank: number | null;
+  top4Rate: number | null;
+  top1Rate: number | null;
+  playRate: number | null;
+  playstyle?: string;
+  difficulty?: string;
+  units: MetaCompUnit[];
+  hasSmeech: boolean;
+  unlockUnits: string[];
+}
+
+export interface UnitStrengthInfo {
+  score: number;
+  tier: 'S' | 'A' | 'B' | 'C';
+  metaCount: number;
+  bestCompName?: string;
+}
+
+export interface S19MetaData {
+  meta: {
+    updatedAt: string;
+    source: string;
+    version: string;
+    compCount: number;
+  };
+  comps: MetaComp[];
+  unitStrength: Record<string, UnitStrengthInfo>;
+}

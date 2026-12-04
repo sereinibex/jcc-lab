@@ -1,0 +1,115 @@
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
+import type { S19MetaData } from '../types/s19';
+
+export const DEFAULT_CDN_URL =
+  'https://cdn.jsdelivr.net/gh/sereinibex/jcc-s19-unlock-helper@main/public/data/s19-meta.json';
+export const DEFAULT_RAW_URL =
+  'https://raw.githubusercontent.com/sereinibex/jcc-s19-unlock-helper/main/public/data/s19-meta.json';
+
+const META_CACHE_KEY = 'jcc_s19_meta_cache_v1';
+const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v1';
+const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
+
+function isValidMetaData(obj: unknown): obj is S19MetaData {
+  if (!obj || typeof obj !== 'object') return false;
+  const candidate = obj as Partial<S19MetaData>;
+  return Boolean(
+    candidate.meta &&
+      typeof candidate.meta.updatedAt === 'string' &&
+      Array.isArray(candidate.comps) &&
+      candidate.comps.length > 0 &&
+      candidate.unitStrength &&
+      typeof candidate.unitStrength === 'object'
+  );
+}
+
+export function getInitialMetaData(bundled: S19MetaData): S19MetaData {
+  try {
+    const raw = localStorage.getItem(META_CACHE_KEY);
+    if (!raw) return bundled;
+    const parsed = JSON.parse(raw);
+    if (!isValidMetaData(parsed)) return bundled;
+    const cachedTs = Date.parse(parsed.meta.updatedAt) || 0;
+    const bundledTs = Date.parse(bundled.meta.updatedAt) || 0;
+    return cachedTs >= bundledTs ? parsed : bundled;
+  } catch {
+    return bundled;
+  }
+}
+
+export function shouldAutoRefresh(): boolean {
+  try {
+    const last = Number(localStorage.getItem(LAST_FETCH_TS_KEY) || '0');
+    return Date.now() - last > AUTO_REFRESH_INTERVAL_MS;
+  } catch {
+    return true;
+  }
+}
+
+async function fetchJsonText(url: string): Promise<unknown> {
+  if (Capacitor.isNativePlatform()) {
+    const res = await CapacitorHttp.get({
+      url,
+      connectTimeout: 8000,
+      readTimeout: 10000,
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+    if (res.status < 200 || res.status >= 300) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+  }
+
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 9000);
+  try {
+    const res = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+export async function fetchLatestMeta(
+  customUrl?: string
+): Promise<{ ok: true; data: S19MetaData; sourceUrl: string } | { ok: false; error: string }> {
+  try {
+    localStorage.setItem(LAST_FETCH_TS_KEY, String(Date.now()));
+  } catch {
+    // ignore
+  }
+
+  const bust = Math.floor(Date.now() / 60000);
+  const candidates = [
+    customUrl && customUrl.trim() ? customUrl.trim() : '',
+    `${DEFAULT_CDN_URL}?t=${bust}`,
+    `${DEFAULT_RAW_URL}?t=${bust}`,
+  ].filter(Boolean);
+
+  let lastError = '网络请求失败';
+  for (const url of candidates) {
+    try {
+      const payload = await fetchJsonText(url);
+      if (!isValidMetaData(payload)) {
+        lastError = '远端数据格式不合法';
+        continue;
+      }
+      try {
+        localStorage.setItem(META_CACHE_KEY, JSON.stringify(payload));
+      } catch {
+        // ignore storage quota errors
+      }
+      return { ok: true, data: payload, sourceUrl: url };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+    }
+  }
+
+  return { ok: false, error: lastError };
+}
