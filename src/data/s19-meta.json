@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-04T18:34:10.211Z",
+    "updatedAt": "2026-12-05T02:38:56.112Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 33
@@ -41,14 +41,31 @@
           "name": "梅尔"
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ]
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ]
         },
         {
           "name": "娑娜",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            621,
+            567,
+            565
+          ]
         }
       ],
       "hasSmeech": true,
@@ -71,23 +88,46 @@
       "difficulty": "简单",
       "units": [
         {
-          "name": "可酷伯"
+          "name": "可酷伯",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "吉格斯",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            565,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "崔丝塔娜"
+          "name": "崔丝塔娜",
+          "isThreeStar": true
         },
         {
-          "name": "璐璐"
+          "name": "璐璐",
+          "isThreeStar": true
         },
         {
-          "name": "萨勒芬妮"
+          "name": "萨勒芬妮",
+          "isCarry": true,
+          "equipIds": [
+            565,
+            553,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "isThreeStar": true
         },
         {
           "name": "盖伦"
@@ -122,15 +162,34 @@
           "name": "纳尔"
         },
         {
-          "name": "布隆"
+          "name": "布隆",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "德莱文",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            535,
+            551,
+            525
+          ],
+          "isThreeStar": true
         },
         {
           "name": "佛耶戈",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            535
+          ],
+          "isThreeStar": true
         },
         {
           "name": "盖伦"
@@ -163,22 +222,46 @@
         },
         {
           "name": "瑟提",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            577,
+            535,
+            613
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "凯隐"
+          "name": "凯隐",
+          "isThreeStar": true
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "isCarry": true,
+          "equipIds": [
+            623,
+            581,
+            597
+          ]
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "isCarry": true,
+          "equipIds": [
+            623,
+            583
+          ]
         },
         {
           "name": "永恩"
         },
         {
-          "name": "拉露恩"
+          "name": "拉露恩",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            565,
+            561
+          ]
         }
       ],
       "hasSmeech": false,
@@ -209,17 +292,37 @@
           "name": "加里奥"
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "equipIds": [
+            623
+          ]
         },
         {
           "name": "薇恩",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            535,
+            31010
+          ]
         },
         {
-          "name": "芮尔"
+          "name": "芮尔",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
-          "name": "派克"
+          "name": "派克",
+          "isCarry": true,
+          "equipIds": [
+            519,
+            615,
+            577
+          ]
         },
         {
           "name": "弗拉基米尔"
@@ -260,20 +363,43 @@
           "name": "加里奥"
         },
         {
-          "name": "布隆"
+          "name": "布隆",
+          "equipIds": [
+            583
+          ]
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
-          "name": "悠米"
+          "name": "悠米",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            565,
+            553
+          ]
         },
         {
-          "name": "梅尔"
+          "name": "梅尔",
+          "equipIds": [
+            561
+          ]
         },
         {
           "name": "金克丝",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            535,
+            551
+          ]
         },
         {
           "name": "史密奇"
@@ -305,7 +431,10 @@
           "name": "加里奥"
         },
         {
-          "name": "巴德"
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
         },
         {
           "name": "蕾欧娜"
@@ -314,14 +443,93 @@
           "name": "芮尔"
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "努努和威朗普"
         },
         {
           "name": "泽丽",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            535,
+            551,
+            525
+          ]
+        },
+        {
+          "name": "史密奇",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ]
+        }
+      ],
+      "hasSmeech": true,
+      "unlockUnits": [
+        "史密奇"
+      ]
+    },
+    {
+      "id": "jcc_5",
+      "name": "拼多多阿狸梅尔",
+      "source": "jcc",
+      "tier": "A",
+      "tierRank": 2,
+      "avgRank": 3.35,
+      "top4Rate": 0.71,
+      "top1Rate": 0.26,
+      "playRate": 0.0022,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "盖伦"
+        },
+        {
+          "name": "梅尔",
+          "isCarry": true,
+          "equipIds": [
+            31008
+          ]
+        },
+        {
+          "name": "阿狸",
+          "isCarry": true,
+          "equipIds": [
+            565,
+            553,
+            525
+          ]
+        },
+        {
+          "name": "蒙多医生",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "史密奇"
@@ -358,17 +566,34 @@
           "name": "奎桑提"
         },
         {
-          "name": "锤石"
+          "name": "锤石",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ]
         },
         {
           "name": "烬",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            519,
+            535,
+            551
+          ]
         },
         {
           "name": "梅尔"
         },
         {
-          "name": "弗拉基米尔"
+          "name": "弗拉基米尔",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            577,
+            565
+          ]
         },
         {
           "name": "史密奇"
@@ -378,54 +603,6 @@
       "unlockUnits": [
         "锤石",
         "弗拉基米尔",
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_5",
-      "name": "拼多多阿狸梅尔",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.64,
-      "top4Rate": 0.678,
-      "top1Rate": 0.149,
-      "playRate": 0.0015,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "奎桑提"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "盖伦"
-        },
-        {
-          "name": "梅尔",
-          "isCarry": true
-        },
-        {
-          "name": "阿狸",
-          "isCarry": true
-        },
-        {
-          "name": "蒙多医生"
-        },
-        {
-          "name": "史密奇"
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
         "史密奇"
       ]
     },
@@ -449,20 +626,37 @@
           "name": "加里奥"
         },
         {
-          "name": "巴德"
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
         },
         {
           "name": "洛克"
         },
         {
-          "name": "阿利斯塔"
+          "name": "阿利斯塔",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
-          "name": "梅尔"
+          "name": "梅尔",
+          "equipIds": [
+            31008
+          ]
         },
         {
           "name": "阿萝拉",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            565,
+            553,
+            525
+          ]
         },
         {
           "name": "派克"
@@ -488,21 +682,36 @@
       "difficulty": "适中",
       "units": [
         {
-          "name": "妮蔻"
+          "name": "妮蔻",
+          "equipIds": [
+            619
+          ]
         },
         {
           "name": "拉克丝"
         },
         {
           "name": "艾克",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "布隆"
         },
         {
           "name": "玛尔扎哈",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            621,
+            565,
+            553
+          ],
+          "isThreeStar": true
         },
         {
           "name": "蕾欧娜"
@@ -511,7 +720,10 @@
           "name": "悠米"
         },
         {
-          "name": "拉露恩"
+          "name": "拉露恩",
+          "equipIds": [
+            525
+          ]
         }
       ],
       "hasSmeech": false,
@@ -536,7 +748,10 @@
           "name": "奥拉夫"
         },
         {
-          "name": "韦鲁斯"
+          "name": "韦鲁斯",
+          "equipIds": [
+            525
+          ]
         },
         {
           "name": "卡蜜尔"
@@ -548,14 +763,28 @@
           "name": "希瓦娜"
         },
         {
-          "name": "洛克"
+          "name": "洛克",
+          "equipIds": [
+            555
+          ]
         },
         {
           "name": "薇恩",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            519,
+            539,
+            31010
+          ]
         },
         {
-          "name": "派克"
+          "name": "派克",
+          "isCarry": true,
+          "equipIds": [
+            577,
+            535,
+            618
+          ]
         },
         {
           "name": "崔斯特"
@@ -590,17 +819,37 @@
           "name": "俄洛伊"
         },
         {
-          "name": "布隆"
+          "name": "布隆",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "阿木木"
         },
         {
           "name": "德莱文",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            535,
+            551,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "卡莎"
+          "name": "卡莎",
+          "isCarry": true,
+          "equipIds": [
+            519,
+            539,
+            31010
+          ],
+          "isThreeStar": true
         },
         {
           "name": "崔斯特"
@@ -623,7 +872,13 @@
       "difficulty": "适中",
       "units": [
         {
-          "name": "孙悟空"
+          "name": "孙悟空",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "蕾欧娜"
@@ -633,7 +888,12 @@
         },
         {
           "name": "霞",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            33079,
+            535,
+            551
+          ]
         },
         {
           "name": "芮尔"
@@ -645,10 +905,16 @@
           "name": "厄运小姐"
         },
         {
-          "name": "李青"
+          "name": "李青",
+          "equipIds": [
+            33079
+          ]
         },
         {
-          "name": "迦娜"
+          "name": "迦娜",
+          "equipIds": [
+            33079
+          ]
         }
       ],
       "hasSmeech": false,
@@ -673,14 +939,28 @@
       "difficulty": "适中",
       "units": [
         {
-          "name": "佐伊"
+          "name": "佐伊",
+          "isThreeStar": true
         },
         {
           "name": "雷克顿",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            621,
+            581,
+            613
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "艾希"
+          "name": "艾希",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            31010,
+            551
+          ],
+          "isThreeStar": true
         },
         {
           "name": "斯维因"
@@ -689,7 +969,10 @@
           "name": "加里奥"
         },
         {
-          "name": "巴德"
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
         },
         {
           "name": "希瓦娜"
@@ -698,6 +981,63 @@
       "hasSmeech": false,
       "unlockUnits": [
         "艾希"
+      ]
+    },
+    {
+      "id": "jcc_14",
+      "name": "主宰格雷福斯",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 3.61,
+      "top4Rate": 0.721,
+      "top1Rate": 0.084,
+      "playRate": 0.0005,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "塔里克"
+        },
+        {
+          "name": "奥拉夫"
+        },
+        {
+          "name": "约里克"
+        },
+        {
+          "name": "扎克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "格雷福斯",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ]
+        },
+        {
+          "name": "洛克"
+        },
+        {
+          "name": "凯尔"
+        },
+        {
+          "name": "派克"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "扎克",
+        "凯尔",
+        "派克"
       ]
     },
     {
@@ -718,22 +1058,49 @@
         },
         {
           "name": "凯南",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            577,
+            611,
+            565
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "equipIds": [
+            505
+          ]
         },
         {
           "name": "贾克斯"
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            583,
+            597
+          ]
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            581,
+            597
+          ]
         },
         {
-          "name": "赛娜"
+          "name": "赛娜",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            535,
+            624
+          ]
         },
         {
           "name": "蕾欧娜"
@@ -762,20 +1129,40 @@
           "name": "凯南"
         },
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            613,
+            597
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "烈娜塔·戈拉斯克"
+          "name": "烈娜塔·戈拉斯克",
+          "isCarry": true,
+          "equipIds": [
+            555,
+            567,
+            610
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "贾克斯"
+          "name": "贾克斯",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            525,
+            613
+          ],
+          "isThreeStar": true
         },
         {
           "name": "奎桑提"
         },
         {
-          "name": "蕾欧娜",
-          "isCarry": true
+          "name": "蕾欧娜"
         },
         {
           "name": "盖伦"
@@ -808,16 +1195,29 @@
         },
         {
           "name": "伊泽瑞尔",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            615,
+            539,
+            535
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "卢锡安"
+          "name": "卢锡安",
+          "equipIds": [
+            553
+          ]
         },
         {
           "name": "加里奥"
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "equipIds": [
+            623
+          ],
+          "isThreeStar": true
         },
         {
           "name": "烬"
@@ -825,52 +1225,6 @@
       ],
       "hasSmeech": false,
       "unlockUnits": []
-    },
-    {
-      "id": "jcc_14",
-      "name": "主宰格雷福斯",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": null,
-      "top4Rate": null,
-      "top1Rate": null,
-      "playRate": null,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "塔里克"
-        },
-        {
-          "name": "奥拉夫"
-        },
-        {
-          "name": "约里克"
-        },
-        {
-          "name": "扎克"
-        },
-        {
-          "name": "格雷福斯",
-          "isCarry": true
-        },
-        {
-          "name": "洛克"
-        },
-        {
-          "name": "凯尔"
-        },
-        {
-          "name": "派克"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "扎克",
-        "凯尔",
-        "派克"
-      ]
     },
     {
       "id": "jcc_28",
@@ -900,7 +1254,13 @@
         },
         {
           "name": "卡莎",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            519,
+            539,
+            31010
+          ],
+          "isThreeStar": true
         },
         {
           "name": "蕾欧娜"
@@ -941,20 +1301,40 @@
           "name": "斯维因"
         },
         {
-          "name": "巴德"
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
         },
         {
-          "name": "约里克"
+          "name": "约里克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "凯尔",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            565,
+            31008
+          ]
         },
         {
           "name": "梅尔"
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            535,
+            618
+          ]
         }
       ],
       "hasSmeech": true,
@@ -986,7 +1366,13 @@
           "name": "提伯斯"
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "蕾欧娜"
@@ -996,10 +1382,21 @@
         },
         {
           "name": "金克丝",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            535,
+            551
+          ]
         },
         {
-          "name": "格温"
+          "name": "格温",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            565,
+            31008
+          ]
         },
         {
           "name": "蒙多医生"
@@ -1038,26 +1435,50 @@
           "name": "伊泽瑞尔"
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "isCarry": true,
+          "equipIds": [
+            623,
+            581,
+            597
+          ]
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "equipIds": [
+            33057
+          ]
         },
         {
-          "name": "永恩"
+          "name": "永恩",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            615,
+            618
+          ]
         },
         {
-          "name": "拉露恩"
+          "name": "拉露恩",
+          "isCarry": true
         },
         {
           "name": "蒙多医生"
         },
         {
-          "name": "努努和威朗普"
+          "name": "努努和威朗普",
+          "equipIds": [
+            33057
+          ]
         },
         {
           "name": "厄斐琉斯",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            535,
+            31010
+          ]
         }
       ],
       "hasSmeech": false,
@@ -1081,13 +1502,26 @@
       "units": [
         {
           "name": "奥拉夫",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            529,
+            615,
+            539
+          ],
+          "isThreeStar": true
         },
         {
           "name": "纳尔"
         },
         {
-          "name": "安妮"
+          "name": "安妮",
+          "isCarry": true,
+          "equipIds": [
+            20017,
+            609,
+            31012
+          ],
+          "isThreeStar": true
         },
         {
           "name": "艾克"
@@ -1124,14 +1558,34 @@
           "name": "瑟提"
         },
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "卢锡安",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            535,
+            551,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "伊泽瑞尔"
+          "name": "伊泽瑞尔",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            519,
+            535
+          ],
+          "isThreeStar": true
         },
         {
           "name": "加里奥"
@@ -1140,7 +1594,10 @@
           "name": "奎桑提"
         },
         {
-          "name": "巴德"
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
         }
       ],
       "hasSmeech": false,
@@ -1161,10 +1618,23 @@
       "units": [
         {
           "name": "卡特琳娜",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            565
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "凯隐"
+          "name": "凯隐",
+          "isCarry": true,
+          "equipIds": [
+            20002,
+            1617,
+            613
+          ],
+          "isThreeStar": true
         },
         {
           "name": "内瑟斯"
@@ -1176,7 +1646,10 @@
           "name": "奎桑提"
         },
         {
-          "name": "佛耶戈"
+          "name": "佛耶戈",
+          "equipIds": [
+            610
+          ]
         },
         {
           "name": "锤石"
@@ -1207,18 +1680,40 @@
           "name": "奥拉夫"
         },
         {
-          "name": "卡蜜尔"
+          "name": "卡蜜尔",
+          "equipIds": [
+            553
+          ]
         },
         {
           "name": "阿木木",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "佛耶戈",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            535
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "贝蕾亚"
+          "name": "贝蕾亚",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ],
+          "isThreeStar": true
         },
         {
           "name": "盖伦"
@@ -1247,20 +1742,44 @@
       "difficulty": "适中",
       "units": [
         {
-          "name": "莉莉娅"
+          "name": "莉莉娅",
+          "isThreeStar": true
         },
         {
           "name": "妮蔻",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            565,
+            525,
+            617
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "古拉加斯"
+          "name": "古拉加斯",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "萨勒芬妮"
+          "name": "萨勒芬妮",
+          "isCarry": true,
+          "equipIds": [
+            565,
+            33056,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "equipIds": [
+            33056
+          ]
         },
         {
           "name": "伊芙琳"
@@ -1299,20 +1818,37 @@
           "name": "奇亚娜"
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
           "name": "蕾欧娜"
         },
         {
           "name": "亚索",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            535
+          ]
         },
         {
           "name": "永恩"
         },
         {
-          "name": "阿卡丽 (真实伤害)"
+          "name": "阿卡丽 (真实伤害)",
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            565
+          ]
         },
         {
           "name": "派克"
@@ -1343,7 +1879,13 @@
       "units": [
         {
           "name": "伊莉丝",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            555,
+            529,
+            613
+          ],
+          "isThreeStar": true
         },
         {
           "name": "瑟提"
@@ -1358,13 +1900,25 @@
           "name": "加里奥"
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "equipIds": [
+            33061
+          ]
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "isCarry": true,
+          "equipIds": [
+            579,
+            616,
+            597
+          ]
         },
         {
-          "name": "格温"
+          "name": "格温",
+          "equipIds": [
+            529
+          ]
         }
       ],
       "hasSmeech": false,
@@ -1392,7 +1946,10 @@
           "name": "奥拉夫"
         },
         {
-          "name": "卡尔萨斯"
+          "name": "卡尔萨斯",
+          "equipIds": [
+            567
+          ]
         },
         {
           "name": "斯维因"
@@ -1401,17 +1958,37 @@
           "name": "佛耶戈"
         },
         {
-          "name": "约里克"
+          "name": "约里克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
         },
         {
-          "name": "洛克"
+          "name": "洛克",
+          "equipIds": [
+            33064
+          ]
         },
         {
           "name": "凯尔",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            539,
+            610,
+            565
+          ]
         },
         {
-          "name": "莫德凯撒"
+          "name": "莫德凯撒",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            539,
+            613
+          ]
         }
       ],
       "hasSmeech": false,
@@ -1438,25 +2015,50 @@
         },
         {
           "name": "安妮",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            555,
+            567,
+            610
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "提伯斯"
+          "name": "提伯斯",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            611,
+            597
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "equipIds": [
+            583
+          ]
         },
         {
           "name": "蕾欧娜"
         },
         {
-          "name": "金克丝"
+          "name": "金克丝",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            535,
+            551
+          ]
         },
         {
           "name": "阿萝拉"
         },
         {
-          "name": "格温"
+          "name": "格温",
+          "equipIds": [
+            595
+          ]
         }
       ],
       "hasSmeech": false,
@@ -1481,25 +2083,57 @@
       "units": [
         {
           "name": "莉莉娅",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            555,
+            529,
+            613
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "妮蔻"
+          "name": "妮蔻",
+          "isCarry": true,
+          "equipIds": [
+            20003,
+            1565,
+            525
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "古拉加斯"
+          "name": "古拉加斯",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ],
+          "isThreeStar": true
         },
         {
           "name": "艾克"
         },
         {
-          "name": "伊芙琳"
+          "name": "伊芙琳",
+          "isCarry": true,
+          "equipIds": [
+            615,
+            565,
+            553
+          ]
         },
         {
           "name": "卡莎"
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "isCarry": true,
+          "equipIds": [
+            579,
+            609,
+            31012
+          ]
         },
         {
           "name": "阿卡丽 (K/DA)"
@@ -1532,7 +2166,7 @@
       "bestCompName": "凯南强化"
     },
     "凯隐": {
-      "score": 49,
+      "score": 52,
       "tier": "C",
       "metaCount": 3,
       "bestCompName": "爆梗重拳瑟提"
@@ -1556,16 +2190,16 @@
       "bestCompName": "主宰格雷福斯"
     },
     "奥拉夫": {
-      "score": 56,
+      "score": 57,
       "tier": "B",
       "metaCount": 6,
       "bestCompName": "狂斧渐强音 奥拉夫"
     },
     "妮蔻": {
-      "score": 53,
-      "tier": "C",
+      "score": 56,
+      "tier": "B",
       "metaCount": 5,
-      "bestCompName": "kda妮蔻"
+      "bestCompName": "莉莉娅强化"
     },
     "瑟提": {
       "score": 56,
@@ -1597,10 +2231,10 @@
       "bestCompName": "七摇滚薇恩"
     },
     "伊泽瑞尔": {
-      "score": 58,
+      "score": 60,
       "tier": "B",
       "metaCount": 3,
-      "bestCompName": "4安可伊泽瑞尔"
+      "bestCompName": "爵士专属卢锡安"
     },
     "俄洛伊": {
       "score": 55,
@@ -1609,10 +2243,10 @@
       "bestCompName": "四射德莱文"
     },
     "内瑟斯": {
-      "score": 61,
+      "score": 66,
       "tier": "B",
       "metaCount": 6,
-      "bestCompName": "古典乐 烬"
+      "bestCompName": "爵士专属卢锡安"
     },
     "卡尔萨斯": {
       "score": 52,
@@ -1633,10 +2267,10 @@
       "bestCompName": "爵士专属卢锡安"
     },
     "古拉加斯": {
-      "score": 57,
+      "score": 63,
       "tier": "B",
       "metaCount": 4,
-      "bestCompName": "四射德莱文"
+      "bestCompName": "莉莉娅强化"
     },
     "奇亚娜": {
       "score": 52,
@@ -1645,10 +2279,10 @@
       "bestCompName": "真实伤害 亚索"
     },
     "安妮": {
-      "score": 64,
+      "score": 67,
       "tier": "B",
       "metaCount": 5,
-      "bestCompName": "爵士乐猫咪金克丝"
+      "bestCompName": "狂斧渐强音 奥拉夫"
     },
     "崔丝塔娜": {
       "score": 55,
@@ -1663,8 +2297,8 @@
       "bestCompName": "艾克玛尔扎哈"
     },
     "烈娜塔·戈拉斯克": {
-      "score": 52,
-      "tier": "C",
+      "score": 55,
+      "tier": "B",
       "metaCount": 2,
       "bestCompName": "6护卫烈娜塔"
     },
@@ -1675,8 +2309,8 @@
       "bestCompName": "高能流行吉格斯"
     },
     "艾希": {
-      "score": 53,
-      "tier": "C",
+      "score": 55,
+      "tier": "B",
       "metaCount": 1,
       "bestCompName": "雷克顿专属强化"
     },
@@ -1687,16 +2321,16 @@
       "bestCompName": "爵士乐薇恩"
     },
     "萨勒芬妮": {
-      "score": 55,
+      "score": 61,
       "tier": "B",
       "metaCount": 2,
       "bestCompName": "高能流行吉格斯"
     },
     "贾克斯": {
-      "score": 53,
-      "tier": "C",
+      "score": 56,
+      "tier": "B",
       "metaCount": 2,
-      "bestCompName": "凯南强化"
+      "bestCompName": "6护卫烈娜塔"
     },
     "雷克顿": {
       "score": 55,
@@ -1705,7 +2339,7 @@
       "bestCompName": "雷克顿专属强化"
     },
     "伊芙琳": {
-      "score": 65,
+      "score": 67,
       "tier": "B",
       "metaCount": 3,
       "bestCompName": "赌卡莎伊芙琳"
@@ -1717,10 +2351,10 @@
       "bestCompName": "德莱文佛耶戈"
     },
     "卡莎": {
-      "score": 67,
-      "tier": "B",
+      "score": 70,
+      "tier": "A",
       "metaCount": 3,
-      "bestCompName": "赌卡莎伊芙琳"
+      "bestCompName": "四射德莱文"
     },
     "奎桑提": {
       "score": 82,
@@ -1735,7 +2369,7 @@
       "bestCompName": "爵士乐泽丽"
     },
     "布隆": {
-      "score": 75,
+      "score": 81,
       "tier": "A",
       "metaCount": 5,
       "bestCompName": "德莱文佛耶戈"
@@ -1747,10 +2381,10 @@
       "bestCompName": "德莱文佛耶戈"
     },
     "提伯斯": {
-      "score": 61,
+      "score": 64,
       "tier": "B",
       "metaCount": 2,
-      "bestCompName": "7离子火花金克丝"
+      "bestCompName": "安妮专属强化"
     },
     "斯维因": {
       "score": 82,
@@ -1765,19 +2399,19 @@
       "bestCompName": "艾克玛尔扎哈"
     },
     "艾克": {
-      "score": 71,
+      "score": 76,
       "tier": "A",
       "metaCount": 6,
       "bestCompName": "艾克玛尔扎哈"
     },
     "贝蕾亚": {
-      "score": 59,
+      "score": 62,
       "tier": "B",
       "metaCount": 1,
       "bestCompName": "舞者佛耶戈阿木木"
     },
     "赛娜": {
-      "score": 59,
+      "score": 62,
       "tier": "B",
       "metaCount": 1,
       "bestCompName": "凯南强化"
@@ -1794,25 +2428,25 @@
       "bestCompName": "舞者佛耶戈阿木木"
     },
     "希瓦娜": {
-      "score": 83,
+      "score": 91,
       "tier": "S",
       "metaCount": 6,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "悠米": {
-      "score": 75,
+      "score": 78,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "拉露恩": {
-      "score": 80,
-      "tier": "A",
+      "score": 85,
+      "tier": "S",
       "metaCount": 4,
       "bestCompName": "爆梗重拳瑟提"
     },
     "格雷福斯": {
-      "score": 72,
+      "score": 73,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "主宰格雷福斯"
@@ -1824,13 +2458,13 @@
       "bestCompName": "合奏十七 娑娜"
     },
     "永恩": {
-      "score": 84,
+      "score": 86,
       "tier": "S",
       "metaCount": 6,
       "bestCompName": "德莱文佛耶戈"
     },
     "洛克": {
-      "score": 78,
+      "score": 79,
       "tier": "A",
       "metaCount": 4,
       "bestCompName": "牛头阿萝拉"
@@ -1848,8 +2482,8 @@
       "bestCompName": "合奏十七 娑娜"
     },
     "约里克": {
-      "score": 81,
-      "tier": "A",
+      "score": 88,
+      "tier": "S",
       "metaCount": 6,
       "bestCompName": "德莱文佛耶戈"
     },
@@ -1860,13 +2494,13 @@
       "bestCompName": "合奏十七 娑娜"
     },
     "阿利斯塔": {
-      "score": 71,
+      "score": 74,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "牛头阿萝拉"
     },
     "阿狸": {
-      "score": 82,
+      "score": 83,
       "tier": "S",
       "metaCount": 2,
       "bestCompName": "合奏十七 娑娜"
@@ -1919,7 +2553,7 @@
       "bestCompName": "爵士乐泽丽"
     },
     "芮尔": {
-      "score": 89,
+      "score": 92,
       "tier": "S",
       "metaCount": 3,
       "bestCompName": "爵士乐薇恩"
@@ -1937,7 +2571,7 @@
       "bestCompName": "真实伤害 亚索"
     },
     "可酷伯": {
-      "score": 47,
+      "score": 50,
       "tier": "C",
       "metaCount": 1,
       "bestCompName": "高能流行吉格斯"
@@ -1955,22 +2589,22 @@
       "bestCompName": "真实伤害 亚索"
     },
     "凯尔": {
-      "score": 79,
+      "score": 80,
       "tier": "A",
       "metaCount": 3,
       "bestCompName": "7五杀凯尔"
     },
     "孙悟空": {
-      "score": 71,
+      "score": 73,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "国风霞"
     },
     "扎克": {
-      "score": 71,
+      "score": 75,
       "tier": "A",
       "metaCount": 2,
-      "bestCompName": "狂斧渐强音 奥拉夫"
+      "bestCompName": "主宰格雷福斯"
     },
     "薇恩": {
       "score": 81,
@@ -1979,13 +2613,13 @@
       "bestCompName": "爵士乐薇恩"
     },
     "金克丝": {
-      "score": 81,
-      "tier": "A",
+      "score": 84,
+      "tier": "S",
       "metaCount": 3,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "锤石": {
-      "score": 73,
+      "score": 76,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "古典乐 烬"
@@ -2002,10 +2636,10 @@
       "metaCount": 0
     },
     "弗拉基米尔": {
-      "score": 86,
+      "score": 89,
       "tier": "S",
       "metaCount": 2,
-      "bestCompName": "爵士乐薇恩"
+      "bestCompName": "古典乐 烬"
     },
     "李青": {
       "score": 81,
@@ -2014,20 +2648,20 @@
       "bestCompName": "国风霞"
     },
     "格温": {
-      "score": 83,
+      "score": 86,
       "tier": "S",
       "metaCount": 3,
-      "bestCompName": "伊莉丝强化"
+      "bestCompName": "7离子火花金克丝"
     },
     "派克": {
-      "score": 93,
+      "score": 99,
       "tier": "S",
       "metaCount": 5,
       "bestCompName": "爵士乐薇恩"
     },
     "莫德凯撒": {
-      "score": 80,
-      "tier": "A",
+      "score": 83,
+      "tier": "S",
       "metaCount": 1,
       "bestCompName": "7五杀凯尔"
     },
@@ -2044,8 +2678,8 @@
       "bestCompName": "赌卡莎伊芙琳"
     },
     "阿卡丽 (真实伤害)": {
-      "score": 80,
-      "tier": "A",
+      "score": 83,
+      "tier": "S",
       "metaCount": 1,
       "bestCompName": "真实伤害 亚索"
     },
