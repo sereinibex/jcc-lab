@@ -1,9 +1,9 @@
 {
   "meta": {
-    "updatedAt": "2026-12-05T03:21:33.949Z",
+    "updatedAt": "2026-12-05T18:31:46.378Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
-    "compCount": 33
+    "compCount": 36
   },
   "comps": [
     {
@@ -12,10 +12,10 @@
       "source": "jcc",
       "tier": "S",
       "tierRank": 1,
-      "avgRank": 2.08,
-      "top4Rate": 0.91,
-      "top1Rate": 0.518,
-      "playRate": 0.0059,
+      "avgRank": 1.99,
+      "top4Rate": 0.918,
+      "top1Rate": 0.557,
+      "playRate": 0.0046,
       "playstyle": "速升8级",
       "difficulty": "困难",
       "units": [
@@ -44,8 +44,8 @@
           "name": "蒙多医生",
           "isCarry": true,
           "equipIds": [
-            620,
             581,
+            31012,
             597
           ]
         },
@@ -75,15 +75,15 @@
       ]
     },
     {
-      "id": "jcc_6",
-      "name": "高能流行吉格斯",
+      "id": "jcc_2",
+      "name": "高能流行萨勒芬妮",
       "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 2.76,
-      "top4Rate": 0.845,
-      "top1Rate": 0.263,
-      "playRate": 0.0035,
+      "tier": "S",
+      "tierRank": 1,
+      "avgRank": 2.92,
+      "top4Rate": 0.803,
+      "top1Rate": 0.286,
+      "playRate": 0.0058,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
       "units": [
@@ -146,210 +146,15 @@
       ]
     },
     {
-      "id": "jcc_7",
-      "name": "德莱文佛耶戈",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 2.77,
-      "top4Rate": 0.851,
-      "top1Rate": 0.222,
-      "playRate": 0.0002,
-      "playstyle": "7/8级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "纳尔"
-        },
-        {
-          "name": "布隆",
-          "isCarry": true,
-          "equipIds": [
-            620,
-            581,
-            597
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "德莱文",
-          "isCarry": true,
-          "equipIds": [
-            535,
-            551,
-            525
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "佛耶戈",
-          "isCarry": true,
-          "equipIds": [
-            615,
-            577,
-            535
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "盖伦"
-        },
-        {
-          "name": "约里克"
-        },
-        {
-          "name": "永恩"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": []
-    },
-    {
-      "id": "jcc_10",
-      "name": "爆梗重拳瑟提",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.28,
-      "top4Rate": 0.813,
-      "top1Rate": 0.072,
-      "playRate": 0.0001,
-      "playstyle": "4/5级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "伊莉丝"
-        },
-        {
-          "name": "瑟提",
-          "isCarry": true,
-          "equipIds": [
-            577,
-            535,
-            613
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "凯隐",
-          "isThreeStar": true
-        },
-        {
-          "name": "奎桑提",
-          "isCarry": true,
-          "equipIds": [
-            623,
-            581,
-            597
-          ]
-        },
-        {
-          "name": "蕾欧娜",
-          "isCarry": true,
-          "equipIds": [
-            623,
-            583
-          ]
-        },
-        {
-          "name": "永恩"
-        },
-        {
-          "name": "拉露恩",
-          "isCarry": true,
-          "equipIds": [
-            567,
-            565,
-            561
-          ]
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "拉露恩"
-      ]
-    },
-    {
-      "id": "jcc_2",
-      "name": "爵士乐薇恩",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.29,
-      "top4Rate": 0.768,
-      "top1Rate": 0.174,
-      "playRate": 0.0001,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "莎弥拉"
-        },
-        {
-          "name": "卡蜜尔"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "斯维因",
-          "equipIds": [
-            623
-          ]
-        },
-        {
-          "name": "薇恩",
-          "isCarry": true,
-          "equipIds": [
-            539,
-            535,
-            31010
-          ]
-        },
-        {
-          "name": "芮尔",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "派克",
-          "isCarry": true,
-          "equipIds": [
-            519,
-            615,
-            577
-          ]
-        },
-        {
-          "name": "弗拉基米尔"
-        },
-        {
-          "name": "史密奇"
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
-        "莎弥拉",
-        "薇恩",
-        "派克",
-        "弗拉基米尔",
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_12",
+      "id": "jcc_3",
       "name": "爵士乐猫咪金克丝",
       "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.3,
-      "top4Rate": 0.778,
-      "top1Rate": 0.116,
-      "playRate": 0.0008,
+      "tier": "S",
+      "tierRank": 1,
+      "avgRank": 3.35,
+      "top4Rate": 0.749,
+      "top1Rate": 0.162,
+      "playRate": 0.0049,
       "playstyle": "速升8级",
       "difficulty": "适中",
       "units": [
@@ -363,10 +168,7 @@
           "name": "加里奥"
         },
         {
-          "name": "布隆",
-          "equipIds": [
-            583
-          ]
+          "name": "布隆"
         },
         {
           "name": "希瓦娜",
@@ -378,18 +180,15 @@
           ]
         },
         {
-          "name": "悠米",
-          "isCarry": true,
-          "equipIds": [
-            567,
-            565,
-            553
-          ]
+          "name": "悠米"
         },
         {
           "name": "梅尔",
+          "isCarry": true,
           "equipIds": [
-            561
+            567,
+            561,
+            31008
           ]
         },
         {
@@ -413,291 +212,25 @@
     },
     {
       "id": "jcc_4",
-      "name": "爵士乐泽丽",
+      "name": "玛尔扎哈阿木木",
       "source": "jcc",
       "tier": "A",
       "tierRank": 2,
-      "avgRank": 3.33,
-      "top4Rate": 0.726,
-      "top1Rate": 0.215,
-      "playRate": 0.0052,
-      "playstyle": "速升8级",
-      "difficulty": "困难",
-      "units": [
-        {
-          "name": "奎桑提"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "巴德",
-          "equipIds": [
-            33078
-          ]
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "芮尔"
-        },
-        {
-          "name": "蒙多医生",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "努努和威朗普"
-        },
-        {
-          "name": "泽丽",
-          "isCarry": true,
-          "equipIds": [
-            535,
-            551,
-            525
-          ]
-        },
-        {
-          "name": "史密奇",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            618,
-            613
-          ]
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_5",
-      "name": "拼多多阿狸梅尔",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.35,
-      "top4Rate": 0.71,
-      "top1Rate": 0.26,
-      "playRate": 0.0022,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "奎桑提"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "盖伦"
-        },
-        {
-          "name": "梅尔",
-          "isCarry": true,
-          "equipIds": [
-            31008
-          ]
-        },
-        {
-          "name": "阿狸",
-          "isCarry": true,
-          "equipIds": [
-            565,
-            553,
-            525
-          ]
-        },
-        {
-          "name": "蒙多医生",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "史密奇"
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_9",
-      "name": "古典乐 烬",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 3.49,
-      "top4Rate": 0.72,
-      "top1Rate": 0.133,
-      "playRate": 0.0016,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "内瑟斯"
-        },
-        {
-          "name": "卢锡安"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "奎桑提"
-        },
-        {
-          "name": "锤石",
-          "isCarry": true,
-          "equipIds": [
-            620,
-            581,
-            597
-          ]
-        },
-        {
-          "name": "烬",
-          "isCarry": true,
-          "equipIds": [
-            519,
-            535,
-            551
-          ]
-        },
-        {
-          "name": "梅尔"
-        },
-        {
-          "name": "弗拉基米尔",
-          "isCarry": true,
-          "equipIds": [
-            567,
-            577,
-            565
-          ]
-        },
-        {
-          "name": "史密奇"
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
-        "锤石",
-        "弗拉基米尔",
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_11",
-      "name": "牛头阿萝拉",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 4.13,
-      "top4Rate": 0.595,
-      "top1Rate": 0.061,
-      "playRate": 0.0003,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "巴德",
-          "equipIds": [
-            33078
-          ]
-        },
-        {
-          "name": "洛克"
-        },
-        {
-          "name": "阿利斯塔",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "梅尔",
-          "equipIds": [
-            31008
-          ]
-        },
-        {
-          "name": "阿萝拉",
-          "isCarry": true,
-          "equipIds": [
-            565,
-            553,
-            525
-          ]
-        },
-        {
-          "name": "派克"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "阿利斯塔",
-        "派克"
-      ]
-    },
-    {
-      "id": "jcc_8",
-      "name": "艾克玛尔扎哈",
-      "source": "jcc",
-      "tier": "A",
-      "tierRank": 2,
-      "avgRank": 4.69,
-      "top4Rate": 0.456,
-      "top1Rate": 0.079,
-      "playRate": 0.0031,
+      "avgRank": 3.32,
+      "top4Rate": 0.735,
+      "top1Rate": 0.211,
+      "playRate": 0.0006,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
       "units": [
         {
-          "name": "妮蔻",
-          "equipIds": [
-            619
-          ]
+          "name": "妮蔻"
         },
         {
           "name": "拉克丝"
         },
         {
           "name": "艾克",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ],
           "isThreeStar": true
         },
         {
@@ -707,9 +240,9 @@
           "name": "玛尔扎哈",
           "isCarry": true,
           "equipIds": [
-            621,
             565,
-            553
+            553,
+            617
           ],
           "isThreeStar": true
         },
@@ -722,7 +255,7 @@
         {
           "name": "拉露恩",
           "equipIds": [
-            525
+            561
           ]
         }
       ],
@@ -732,107 +265,45 @@
       ]
     },
     {
-      "id": "jcc_3",
-      "name": "七摇滚薇恩",
+      "id": "jcc_8",
+      "name": "收菜真实伤害赛娜",
       "source": "jcc",
       "tier": "A",
       "tierRank": 2,
-      "avgRank": 4.77,
-      "top4Rate": 0.462,
-      "top1Rate": 0.053,
-      "playRate": 0.0027,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "奥拉夫"
-        },
-        {
-          "name": "韦鲁斯",
-          "equipIds": [
-            525
-          ]
-        },
-        {
-          "name": "卡蜜尔"
-        },
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "希瓦娜"
-        },
-        {
-          "name": "洛克",
-          "equipIds": [
-            555
-          ]
-        },
-        {
-          "name": "薇恩",
-          "isCarry": true,
-          "equipIds": [
-            519,
-            539,
-            31010
-          ]
-        },
-        {
-          "name": "派克",
-          "isCarry": true,
-          "equipIds": [
-            577,
-            535,
-            618
-          ]
-        },
-        {
-          "name": "崔斯特"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "薇恩",
-        "派克"
-      ]
-    },
-    {
-      "id": "jcc_13",
-      "name": "四射德莱文",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 2.79,
-      "top4Rate": 0.844,
-      "top1Rate": 0.235,
-      "playRate": 0.0021,
+      "avgRank": 3.43,
+      "top4Rate": 0.717,
+      "top1Rate": 0.2,
+      "playRate": 0.0004,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
       "units": [
         {
-          "name": "纳尔"
-        },
-        {
-          "name": "古拉加斯"
+          "name": "凯南"
         },
         {
           "name": "俄洛伊"
         },
         {
-          "name": "布隆",
-          "isCarry": true,
+          "name": "卢锡安"
+        },
+        {
+          "name": "艾克",
           "equipIds": [
-            581,
-            31012,
-            597
+            623
           ],
           "isThreeStar": true
         },
         {
-          "name": "阿木木"
+          "name": "加里奥"
         },
         {
-          "name": "德莱文",
+          "name": "奎桑提"
+        },
+        {
+          "name": "布隆"
+        },
+        {
+          "name": "赛娜",
           "isCarry": true,
           "equipIds": [
             535,
@@ -842,517 +313,22 @@
           "isThreeStar": true
         },
         {
-          "name": "卡莎",
-          "isCarry": true,
-          "equipIds": [
-            519,
-            539,
-            31010
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "崔斯特"
+          "name": "悠米"
         }
       ],
       "hasSmeech": false,
       "unlockUnits": []
     },
     {
-      "id": "jcc_19",
-      "name": "国风霞",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 3.28,
-      "top4Rate": 0.758,
-      "top1Rate": 0.197,
-      "playRate": 0.0016,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "孙悟空",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "拉露恩"
-        },
-        {
-          "name": "霞",
-          "isCarry": true,
-          "equipIds": [
-            33079,
-            535,
-            551
-          ]
-        },
-        {
-          "name": "芮尔"
-        },
-        {
-          "name": "蒙多医生"
-        },
-        {
-          "name": "厄运小姐"
-        },
-        {
-          "name": "李青",
-          "equipIds": [
-            33079
-          ]
-        },
-        {
-          "name": "迦娜",
-          "equipIds": [
-            33079
-          ]
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "孙悟空",
-        "拉露恩",
-        "李青",
-        "迦娜"
-      ]
-    },
-    {
-      "id": "jcc_17",
-      "name": "雷克顿专属强化",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 3.33,
-      "top4Rate": 0.833,
-      "top1Rate": 0.083,
-      "playRate": null,
-      "playstyle": "6级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "佐伊",
-          "isThreeStar": true
-        },
-        {
-          "name": "雷克顿",
-          "isCarry": true,
-          "equipIds": [
-            621,
-            581,
-            613
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "艾希",
-          "isCarry": true,
-          "equipIds": [
-            539,
-            31010,
-            551
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "巴德",
-          "equipIds": [
-            33078
-          ]
-        },
-        {
-          "name": "希瓦娜"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "艾希"
-      ]
-    },
-    {
-      "id": "jcc_14",
-      "name": "主宰格雷福斯",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 3.61,
-      "top4Rate": 0.721,
-      "top1Rate": 0.084,
-      "playRate": 0.0005,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "塔里克"
-        },
-        {
-          "name": "奥拉夫"
-        },
-        {
-          "name": "约里克"
-        },
-        {
-          "name": "扎克",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "格雷福斯",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            618,
-            613
-          ]
-        },
-        {
-          "name": "洛克"
-        },
-        {
-          "name": "凯尔"
-        },
-        {
-          "name": "派克"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "扎克",
-        "凯尔",
-        "派克"
-      ]
-    },
-    {
-      "id": "jcc_18",
-      "name": "凯南强化",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 4.78,
-      "top4Rate": 0.556,
-      "top1Rate": null,
-      "playRate": null,
-      "playstyle": "4/5级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "莉莉娅"
-        },
-        {
-          "name": "凯南",
-          "isCarry": true,
-          "equipIds": [
-            577,
-            611,
-            565
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "内瑟斯",
-          "equipIds": [
-            505
-          ]
-        },
-        {
-          "name": "贾克斯"
-        },
-        {
-          "name": "艾克",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            583,
-            597
-          ]
-        },
-        {
-          "name": "奎桑提",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            581,
-            597
-          ]
-        },
-        {
-          "name": "赛娜",
-          "isCarry": true,
-          "equipIds": [
-            567,
-            535,
-            624
-          ]
-        },
-        {
-          "name": "蕾欧娜"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": []
-    },
-    {
-      "id": "jcc_15",
-      "name": "6护卫烈娜塔",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 4.84,
-      "top4Rate": 0.42,
-      "top1Rate": 0.026,
-      "playRate": 0.0016,
-      "playstyle": "6级追三星",
-      "difficulty": "简单",
-      "units": [
-        {
-          "name": "莉莉娅"
-        },
-        {
-          "name": "凯南"
-        },
-        {
-          "name": "内瑟斯",
-          "isCarry": true,
-          "equipIds": [
-            620,
-            613,
-            597
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "烈娜塔·戈拉斯克",
-          "isCarry": true,
-          "equipIds": [
-            555,
-            567,
-            610
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "贾克斯",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            525,
-            613
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "奎桑提"
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "盖伦"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": []
-    },
-    {
-      "id": "jcc_16",
-      "name": "4安可伊泽瑞尔",
-      "source": "jcc",
-      "tier": "B",
-      "tierRank": 3,
-      "avgRank": 6.1,
-      "top4Rate": 0.145,
-      "top1Rate": 0.004,
-      "playRate": 0.0014,
-      "playstyle": "6级追三星",
-      "difficulty": "简单",
-      "units": [
-        {
-          "name": "瑟提"
-        },
-        {
-          "name": "妮蔻"
-        },
-        {
-          "name": "内瑟斯"
-        },
-        {
-          "name": "伊泽瑞尔",
-          "isCarry": true,
-          "equipIds": [
-            615,
-            539,
-            535
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "卢锡安",
-          "equipIds": [
-            553
-          ]
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "奎桑提",
-          "equipIds": [
-            623
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "烬"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": []
-    },
-    {
-      "id": "jcc_28",
-      "name": "赌卡莎伊芙琳",
-      "source": "jcc",
-      "tier": "C",
-      "tierRank": 4,
-      "avgRank": 2.87,
-      "top4Rate": 0.827,
-      "top1Rate": 0.224,
-      "playRate": 0.0014,
-      "playstyle": "6/7级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "莉莉娅"
-        },
-        {
-          "name": "妮蔻"
-        },
-        {
-          "name": "古拉加斯"
-        },
-        {
-          "name": "伊芙琳",
-          "isCarry": true
-        },
-        {
-          "name": "卡莎",
-          "isCarry": true,
-          "equipIds": [
-            519,
-            539,
-            31010
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "蕾欧娜"
-        },
-        {
-          "name": "阿卡丽 (K/DA)"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "伊芙琳",
-        "阿卡丽 (K/DA)"
-      ]
-    },
-    {
-      "id": "jcc_22",
-      "name": "爵士乐凯尔",
-      "source": "jcc",
-      "tier": "C",
-      "tierRank": 4,
-      "avgRank": 3.21,
-      "top4Rate": 0.818,
-      "top1Rate": 0.161,
-      "playRate": 0.0001,
-      "playstyle": "速升8级",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "奥拉夫"
-        },
-        {
-          "name": "卡蜜尔"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "斯维因"
-        },
-        {
-          "name": "巴德",
-          "equipIds": [
-            33078
-          ]
-        },
-        {
-          "name": "约里克",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ]
-        },
-        {
-          "name": "凯尔",
-          "isCarry": true,
-          "equipIds": [
-            539,
-            565,
-            31008
-          ]
-        },
-        {
-          "name": "梅尔"
-        },
-        {
-          "name": "史密奇",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            535,
-            618
-          ]
-        }
-      ],
-      "hasSmeech": true,
-      "unlockUnits": [
-        "凯尔",
-        "史密奇"
-      ]
-    },
-    {
-      "id": "jcc_24",
+      "id": "jcc_7",
       "name": "7离子火花金克丝",
       "source": "jcc",
-      "tier": "C",
-      "tierRank": 4,
-      "avgRank": 3.27,
-      "top4Rate": 0.779,
-      "top1Rate": 0.15,
-      "playRate": 0.0021,
+      "tier": "A",
+      "tierRank": 2,
+      "avgRank": 3.49,
+      "top4Rate": 0.729,
+      "top1Rate": 0.143,
+      "playRate": 0.0023,
       "playstyle": "速升8级",
       "difficulty": "适中",
       "units": [
@@ -1413,15 +389,526 @@
       ]
     },
     {
-      "id": "jcc_27",
+      "id": "jcc_5",
+      "name": "主宰薇恩",
+      "source": "jcc",
+      "tier": "A",
+      "tierRank": 2,
+      "avgRank": 3.55,
+      "top4Rate": 0.711,
+      "top1Rate": 0.127,
+      "playRate": 0.0007,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "纳尔"
+        },
+        {
+          "name": "古拉加斯"
+        },
+        {
+          "name": "俄洛伊"
+        },
+        {
+          "name": "布隆"
+        },
+        {
+          "name": "阿木木"
+        },
+        {
+          "name": "德莱文",
+          "equipIds": [
+            551
+          ]
+        },
+        {
+          "name": "卡莎"
+        },
+        {
+          "name": "崔斯特",
+          "isCarry": true
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_6",
+      "name": "爵士乐凯尔",
+      "source": "jcc",
+      "tier": "A",
+      "tierRank": 2,
+      "avgRank": 4.37,
+      "top4Rate": 0.535,
+      "top1Rate": 0.066,
+      "playRate": 0.0026,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "奥拉夫"
+        },
+        {
+          "name": "卡蜜尔"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
+        },
+        {
+          "name": "约里克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "凯尔",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            610,
+            565
+          ]
+        },
+        {
+          "name": "梅尔"
+        },
+        {
+          "name": "史密奇"
+        }
+      ],
+      "hasSmeech": true,
+      "unlockUnits": [
+        "凯尔",
+        "史密奇"
+      ]
+    },
+    {
+      "id": "jcc_9",
+      "name": "爵士乐泽丽",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 3.31,
+      "top4Rate": 0.718,
+      "top1Rate": 0.251,
+      "playRate": 0.0031,
+      "playstyle": "速升8级",
+      "difficulty": "困难",
+      "units": [
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "芮尔"
+        },
+        {
+          "name": "蒙多医生",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "努努和威朗普"
+        },
+        {
+          "name": "泽丽",
+          "isCarry": true,
+          "equipIds": [
+            535,
+            551,
+            525
+          ]
+        },
+        {
+          "name": "史密奇",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ]
+        }
+      ],
+      "hasSmeech": true,
+      "unlockUnits": [
+        "史密奇"
+      ]
+    },
+    {
+      "id": "jcc_11",
+      "name": "雷克顿专属强化",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 3.66,
+      "top4Rate": 0.712,
+      "top1Rate": 0.146,
+      "playRate": 0.0001,
+      "playstyle": "6级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "佐伊"
+        },
+        {
+          "name": "雷克顿",
+          "isCarry": true,
+          "equipIds": [
+            555,
+            529,
+            33077
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "艾希",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            31010,
+            551
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "巴德"
+        },
+        {
+          "name": "希瓦娜"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "艾希"
+      ]
+    },
+    {
+      "id": "jcc_13",
+      "name": "7五杀凯尔",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 4.31,
+      "top4Rate": 0.553,
+      "top1Rate": 0.065,
+      "playRate": 0.0029,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "纳尔"
+        },
+        {
+          "name": "奥拉夫"
+        },
+        {
+          "name": "卡尔萨斯"
+        },
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "佛耶戈"
+        },
+        {
+          "name": "约里克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "洛克"
+        },
+        {
+          "name": "凯尔",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            610,
+            565
+          ]
+        },
+        {
+          "name": "莫德凯撒",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            539,
+            613
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "凯尔",
+        "莫德凯撒"
+      ]
+    },
+    {
+      "id": "jcc_12",
+      "name": "凯南强化",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 4.5,
+      "top4Rate": 0.567,
+      "top1Rate": 0.033,
+      "playRate": null,
+      "playstyle": "4/5级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "莉莉娅"
+        },
+        {
+          "name": "凯南",
+          "isCarry": true,
+          "equipIds": [
+            577,
+            611,
+            565
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "内瑟斯",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            597
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "贾克斯",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            539,
+            613
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "艾克"
+        },
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "赛娜",
+          "equipIds": [
+            539
+          ]
+        },
+        {
+          "name": "蕾欧娜"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_10",
+      "name": "4安可伊泽瑞尔",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": 6.1,
+      "top4Rate": 0.141,
+      "top1Rate": 0.003,
+      "playRate": 0.0013,
+      "playstyle": "6级追三星",
+      "difficulty": "简单",
+      "units": [
+        {
+          "name": "瑟提"
+        },
+        {
+          "name": "妮蔻"
+        },
+        {
+          "name": "内瑟斯"
+        },
+        {
+          "name": "伊泽瑞尔",
+          "isCarry": true,
+          "equipIds": [
+            615,
+            521,
+            595
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "卢锡安",
+          "equipIds": [
+            553
+          ]
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "奎桑提",
+          "equipIds": [
+            583
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "烬"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_14",
+      "name": "月男璐璐",
+      "source": "jcc",
+      "tier": "B",
+      "tierRank": 3,
+      "avgRank": null,
+      "top4Rate": null,
+      "top1Rate": null,
+      "playRate": null,
+      "playstyle": "速升8级",
+      "difficulty": "困难",
+      "units": [
+        {
+          "name": "璐璐",
+          "isCarry": true
+        },
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "盖伦"
+        },
+        {
+          "name": "阿狸"
+        },
+        {
+          "name": "拉露恩"
+        },
+        {
+          "name": "蒙多医生"
+        },
+        {
+          "name": "奈德丽"
+        },
+        {
+          "name": "厄斐琉斯",
+          "isCarry": true
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "璐璐",
+        "拉露恩",
+        "厄斐琉斯"
+      ]
+    },
+    {
+      "id": "jcc_25",
+      "name": "赌卡莎伊芙琳",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 3.17,
+      "top4Rate": 0.776,
+      "top1Rate": 0.181,
+      "playRate": 0.0013,
+      "playstyle": "6/7级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "莉莉娅"
+        },
+        {
+          "name": "妮蔻"
+        },
+        {
+          "name": "古拉加斯"
+        },
+        {
+          "name": "伊芙琳",
+          "isCarry": true
+        },
+        {
+          "name": "卡莎",
+          "isCarry": true,
+          "equipIds": [
+            519,
+            539,
+            31010
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "阿卡丽 (K/DA)"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "伊芙琳",
+        "阿卡丽 (K/DA)"
+      ]
+    },
+    {
+      "id": "jcc_24",
       "name": "心之钢厄斐琉斯",
       "source": "jcc",
       "tier": "C",
       "tierRank": 4,
-      "avgRank": 3.33,
-      "top4Rate": 0.778,
-      "top1Rate": 0.126,
-      "playRate": 0.0009,
+      "avgRank": 3.53,
+      "top4Rate": 0.736,
+      "top1Rate": 0.112,
+      "playRate": 0.001,
       "playstyle": "速升8级",
       "difficulty": "困难",
       "units": [
@@ -1460,16 +947,18 @@
         },
         {
           "name": "拉露恩",
-          "isCarry": true
+          "isCarry": true,
+          "equipIds": [
+            567,
+            561,
+            31008
+          ]
         },
         {
           "name": "蒙多医生"
         },
         {
-          "name": "努努和威朗普",
-          "equipIds": [
-            33057
-          ]
+          "name": "努努和威朗普"
         },
         {
           "name": "厄斐琉斯",
@@ -1488,68 +977,14 @@
       ]
     },
     {
-      "id": "jcc_20",
-      "name": "狂斧渐强音 奥拉夫",
-      "source": "jcc",
-      "tier": "C",
-      "tierRank": 4,
-      "avgRank": 3.33,
-      "top4Rate": 0.75,
-      "top1Rate": null,
-      "playRate": null,
-      "playstyle": "4/5级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "奥拉夫",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            615,
-            539
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "纳尔"
-        },
-        {
-          "name": "安妮",
-          "isCarry": true,
-          "equipIds": [
-            20017,
-            609,
-            31012
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "艾克"
-        },
-        {
-          "name": "布隆"
-        },
-        {
-          "name": "约里克"
-        },
-        {
-          "name": "扎克"
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "扎克"
-      ]
-    },
-    {
-      "id": "jcc_26",
+      "id": "jcc_23",
       "name": "爵士专属卢锡安",
       "source": "jcc",
       "tier": "C",
       "tierRank": 4,
-      "avgRank": 3.54,
-      "top4Rate": 0.739,
-      "top1Rate": 0.037,
+      "avgRank": 3.56,
+      "top4Rate": 0.736,
+      "top1Rate": 0.043,
       "playRate": 0.0001,
       "playstyle": "6级追三星",
       "difficulty": "适中",
@@ -1604,14 +1039,219 @@
       "unlockUnits": []
     },
     {
-      "id": "jcc_25",
+      "id": "jcc_16",
+      "name": "拼多多阿狸梅尔",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 3.58,
+      "top4Rate": 0.669,
+      "top1Rate": 0.229,
+      "playRate": 0.002,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "盖伦",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "梅尔",
+          "isCarry": true,
+          "equipIds": [
+            561,
+            525,
+            31008
+          ]
+        },
+        {
+          "name": "阿狸",
+          "isCarry": true,
+          "equipIds": [
+            565,
+            553,
+            525
+          ]
+        },
+        {
+          "name": "蒙多医生"
+        },
+        {
+          "name": "史密奇"
+        }
+      ],
+      "hasSmeech": true,
+      "unlockUnits": [
+        "史密奇"
+      ]
+    },
+    {
+      "id": "jcc_17",
+      "name": "古典乐 烬",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 3.61,
+      "top4Rate": 0.698,
+      "top1Rate": 0.128,
+      "playRate": 0.0013,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "内瑟斯"
+        },
+        {
+          "name": "卢锡安"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "锤石",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ]
+        },
+        {
+          "name": "烬",
+          "isCarry": true,
+          "equipIds": [
+            519,
+            535,
+            551
+          ]
+        },
+        {
+          "name": "梅尔"
+        },
+        {
+          "name": "弗拉基米尔",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            577,
+            565
+          ]
+        },
+        {
+          "name": "史密奇"
+        }
+      ],
+      "hasSmeech": true,
+      "unlockUnits": [
+        "锤石",
+        "弗拉基米尔",
+        "史密奇"
+      ]
+    },
+    {
+      "id": "jcc_19",
+      "name": "国风霞",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 3.88,
+      "top4Rate": 0.642,
+      "top1Rate": 0.121,
+      "playRate": 0.001,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "孙悟空",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "拉露恩"
+        },
+        {
+          "name": "霞",
+          "isCarry": true,
+          "equipIds": [
+            33079,
+            535,
+            551
+          ]
+        },
+        {
+          "name": "芮尔"
+        },
+        {
+          "name": "蒙多医生",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "厄运小姐"
+        },
+        {
+          "name": "李青",
+          "equipIds": [
+            33079
+          ]
+        },
+        {
+          "name": "迦娜",
+          "isCarry": true,
+          "equipIds": [
+            561,
+            525
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "孙悟空",
+        "拉露恩",
+        "李青",
+        "迦娜"
+      ]
+    },
+    {
+      "id": "jcc_22",
       "name": "赌卡特琳娜",
       "source": "jcc",
       "tier": "C",
       "tierRank": 4,
-      "avgRank": 4.04,
-      "top4Rate": 0.519,
-      "top1Rate": 0.037,
+      "avgRank": 3.96,
+      "top4Rate": 0.66,
+      "top1Rate": 0.041,
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "适中",
@@ -1620,9 +1260,9 @@
           "name": "卡特琳娜",
           "isCarry": true,
           "equipIds": [
-            615,
             577,
-            565
+            565,
+            553
           ],
           "isThreeStar": true
         },
@@ -1630,9 +1270,9 @@
           "name": "凯隐",
           "isCarry": true,
           "equipIds": [
-            20002,
-            1617,
-            613
+            521,
+            551,
+            595
           ],
           "isThreeStar": true
         },
@@ -1647,8 +1287,11 @@
         },
         {
           "name": "佛耶戈",
+          "isCarry": true,
           "equipIds": [
-            610
+            615,
+            577,
+            535
           ]
         },
         {
@@ -1664,80 +1307,142 @@
       ]
     },
     {
-      "id": "jcc_23",
-      "name": "舞者佛耶戈阿木木",
+      "id": "jcc_18",
+      "name": "牛头阿萝拉",
       "source": "jcc",
       "tier": "C",
       "tierRank": 4,
-      "avgRank": 4.17,
-      "top4Rate": 0.575,
-      "top1Rate": 0.061,
-      "playRate": 0.0007,
-      "playstyle": "7/8级追三星",
+      "avgRank": 4.19,
+      "top4Rate": 0.569,
+      "top1Rate": 0.088,
+      "playRate": 0.0003,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "斯维因"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "巴德",
+          "equipIds": [
+            33078
+          ]
+        },
+        {
+          "name": "洛克"
+        },
+        {
+          "name": "阿利斯塔",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "梅尔",
+          "equipIds": [
+            31008
+          ]
+        },
+        {
+          "name": "阿萝拉",
+          "isCarry": true,
+          "equipIds": [
+            565,
+            553,
+            525
+          ]
+        },
+        {
+          "name": "派克"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "阿利斯塔",
+        "派克"
+      ]
+    },
+    {
+      "id": "jcc_15",
+      "name": "七摇滚薇恩",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 4.67,
+      "top4Rate": 0.469,
+      "top1Rate": 0.058,
+      "playRate": 0.0021,
+      "playstyle": "速升8级",
       "difficulty": "适中",
       "units": [
         {
           "name": "奥拉夫"
         },
         {
-          "name": "卡蜜尔",
+          "name": "韦鲁斯",
           "equipIds": [
-            553
+            525
           ]
         },
         {
-          "name": "阿木木",
-          "isCarry": true,
-          "equipIds": [
-            581,
-            31012,
-            597
-          ],
-          "isThreeStar": true
+          "name": "卡蜜尔"
         },
         {
-          "name": "佛耶戈",
+          "name": "斯维因"
+        },
+        {
+          "name": "希瓦娜"
+        },
+        {
+          "name": "洛克",
+          "equipIds": [
+            555
+          ]
+        },
+        {
+          "name": "薇恩",
           "isCarry": true,
           "equipIds": [
-            615,
+            519,
+            539,
+            31010
+          ]
+        },
+        {
+          "name": "派克",
+          "isCarry": true,
+          "equipIds": [
             577,
-            535
-          ],
-          "isThreeStar": true
+            535,
+            618
+          ]
         },
         {
-          "name": "贝蕾亚",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            618,
-            613
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "盖伦"
-        },
-        {
-          "name": "约里克"
-        },
-        {
-          "name": "永恩"
+          "name": "崔斯特"
         }
       ],
       "hasSmeech": false,
-      "unlockUnits": []
+      "unlockUnits": [
+        "薇恩",
+        "派克"
+      ]
     },
     {
-      "id": "jcc_21",
+      "id": "jcc_20",
       "name": "kda妮蔻",
       "source": "jcc",
       "tier": "C",
       "tierRank": 4,
-      "avgRank": 5.36,
-      "top4Rate": 0.339,
-      "top1Rate": 0.04,
-      "playRate": 0.0022,
+      "avgRank": 5.34,
+      "top4Rate": 0.341,
+      "top1Rate": 0.042,
+      "playRate": 0.0021,
       "playstyle": "4/5级追三星",
       "difficulty": "适中",
       "units": [
@@ -1799,15 +1504,110 @@
       ]
     },
     {
-      "id": "jcc_31",
+      "id": "jcc_21",
+      "name": "舞者永恩",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": 5.61,
+      "top4Rate": 0.276,
+      "top1Rate": 0.015,
+      "playRate": 0.0014,
+      "playstyle": "7/8级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "奥拉夫"
+        },
+        {
+          "name": "卡蜜尔"
+        },
+        {
+          "name": "阿木木"
+        },
+        {
+          "name": "佛耶戈",
+          "isCarry": true,
+          "equipIds": [
+            615,
+            577,
+            535
+          ]
+        },
+        {
+          "name": "贝蕾亚"
+        },
+        {
+          "name": "盖伦"
+        },
+        {
+          "name": "约里克"
+        },
+        {
+          "name": "永恩",
+          "isCarry": true,
+          "equipIds": [
+            521,
+            595,
+            618
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_26",
+      "name": "四射德莱文",
+      "source": "jcc",
+      "tier": "C",
+      "tierRank": 4,
+      "avgRank": null,
+      "top4Rate": null,
+      "top1Rate": null,
+      "playRate": null,
+      "playstyle": "7/8级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "纳尔"
+        },
+        {
+          "name": "古拉加斯"
+        },
+        {
+          "name": "俄洛伊"
+        },
+        {
+          "name": "布隆"
+        },
+        {
+          "name": "阿木木"
+        },
+        {
+          "name": "德莱文",
+          "isCarry": true
+        },
+        {
+          "name": "卡莎"
+        },
+        {
+          "name": "崔斯特"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_34",
       "name": "真实伤害 亚索",
       "source": "jcc",
       "tier": "D",
       "tierRank": 5,
-      "avgRank": 2.76,
-      "top4Rate": 0.845,
-      "top1Rate": 0.283,
-      "playRate": 0.0009,
+      "avgRank": 2.83,
+      "top4Rate": 0.837,
+      "top1Rate": 0.26,
+      "playRate": 0.0014,
       "playstyle": "速升8级",
       "difficulty": "适中",
       "units": [
@@ -1821,8 +1621,8 @@
           "name": "艾克",
           "isCarry": true,
           "equipIds": [
+            620,
             581,
-            31012,
             597
           ]
         },
@@ -1865,100 +1665,100 @@
       ]
     },
     {
-      "id": "jcc_33",
-      "name": "伊莉丝强化",
+      "id": "jcc_28",
+      "name": "德莱文佛耶戈",
       "source": "jcc",
       "tier": "D",
       "tierRank": 5,
-      "avgRank": 3.08,
-      "top4Rate": 0.923,
-      "top1Rate": 0.077,
-      "playRate": null,
-      "playstyle": "4/5级追三星",
-      "difficulty": "适中",
-      "units": [
-        {
-          "name": "伊莉丝",
-          "isCarry": true,
-          "equipIds": [
-            555,
-            529,
-            613
-          ],
-          "isThreeStar": true
-        },
-        {
-          "name": "瑟提"
-        },
-        {
-          "name": "俄洛伊"
-        },
-        {
-          "name": "安妮"
-        },
-        {
-          "name": "加里奥"
-        },
-        {
-          "name": "斯维因",
-          "equipIds": [
-            33061
-          ]
-        },
-        {
-          "name": "希瓦娜",
-          "isCarry": true,
-          "equipIds": [
-            579,
-            616,
-            597
-          ]
-        },
-        {
-          "name": "格温",
-          "equipIds": [
-            529
-          ]
-        }
-      ],
-      "hasSmeech": false,
-      "unlockUnits": [
-        "格温"
-      ]
-    },
-    {
-      "id": "jcc_30",
-      "name": "7五杀凯尔",
-      "source": "jcc",
-      "tier": "D",
-      "tierRank": 5,
-      "avgRank": 3.13,
-      "top4Rate": 0.82,
-      "top1Rate": 0.148,
-      "playRate": 0.0013,
-      "playstyle": "速升8级",
+      "avgRank": 3.14,
+      "top4Rate": 0.772,
+      "top1Rate": 0.179,
+      "playRate": 0.0001,
+      "playstyle": "7/8级追三星",
       "difficulty": "适中",
       "units": [
         {
           "name": "纳尔"
         },
         {
-          "name": "奥拉夫"
+          "name": "布隆",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            597
+          ],
+          "isThreeStar": true
         },
         {
-          "name": "卡尔萨斯",
+          "name": "德莱文",
+          "isCarry": true,
           "equipIds": [
-            567
-          ]
+            567,
+            535,
+            551
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "佛耶戈",
+          "isCarry": true,
+          "equipIds": [
+            615,
+            535,
+            618
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "盖伦"
+        },
+        {
+          "name": "约里克"
+        },
+        {
+          "name": "永恩"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
+    },
+    {
+      "id": "jcc_27",
+      "name": "爵士乐薇恩",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 3.46,
+      "top4Rate": 0.738,
+      "top1Rate": 0.145,
+      "playRate": 0.0002,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "莎弥拉"
+        },
+        {
+          "name": "卡蜜尔"
+        },
+        {
+          "name": "加里奥"
         },
         {
           "name": "斯维因"
         },
         {
-          "name": "佛耶戈"
+          "name": "薇恩",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            31010,
+            551
+          ]
         },
         {
-          "name": "约里克",
+          "name": "芮尔",
           "isCarry": true,
           "equipIds": [
             581,
@@ -1967,45 +1767,93 @@
           ]
         },
         {
-          "name": "洛克",
+          "name": "派克",
+          "isCarry": true,
           "equipIds": [
-            33064
+            615,
+            577,
+            618
           ]
         },
         {
-          "name": "凯尔",
-          "isCarry": true,
-          "equipIds": [
-            539,
-            610,
-            565
-          ]
+          "name": "弗拉基米尔"
         },
         {
-          "name": "莫德凯撒",
-          "isCarry": true,
-          "equipIds": [
-            529,
-            539,
-            613
-          ]
+          "name": "史密奇"
         }
       ],
-      "hasSmeech": false,
+      "hasSmeech": true,
       "unlockUnits": [
-        "凯尔",
-        "莫德凯撒"
+        "莎弥拉",
+        "薇恩",
+        "派克",
+        "弗拉基米尔",
+        "史密奇"
       ]
     },
     {
       "id": "jcc_32",
+      "name": "狂斧渐强音 奥拉夫",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 3.48,
+      "top4Rate": 0.741,
+      "top1Rate": 0.093,
+      "playRate": null,
+      "playstyle": "4/5级追三星",
+      "difficulty": "简单",
+      "units": [
+        {
+          "name": "奥拉夫",
+          "isCarry": true,
+          "equipIds": [
+            539,
+            610,
+            31010
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "纳尔"
+        },
+        {
+          "name": "安妮",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            581,
+            31012
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "艾克"
+        },
+        {
+          "name": "布隆"
+        },
+        {
+          "name": "约里克"
+        },
+        {
+          "name": "扎克"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "扎克"
+      ]
+    },
+    {
+      "id": "jcc_35",
       "name": "安妮专属强化",
       "source": "jcc",
       "tier": "D",
       "tierRank": 5,
-      "avgRank": 4,
-      "top4Rate": 0.625,
-      "top1Rate": null,
+      "avgRank": 3.6,
+      "top4Rate": 0.717,
+      "top1Rate": 0.075,
       "playRate": null,
       "playstyle": "6级追三星",
       "difficulty": "适中",
@@ -2057,7 +1905,7 @@
         {
           "name": "格温",
           "equipIds": [
-            595
+            529
           ]
         }
       ],
@@ -2069,14 +1917,136 @@
       ]
     },
     {
+      "id": "jcc_36",
+      "name": "伊莉丝强化",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 3.65,
+      "top4Rate": 0.764,
+      "top1Rate": 0.073,
+      "playRate": null,
+      "playstyle": "4/5级追三星",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "伊莉丝",
+          "isCarry": true,
+          "equipIds": [
+            555,
+            529,
+            613
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "瑟提"
+        },
+        {
+          "name": "俄洛伊"
+        },
+        {
+          "name": "安妮"
+        },
+        {
+          "name": "加里奥"
+        },
+        {
+          "name": "斯维因",
+          "equipIds": [
+            33061
+          ]
+        },
+        {
+          "name": "希瓦娜",
+          "isCarry": true,
+          "equipIds": [
+            611,
+            583,
+            597
+          ]
+        },
+        {
+          "name": "格温",
+          "equipIds": [
+            529
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "格温"
+      ]
+    },
+    {
       "id": "jcc_29",
+      "name": "爆梗重拳瑟提",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 3.66,
+      "top4Rate": 0.702,
+      "top1Rate": 0.068,
+      "playRate": 0.0001,
+      "playstyle": "4/5级追三星",
+      "difficulty": "简单",
+      "units": [
+        {
+          "name": "伊莉丝"
+        },
+        {
+          "name": "瑟提",
+          "isCarry": true,
+          "equipIds": [
+            577,
+            535,
+            613
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "凯隐",
+          "isThreeStar": true
+        },
+        {
+          "name": "奎桑提",
+          "isCarry": true,
+          "equipIds": [
+            623,
+            581,
+            597
+          ]
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "永恩"
+        },
+        {
+          "name": "拉露恩",
+          "isCarry": true,
+          "equipIds": [
+            567,
+            565,
+            561
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "拉露恩"
+      ]
+    },
+    {
+      "id": "jcc_33",
       "name": "莉莉娅强化",
       "source": "jcc",
       "tier": "D",
       "tierRank": 5,
-      "avgRank": 4.15,
-      "top4Rate": 0.462,
-      "top1Rate": 0.154,
+      "avgRank": 3.67,
+      "top4Rate": 0.625,
+      "top1Rate": 0.15,
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "适中",
@@ -2093,20 +2063,14 @@
         },
         {
           "name": "妮蔻",
-          "isCarry": true,
-          "equipIds": [
-            20003,
-            1565,
-            525
-          ],
           "isThreeStar": true
         },
         {
           "name": "古拉加斯",
           "isCarry": true,
           "equipIds": [
-            620,
             581,
+            31012,
             597
           ],
           "isThreeStar": true
@@ -2115,25 +2079,13 @@
           "name": "艾克"
         },
         {
-          "name": "伊芙琳",
-          "isCarry": true,
-          "equipIds": [
-            615,
-            565,
-            553
-          ]
+          "name": "伊芙琳"
         },
         {
           "name": "卡莎"
         },
         {
-          "name": "蕾欧娜",
-          "isCarry": true,
-          "equipIds": [
-            579,
-            609,
-            31012
-          ]
+          "name": "蕾欧娜"
         },
         {
           "name": "阿卡丽 (K/DA)"
@@ -2144,32 +2096,154 @@
         "伊芙琳",
         "阿卡丽 (K/DA)"
       ]
+    },
+    {
+      "id": "jcc_30",
+      "name": "主宰格雷福斯",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 3.84,
+      "top4Rate": 0.667,
+      "top1Rate": 0.078,
+      "playRate": 0.0005,
+      "playstyle": "速升8级",
+      "difficulty": "适中",
+      "units": [
+        {
+          "name": "塔里克"
+        },
+        {
+          "name": "奥拉夫"
+        },
+        {
+          "name": "约里克"
+        },
+        {
+          "name": "扎克",
+          "isCarry": true,
+          "equipIds": [
+            581,
+            31012,
+            597
+          ]
+        },
+        {
+          "name": "格雷福斯",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            618,
+            613
+          ]
+        },
+        {
+          "name": "洛克"
+        },
+        {
+          "name": "凯尔"
+        },
+        {
+          "name": "派克",
+          "equipIds": [
+            33063
+          ]
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": [
+        "扎克",
+        "凯尔",
+        "派克"
+      ]
+    },
+    {
+      "id": "jcc_31",
+      "name": "6护卫烈娜塔",
+      "source": "jcc",
+      "tier": "D",
+      "tierRank": 5,
+      "avgRank": 4.79,
+      "top4Rate": 0.429,
+      "top1Rate": 0.032,
+      "playRate": 0.0016,
+      "playstyle": "6级追三星",
+      "difficulty": "简单",
+      "units": [
+        {
+          "name": "莉莉娅"
+        },
+        {
+          "name": "凯南"
+        },
+        {
+          "name": "内瑟斯",
+          "isCarry": true,
+          "equipIds": [
+            620,
+            613,
+            597
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "烈娜塔·戈拉斯克",
+          "isCarry": true,
+          "equipIds": [
+            555,
+            567,
+            610
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "贾克斯",
+          "isCarry": true,
+          "equipIds": [
+            529,
+            525,
+            613
+          ],
+          "isThreeStar": true
+        },
+        {
+          "name": "奎桑提"
+        },
+        {
+          "name": "蕾欧娜"
+        },
+        {
+          "name": "盖伦"
+        }
+      ],
+      "hasSmeech": false,
+      "unlockUnits": []
     }
   ],
   "unitStrength": {
     "伊莉丝": {
-      "score": 54,
-      "tier": "B",
+      "score": 53,
+      "tier": "C",
       "metaCount": 4,
       "bestCompName": "伊莉丝强化"
     },
     "佐伊": {
-      "score": 45,
+      "score": 44,
       "tier": "C",
       "metaCount": 1,
       "bestCompName": "雷克顿专属强化"
     },
     "凯南": {
-      "score": 50,
+      "score": 53,
       "tier": "C",
-      "metaCount": 3,
-      "bestCompName": "凯南强化"
+      "metaCount": 4,
+      "bestCompName": "收菜真实伤害赛娜"
     },
     "凯隐": {
-      "score": 52,
+      "score": 49,
       "tier": "C",
       "metaCount": 3,
-      "bestCompName": "爆梗重拳瑟提"
+      "bestCompName": "赌卡特琳娜"
     },
     "卡特琳娜": {
       "score": 46,
@@ -2178,40 +2252,40 @@
       "bestCompName": "赌卡特琳娜"
     },
     "吉格斯": {
-      "score": 50,
+      "score": 51,
       "tier": "C",
       "metaCount": 1,
-      "bestCompName": "高能流行吉格斯"
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "塔里克": {
-      "score": 44,
+      "score": 43,
       "tier": "C",
       "metaCount": 1,
       "bestCompName": "主宰格雷福斯"
     },
     "奥拉夫": {
-      "score": 57,
+      "score": 54,
       "tier": "B",
       "metaCount": 6,
       "bestCompName": "狂斧渐强音 奥拉夫"
     },
     "妮蔻": {
-      "score": 56,
+      "score": 54,
       "tier": "B",
       "metaCount": 5,
-      "bestCompName": "莉莉娅强化"
+      "bestCompName": "玛尔扎哈阿木木"
     },
     "瑟提": {
-      "score": 56,
-      "tier": "B",
+      "score": 52,
+      "tier": "C",
       "metaCount": 5,
       "bestCompName": "爆梗重拳瑟提"
     },
     "纳尔": {
-      "score": 54,
-      "tier": "B",
-      "metaCount": 4,
-      "bestCompName": "德莱文佛耶戈"
+      "score": 52,
+      "tier": "C",
+      "metaCount": 5,
+      "bestCompName": "主宰薇恩"
     },
     "芸阿娜": {
       "score": 42,
@@ -2225,7 +2299,7 @@
       "bestCompName": "莉莉娅强化"
     },
     "韦鲁斯": {
-      "score": 45,
+      "score": 43,
       "tier": "C",
       "metaCount": 1,
       "bestCompName": "七摇滚薇恩"
@@ -2237,10 +2311,10 @@
       "bestCompName": "爵士专属卢锡安"
     },
     "俄洛伊": {
-      "score": 55,
+      "score": 61,
       "tier": "B",
-      "metaCount": 2,
-      "bestCompName": "四射德莱文"
+      "metaCount": 4,
+      "bestCompName": "收菜真实伤害赛娜"
     },
     "内瑟斯": {
       "score": 66,
@@ -2255,21 +2329,21 @@
       "bestCompName": "7五杀凯尔"
     },
     "卡蜜尔": {
-      "score": 60,
+      "score": 56,
       "tier": "B",
       "metaCount": 4,
-      "bestCompName": "爵士乐薇恩"
+      "bestCompName": "爵士乐凯尔"
     },
     "卢锡安": {
-      "score": 64,
-      "tier": "B",
-      "metaCount": 4,
-      "bestCompName": "爵士专属卢锡安"
+      "score": 68,
+      "tier": "A",
+      "metaCount": 5,
+      "bestCompName": "爵士乐猫咪金克丝"
     },
     "古拉加斯": {
-      "score": 63,
+      "score": 64,
       "tier": "B",
-      "metaCount": 4,
+      "metaCount": 5,
       "bestCompName": "莉莉娅强化"
     },
     "奇亚娜": {
@@ -2279,34 +2353,34 @@
       "bestCompName": "真实伤害 亚索"
     },
     "安妮": {
-      "score": 67,
-      "tier": "B",
+      "score": 71,
+      "tier": "A",
       "metaCount": 5,
-      "bestCompName": "狂斧渐强音 奥拉夫"
+      "bestCompName": "爵士乐猫咪金克丝"
     },
     "崔丝塔娜": {
-      "score": 55,
+      "score": 57,
       "tier": "B",
       "metaCount": 1,
-      "bestCompName": "高能流行吉格斯"
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "拉克丝": {
-      "score": 53,
-      "tier": "C",
+      "score": 54,
+      "tier": "B",
       "metaCount": 1,
-      "bestCompName": "艾克玛尔扎哈"
+      "bestCompName": "玛尔扎哈阿木木"
     },
     "烈娜塔·戈拉斯克": {
-      "score": 55,
+      "score": 54,
       "tier": "B",
       "metaCount": 2,
       "bestCompName": "6护卫烈娜塔"
     },
     "璐璐": {
-      "score": 55,
+      "score": 61,
       "tier": "B",
-      "metaCount": 1,
-      "bestCompName": "高能流行吉格斯"
+      "metaCount": 2,
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "艾希": {
       "score": 55,
@@ -2315,22 +2389,22 @@
       "bestCompName": "雷克顿专属强化"
     },
     "莎弥拉": {
-      "score": 54,
-      "tier": "B",
+      "score": 52,
+      "tier": "C",
       "metaCount": 1,
       "bestCompName": "爵士乐薇恩"
     },
     "萨勒芬妮": {
-      "score": 61,
+      "score": 63,
       "tier": "B",
       "metaCount": 2,
-      "bestCompName": "高能流行吉格斯"
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "贾克斯": {
-      "score": 56,
+      "score": 57,
       "tier": "B",
       "metaCount": 2,
-      "bestCompName": "6护卫烈娜塔"
+      "bestCompName": "凯南强化"
     },
     "雷克顿": {
       "score": 55,
@@ -2339,7 +2413,7 @@
       "bestCompName": "雷克顿专属强化"
     },
     "伊芙琳": {
-      "score": 67,
+      "score": 65,
       "tier": "B",
       "metaCount": 3,
       "bestCompName": "赌卡莎伊芙琳"
@@ -2351,37 +2425,37 @@
       "bestCompName": "德莱文佛耶戈"
     },
     "卡莎": {
-      "score": 70,
+      "score": 69,
       "tier": "A",
-      "metaCount": 3,
-      "bestCompName": "四射德莱文"
+      "metaCount": 4,
+      "bestCompName": "赌卡莎伊芙琳"
     },
     "奎桑提": {
       "score": 82,
       "tier": "S",
-      "metaCount": 11,
+      "metaCount": 13,
       "bestCompName": "合奏十七 娑娜"
     },
     "巴德": {
-      "score": 72,
+      "score": 69,
       "tier": "A",
       "metaCount": 5,
-      "bestCompName": "爵士乐泽丽"
+      "bestCompName": "爵士乐凯尔"
     },
     "布隆": {
-      "score": 81,
-      "tier": "A",
-      "metaCount": 5,
-      "bestCompName": "德莱文佛耶戈"
+      "score": 82,
+      "tier": "S",
+      "metaCount": 7,
+      "bestCompName": "爵士乐猫咪金克丝"
     },
     "德莱文": {
-      "score": 72,
+      "score": 70,
       "tier": "A",
-      "metaCount": 2,
+      "metaCount": 3,
       "bestCompName": "德莱文佛耶戈"
     },
     "提伯斯": {
-      "score": 64,
+      "score": 66,
       "tier": "B",
       "metaCount": 2,
       "bestCompName": "安妮专属强化"
@@ -2393,28 +2467,28 @@
       "bestCompName": "合奏十七 娑娜"
     },
     "玛尔扎哈": {
-      "score": 64,
+      "score": 65,
       "tier": "B",
       "metaCount": 1,
-      "bestCompName": "艾克玛尔扎哈"
+      "bestCompName": "玛尔扎哈阿木木"
     },
     "艾克": {
-      "score": 76,
+      "score": 77,
       "tier": "A",
-      "metaCount": 6,
-      "bestCompName": "艾克玛尔扎哈"
+      "metaCount": 7,
+      "bestCompName": "真实伤害 亚索"
     },
     "贝蕾亚": {
-      "score": 62,
+      "score": 59,
       "tier": "B",
       "metaCount": 1,
-      "bestCompName": "舞者佛耶戈阿木木"
+      "bestCompName": "舞者永恩"
     },
     "赛娜": {
-      "score": 62,
+      "score": 66,
       "tier": "B",
-      "metaCount": 1,
-      "bestCompName": "凯南强化"
+      "metaCount": 2,
+      "bestCompName": "收菜真实伤害赛娜"
     },
     "辛德拉": {
       "score": 58,
@@ -2422,31 +2496,31 @@
       "metaCount": 0
     },
     "阿木木": {
-      "score": 65,
+      "score": 63,
       "tier": "B",
-      "metaCount": 2,
-      "bestCompName": "舞者佛耶戈阿木木"
+      "metaCount": 3,
+      "bestCompName": "主宰薇恩"
     },
     "希瓦娜": {
-      "score": 91,
+      "score": 92,
       "tier": "S",
       "metaCount": 6,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "悠米": {
-      "score": 78,
-      "tier": "A",
-      "metaCount": 2,
+      "score": 83,
+      "tier": "S",
+      "metaCount": 3,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "拉露恩": {
-      "score": 85,
+      "score": 84,
       "tier": "S",
-      "metaCount": 4,
-      "bestCompName": "爆梗重拳瑟提"
+      "metaCount": 5,
+      "bestCompName": "心之钢厄斐琉斯"
     },
     "格雷福斯": {
-      "score": 73,
+      "score": 72,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "主宰格雷福斯"
@@ -2455,22 +2529,22 @@
       "score": 92,
       "tier": "S",
       "metaCount": 6,
-      "bestCompName": "合奏十七 娑娜"
+      "bestCompName": "爵士乐猫咪金克丝"
     },
     "永恩": {
-      "score": 86,
+      "score": 83,
       "tier": "S",
       "metaCount": 6,
-      "bestCompName": "德莱文佛耶戈"
+      "bestCompName": "心之钢厄斐琉斯"
     },
     "洛克": {
-      "score": 79,
+      "score": 72,
       "tier": "A",
       "metaCount": 4,
-      "bestCompName": "牛头阿萝拉"
+      "bestCompName": "7五杀凯尔"
     },
     "烬": {
-      "score": 76,
+      "score": 74,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "古典乐 烬"
@@ -2478,47 +2552,47 @@
     "盖伦": {
       "score": 92,
       "tier": "S",
-      "metaCount": 6,
+      "metaCount": 7,
       "bestCompName": "合奏十七 娑娜"
     },
     "约里克": {
-      "score": 88,
+      "score": 84,
       "tier": "S",
       "metaCount": 6,
-      "bestCompName": "德莱文佛耶戈"
+      "bestCompName": "爵士乐凯尔"
     },
     "蕾欧娜": {
       "score": 92,
       "tier": "S",
-      "metaCount": 15,
+      "metaCount": 16,
       "bestCompName": "合奏十七 娑娜"
     },
     "阿利斯塔": {
-      "score": 74,
+      "score": 72,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "牛头阿萝拉"
     },
     "阿狸": {
-      "score": 83,
+      "score": 82,
       "tier": "S",
-      "metaCount": 2,
+      "metaCount": 3,
       "bestCompName": "合奏十七 娑娜"
     },
     "阿萝拉": {
       "score": 77,
       "tier": "A",
       "metaCount": 3,
-      "bestCompName": "牛头阿萝拉"
+      "bestCompName": "7离子火花金克丝"
     },
     "霞": {
-      "score": 73,
+      "score": 72,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "国风霞"
     },
     "努努和威朗普": {
-      "score": 84,
+      "score": 82,
       "tier": "S",
       "metaCount": 2,
       "bestCompName": "爵士乐泽丽"
@@ -2527,33 +2601,34 @@
       "score": 83,
       "tier": "S",
       "metaCount": 2,
-      "bestCompName": "国风霞"
+      "bestCompName": "7离子火花金克丝"
     },
     "奈德丽": {
-      "score": 78,
+      "score": 80,
       "tier": "A",
-      "metaCount": 0
+      "metaCount": 1,
+      "bestCompName": "月男璐璐"
     },
     "崔斯特": {
-      "score": 84,
+      "score": 86,
       "tier": "S",
-      "metaCount": 2,
-      "bestCompName": "四射德莱文"
+      "metaCount": 3,
+      "bestCompName": "主宰薇恩"
     },
     "提莫": {
-      "score": 83,
+      "score": 85,
       "tier": "S",
       "metaCount": 1,
-      "bestCompName": "高能流行吉格斯"
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "泽丽": {
-      "score": 85,
+      "score": 83,
       "tier": "S",
       "metaCount": 1,
       "bestCompName": "爵士乐泽丽"
     },
     "芮尔": {
-      "score": 92,
+      "score": 86,
       "tier": "S",
       "metaCount": 3,
       "bestCompName": "爵士乐薇恩"
@@ -2561,7 +2636,7 @@
     "蒙多医生": {
       "score": 99,
       "tier": "S",
-      "metaCount": 6,
+      "metaCount": 7,
       "bestCompName": "合奏十七 娑娜"
     },
     "蔚": {
@@ -2571,15 +2646,15 @@
       "bestCompName": "真实伤害 亚索"
     },
     "可酷伯": {
-      "score": 50,
+      "score": 51,
       "tier": "C",
       "metaCount": 1,
-      "bestCompName": "高能流行吉格斯"
+      "bestCompName": "高能流行萨勒芬妮"
     },
     "加里奥": {
       "score": 82,
       "tier": "S",
-      "metaCount": 12,
+      "metaCount": 13,
       "bestCompName": "合奏十七 娑娜"
     },
     "亚索": {
@@ -2592,43 +2667,43 @@
       "score": 80,
       "tier": "A",
       "metaCount": 3,
-      "bestCompName": "7五杀凯尔"
+      "bestCompName": "爵士乐凯尔"
     },
     "孙悟空": {
-      "score": 73,
+      "score": 72,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "国风霞"
     },
     "扎克": {
-      "score": 75,
+      "score": 74,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "主宰格雷福斯"
     },
     "薇恩": {
-      "score": 81,
+      "score": 76,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "爵士乐薇恩"
     },
     "金克丝": {
-      "score": 84,
+      "score": 88,
       "tier": "S",
       "metaCount": 3,
       "bestCompName": "爵士乐猫咪金克丝"
     },
     "锤石": {
-      "score": 76,
+      "score": 73,
       "tier": "A",
       "metaCount": 2,
       "bestCompName": "古典乐 烬"
     },
     "厄斐琉斯": {
-      "score": 83,
+      "score": 87,
       "tier": "S",
-      "metaCount": 1,
-      "bestCompName": "心之钢厄斐琉斯"
+      "metaCount": 2,
+      "bestCompName": "月男璐璐"
     },
     "塔莉垭": {
       "score": 78,
@@ -2636,38 +2711,38 @@
       "metaCount": 0
     },
     "弗拉基米尔": {
-      "score": 89,
+      "score": 84,
       "tier": "S",
       "metaCount": 2,
       "bestCompName": "古典乐 烬"
     },
     "李青": {
-      "score": 81,
+      "score": 79,
       "tier": "A",
       "metaCount": 1,
       "bestCompName": "国风霞"
     },
     "格温": {
-      "score": 86,
+      "score": 88,
       "tier": "S",
       "metaCount": 3,
       "bestCompName": "7离子火花金克丝"
     },
     "派克": {
-      "score": 99,
+      "score": 90,
       "tier": "S",
       "metaCount": 5,
       "bestCompName": "爵士乐薇恩"
     },
     "莫德凯撒": {
-      "score": 83,
+      "score": 82,
       "tier": "S",
       "metaCount": 1,
       "bestCompName": "7五杀凯尔"
     },
     "迦娜": {
-      "score": 81,
-      "tier": "A",
+      "score": 82,
+      "tier": "S",
       "metaCount": 1,
       "bestCompName": "国风霞"
     },
