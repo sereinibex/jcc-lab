@@ -126,7 +126,7 @@ export const App: React.FC = () => {
     async (silent = false) => {
       if (refreshingMeta) return;
       setRefreshingMeta(true);
-      const res = await fetchLatestMeta(state.customMetaUrl);
+      const res = await fetchLatestMeta(state.customMetaUrl, metaData);
       setRefreshingMeta(false);
       if (res.ok) {
         setMetaData(res.data);
@@ -134,10 +134,10 @@ export const App: React.FC = () => {
           showToast(`已同步最新阵容（${res.data.comps.length} 套）`);
         }
       } else if (!silent) {
-        showToast('同步失败，当前显示本地缓存阵容');
+        showToast(res.error || '同步失败，当前显示本地最新阵容');
       }
     },
-    [refreshingMeta, state.customMetaUrl, showToast]
+    [refreshingMeta, state.customMetaUrl, metaData, showToast]
   );
 
   useEffect(() => {
@@ -173,8 +173,25 @@ export const App: React.FC = () => {
     [setState, showToast]
   );
 
+  const buildCompPivotStars = useCallback(
+    (unitNames: string[], threeStarUnits?: string[], prevStars?: Record<string, number>) => {
+      const threeSet = new Set(threeStarUnits || []);
+      const nextStars = { ...(prevStars || {}) };
+      for (const name of unitNames) {
+        const u = s19Data.units.find((x) => x.name === name);
+        if (threeSet.has(name)) {
+          nextStars[name] = 3;
+        } else if (u?.traits.includes('K/DA')) {
+          nextStars[name] = Math.max(2, nextStars[name] || 2);
+        }
+      }
+      return nextStars;
+    },
+    []
+  );
+
   const handleSendCompToPivot = useCallback(
-    (unitNames: string[]) => {
+    (unitNames: string[], threeStarUnits?: string[]) => {
       setState((s) => {
         const filtered = unitNames.filter((n) => n !== '史密奇');
         const unlockedAdds = filtered.filter((name) => {
@@ -188,13 +205,14 @@ export const App: React.FC = () => {
           smeechSortBy: 'strength',
           owned: filtered,
           locked: [],
+          stars: buildCompPivotStars(filtered, threeStarUnits, s.stars),
           unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
         };
       });
       showToast('已带入改阵求解');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [setState, showToast]
+    [setState, showToast, buildCompPivotStars]
   );
 
   const handleSendCompToSandbox = useCallback(
@@ -300,7 +318,7 @@ export const App: React.FC = () => {
           onResetUnlocked={resetUnlocked}
           onSelectEnsemble={setEnsemble}
           onExitOverlay={() => void exitOverlay()}
-          onSendCompToPivot={(unitNames) => {
+          onSendCompToPivot={(unitNames, threeStarUnits) => {
             const filtered = unitNames.filter((n) => n !== '史密奇');
             const unlockedAdds = filtered.filter((name) => {
               const u = s19Data.units.find((x) => x.name === name);
@@ -312,6 +330,7 @@ export const App: React.FC = () => {
               smeechSortBy: 'strength',
               owned: filtered,
               locked: [],
+              stars: buildCompPivotStars(filtered, threeStarUnits, s.stars),
               pinnedCardType: 'smeech',
               pinnedSmeechIndex: 0,
               unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),

@@ -15,6 +15,11 @@ import {
   solveAdd,
   solvePivot,
 } from '../smeechSolver';
+import {
+  buildCompTransitions,
+  classifyCompGear,
+  computeCompActiveTraits,
+} from '../compAnalyzer';
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 
 const data = s19DataRaw as S19Data;
@@ -76,6 +81,28 @@ describe('Smeech Solver (Add & Pivot)', () => {
     const kdaIdx = model.traitIndex['K/DA'];
     expect(counts[kdaIdx]).toBe(3);
     expect(activeList(model, counts)).toContain(kdaIdx);
+
+    // K/DA emblem on a 2★ non-K/DA unit + 1★ K/DA unit = 3★ activates K/DA
+    const elise = model.byName['伊莉丝'];
+    const holders = assignEmblems(
+      [
+        { unit: elise, star: 2 },
+        { unit: seraphine, star: 1 },
+      ],
+      ['K/DA']
+    );
+    expect(holders).toEqual([{ emblem: 'K/DA', holder: '伊莉丝' }]);
+    const emblemCounts = countTraits(
+      model,
+      [
+        { unit: elise, star: 2 },
+        { unit: seraphine, star: 1 },
+      ],
+      ['K/DA'],
+      holders || undefined
+    );
+    expect(emblemCounts[kdaIdx]).toBe(3);
+    expect(activeList(model, emblemCounts)).toContain(kdaIdx);
   });
 
   it('activates 合奏 when ensemble lineup + 娑娜 reach 3 units', () => {
@@ -250,5 +277,30 @@ describe('Unlock Evaluator', () => {
     const evelynn = progress.find((p) => p.unitName === '伊芙琳');
     expect(smeech?.met).toBe(true);
     expect(evelynn?.met).toBe(true);
+  });
+});
+
+describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
+  it('activates K/DA by star count and classifies 主C / 主坦 / 副C without truncating', () => {
+    const unitsByName = Object.fromEntries(data.units.map((u) => [u.name, u]));
+    const traitsByName = Object.fromEntries(data.traits.map((t) => [t.name, t]));
+    const equipsById = new Map(data.equips.map((e) => [e.id, e]));
+
+    const sonaComp = metaData.comps[0]; // 合奏十七 娑娜 (includes 蕾欧娜 + 阿狸 + geared 蒙多医生/史密奇/娑娜)
+    const activeTraits = computeCompActiveTraits(sonaComp, unitsByName, traitsByName);
+    const kda = activeTraits.find((t) => t.trait.name === 'K/DA');
+    expect(kda).toBeDefined();
+    expect(kda?.count).toBe(4);
+    expect(kda?.displayCount).toBe('4★');
+
+    const geared = classifyCompGear(sonaComp, unitsByName, equipsById);
+    expect(geared.some((g) => g.roleTag === '主C')).toBe(true);
+    expect(geared.some((g) => g.roleTag === '主坦' || g.roleTag === '主坦推荐')).toBe(true);
+
+    const transitions = buildCompTransitions(sonaComp, data, metaData);
+    expect(transitions.early.units.length).toBe(5);
+    expect(transitions.mid.units.length).toBe(7);
+    expect(transitions.early.units.every((u) => !u.needUnlock)).toBe(true);
+    expect(transitions.tempoSteps.length).toBeGreaterThanOrEqual(2);
   });
 });

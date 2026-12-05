@@ -105,7 +105,17 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
     }
 
     for (const [embTrait, embCount] of Object.entries(state.sandboxEmblems)) {
-      if (embCount > 0) {
+      if (embCount <= 0) continue;
+      if (traitsByName[embTrait]?.isStarTrait) {
+        // Each K/DA emblem adds the highest-star eligible carrier's stars
+        const eligibleStars = Array.from(distinctMap.values())
+          .filter((e) => !e.unit.traits.includes(embTrait))
+          .map((e) => e.star || 1)
+          .sort((a, b) => b - a);
+        for (let idx = 0; idx < embCount; idx++) {
+          counts[embTrait] = (counts[embTrait] || 0) + (eligibleStars[idx] ?? 1);
+        }
+      } else {
         counts[embTrait] = (counts[embTrait] || 0) + embCount;
       }
     }
@@ -277,7 +287,7 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
           </div>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2.5">
           <button
             type="button"
             onClick={() => setEnsembleOpen(true)}
@@ -446,7 +456,9 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
                     <TraitIcon trait={trait} className="h-3.5 w-3.5" />
                     <span>{trait.name}</span>
                     <span className="text-[10px] opacity-80">
-                      {count}/{trait.min}
+                      {count}
+                      {trait.isStarTrait ? '★' : ''}/{trait.min}
+                      {trait.isStarTrait ? '★' : ''}
                     </span>
                   </button>
                 ))}
@@ -488,7 +500,9 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
                     <TraitIcon trait={trait} className="h-3 w-3 opacity-80" />
                     <span>{trait.name}</span>
                     <span>
-                      {count}/{trait.min}
+                      {count}
+                      {trait.isStarTrait ? '★' : ''}/{trait.min}
+                      {trait.isStarTrait ? '★' : ''}
                     </span>
                   </button>
                 ))}

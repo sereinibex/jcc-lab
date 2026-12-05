@@ -1,14 +1,24 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type { S19MetaData } from '../types/s19';
 
-export const DEFAULT_CDN_URL =
-  'https://cdn.jsdelivr.net/gh/sereinibex/jcc-s19-unlock-helper@main/public/data/s19-meta.json';
 export const DEFAULT_RAW_URL =
   'https://raw.githubusercontent.com/sereinibex/jcc-s19-unlock-helper/main/public/data/s19-meta.json';
+export const DEFAULT_CDN_URL =
+  'https://cdn.jsdelivr.net/gh/sereinibex/jcc-s19-unlock-helper@main/public/data/s19-meta.json';
 
-const META_CACHE_KEY = 'jcc_s19_meta_cache_v1';
-const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v1';
+const META_CACHE_KEY = 'jcc_s19_meta_cache_v2';
+const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v2';
 const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
+
+export function countMetaEquips(meta: S19MetaData): number {
+  let total = 0;
+  for (const c of meta.comps) {
+    for (const u of c.units) {
+      total += u.equipIds?.length || 0;
+    }
+  }
+  return total;
+}
 
 function isValidMetaData(obj: unknown): obj is S19MetaData {
   if (!obj || typeof obj !== 'object') return false;
@@ -31,7 +41,10 @@ export function getInitialMetaData(bundled: S19MetaData): S19MetaData {
     if (!isValidMetaData(parsed)) return bundled;
     const cachedTs = Date.parse(parsed.meta.updatedAt) || 0;
     const bundledTs = Date.parse(bundled.meta.updatedAt) || 0;
-    return cachedTs >= bundledTs ? parsed : bundled;
+    const bundledEquips = countMetaEquips(bundled);
+    const cachedEquips = countMetaEquips(parsed);
+    if (bundledEquips > 0 && cachedEquips === 0) return bundled;
+    return cachedTs > bundledTs ? parsed : bundled;
   } catch {
     return bundled;
   }
@@ -85,7 +98,8 @@ async function fetchJsonText(url: string): Promise<unknown> {
 }
 
 export async function fetchLatestMeta(
-  customUrl?: string
+  customUrl?: string,
+  currentMeta?: S19MetaData
 ): Promise<{ ok: true; data: S19MetaData; sourceUrl: string } | { ok: false; error: string }> {
   try {
     localStorage.setItem(LAST_FETCH_TS_KEY, String(Date.now()));
@@ -96,9 +110,12 @@ export async function fetchLatestMeta(
   const bust = Math.floor(Date.now() / 60000);
   const candidates = [
     customUrl && customUrl.trim() ? customUrl.trim() : '',
-    `${DEFAULT_CDN_URL}?t=${bust}`,
     `${DEFAULT_RAW_URL}?t=${bust}`,
+    `${DEFAULT_CDN_URL}?t=${bust}`,
   ].filter(Boolean);
+
+  const currentTs = currentMeta ? Date.parse(currentMeta.meta.updatedAt) || 0 : 0;
+  const currentHasEquips = currentMeta ? countMetaEquips(currentMeta) > 0 : false;
 
   let lastError = '网络请求失败';
   for (const url of candidates) {
@@ -106,6 +123,12 @@ export async function fetchLatestMeta(
       const payload = await fetchJsonText(url);
       if (!isValidMetaData(payload)) {
         lastError = '远端数据格式不合法';
+        continue;
+      }
+      const remoteTs = Date.parse(payload.meta.updatedAt) || 0;
+      const remoteHasEquips = countMetaEquips(payload) > 0;
+      if ((currentTs > 0 && remoteTs < currentTs) || (currentHasEquips && !remoteHasEquips)) {
+        lastError = '远端镜像数据较旧，已保留当前最新装备数据';
         continue;
       }
       try {

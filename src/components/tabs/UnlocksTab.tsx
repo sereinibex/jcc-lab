@@ -131,7 +131,7 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
 
       {/* Filters */}
       <div className="space-y-2">
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap gap-1.5">
           {(
             [
               ['all', '全部状态'],
@@ -154,7 +154,7 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
           ))}
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() => setCategoryFilter('all')}

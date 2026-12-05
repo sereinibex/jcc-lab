@@ -59,7 +59,7 @@ export const UnitPicker: React.FC<UnitPickerProps> = ({
         )}
       </div>
 
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <div className="flex flex-wrap gap-1.5 pb-0.5">
         {COST_FILTERS.map((c) => {
           const active = costTab === c && !search.trim();
           return (

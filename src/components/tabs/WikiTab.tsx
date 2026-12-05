@@ -209,7 +209,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
     <div className="space-y-3 pb-6">
       {/* Sub-navigation + Search Bar */}
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex flex-wrap gap-1.5">
           {subTabs.map((t) => {
             const on = subTab === t.id;
             return (
@@ -269,7 +269,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
       {subTab === 'units' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex gap-1 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap gap-1">
               {COST_OPTIONS.map((c) => (
                 <button
                   key={String(c)}
@@ -392,7 +392,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
       {/* 2. TRAITS WIKI */}
       {subTab === 'traits' && (
         <div className="space-y-3">
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap gap-1.5">
             {(['all', '种族', '职业', '独占'] as const).map((tp) => (
               <button
                 key={tp}
@@ -543,7 +543,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
           </div>
 
           {pickedParts.length === 0 && (
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex flex-wrap gap-1.5">
               {EQUIP_CATS.map((c) => (
                 <button
                   key={c.id}
@@ -615,7 +615,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
       {subTab === 'augments' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap gap-1.5">
               {AUGMENT_TIERS.map((t) => (
                 <button
                   key={t.id}
@@ -650,8 +650,11 @@ export const WikiTab: React.FC<WikiTabProps> = ({
             </div>
           </div>
 
+          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <span>共 {filteredAugments.length} 个强化符文</span>
+          </div>
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredAugments.slice(0, 120).map((aug) => {
+            {filteredAugments.map((aug) => {
               const tStyle = augmentTierStyle(aug.tier);
               return (
                 <article
@@ -678,11 +681,6 @@ export const WikiTab: React.FC<WikiTabProps> = ({
               );
             })}
           </div>
-          {filteredAugments.length > 120 && (
-            <div className="text-center text-xs text-[var(--text-muted)]">
-              当前匹配 {filteredAugments.length} 个强化符文，已展示前 120 项，请输入关键词缩小范围
-            </div>
-          )}
         </div>
       )}
 

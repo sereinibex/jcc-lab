@@ -445,7 +445,9 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 {tr && <TraitIcon trait={tr} className="h-3.5 w-3.5" />}
                 <span>{t.name}</span>
                 <span className="text-[10px] text-[var(--text-muted)]">
-                  {t.count}/{t.min}
+                  {t.count}
+                  {tr?.isStarTrait ? '★' : ''}/{t.min}
+                  {tr?.isStarTrait ? '★' : ''}
                 </span>
               </button>
             );
@@ -623,7 +625,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         </div>
 
         {/* Quick Config Strip */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex flex-wrap gap-2 pb-0.5">
           <button
             type="button"
             onClick={() => setState((s) => ({ ...s, crown: !s.crown }))}
@@ -719,7 +721,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               {state.owned.map((name) => {
                 const u = unitsByName[name];
                 if (!u) return null;
-                const isKda = u.traits.includes('K/DA');
+                const hasKdaEmblem = (state.emblems['K/DA'] || 0) > 0 || state.spatula > 0;
+                const showStar = u.traits.includes('K/DA') || hasKdaEmblem;
                 const isLocked = state.smeechMode === 'pivot' && state.locked.includes(name);
                 const star = state.stars[name] || 1;
                 return (
@@ -737,10 +740,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                       isEnsemble={ensembleSet.has(u.name) || u.name === '娑娜'}
                     />
                     <span className="text-xs font-medium text-[var(--text-primary)]">{name}</span>
-                    {isKda && (
+                    {showStar && (
                       <button
                         type="button"
                         onClick={() => handleCycleStar(name)}
+                        title="点击切换星级（用于 K/DA 星数计算）"
                         className="rounded bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-purple)]"
                       >
                         ★{star}

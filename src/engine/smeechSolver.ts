@@ -363,19 +363,42 @@ export function deriveEnsemble(model: SolverModel, names?: string[] | null): Sol
 export function countTraits(
   model: SolverModel,
   board: { unit: ModelUnit; star: number }[],
-  emblems?: string[]
+  emblems?: string[],
+  holders?: EmblemAssignment[]
 ): number[] {
   const c = new Array<number>(model.traitNames.length).fill(0);
+  const starByName: Record<string, number> = {};
   for (const b of board) {
+    const starVal = b.star || 1;
+    if (!starByName[b.unit.name] || starVal > starByName[b.unit.name]) {
+      starByName[b.unit.name] = starVal;
+    }
     for (const ti of b.unit.tidx) {
       const tName = model.traitNames[ti];
-      c[ti] += model.traits[tName]?.isStarTrait ? b.star || 1 : 1;
+      c[ti] += model.traits[tName]?.isStarTrait ? starVal : 1;
     }
   }
   if (emblems) {
-    for (const n of emblems) {
+    for (let idx = 0; idx < emblems.length; idx++) {
+      const n = emblems[idx];
       const ti = model.traitIndex[n];
-      if (ti != null) c[ti] += 1;
+      if (ti == null) continue;
+      if (model.traits[n]?.isStarTrait) {
+        const assignedName = holders?.[idx]?.holder;
+        if (assignedName && starByName[assignedName]) {
+          c[ti] += starByName[assignedName];
+        } else {
+          let bestStar = 1;
+          for (const b of board) {
+            if (!b.unit.traits.includes(n) && (b.star || 1) > bestStar) {
+              bestStar = b.star || 1;
+            }
+          }
+          c[ti] += bestStar;
+        }
+      } else {
+        c[ti] += 1;
+      }
     }
   }
   return c;
@@ -387,14 +410,34 @@ export function assignEmblems(
 ): EmblemAssignment[] | null {
   const load = board.map(() => 0);
   const held: Record<string, boolean>[] = board.map(() => ({}));
-  const out: EmblemAssignment[] = [];
+  const out: EmblemAssignment[] = new Array(emblems.length);
 
-  for (const emb of emblems) {
+  // Assign star-scaling emblems (K/DA) first so they get the highest-star eligible carriers
+  const order = emblems
+    .map((emb, idx) => ({ emb, idx }))
+    .sort((a, b) => Number(b.emb === STAR_TRAIT_NAME) - Number(a.emb === STAR_TRAIT_NAME));
+
+  for (const { emb, idx } of order) {
+    const isStar = emb === STAR_TRAIT_NAME;
     let best = -1;
     for (let j = 0; j < board.length; j++) {
       if (load[j] >= 3 || held[j][emb] || board[j].unit.traits.includes(emb)) continue;
-      if (
-        best < 0 ||
+      if (best < 0) {
+        best = j;
+        continue;
+      }
+      if (isStar) {
+        const sJ = board[j].star || 1;
+        const sB = board[best].star || 1;
+        if (
+          sJ > sB ||
+          (sJ === sB &&
+            (load[j] < load[best] ||
+              (load[j] === load[best] && board[j].unit.cost < board[best].unit.cost)))
+        ) {
+          best = j;
+        }
+      } else if (
         load[j] < load[best] ||
         (load[j] === load[best] && board[j].unit.cost < board[best].unit.cost)
       ) {
@@ -404,7 +447,7 @@ export function assignEmblems(
     if (best < 0) return null;
     load[best] += 1;
     held[best][emb] = true;
-    out.push({ emblem: emb, holder: board[best].unit.name });
+    out[idx] = { emblem: emb, holder: board[best].unit.name };
   }
   return out;
 }
@@ -413,7 +456,8 @@ export function applyWildcards(
   model: SolverModel,
   counts: number[],
   spatula: number,
-  pan: number
+  pan: number,
+  board?: { unit: ModelUnit; star: number }[]
 ): { emblem: string; via: '金铲铲' | '金锅锅' }[] {
   const picks: { emblem: string; via: '金铲铲' | '金锅锅' }[] = [];
   const configs: [readonly string[], number, '金铲铲' | '金锅锅'][] = [
@@ -425,8 +469,18 @@ export function applyWildcards(
     for (const name of list) {
       const ti = model.traitIndex[name];
       if (left <= 0 || ti == null) continue;
-      if (counts[ti] === model.traits[name].min - 1) {
-        counts[ti] += 1;
+      let addVal = 1;
+      if (model.traits[name]?.isStarTrait && board && board.length > 0) {
+        let maxStar = 0;
+        for (const b of board) {
+          if (!b.unit.traits.includes(name) && (b.star || 1) > maxStar) {
+            maxStar = b.star || 1;
+          }
+        }
+        addVal = maxStar || 1;
+      }
+      if (counts[ti] < model.traits[name].min && counts[ti] + addVal >= model.traits[name].min) {
+        counts[ti] += addVal;
         left -= 1;
         picks.push({ emblem: name, via });
       }
@@ -635,14 +689,17 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
 
   function evaluate(chosen: InternalEntry[]): SolverResultItem | null {
     const board = fixed.concat(chosen);
-    const counts = countTraits(model, board, emblems);
-    const wildPicks = applyWildcards(model, counts, spatula, pan);
+    const baseHolders = emblems.length ? assignEmblems(board, emblems) : [];
+    if (emblems.length && !baseHolders) return null;
+    const preCounts = countTraits(model, board, emblems, baseHolders || undefined);
+    const wildPicks = applyWildcards(model, preCounts, spatula, pan, board);
+    const allEmblems = emblems.concat(wildPicks.map((w) => w.emblem));
+    const holders = allEmblems.length ? assignEmblems(board, allEmblems) : [];
+    if (!holders) return null;
+
+    const counts = countTraits(model, board, allEmblems, holders);
     const act = activeList(model, counts);
     if (act.length < targetTraits) return null;
-
-    const allEmblems = emblems.concat(wildPicks.map((w) => w.emblem));
-    const holders = assignEmblems(board, allEmblems);
-    if (!holders) return null;
 
     const wildViaMap = new Map<string, '金铲铲' | '金锅锅'>();
     for (const wp of wildPicks) wildViaMap.set(wp.emblem, wp.via);
@@ -769,10 +826,12 @@ export function solveAdd(baseModel: SolverModel, rawQuery?: SolveQuery): SolveOu
         continue;
       }
       const traitName = model.traitNames[i];
+      const maxReach = model.traits[traitName]?.isStarTrait ? 3 : 1;
       const wildcardCanFinish =
-        d0 === 1 &&
+        d0 <= maxReach &&
         ((spatula > 0 && (SPATULA_TRAITS as readonly string[]).includes(traitName)) ||
-          (pan > 0 && (PAN_TRAITS as readonly string[]).includes(traitName)));
+          (pan > 0 && (PAN_TRAITS as readonly string[]).includes(traitName)) ||
+          (model.traits[traitName]?.isStarTrait && emblems.includes(traitName)));
       if (counts[i] + suffixTrait[start][i] >= mins[i] || wildcardCanFinish) {
         buckets[Math.min(d0, 31)]++;
       }
@@ -1047,11 +1106,14 @@ export function solvePivot(baseModel: SolverModel, rawQuery?: PivotQuery): Pivot
   const mins = model.traitNames.map((n) => model.traits[n].min);
 
   const compEntries = compNames.map((n) => compMap[n]);
-  const counts = countTraits(model, compEntries, emblems);
-  const wildPicks = applyWildcards(model, counts, spatula, pan);
-  const act = activeList(model, counts);
+  const baseHolders =
+    compEntries.length && emblems.length ? assignEmblems(compEntries, emblems) : [];
+  const preCounts = countTraits(model, compEntries, emblems, baseHolders || undefined);
+  const wildPicks = applyWildcards(model, preCounts, spatula, pan, compEntries);
   const allEmblems = emblems.concat(wildPicks.map((w) => w.emblem));
   const holders = compEntries.length ? assignEmblems(compEntries, allEmblems) : [];
+  const counts = countTraits(model, compEntries, allEmblems, holders || undefined);
+  const act = activeList(model, counts);
   const wildViaMap = new Map<string, '金铲铲' | '金锅锅'>();
   for (const wp of wildPicks) wildViaMap.set(wp.emblem, wp.via);
   const annotatedHolders: EmblemAssignment[] = (holders || []).map((h, idx) => {
