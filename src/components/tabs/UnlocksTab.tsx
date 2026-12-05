@@ -29,6 +29,7 @@ interface UnlocksTabProps {
   onResetUnlocked: () => void;
   onJumpToSmeech: () => void;
   onJumpToSandbox: (entries: SandboxEntry[]) => void;
+  onInspectUnit?: (name: string) => void;
 }
 
 type StatusFilter = 'all' | 'locked' | 'unlocked';
@@ -41,6 +42,7 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
   onResetUnlocked,
   onJumpToSmeech,
   onJumpToSandbox,
+  onInspectUnit,
 }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -202,7 +204,12 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
               }`}
             >
               <div className="flex items-start gap-3 p-3">
-                <div className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onInspectUnit?.(info.unit.name)}
+                  className="relative shrink-0 transition hover:scale-105"
+                  title="查看单卡技能与推荐装备"
+                >
                   <UnitAvatar unit={info.unit} size="lg" />
                   <span
                     className={`absolute -bottom-1 -right-1 rounded px-1 text-[9px] font-bold ${costBadgeClass(
@@ -211,11 +218,17 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
                   >
                     {info.unit.cost}费
                   </span>
-                </div>
+                </button>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-bold text-[var(--text-primary)]">{info.unit.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => onInspectUnit?.(info.unit.name)}
+                      className="text-sm font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)]"
+                    >
+                      {info.unit.name}
+                    </button>
                     <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]">
                       {UNLOCK_CATEGORY_LABELS[info.category]}
                     </span>
@@ -304,16 +317,18 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
                       </div>
                       <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-8">
                         {candidates.map((cu) => (
-                          <div
+                          <button
                             key={cu.id}
-                            className="flex flex-col items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
+                            type="button"
+                            onClick={() => onInspectUnit?.(cu.name)}
+                            className="flex flex-col items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 hover:border-[var(--accent-blue)]"
                           >
                             <UnitAvatar unit={cu} size="xs" />
                             <span className="mt-1 w-full truncate text-center text-[10px] text-[var(--text-primary)]">
                               {cu.name}
                             </span>
                             <span className="text-[9px] text-[var(--text-muted)]">{cu.cost}费</span>
-                          </div>
+                          </button>
                         ))}
                       </div>
                     </div>

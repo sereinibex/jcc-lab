@@ -11,10 +11,11 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { MetaComp, S19Data, S19MetaData, S19Unit } from '../../types/s19';
+import type { MetaComp, S19Data, S19Equip, S19MetaData, S19Trait, S19Unit } from '../../types/s19';
 import type { SandboxEntry } from '../../store/useAppStore';
 import { buildSolverModel, decodeTeamCode, encodeTeamCode } from '../../engine/smeechSolver';
-import { BottomSheet, matchesUnitSearch, UnitAvatar } from '../ui/Common';
+import { BottomSheet, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
+import { EquipIcon } from '../ui/DetailModals';
 
 interface CompsTabProps {
   data: S19Data;
@@ -28,6 +29,9 @@ interface CompsTabProps {
   onRemoveCustomComp: (id: string) => void;
   onSendCompToPivot: (unitNames: string[]) => void;
   onSendCompToSandbox: (entries: SandboxEntry[]) => void;
+  onInspectUnit?: (name: string) => void;
+  onInspectTrait?: (name: string) => void;
+  onInspectEquip?: (id: number) => void;
   onToast: (msg: string) => void;
 }
 
@@ -58,6 +62,9 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   onRemoveCustomComp,
   onSendCompToPivot,
   onSendCompToSandbox,
+  onInspectUnit,
+  onInspectTrait,
+  onInspectEquip,
   onToast,
 }) => {
   const [filter, setFilter] = useState<CompFilter>('all');
@@ -74,6 +81,16 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     for (const u of data.units) m[u.name] = u;
     return m;
   }, [data.units]);
+  const traitsByName = useMemo(() => {
+    const m: Record<string, S19Trait> = {};
+    for (const t of data.traits) m[t.name] = t;
+    return m;
+  }, [data.traits]);
+  const equipsById = useMemo(() => {
+    const m = new Map<number, S19Equip>();
+    for (const eq of data.equips || []) m.set(eq.id, eq);
+    return m;
+  }, [data.equips]);
 
   const allComps = useMemo(() => {
     return [...customComps, ...metaData.comps];
@@ -231,6 +248,44 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             : null;
           const activeUnlockUnit = unlockInfoOpenKey ? unitsByName[unlockInfoOpenKey] : null;
 
+          // Compute active traits for this comp
+          const traitCounts: Record<string, number> = {};
+          for (const cu of comp.units) {
+            const u = unitsByName[cu.name];
+            if (!u) continue;
+            for (const tr of u.traits) {
+              traitCounts[tr] = (traitCounts[tr] || 0) + 1;
+            }
+          }
+          const compTraits = Object.entries(traitCounts)
+            .map(([tName, cnt]) => ({ trait: traitsByName[tName], count: cnt }))
+            .filter(
+              (x): x is { trait: S19Trait; count: number } =>
+                Boolean(x.trait && x.trait.min > 0 && x.count >= x.trait.min)
+            )
+            .sort((a, b) => b.count - a.count || a.trait.min - b.trait.min);
+
+          // Collect carry / geared units: prefer scraped equipIds, fallback to carries' recEquips
+          const gearedUnits = comp.units
+            .map((cu) => {
+              const u = unitsByName[cu.name];
+              if (!u) return null;
+              const eqIds =
+                cu.equipIds && cu.equipIds.length > 0
+                  ? cu.equipIds
+                  : cu.isCarry && u.recEquips && u.recEquips.length > 0
+                    ? u.recEquips
+                    : [];
+              if (!eqIds.length) return null;
+              const items = eqIds
+                .map((id) => equipsById.get(id))
+                .filter((x): x is S19Equip => Boolean(x));
+              if (!items.length) return null;
+              return { unit: u, isCarry: Boolean(cu.isCarry), items, fromLive: Boolean(cu.equipIds?.length) };
+            })
+            .filter((x): x is NonNullable<typeof x> => Boolean(x))
+            .slice(0, 3);
+
           return (
             <article
               key={comp.id}
@@ -325,15 +380,38 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 </div>
               )}
 
+              {/* Active Traits Strip */}
+              {compTraits.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {compTraits.map(({ trait, count }) => (
+                    <button
+                      key={trait.id}
+                      type="button"
+                      onClick={() => onInspectTrait?.(trait.name)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
+                      title="点击查看羁绊详情"
+                    >
+                      <TraitIcon trait={trait} className="h-3 w-3" />
+                      <span>
+                        {count} {trait.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Unit Grid */}
               <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10 xl:grid-cols-5">
                 {comp.units.map((cu) => {
                   const u = unitsByName[cu.name];
                   if (!u) return null;
+                  const unitEquipIds = cu.equipIds || [];
                   return (
-                    <div
+                    <button
                       key={cu.name}
-                      className={`relative flex flex-col items-center rounded-xl border p-1 ${
+                      type="button"
+                      onClick={() => onInspectUnit?.(u.name)}
+                      className={`relative flex flex-col items-center rounded-xl border p-1 transition hover:border-[var(--accent-blue)] ${
                         cu.isCarry
                           ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
                           : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
@@ -344,14 +422,70 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                           C
                         </span>
                       )}
+                      {cu.isThreeStar && (
+                        <span className="absolute -top-1.5 left-0.5 z-10 rounded bg-[var(--accent-amber)] px-1 text-[8px] font-bold text-white">
+                          ★★★
+                        </span>
+                      )}
                       <UnitAvatar unit={u} size="sm" />
+                      {unitEquipIds.length > 0 && (
+                        <div className="-mt-1.5 z-10 flex items-center justify-center gap-0.5">
+                          {unitEquipIds.slice(0, 3).map((eid) => {
+                            const eq = equipsById.get(eid);
+                            return eq ? (
+                              <EquipIcon
+                                key={eid}
+                                equip={eq}
+                                size="xs"
+                                onClick={() => onInspectEquip?.(eq.id)}
+                              />
+                            ) : null;
+                          })}
+                        </div>
+                      )}
                       <span className="mt-1 w-full truncate text-center text-[10px] font-medium text-[var(--text-primary)]">
                         {cu.name}
                       </span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
+
+              {/* Carry / Core Equipment Strip */}
+              {gearedUnits.length > 0 && (
+                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
+                  <div className="text-[10px] font-semibold text-[var(--text-secondary)]">
+                    主C / 核心装备推荐（点击装备查合成公式）
+                  </div>
+                  <div className="space-y-1.5">
+                    {gearedUnits.map((g) => (
+                      <div key={g.unit.id} className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onInspectUnit?.(g.unit.name)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--accent-blue)]"
+                        >
+                          <UnitAvatar unit={g.unit} size="xs" />
+                          <span>{g.unit.name}</span>
+                        </button>
+                        <div className="flex flex-wrap items-center gap-1">
+                          {g.items.map((eq) => (
+                            <button
+                              key={eq.id}
+                              type="button"
+                              onClick={() => onInspectEquip?.(eq.id)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+                            >
+                              <EquipIcon equip={eq} size="xs" />
+                              <span>{eq.name}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Unlockable Units Inline Helper */}
               {comp.unlockUnits.length > 0 && (

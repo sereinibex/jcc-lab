@@ -54,6 +54,8 @@ interface SmeechTabProps {
   onResetUnlocked: () => void;
   onSelectEnsemble: (units: string[] | null) => void;
   onSendToSandbox: (entries: SandboxEntry[], emblems: Record<string, number>) => void;
+  onInspectUnit?: (name: string) => void;
+  onInspectTrait?: (name: string) => void;
   onToast: (msg: string) => void;
 }
 
@@ -69,6 +71,8 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
   onResetUnlocked,
   onSelectEnsemble,
   onSendToSandbox,
+  onInspectUnit,
+  onInspectTrait,
   onToast,
 }) => {
   const [emblemOpen, setEmblemOpen] = useState(false);
@@ -396,9 +400,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           {card.board.map((u) => {
             const isNew = buySet.has(u.name);
             return (
-              <div
+              <button
                 key={u.name}
-                className={`relative flex flex-col items-center rounded-xl border p-1 ${
+                type="button"
+                onClick={() => onInspectUnit?.(u.name)}
+                className={`relative flex flex-col items-center rounded-xl border p-1 transition hover:border-[var(--accent-blue)] ${
                   isNew
                     ? 'border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
@@ -420,7 +426,7 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                 {u.star > 1 && (
                   <span className="text-[9px] font-bold text-[var(--accent-amber)]">★{u.star}</span>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -430,16 +436,18 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           {card.active.map((t) => {
             const tr = traitsByName[t.name];
             return (
-              <span
+              <button
                 key={t.name}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
+                type="button"
+                onClick={() => onInspectTrait?.(t.name)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
               >
                 {tr && <TraitIcon trait={tr} className="h-3.5 w-3.5" />}
                 <span>{t.name}</span>
                 <span className="text-[10px] text-[var(--text-muted)]">
                   {t.count}/{t.min}
                 </span>
-              </span>
+              </button>
             );
           })}
         </div>

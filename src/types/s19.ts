@@ -1,5 +1,22 @@
 export type TraitType = '种族' | '职业' | '独占';
 
+export interface S19UnitStats {
+  hp: string;
+  ad: string;
+  armor: number;
+  mr: number;
+  as: string;
+  range: number;
+  startMana: number;
+  maxMana: number;
+}
+
+export interface S19UnitSpecialSkill {
+  skillName: string;
+  skillDetail: string;
+  role?: string;
+}
+
 export interface S19Unit {
   id: string;
   name: string;
@@ -18,6 +35,19 @@ export interface S19Unit {
   abilityName: string;
   abilityDesc: string;
   icon: string;
+  chessId?: number;
+  title?: string;
+  role?: string;
+  roleKey?: string;
+  stats?: S19UnitStats;
+  recEquips?: number[];
+  specialSkills?: S19UnitSpecialSkill[];
+}
+
+export interface S19TraitLevel {
+  level: number;
+  style: number;
+  desc: string;
 }
 
 export interface S19Trait {
@@ -34,6 +64,9 @@ export interface S19Trait {
   icon: string;
   svgViewBox?: string;
   svgBody?: string;
+  introduce?: string;
+  levels?: S19TraitLevel[];
+  unitNames?: string[];
 }
 
 export interface S19EnsembleLineup {
@@ -60,6 +93,50 @@ export interface S19Emblem {
   icon: string;
 }
 
+export type EquipCategory =
+  | 'part'
+  | 'common'
+  | 'aoen'
+  | 'guangming'
+  | 'emblem'
+  | 'other'
+  | 'consumable';
+
+export interface S19Equip {
+  id: number;
+  name: string;
+  tftName: string;
+  nickname: string;
+  aliases: string[];
+  category: EquipCategory;
+  formula: number[];
+  effectAttr: string;
+  effect: string;
+  icon: string;
+}
+
+export interface S19Augment {
+  id: string;
+  name: string;
+  tier: 'silver' | 'gold' | 'prismatic';
+  rounds: string[];
+  desc: string;
+  aliases: string[];
+}
+
+export interface S19RoleInfo {
+  key: string;
+  name: string;
+  desc: string;
+}
+
+export interface S19ReferenceData {
+  levelExps: number[];
+  poolSizes: number[];
+  shopRates: { level: number; probs: string[] }[];
+  roles: S19RoleInfo[];
+}
+
 export interface S19Data {
   meta: {
     version: string;
@@ -70,12 +147,17 @@ export interface S19Data {
   traits: S19Trait[];
   ensemble: S19EnsembleData;
   emblems: S19Emblem[];
+  equips: S19Equip[];
+  augments: S19Augment[];
+  reference: S19ReferenceData;
 }
 
 export interface MetaCompUnit {
   name: string;
   isCarry?: boolean;
   items?: string[];
+  equipIds?: number[];
+  isThreeStar?: boolean;
 }
 
 export interface MetaComp {

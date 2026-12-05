@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const MAOMI_STATIC_URL = 'https://maomitft.com/tft_s19_static_data.json';
-const DATATFT_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
+const DATATFT_JCC_URL = 'https://jcc.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
+const DATATFT_FALLBACK_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
 const MAOMI_ORIGIN = 'https://maomitft.com';
 
 const ROOT = process.cwd();
@@ -11,6 +12,7 @@ const ASSETS_DIR = path.join(ROOT, 'public/assets');
 const UNITS_DIR = path.join(ASSETS_DIR, 'units');
 const TRAITS_DIR = path.join(ASSETS_DIR, 'traits');
 const EMBLEMS_DIR = path.join(ASSETS_DIR, 'emblems');
+const EQUIPS_DIR = path.join(ASSETS_DIR, 'equips');
 
 const SPATULA = ['摇滚恶魔', '心之钢', '大触打击乐', '离子火花', 'K/DA', '海之歌', '五杀乐队', '古典乐'];
 const PAN = ['法师', '护卫', '主唱', '音乐制作人', '舞者', '天才', '非主流', '迅击鼓手'];
@@ -60,12 +62,54 @@ const EMBLEM_API = {
   古典乐: 'Virtuosos',
 };
 
+const STAT_TOKEN_MAP = {
+  '【AP】': '法强',
+  '【AD】': '攻击力',
+  '【HP】': '生命值',
+  '【ARMOR】': '护甲',
+  '【MR】': '魔抗',
+  '【AS】': '攻速',
+  '【DA】': '伤害增幅',
+  '【MP】': '法力值',
+  '【CRIT】': '暴击率',
+  '【SV】': '全能吸血',
+  '【DR】': '伤害减免',
+  '【CRITMULT】': '暴击伤害',
+  '【MANAREGEN】': '法力回复',
+  '【DIST】': '距离',
+  '【GOLD】': '金币',
+};
+
 function normTrait(name) {
   return String(name || '').replace(/K\|DA/g, 'K/DA').trim();
 }
 
 function normUnitName(name) {
   return String(name || '').replace(/K\|DA/g, 'K/DA').trim();
+}
+
+function cleanRichText(raw) {
+  let s = String(raw || '');
+  if (!s) return '';
+  s = s
+    .replace(/K\|DA/g, 'K/DA')
+    .replace(/<div\s+class=['"]skill-divider['"][^>]*>\s*<\/div>/gi, '\n')
+    .replace(/<\/div>\s*<div\s+class=['"]skill-text-white2['"][^>]*>/gi, ' ')
+    .replace(/<div\s+class=['"]skill-flex['"][^>]*>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
+
+  for (const [token, cn] of Object.entries(STAT_TOKEN_MAP)) {
+    s = s.split(token).join(cn);
+  }
+
+  return s
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
+    .join('\n')
+    .trim();
 }
 
 function safeSlug(raw, fallback) {
@@ -114,7 +158,7 @@ async function downloadFile(url, destPath) {
   }
 }
 
-async function runPool(tasks, concurrency = 8) {
+async function runPool(tasks, concurrency = 10) {
   const results = [];
   let idx = 0;
   async function worker() {
@@ -127,22 +171,53 @@ async function runPool(tasks, concurrency = 8) {
   return results;
 }
 
+async function fetchDatatftData() {
+  for (const url of [DATATFT_JCC_URL, DATATFT_FALLBACK_URL]) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+    } catch {
+      // try next URL
+    }
+  }
+  throw new Error('Failed to fetch h5-data-cn-19 from both jcc.datatft.com and www.datatft.com');
+}
+
+function mapEquipCategory(type2) {
+  switch (type2) {
+    case 'part':
+      return 'part';
+    case 'common':
+      return 'common';
+    case 'aoen':
+      return 'aoen';
+    case 'guangming':
+      return 'guangming';
+    case 'zhuanzhi':
+    case 'zhuanzhiJgg':
+    case 'zhuanzhi2':
+      return 'emblem';
+    case 'remove':
+      return 'consumable';
+    default:
+      return 'other';
+  }
+}
+
 async function main() {
   ensureDir(path.dirname(OUT_DATA_PATH));
   ensureDir(UNITS_DIR);
   ensureDir(TRAITS_DIR);
   ensureDir(EMBLEMS_DIR);
+  ensureDir(EQUIPS_DIR);
 
-  console.log('Fetching S19 static datasets from maomitft & datatft...');
+  console.log('Fetching S19 static datasets from maomitft & jcc.datatft.com...');
   const [maomi, datatft] = await Promise.all([
     fetch(MAOMI_STATIC_URL).then((r) => {
       if (!r.ok) throw new Error(`Failed maomitft fetch: ${r.status}`);
       return r.json();
     }),
-    fetch(DATATFT_URL).then((r) => {
-      if (!r.ok) throw new Error(`Failed datatft fetch: ${r.status}`);
-      return r.json();
-    }),
+    fetchDatatftData(),
   ]);
 
   // Build datatft lookup by normalized name + disambiguation for Akali
@@ -157,11 +232,13 @@ async function main() {
     dtByName.set(name, h);
   }
 
-  // Build datatft trait SVG icon lookup
+  // Build datatft trait metadata + SVG icon lookup
+  const dtTraitByName = new Map();
   const dtTraitIconByName = new Map();
   const h5Icons = datatft.h5TraitIcons || {};
   for (const t of [...(datatft.races19 || []), ...(datatft.jobs19 || [])]) {
     const tName = normTrait(t.name);
+    dtTraitByName.set(tName, t);
     const svgObj = t.alias ? h5Icons[`custom-trait-${t.alias}`] || h5Icons[t.alias] : null;
     if (svgObj && svgObj.body) {
       dtTraitIconByName.set(tName, svgObj);
@@ -212,7 +289,38 @@ async function main() {
       downloadTasks.push(() => downloadFile(remoteUrl, path.join(UNITS_DIR, localFileName)));
     }
 
-    const unlockDesc = normTrait((dt && dt.unlockDesc) || u.unlock || '');
+    const unlockDesc = cleanRichText((dt && dt.unlockDesc) || u.unlock || '');
+    const abilityName = String((dt && dt.skillName) || u.abilityName || u.skill_name || '');
+    const abilityDesc = cleanRichText((dt && dt.skillDetail2) || u.abilityDesc || u.skill_desc || '');
+
+    const recEquips = dt && dt.recEquip
+      ? String(dt.recEquip)
+          .split(',')
+          .map((x) => Number(x.trim()))
+          .filter((n) => Number.isFinite(n) && n > 0)
+      : [];
+
+    const specialSkills =
+      dt && Array.isArray(dt.specialSkills) && dt.specialSkills.length > 0
+        ? dt.specialSkills.map((sk) => ({
+            skillName: String(sk.skillName || ''),
+            skillDetail: cleanRichText(sk.skillDetail || ''),
+            ...(sk.role ? { role: String(sk.role) } : {}),
+          }))
+        : undefined;
+
+    const stats = dt
+      ? {
+          hp: String(dt.lifeData || ''),
+          ad: String(dt.attackData || ''),
+          armor: Number(dt.armor) || 0,
+          mr: Number(dt.spellBlock) || 0,
+          as: String(dt.attackSpeed || ''),
+          range: Number(dt.attackRange) || 1,
+          startMana: Number(dt.startMagic) || 0,
+          maxMana: Number(dt.magic) || 0,
+        }
+      : undefined;
 
     units.push({
       id,
@@ -229,13 +337,32 @@ async function main() {
       tftCode,
       plannerDecimal,
       jccCode,
-      abilityName: String(u.abilityName || u.skill_name || ''),
-      abilityDesc: normTrait(u.abilityDesc || u.skill_desc || ''),
+      abilityName,
+      abilityDesc,
       icon: localRelIcon,
+      ...(dt && dt.chessId ? { chessId: Number(dt.chessId) } : {}),
+      ...(dt && dt.title ? { title: String(dt.title) } : {}),
+      ...(dt && dt.role ? { role: String(dt.role) } : {}),
+      ...(dt && dt.roleKey ? { roleKey: String(dt.roleKey) } : {}),
+      ...(stats ? { stats } : {}),
+      ...(recEquips.length ? { recEquips } : {}),
+      ...(specialSkills ? { specialSkills } : {}),
     });
   }
 
-  // Process traits
+  // Map trait -> belonging units sorted by cost asc
+  const unitsByTrait = new Map();
+  for (const u of units) {
+    for (const tr of u.traits) {
+      if (!unitsByTrait.has(tr)) unitsByTrait.set(tr, []);
+      unitsByTrait.get(tr).push(u);
+    }
+  }
+  for (const list of unitsByTrait.values()) {
+    list.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'zh-CN'));
+  }
+
+  // Process traits (preserving exact 48 traits for solver compatibility)
   const traits = [];
   let ensembleRaw = null;
   for (let i = 0; i < (maomi.traits || []).length; i++) {
@@ -261,6 +388,17 @@ async function main() {
     }
 
     const svgObj = dtTraitIconByName.get(name);
+    const dtTrait = dtTraitByName.get(name);
+    const introduce = dtTrait?.introduce ? cleanRichText(dtTrait.introduce) : cleanRichText(t.desc || '');
+    const levels = Array.isArray(dtTrait?.level)
+      ? dtTrait.level.map((lv) => ({
+          level: Number(lv.level) || 0,
+          style: Number(lv.levelStyle) || 1,
+          desc: cleanRichText(lv.levelDesc || ''),
+        }))
+      : undefined;
+    const unitNames = (unitsByTrait.get(name) || []).map((u) => u.name);
+
     traits.push({
       id: apiKey,
       name,
@@ -268,12 +406,15 @@ async function main() {
       breakpoints,
       breakpointsRaw: String(t.breakpoints || ''),
       min,
-      desc: normTrait(t.desc || ''),
+      desc: introduce || normTrait(t.desc || ''),
       isUnique,
       isExcludedFromSmeech,
       isStarTrait,
       icon: localRelIcon,
       ...(svgObj ? { svgViewBox: svgObj.viewBox, svgBody: svgObj.body } : {}),
+      ...(introduce ? { introduce } : {}),
+      ...(levels && levels.length ? { levels } : {}),
+      ...(unitNames.length ? { unitNames } : {}),
     });
   }
 
@@ -314,6 +455,110 @@ async function main() {
     }
   }
 
+  // Process equips (156 items from datatft)
+  const equips = [];
+  for (const e of datatft.equips19 || []) {
+    const id = Number(e.equipId);
+    if (!Number.isFinite(id)) continue;
+    const category = mapEquipCategory(e.type2);
+    const name = String(e.jccname || e.name || '').trim();
+    const tftName = String(e.name || name).trim();
+    const nickname = String(e.nickname || '').trim();
+    const aliasSet = new Set();
+    for (const a of e.otherNames || []) if (a) aliasSet.add(String(a).trim());
+    if (e.searchNames) {
+      for (const list of Object.values(e.searchNames)) {
+        if (Array.isArray(list)) {
+          for (const a of list) if (a) aliasSet.add(String(a).trim());
+        }
+      }
+    }
+    aliasSet.delete(name);
+
+    const formula = e.formula
+      ? String(e.formula)
+          .split(',')
+          .map((x) => Number(x.trim()))
+          .filter((n) => Number.isFinite(n) && n > 0)
+      : [];
+
+    const remoteId = id === 529 || id === 1529 ? `${id}x` : `${id}`;
+    const localFileName = `${id}.png`;
+    const localRelIcon = `./assets/equips/${localFileName}`;
+    downloadTasks.push(() =>
+      downloadFile(
+        `https://static.datatft.com/images/equips/${remoteId}.png`,
+        path.join(EQUIPS_DIR, localFileName)
+      )
+    );
+
+    equips.push({
+      id,
+      name,
+      tftName,
+      nickname,
+      aliases: Array.from(aliasSet),
+      category,
+      formula,
+      effectAttr: cleanRichText(e.effectAttr || ''),
+      effect: cleanRichText(e.effect || ''),
+      icon: localRelIcon,
+    });
+  }
+
+  // Process augments (hexs19: [silver, gold, prismatic])
+  const augments = [];
+  const tierNames = ['silver', 'gold', 'prismatic'];
+  const hexsGroups = Array.isArray(datatft.hexs19) ? datatft.hexs19 : [];
+  hexsGroups.forEach((group, tierIdx) => {
+    const tier = tierNames[tierIdx] || 'silver';
+    for (const h of group || []) {
+      const name = String(h.name || '').trim();
+      if (!name) continue;
+      const aliasSet = new Set();
+      if (h.searchNames) {
+        for (const list of Object.values(h.searchNames)) {
+          if (Array.isArray(list)) {
+            for (const a of list) if (a) aliasSet.add(String(a).trim());
+          }
+        }
+      }
+      aliasSet.delete(name);
+      augments.push({
+        id: String(h.hexId || h.code || `${tier}_${name}`),
+        name,
+        tier,
+        rounds: Array.isArray(h.round) ? h.round.map(String) : [],
+        desc: cleanRichText(h.desc || ''),
+        aliases: Array.from(aliasSet),
+      });
+    }
+  });
+
+  // Process reference data (shop odds, pool sizes, exp, roles)
+  const rawRates = Array.isArray(datatft.rates19) ? datatft.rates19 : [];
+  const shopRates = [];
+  for (let lv = 2; lv <= 10; lv++) {
+    const start = (lv - 2) * 5;
+    const probs = rawRates.slice(start, start + 5).map(String);
+    if (probs.length === 5) {
+      shopRates.push({ level: lv, probs });
+    }
+  }
+
+  const reference = {
+    levelExps: Array.isArray(datatft.exps19) ? datatft.exps19.map(Number) : [],
+    poolSizes: Array.isArray(datatft.quantitys19) ? datatft.quantitys19.map(Number) : [],
+    shopRates,
+    roles: Array.isArray(datatft.roles19)
+      ? datatft.roles19.map((r) => ({
+          key: String(r.key || ''),
+          name: String(r.name || ''),
+          desc: cleanRichText(r.desc || ''),
+        }))
+      : [],
+  };
+
   const outData = {
     meta: {
       version: String((maomi.meta && maomi.meta.version) || 's19'),
@@ -324,15 +569,18 @@ async function main() {
     traits,
     ensemble,
     emblems,
+    equips,
+    augments,
+    reference,
   };
 
   fs.writeFileSync(OUT_DATA_PATH, JSON.stringify(outData, null, 2), 'utf-8');
   console.log(
-    `Wrote ${OUT_DATA_PATH}: ${units.length} units (${units.filter((u) => u.needUnlock).length} unlockable), ${traits.length} traits, ${ensemble.lineups.length} ensemble lineups, ${emblems.length} emblems.`
+    `Wrote ${OUT_DATA_PATH}: ${units.length} units (${units.filter((u) => u.needUnlock).length} unlockable), ${traits.length} traits, ${equips.length} equips, ${augments.length} augments, ${emblems.length} emblems.`
   );
 
-  console.log(`Downloading ${downloadTasks.length} offline image assets...`);
-  const dlResults = await runPool(downloadTasks, 10);
+  console.log(`Downloading/checking ${downloadTasks.length} offline image assets...`);
+  const dlResults = await runPool(downloadTasks, 12);
   const downloaded = dlResults.filter((r) => r.status === 'downloaded').length;
   const skipped = dlResults.filter((r) => r.status === 'skipped').length;
   const failed = dlResults.filter((r) => r.status === 'failed');

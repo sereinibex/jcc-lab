@@ -30,6 +30,8 @@ interface SandboxTabProps {
   setState: React.Dispatch<React.SetStateAction<PersistedState>>;
   onSelectEnsemble: (units: string[] | null) => void;
   onSendToSmeech: (mode: 'add' | 'pivot') => void;
+  onInspectUnit?: (name: string) => void;
+  onInspectTrait?: (name: string) => void;
   onToast: (msg: string) => void;
 }
 
@@ -41,6 +43,8 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
   setState,
   onSelectEnsemble,
   onSendToSmeech,
+  onInspectUnit,
+  onInspectTrait,
   onToast,
 }) => {
   const [emblemOpen, setEmblemOpen] = useState(false);
@@ -366,14 +370,20 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
                 >
                   ✕
                 </button>
-                <UnitAvatar
-                  unit={unit}
-                  size="sm"
-                  isEnsemble={ensembleSet.has(unit.name) || unit.name === '娑娜'}
-                />
-                <span className="mt-1 w-full truncate text-center text-[11px] font-medium text-[var(--text-primary)]">
-                  {unit.name}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => onInspectUnit?.(unit.name)}
+                  className="flex flex-col items-center"
+                >
+                  <UnitAvatar
+                    unit={unit}
+                    size="sm"
+                    isEnsemble={ensembleSet.has(unit.name) || unit.name === '娑娜'}
+                  />
+                  <span className="mt-1 w-full truncate text-center text-[11px] font-medium text-[var(--text-primary)]">
+                    {unit.name}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => handleCycleStar(unit.name)}
@@ -427,16 +437,18 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
             {boardAnalysis.activeNonUnique.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {boardAnalysis.activeNonUnique.map(({ trait, count }) => (
-                  <span
+                  <button
                     key={trait.name}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-blue)]"
+                    type="button"
+                    onClick={() => onInspectTrait?.(trait.name)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-blue)] hover:opacity-85"
                   >
                     <TraitIcon trait={trait} className="h-3.5 w-3.5" />
                     <span>{trait.name}</span>
                     <span className="text-[10px] opacity-80">
                       {count}/{trait.min}
                     </span>
-                  </span>
+                  </button>
                 ))}
               </div>
             )}
@@ -444,16 +456,18 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
             {boardAnalysis.activeUnique.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {boardAnalysis.activeUnique.map(({ trait, count }) => (
-                  <span
+                  <button
                     key={trait.name}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-purple)] bg-[var(--accent-purple-soft)] px-2 py-1 text-xs text-[var(--accent-purple)]"
+                    type="button"
+                    onClick={() => onInspectTrait?.(trait.name)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-purple)] bg-[var(--accent-purple-soft)] px-2 py-1 text-xs text-[var(--accent-purple)] hover:opacity-85"
                   >
                     <TraitIcon trait={trait} className="h-3.5 w-3.5" />
                     <span>{trait.name}</span>
                     <span className="text-[10px] opacity-80">
                       {count} · 独占不计史密奇
                     </span>
-                  </span>
+                  </button>
                 ))}
               </div>
             )}
@@ -461,9 +475,11 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
             {boardAnalysis.nearTraits.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {boardAnalysis.nearTraits.slice(0, 10).map(({ trait, count, gap }) => (
-                  <span
+                  <button
                     key={trait.name}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] ${
+                    type="button"
+                    onClick={() => onInspectTrait?.(trait.name)}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] hover:border-[var(--accent-blue)] ${
                       gap === 1
                         ? 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] font-medium'
                         : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-muted)]'
@@ -474,7 +490,7 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
                     <span>
                       {count}/{trait.min}
                     </span>
-                  </span>
+                  </button>
                 ))}
               </div>
             )}

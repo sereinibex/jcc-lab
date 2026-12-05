@@ -65,8 +65,8 @@ function loadOverlayBounds() {
     // ignore missing or corrupt file
   }
   const workArea = screen.getPrimaryDisplay().workArea;
-  const width = 410;
-  const height = Math.min(620, workArea.height - 60);
+  const width = 460;
+  const height = Math.min(680, workArea.height - 50);
   const x = Math.max(workArea.x, workArea.x + workArea.width - width - 20);
   const y = workArea.y + 36;
   return { x, y, width, height };
@@ -75,8 +75,8 @@ function loadOverlayBounds() {
 function clampBoundsToScreen(bounds) {
   const display = screen.getDisplayMatching(bounds);
   const wa = display.workArea;
-  const width = Math.max(300, Math.min(bounds.width, wa.width));
-  const height = Math.max(220, Math.min(bounds.height, wa.height));
+  const width = Math.max(320, Math.min(bounds.width, wa.width));
+  const height = Math.max(260, Math.min(bounds.height, wa.height));
   const x = Math.max(wa.x, Math.min(bounds.x, wa.x + wa.width - width));
   const y = Math.max(wa.y, Math.min(bounds.y, wa.y + wa.height - height));
   return { x, y, width, height };
@@ -195,7 +195,7 @@ ipcMain.handle('desktop:setOverlayMode', (_ev, enabled) => {
     isOverlay = true;
     isCollapsed = false;
     const targetBounds = clampBoundsToScreen(savedOverlayBounds || loadOverlayBounds());
-    mainWin.setMinimumSize(300, 220);
+    mainWin.setMinimumSize(320, 260);
     mainWin.setResizable(true);
     mainWin.setAlwaysOnTop(true, 'screen-saver');
     mainWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
@@ -239,7 +239,7 @@ ipcMain.handle('desktop:setCollapsed', (_ev, collapsed) => {
       height: savedOverlayBounds ? savedOverlayBounds.height : 600,
     });
     mainWin.setResizable(true);
-    mainWin.setMinimumSize(300, 220);
+    mainWin.setMinimumSize(320, 260);
     mainWin.setBounds(target, false);
   }
 });

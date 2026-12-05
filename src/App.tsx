@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   FlaskConical,
+  Library,
   Maximize2,
   Minus,
   Moon,
@@ -24,9 +25,15 @@ import {
 } from './engine/metaSync';
 import { SmeechTab } from './components/tabs/SmeechTab';
 import { CompsTab } from './components/tabs/CompsTab';
+import { WikiTab } from './components/tabs/WikiTab';
 import { UnlocksTab } from './components/tabs/UnlocksTab';
 import { SandboxTab } from './components/tabs/SandboxTab';
 import { FloatingOverlayCard } from './components/desktop/FloatingOverlayCard';
+import {
+  EquipDetailModal,
+  TraitDetailModal,
+  UnitDetailModal,
+} from './components/ui/DetailModals';
 
 const s19Data = s19DataRaw as S19Data;
 const bundledMeta = s19MetaRaw as S19MetaData;
@@ -48,6 +55,31 @@ export const App: React.FC = () => {
   const [metaData, setMetaData] = useState<S19MetaData>(() => getInitialMetaData(bundledMeta));
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [detailModal, setDetailModal] = useState<
+    | { kind: 'unit'; name: string }
+    | { kind: 'trait'; name: string }
+    | { kind: 'equip'; id: number }
+    | null
+  >(null);
+
+  const inspectedUnit = useMemo(() => {
+    if (detailModal?.kind !== 'unit') return null;
+    return s19Data.units.find((u) => u.name === detailModal.name) || null;
+  }, [detailModal]);
+
+  const inspectedTrait = useMemo(() => {
+    if (detailModal?.kind !== 'trait') return null;
+    return s19Data.traits.find((t) => t.name === detailModal.name) || null;
+  }, [detailModal]);
+
+  const inspectedEquip = useMemo(() => {
+    if (detailModal?.kind !== 'equip') return null;
+    return (s19Data.equips || []).find((e) => e.id === detailModal.id) || null;
+  }, [detailModal]);
+
+  const inspectUnit = useCallback((name: string) => setDetailModal({ kind: 'unit', name }), []);
+  const inspectTrait = useCallback((name: string) => setDetailModal({ kind: 'trait', name }), []);
+  const inspectEquip = useCallback((id: number) => setDetailModal({ kind: 'equip', id }), []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -68,7 +100,7 @@ export const App: React.FC = () => {
 
   const enterOverlay = useCallback(
     async (
-      cardType?: 'smeech' | 'comps' | 'unlocks',
+      cardType?: 'smeech' | 'comps' | 'wiki' | 'unlocks',
       opts?: { compId?: string; smeechIdx?: number }
     ) => {
       if (!window.desktopAPI) return;
@@ -226,6 +258,32 @@ export const App: React.FC = () => {
     [setState]
   );
 
+  const renderDetailModals = () => (
+    <>
+      <UnitDetailModal
+        unit={inspectedUnit}
+        data={s19Data}
+        metaData={metaData}
+        onClose={() => setDetailModal(null)}
+        onOpenTrait={inspectTrait}
+        onOpenEquip={inspectEquip}
+      />
+      <TraitDetailModal
+        trait={inspectedTrait}
+        data={s19Data}
+        onClose={() => setDetailModal(null)}
+        onOpenUnit={inspectUnit}
+      />
+      <EquipDetailModal
+        equip={inspectedEquip}
+        data={s19Data}
+        onClose={() => setDetailModal(null)}
+        onOpenEquip={inspectEquip}
+        onOpenUnit={inspectUnit}
+      />
+    </>
+  );
+
   if (isDesktop && overlayMode) {
     return (
       <>
@@ -260,8 +318,12 @@ export const App: React.FC = () => {
             }));
             showToast('已切到悬浮史密奇改阵');
           }}
+          onInspectUnit={inspectUnit}
+          onInspectTrait={inspectTrait}
+          onInspectEquip={inspectEquip}
           onToast={showToast}
         />
+        {renderDetailModals()}
         {toastMsg && (
           <div className="pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--accent-solid-fg)] shadow-lg">
             {toastMsg}
@@ -274,9 +336,17 @@ export const App: React.FC = () => {
   const tabs: { id: AppTab; label: string; desktopLabel: string; icon: React.ReactNode }[] = [
     { id: 'smeech', label: '史密奇', desktopLabel: '史密奇求解', icon: <Sparkles className="h-4 w-4" /> },
     { id: 'comps', label: '上分阵容', desktopLabel: '上分阵容', icon: <Trophy className="h-4 w-4" /> },
-    { id: 'unlocks', label: '解锁速查', desktopLabel: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },
+    { id: 'wiki', label: '图鉴', desktopLabel: '资料图鉴', icon: <Library className="h-4 w-4" /> },
+    { id: 'unlocks', label: '解锁', desktopLabel: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },
     { id: 'sandbox', label: '试算器', desktopLabel: '羁绊试算器', icon: <FlaskConical className="h-4 w-4" /> },
   ];
+
+  const resolveOverlayTab = (): 'smeech' | 'comps' | 'wiki' | 'unlocks' => {
+    if (state.tab === 'smeech') return 'smeech';
+    if (state.tab === 'wiki') return 'wiki';
+    if (state.tab === 'unlocks') return 'unlocks';
+    return 'comps';
+  };
 
   return (
     <div className="h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-hidden">
@@ -313,15 +383,7 @@ export const App: React.FC = () => {
             {isDesktop && (
               <button
                 type="button"
-                onClick={() =>
-                  void enterOverlay(
-                    state.tab === 'smeech'
-                      ? 'smeech'
-                      : state.tab === 'unlocks'
-                        ? 'unlocks'
-                        : 'comps'
-                  )
-                }
+                onClick={() => void enterOverlay(resolveOverlayTab())}
                 className="inline-flex h-8 items-center gap-1 rounded-lg bg-[var(--accent-solid)] px-2.5 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
                 title="切换为悬浮置顶卡片，覆盖在游戏页面上方"
               >
@@ -416,15 +478,7 @@ export const App: React.FC = () => {
             {isDesktop && (
               <button
                 type="button"
-                onClick={() =>
-                  void enterOverlay(
-                    state.tab === 'smeech'
-                      ? 'smeech'
-                      : state.tab === 'unlocks'
-                        ? 'unlocks'
-                        : 'comps'
-                  )
-                }
+                onClick={() => void enterOverlay(resolveOverlayTab())}
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
               >
                 <Pin className="h-3.5 w-3.5" />
@@ -449,6 +503,8 @@ export const App: React.FC = () => {
                 onResetUnlocked={resetUnlocked}
                 onSelectEnsemble={setEnsemble}
                 onSendToSandbox={handleSendToSandbox}
+                onInspectUnit={inspectUnit}
+                onInspectTrait={inspectTrait}
                 onToast={showToast}
               />
             )}
@@ -465,7 +521,19 @@ export const App: React.FC = () => {
                 onRemoveCustomComp={handleRemoveCustomComp}
                 onSendCompToPivot={handleSendCompToPivot}
                 onSendCompToSandbox={handleSendCompToSandbox}
+                onInspectUnit={inspectUnit}
+                onInspectTrait={inspectTrait}
+                onInspectEquip={inspectEquip}
                 onToast={showToast}
+              />
+            )}
+            {state.tab === 'wiki' && (
+              <WikiTab
+                data={s19Data}
+                metaData={metaData}
+                onInspectUnit={inspectUnit}
+                onInspectTrait={inspectTrait}
+                onInspectEquip={inspectEquip}
               />
             )}
             {state.tab === 'unlocks' && (
@@ -477,6 +545,7 @@ export const App: React.FC = () => {
                 onResetUnlocked={resetUnlocked}
                 onJumpToSmeech={() => setTab('smeech')}
                 onJumpToSandbox={handleJumpToSandboxFromUnlocks}
+                onInspectUnit={inspectUnit}
               />
             )}
             {state.tab === 'sandbox' && (
@@ -486,6 +555,8 @@ export const App: React.FC = () => {
                 setState={setState}
                 onSelectEnsemble={setEnsemble}
                 onSendToSmeech={handleSendToSmeechFromSandbox}
+                onInspectUnit={inspectUnit}
+                onInspectTrait={inspectTrait}
                 onToast={showToast}
               />
             )}
@@ -498,7 +569,7 @@ export const App: React.FC = () => {
         aria-label="主导航"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-glass)] backdrop-blur-md safe-bottom"
       >
-        <div className="mx-auto grid max-w-3xl grid-cols-4 gap-1 px-2 pt-1.5">
+        <div className="mx-auto grid max-w-3xl grid-cols-5 gap-1 px-2 pt-1.5">
           {tabs.map((t) => {
             const active = state.tab === t.id;
             return (
@@ -522,6 +593,8 @@ export const App: React.FC = () => {
           })}
         </div>
       </nav>
+
+      {renderDetailModals()}
 
       {/* Toast */}
       {toastMsg && (

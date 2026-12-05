@@ -50,5 +50,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: S19UnlockHelper-Win-Setup-exe
-          path: desktop/release/S19UnlockHelper-Setup-1.2.0.exe
+          path: desktop/release/S19UnlockHelper-Setup-*.exe
           retention-days: 30

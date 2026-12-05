@@ -289,11 +289,23 @@ function resolveCanonicalName(rawName, chessId, unitByName, chessIdMap) {
   return null;
 }
 
-async function buildChessIdMap() {
-  const map = new Map();
+function buildEquipIdMap(datatft) {
+  const byTftOrEquipId = new Map();
+  for (const e of datatft.equips19 || []) {
+    const id = Number(e.equipId);
+    if (!Number.isFinite(id)) continue;
+    byTftOrEquipId.set(String(id), id);
+    if (e.tftId != null) byTftOrEquipId.set(String(e.tftId), id);
+  }
+  return byTftOrEquipId;
+}
+
+async function buildDatatftMaps() {
+  const chessIdMap = new Map();
+  let equipIdMap = new Map();
   try {
     const res = await fetch(DATATFT_H5_URL);
-    if (!res.ok) return map;
+    if (!res.ok) return { chessIdMap, equipIdMap };
     const data = await res.json();
     for (const h of data.heros19 || []) {
       const key = String(h.key || '');
@@ -302,15 +314,16 @@ async function buildChessIdMap() {
         if (key.includes('KDA')) name = '阿卡丽 (K/DA)';
         else if (key.includes('TrueDamage')) name = '阿卡丽 (真实伤害)';
       }
-      if (h.chessId) map.set(String(h.chessId), name);
+      if (h.chessId) chessIdMap.set(String(h.chessId), name);
     }
+    equipIdMap = buildEquipIdMap(data);
   } catch {
     // Fallback gracefully if h5 json cannot be fetched
   }
-  return map;
+  return { chessIdMap, equipIdMap };
 }
 
-async function scrapeLiveJccComps(unitByName, chessIdMap) {
+async function scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap) {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
@@ -332,6 +345,10 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
           const m = /tier-([a-z])/i.exec(tierEl.className || '');
           if (m) tier = m[1].toUpperCase();
         }
+        const avatarImgSrc = card.querySelector('.comp-avatar img')?.getAttribute('src') || '';
+        const avatarIdMatch = /\/(\d+)\.(?:jpg|png|webp)/i.exec(avatarImgSrc);
+        const avatarHeroId = avatarIdMatch ? avatarIdMatch[1] : '';
+
         const name = (card.querySelector('.comp-details .comp-title')?.textContent || '').trim();
         const tags = Array.from(card.querySelectorAll('.comp-details .comp-tags .comp-tag')).map(
           (el) => el.textContent.trim()
@@ -353,7 +370,22 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
             const heroName = (hw.querySelector('.hero-name')?.textContent || '').trim();
             const imgSrc = hw.querySelector('img.hero-img')?.getAttribute('src') || '';
             const idMatch = /\/(\d+)\.(?:jpg|png|webp)/i.exec(imgSrc);
-            return { name: heroName, chessId: idMatch ? idMatch[1] : '' };
+            const equipImgs = Array.from(hw.querySelectorAll('.equips-wrapper img.equip-img, .equips-wrapper img'));
+            const equipIds = [];
+            for (const eqImg of equipImgs) {
+              const eqSrc = eqImg.getAttribute('src') || '';
+              const eqMatch = /\/(\d+)x?\.(?:png|jpg|webp)/i.exec(eqSrc);
+              if (eqMatch) {
+                equipIds.push(eqMatch[1]);
+              }
+            }
+            const isThreeStar = Boolean(hw.querySelector('.map-item-stars-wrapper'));
+            return {
+              name: heroName,
+              chessId: idMatch ? idMatch[1] : '',
+              equipIds: equipIds.slice(0, 3),
+              isThreeStar,
+            };
           }
         );
         return {
@@ -361,6 +393,7 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
           tier: tier || 'B',
           playstyle: tags[0] || '',
           difficulty: tags[1] || '',
+          avatarHeroId,
           stats,
           heroes,
         };
@@ -375,20 +408,41 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
     for (const rc of rawComps) {
       if (!rc.name || !rc.heroes.length) continue;
       const units = [];
+      const unitEquips = {};
+      const threeStarUnits = [];
       for (const h of rc.heroes) {
         const canonical = resolveCanonicalName(h.name, h.chessId, unitByName, chessIdMap);
         if (!canonical) {
           throw new Error(`Unknown hero in JCC comp "${rc.name}": ${h.name} (id=${h.chessId})`);
         }
         if (!units.includes(canonical)) units.push(canonical);
+        if (h.equipIds && h.equipIds.length) {
+          const resolvedIds = h.equipIds
+            .map((rawId) => equipIdMap.get(String(rawId)) ?? Number(rawId))
+            .filter((n) => Number.isFinite(n) && n > 0);
+          if (resolvedIds.length) {
+            unitEquips[canonical] = resolvedIds.slice(0, 3);
+          }
+        }
+        if (h.isThreeStar && !threeStarUnits.includes(canonical)) {
+          threeStarUnits.push(canonical);
+        }
       }
-      // Infer carry units: heroes whose name appears in comp title, plus highest cost unit(s)
-      const carries = units.filter((uName) => rc.name.includes(uName.replace(/\s*\(.*\)/, '')));
-      if (!carries.length && units.length) {
+
+      const carrySet = new Set();
+      if (rc.avatarHeroId && chessIdMap.has(String(rc.avatarHeroId))) {
+        const avName = chessIdMap.get(String(rc.avatarHeroId));
+        if (units.includes(avName)) carrySet.add(avName);
+      }
+      for (const uName of units) {
+        if (rc.name.includes(uName.replace(/\s*\(.*\)/, ''))) carrySet.add(uName);
+        if ((unitEquips[uName] || []).length >= 2) carrySet.add(uName);
+      }
+      if (carrySet.size === 0 && units.length) {
         const sortedByCost = [...units].sort(
           (a, b) => (unitByName.get(b)?.cost || 0) - (unitByName.get(a)?.cost || 0)
         );
-        carries.push(sortedByCost[0]);
+        carrySet.add(sortedByCost[0]);
       }
 
       mapped.push({
@@ -401,7 +455,9 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
         top1Rate: parsePercent(rc.stats['登顶率'], false),
         playRate: parsePercent(rc.stats['出场率'], true),
         units,
-        carries,
+        carries: Array.from(carrySet),
+        unitEquips,
+        threeStarUnits,
       });
     }
     return mapped;
@@ -413,13 +469,18 @@ async function scrapeLiveJccComps(unitByName, chessIdMap) {
 function buildMetaPayload(rawList, unitByName) {
   const comps = rawList.map((c, idx) => {
     const carrySet = new Set(c.carries || []);
+    const equipMap = c.unitEquips || {};
+    const threeStarSet = new Set(c.threeStarUnits || []);
     const units = c.units.map((uName) => {
       if (!unitByName.has(uName)) {
         throw new Error(`Invalid unit "${uName}" in comp "${c.name}"`);
       }
+      const equipIds = Array.isArray(equipMap[uName]) ? equipMap[uName] : [];
       return {
         name: uName,
         ...(carrySet.has(uName) ? { isCarry: true } : {}),
+        ...(equipIds.length ? { equipIds } : {}),
+        ...(threeStarSet.has(uName) ? { isThreeStar: true } : {}),
       };
     });
     const unlockUnits = c.units.filter((uName) => Boolean(unitByName.get(uName)?.needUnlock));
@@ -506,8 +567,8 @@ async function main() {
     console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
   } else {
     console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
-    const chessIdMap = await buildChessIdMap();
-    rawList = await scrapeLiveJccComps(unitByName, chessIdMap);
+    const { chessIdMap, equipIdMap } = await buildDatatftMaps();
+    rawList = await scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap);
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 

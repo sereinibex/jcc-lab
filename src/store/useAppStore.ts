@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { MetaComp } from '../types/s19';
 
-export type AppTab = 'smeech' | 'comps' | 'unlocks' | 'sandbox';
+export type AppTab = 'smeech' | 'comps' | 'wiki' | 'unlocks' | 'sandbox';
 export type SmeechMode = 'add' | 'pivot';
 export type SmeechSortBy = 'strength' | 'effort';
 export type ThemeMode = 'light' | 'dark';
-export type PinnedCardType = 'smeech' | 'comps' | 'unlocks';
+export type PinnedCardType = 'smeech' | 'comps' | 'wiki' | 'unlocks';
 
 export interface SandboxEntry {
   name: string;
@@ -38,6 +38,7 @@ export interface PersistedState {
   sandboxEmblems: Record<string, number>;
   // Desktop overlay preferences
   overlayOpacity: number;
+  overlayScale: number;
   pinnedCardType: PinnedCardType;
   pinnedCompId: string | null;
   pinnedSmeechIndex: number;
@@ -66,6 +67,7 @@ const DEFAULT_STATE: PersistedState = {
   sandboxBoard: [],
   sandboxEmblems: {},
   overlayOpacity: 0.95,
+  overlayScale: 1.1,
   pinnedCardType: 'comps',
   pinnedCompId: null,
   pinnedSmeechIndex: 0,
@@ -99,9 +101,16 @@ function loadInitialState(): PersistedState {
         parsed.overlayOpacity <= 1
           ? parsed.overlayOpacity
           : 0.95,
+      overlayScale:
+        typeof parsed.overlayScale === 'number' &&
+        parsed.overlayScale >= 0.85 &&
+        parsed.overlayScale <= 1.5
+          ? parsed.overlayScale
+          : 1.1,
       pinnedCardType:
         parsed.pinnedCardType === 'smeech' ||
         parsed.pinnedCardType === 'unlocks' ||
+        parsed.pinnedCardType === 'wiki' ||
         parsed.pinnedCardType === 'comps'
           ? parsed.pinnedCardType
           : 'comps',
