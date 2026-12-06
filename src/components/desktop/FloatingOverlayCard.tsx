@@ -34,6 +34,7 @@ import type {
   S19Data,
   S19Equip,
   S19MetaData,
+  S19RewardTable,
   S19Trait,
   S19Unit,
 } from '../../types/s19';
@@ -60,6 +61,7 @@ import { useSolverWorker } from '../../engine/useSolverWorker';
 import { getUnlockMetaList } from '../../engine/unlockEvaluator';
 import { costBadgeClass, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
 import { EquipIcon } from '../ui/DetailModals';
+import { RewardTableView } from '../ui/RewardTableView';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
 import { ImportCodeSheet } from '../ui/ImportCodeSheet';
@@ -87,7 +89,7 @@ interface FloatingOverlayCardProps {
 
 type OverlayCompFilter = 'all' | 'strong' | 'smeech' | 'custom';
 type OverlayUnlockFilter = 'locked' | 'cost7' | 'all';
-type OverlayWikiSection = 'units' | 'traits' | 'equips' | 'augments' | 'rates';
+type OverlayWikiSection = 'units' | 'traits' | 'rewards' | 'equips' | 'augments' | 'rates';
 
 const OPACITY_STEPS = [1, 0.88, 0.74];
 const COST_FILTERS = ['all', 1, 2, 3, 4, 5, 7] as const;
@@ -150,6 +152,7 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
   const [wikiEquipCat, setWikiEquipCat] = useState<'all' | EquipCategory>('all');
   const [wikiAugTier, setWikiAugTier] = useState<'all' | S19Augment['tier']>('all');
   const [wikiAugRound, setWikiAugRound] = useState<'all' | '2-1' | '3-2' | '4-2'>('all');
+  const [wikiRewardId, setWikiRewardId] = useState<string>('');
   const [pickedParts, setPickedParts] = useState<number[]>([]);
   const wikiSearchRef = useRef<HTMLInputElement>(null);
 
@@ -520,6 +523,20 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
           a.name.toLowerCase().includes(q) ||
           a.desc.toLowerCase().includes(q) ||
           a.aliases.some((al) => al.toLowerCase().includes(q))
+        );
+      });
+    }
+    if (wikiSection === 'rewards') {
+      return (data.rewardTables || []).filter((rt: S19RewardTable) => {
+        if (!q) return true;
+        return (
+          rt.name.toLowerCase().includes(q) ||
+          rt.subtitle.toLowerCase().includes(q) ||
+          (rt.traitName || '').toLowerCase().includes(q) ||
+          rt.tiers.some((t) =>
+            t.label.toLowerCase().includes(q) ||
+            t.options.some((o) => o.rewards.some((r) => r.title.toLowerCase().includes(q)))
+          )
         );
       });
     }
@@ -1569,6 +1586,7 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                     [
                       ['units', `单卡(${data.units.length})`],
                       ['traits', `羁绊(${data.traits.length})`],
+                      ['rewards', `奖励(${(data.rewardTables || []).length})`],
                       ['equips', `装备(${(data.equips || []).length})`],
                       ['augments', `符文(${(data.augments || []).length})`],
                       ['rates', '概率'],
@@ -1813,6 +1831,45 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                   ))}
                 </div>
               )}
+
+              {wikiSection === 'rewards' && (() => {
+                const list = wikiItems as S19RewardTable[];
+                const active = list.find((r) => r.id === wikiRewardId) || list[0] || null;
+                return (
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap gap-1">
+                      {list.map((rt) => (
+                        <button
+                          key={rt.id}
+                          type="button"
+                          onClick={() => setWikiRewardId(rt.id)}
+                          className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                            active?.id === rt.id
+                              ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                          }`}
+                        >
+                          {rt.name}
+                        </button>
+                      ))}
+                    </div>
+                    {active && (
+                      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 space-y-2">
+                        <div className="text-xs font-bold text-[var(--text-primary)]">
+                          {active.name}
+                        </div>
+                        <RewardTableView
+                          table={active}
+                          data={data}
+                          compact
+                          onOpenEquip={onInspectEquip}
+                          onOpenUnit={onInspectUnit}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {wikiSection === 'equips' && (
                 <div className={`grid gap-1.5 ${isTwoColWiki ? 'grid-cols-2' : 'grid-cols-1'}`}>

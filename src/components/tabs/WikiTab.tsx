@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
+  Gift,
   Lock,
   Search,
   Shield,
@@ -16,10 +17,12 @@ import type {
   S19Data,
   S19Equip,
   S19MetaData,
+  S19RewardTable,
   S19Trait,
 } from '../../types/s19';
 import { costBadgeClass, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
 import { EquipIcon, equipCategoryLabel } from '../ui/DetailModals';
+import { RewardTableView } from '../ui/RewardTableView';
 
 interface WikiTabProps {
   data: S19Data;
@@ -29,7 +32,7 @@ interface WikiTabProps {
   onInspectEquip: (id: number) => void;
 }
 
-export type WikiSubTab = 'units' | 'traits' | 'equips' | 'augments' | 'rules';
+export type WikiSubTab = 'units' | 'traits' | 'rewards' | 'equips' | 'augments' | 'rules';
 
 const COST_OPTIONS = ['all', 1, 2, 3, 4, 5, 7] as const;
 
@@ -104,6 +107,10 @@ export const WikiTab: React.FC<WikiTabProps> = ({
   // Augments filter
   const [augTier, setAugTier] = useState<'all' | S19Augment['tier']>('all');
   const [augRound, setAugRound] = useState<(typeof AUGMENT_ROUNDS)[number]>('all');
+
+  // Rewards filter
+  const [rewardCat, setRewardCat] = useState<'all' | 'trait' | 'other'>('all');
+  const [selectedRewardId, setSelectedRewardId] = useState<string>('');
 
   const equipsById = useMemo(() => {
     const m = new Map<number, S19Equip>();
@@ -186,6 +193,42 @@ export const WikiTab: React.FC<WikiTabProps> = ({
     });
   }, [data.augments, augTier, augRound, search]);
 
+  const filteredRewards = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (data.rewardTables || []).filter((rt: S19RewardTable) => {
+      if (rewardCat === 'trait' && rt.category !== 'trait') return false;
+      if (rewardCat === 'other' && rt.category === 'trait') return false;
+      if (!q) return true;
+      return (
+        rt.name.toLowerCase().includes(q) ||
+        rt.subtitle.toLowerCase().includes(q) ||
+        (rt.traitName || '').toLowerCase().includes(q) ||
+        (rt.heroName || '').toLowerCase().includes(q) ||
+        rt.tiers.some(
+          (t) =>
+            t.label.toLowerCase().includes(q) ||
+            t.options.some((o) =>
+              o.rewards.some((r) => r.title.toLowerCase().includes(q))
+            )
+        )
+      );
+    });
+  }, [data.rewardTables, rewardCat, search]);
+
+  const activeRewardTable: S19RewardTable | null = useMemo(() => {
+    if (!filteredRewards.length) return null;
+    const hit = filteredRewards.find((rt) => rt.id === selectedRewardId);
+    return hit || filteredRewards[0];
+  }, [filteredRewards, selectedRewardId]);
+
+  const rewardTraitSet = useMemo(() => {
+    const s = new Set<string>();
+    for (const rt of data.rewardTables || []) {
+      if (rt.traitName) s.add(rt.traitName);
+    }
+    return s;
+  }, [data.rewardTables]);
+
   const togglePart = (id: number) => {
     setPickedParts((prev) => {
       if (prev.length === 0) return [id];
@@ -200,6 +243,11 @@ export const WikiTab: React.FC<WikiTabProps> = ({
   const subTabs: { id: WikiSubTab; label: string; icon: React.ReactNode }[] = [
     { id: 'units', label: `单卡 (${data.units.length})`, icon: <Users className="h-3.5 w-3.5" /> },
     { id: 'traits', label: `羁绊 (${data.traits.length})`, icon: <Shield className="h-3.5 w-3.5" /> },
+    {
+      id: 'rewards',
+      label: `奖励表 (${(data.rewardTables || []).length})`,
+      icon: <Gift className="h-3.5 w-3.5" />,
+    },
     { id: 'equips', label: `装备 (${(data.equips || []).length})`, icon: <Swords className="h-3.5 w-3.5" /> },
     { id: 'augments', label: `符文 (${(data.augments || []).length})`, icon: <Sparkles className="h-3.5 w-3.5" /> },
     { id: 'rules', label: '概率与机制', icon: <BarChart3 className="h-3.5 w-3.5" /> },
@@ -241,13 +289,15 @@ export const WikiTab: React.FC<WikiTabProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={
-                subTab === 'units'
+                  subTab === 'units'
                   ? '搜棋子名 / 拼音 / 别称 / 羁绊'
                   : subTab === 'traits'
                     ? '搜羁绊名 / 效果 / 棋子'
-                    : subTab === 'equips'
-                      ? '搜装备名 / 俗称 (如 羊刀、青龙刀)'
-                      : '搜强化符文名称或效果'
+                    : subTab === 'rewards'
+                      ? '搜羁绊 / 符文 / 具体奖励物 (如 高能流行、金铲铲)'
+                      : subTab === 'equips'
+                        ? '搜装备名 / 俗称 (如 羊刀、青龙刀)'
+                        : '搜强化符文名称或效果'
               }
               className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2 pl-9 pr-8 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
             />
@@ -428,7 +478,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
                         <TraitIcon trait={tr} className="h-5 w-5" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <h3 className="text-sm font-semibold text-[var(--text-primary)]">{tr.name}</h3>
                           <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]">
                             {tr.type}
@@ -436,6 +486,11 @@ export const WikiTab: React.FC<WikiTabProps> = ({
                           {tr.breakpointsRaw && (
                             <span className="rounded bg-[var(--accent-blue-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-blue)]">
                               {tr.breakpointsRaw}
+                            </span>
+                          )}
+                          {rewardTraitSet.has(tr.name) && (
+                            <span className="rounded bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-amber)]">
+                              含层数奖励
                             </span>
                           )}
                         </div>
@@ -493,6 +548,96 @@ export const WikiTab: React.FC<WikiTabProps> = ({
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* 2.5 REWARD TABLES WIKI */}
+      {subTab === 'rewards' && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['all', `全部 (${(data.rewardTables || []).length})`],
+                [
+                  'trait',
+                  `羁绊层数奖励 (${(data.rewardTables || []).filter((r) => r.category === 'trait').length})`,
+                ],
+                [
+                  'other',
+                  `赛季与符文奖励 (${(data.rewardTables || []).filter((r) => r.category !== 'trait').length})`,
+                ],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setRewardCat(k)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                  rewardCat === k
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {filteredRewards.map((rt) => {
+              const active = activeRewardTable?.id === rt.id;
+              return (
+                <button
+                  key={rt.id}
+                  type="button"
+                  onClick={() => setSelectedRewardId(rt.id)}
+                  className={`rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
+                    active
+                      ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  {rt.category === 'trait' ? '羁绊 · ' : ''}
+                  {rt.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeRewardTable ? (
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-card)] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                    {activeRewardTable.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    {activeRewardTable.subtitle}
+                  </p>
+                </div>
+                {activeRewardTable.traitName && (
+                  <button
+                    type="button"
+                    onClick={() => onInspectTrait(activeRewardTable.traitName!)}
+                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+                  >
+                    查看「{activeRewardTable.traitName}」羁绊 →
+                  </button>
+                )}
+              </div>
+
+              <RewardTableView
+                table={activeRewardTable}
+                data={data}
+                onOpenEquip={onInspectEquip}
+                onOpenUnit={onInspectUnit}
+              />
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-10 text-center text-xs text-[var(--text-muted)]">
+              未找到匹配的奖励表
+            </div>
+          )}
         </div>
       )}
 

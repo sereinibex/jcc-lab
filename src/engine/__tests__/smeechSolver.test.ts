@@ -303,4 +303,15 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(transitions.early.units.every((u) => !u.needUnlock)).toBe(true);
     expect(transitions.tempoSteps.length).toBeGreaterThanOrEqual(2);
   });
+
+  it('includes all 21 official JCC S19 trait/augment reward tables', () => {
+    const tables = data.rewardTables || [];
+    expect(tables.length).toBe(21);
+    const byTrait = new Map(tables.filter((t) => t.traitName).map((t) => [t.traitName!, t]));
+    expect(byTrait.get('高能流行')?.tiers.length).toBeGreaterThanOrEqual(15);
+    expect(byTrait.get('真实伤害')?.tiers.length).toBeGreaterThanOrEqual(10);
+    expect(byTrait.get('独立音乐人')?.tiers.length).toBeGreaterThanOrEqual(5);
+    expect(byTrait.get('8比特音乐')?.tiers.length).toBeGreaterThanOrEqual(7);
+    expect(byTrait.get('探戈')?.tiers.length).toBeGreaterThanOrEqual(10);
+  });
 });

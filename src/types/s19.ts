@@ -137,6 +137,34 @@ export interface S19ReferenceData {
   roles: S19RoleInfo[];
 }
 
+export interface S19RewardItem {
+  title: string;
+  count?: string | number;
+  equipId?: number;
+  heroName?: string;
+  star?: number;
+}
+
+export interface S19RewardOption {
+  percent?: string;
+  rewards: S19RewardItem[];
+}
+
+export interface S19RewardTier {
+  label: string;
+  options: S19RewardOption[];
+}
+
+export interface S19RewardTable {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: 'trait' | 'mechanic' | 'augment';
+  traitName?: string;
+  heroName?: string;
+  tiers: S19RewardTier[];
+}
+
 export interface S19Data {
   meta: {
     version: string;
@@ -150,6 +178,7 @@ export interface S19Data {
   equips: S19Equip[];
   augments: S19Augment[];
   reference: S19ReferenceData;
+  rewardTables?: S19RewardTable[];
 }
 
 export interface MetaCompUnit {

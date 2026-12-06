@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-05T02:33:46.572Z",
+    "updatedAt": "2026-12-06T14:03:14.852Z",
     "targetTraits": 9
   },
   "units": [
@@ -15325,5 +15325,4593 @@
         "desc": "专家以独特方式生成施法资源。"
       }
     ]
-  }
+  },
+  "rewardTables": [
+    {
+      "id": "glitterbomb",
+      "name": "高能流行（热力值奖励）",
+      "subtitle": "累计热力值解锁对应层数奖励（5 ~ 3750 热力值）",
+      "category": "trait",
+      "traitName": "高能流行",
+      "tiers": [
+        {
+          "label": "5 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "15 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "微型复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "50 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "100 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "3金币",
+                  "count": "3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "200 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "微型复制器"
+                },
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "350 热力值",
+          "options": [
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "伊莉丝",
+                  "heroName": "伊莉丝"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "瑟提",
+                  "heroName": "瑟提"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "佐伊",
+                  "heroName": "佐伊"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "芸阿娜",
+                  "heroName": "芸阿娜"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "雷克顿",
+                  "heroName": "雷克顿"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "俄洛伊",
+                  "heroName": "俄洛伊"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "卢锡安",
+                  "heroName": "卢锡安"
+                }
+              ]
+            },
+            {
+              "percent": "12.5%",
+              "rewards": [
+                {
+                  "title": "卡尔萨斯",
+                  "heroName": "卡尔萨斯"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "450 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                },
+                {
+                  "title": "装备拆卸器",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "600 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "750 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "900 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "9金币",
+                  "count": "9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1050 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1300 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "3金币",
+                  "count": "3"
+                },
+                {
+                  "title": "基础装备锻造器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1600 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "5费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2050 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2400 热力值",
+          "options": [
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "黑魔法师纹章",
+                  "equipId": 33058
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "编舞师纹章",
+                  "equipId": 33070
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "泰坦纹章",
+                  "equipId": 33075
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "金曲制作人纹章",
+                  "equipId": 33074
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "迅捷攻手纹章",
+                  "equipId": 33067
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2650 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2900 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "神器锻造器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3300 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "50金币",
+                  "count": "50"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3750 热力值",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "全光明武器升级"
+                },
+                {
+                  "title": "80金币",
+                  "count": "80"
+                },
+                {
+                  "title": "金铲铲冠冕",
+                  "count": 2,
+                  "equipId": 608
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truedamage",
+      "name": "真实伤害（珠光贵气奖励）",
+      "subtitle": "开启珠光贵气收菜奖励表（0 ~ 1000 层）",
+      "category": "trait",
+      "traitName": "真实伤害",
+      "tiers": [
+        {
+          "label": "0",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "30",
+          "options": [
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "奇亚娜",
+                  "heroName": "奇亚娜",
+                  "star": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "60",
+          "options": [
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "100",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "9金币",
+                  "count": "9"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "3费卡",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "3金币",
+                  "count": "3"
+                },
+                {
+                  "title": "3费卡（真实伤害）",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "150",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "6金币",
+                  "count": "6"
+                },
+                {
+                  "title": "3费卡",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "5金币",
+                  "count": "5"
+                },
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "奇亚娜",
+                  "heroName": "奇亚娜",
+                  "star": 1
+                },
+                {
+                  "title": "艾克",
+                  "heroName": "艾克",
+                  "star": 1
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "225",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                },
+                {
+                  "title": "随机纹章"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "12金币",
+                  "count": "12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "300",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 2
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": 2
+                },
+                {
+                  "title": "1金币",
+                  "count": "1"
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "真实伤害纹章",
+                  "equipId": 33066
+                },
+                {
+                  "title": "2金币",
+                  "count": "2"
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "400",
+          "options": [
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 4
+                },
+                {
+                  "title": "8金币",
+                  "count": "8"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": 2
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "成装"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "金铲铲",
+                  "equipId": 508
+                },
+                {
+                  "title": "金锅锅",
+                  "equipId": 31000
+                },
+                {
+                  "title": "15金币",
+                  "count": "15"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "真实伤害纹章",
+                  "equipId": 33066
+                },
+                {
+                  "title": "散件",
+                  "count": 2
+                },
+                {
+                  "title": "5费卡",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "神器锻造器"
+                },
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "500",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "55金币",
+                  "count": "55"
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "count": 2
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                },
+                {
+                  "title": "光明武器"
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "成装锻造器",
+                  "count": 2
+                },
+                {
+                  "title": "8金币",
+                  "count": "8"
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "600",
+          "options": [
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "25金币",
+                  "count": "25"
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "star": 2
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "equipId": 32312
+                },
+                {
+                  "title": "成装",
+                  "count": 3
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "正义之手",
+                  "equipId": 577
+                },
+                {
+                  "title": "光明版斯特拉克的挑战护手",
+                  "equipId": 1618
+                },
+                {
+                  "title": "20金币",
+                  "count": "20"
+                },
+                {
+                  "title": "亚索",
+                  "heroName": "亚索",
+                  "star": 2
+                },
+                {
+                  "title": "永恩",
+                  "heroName": "永恩",
+                  "star": 2
+                },
+                {
+                  "title": "水银",
+                  "equipId": 595
+                },
+                {
+                  "title": "装备拆卸器",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "30金币",
+                  "count": "30"
+                },
+                {
+                  "title": "成装锻造器",
+                  "count": 2
+                },
+                {
+                  "title": "阿卡丽（真实伤害）",
+                  "heroName": "阿卡丽 (真实伤害)",
+                  "star": 2
+                },
+                {
+                  "title": "光明版无尽之刃",
+                  "equipId": 1535
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "800",
+          "options": [
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "努努和威朗普",
+                  "heroName": "努努和威朗普",
+                  "star": 2
+                },
+                {
+                  "title": "连指手套",
+                  "equipId": 30007
+                },
+                {
+                  "title": "飞升护符",
+                  "equipId": 30002
+                },
+                {
+                  "title": "金铲铲冠冕",
+                  "count": 2,
+                  "equipId": 608
+                },
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "count": 2,
+                  "equipId": 32312
+                },
+                {
+                  "title": "50金币",
+                  "count": "50"
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "光明武器",
+                  "count": 5
+                },
+                {
+                  "title": "30金币",
+                  "count": "30"
+                },
+                {
+                  "title": "5费卡",
+                  "star": 2
+                },
+                {
+                  "title": "金制装备拆卸器"
+                },
+                {
+                  "title": "装备拆卸器",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "percent": "33.3%",
+              "rewards": [
+                {
+                  "title": "蔚",
+                  "heroName": "蔚",
+                  "star": 2
+                },
+                {
+                  "title": "光明版无尽之刃",
+                  "equipId": 1535
+                },
+                {
+                  "title": "光明版正义之手",
+                  "equipId": 1577
+                },
+                {
+                  "title": "光明版夜之锋刃",
+                  "equipId": 1527
+                },
+                {
+                  "title": "阿卡丽（真实伤害）",
+                  "heroName": "阿卡丽 (真实伤害)",
+                  "star": 2
+                },
+                {
+                  "title": "45金币",
+                  "count": "45"
+                },
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1000",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "100金币",
+                  "count": "100"
+                },
+                {
+                  "title": "英雄复制器",
+                  "count": 8
+                },
+                {
+                  "title": "光明武器",
+                  "count": 3
+                },
+                {
+                  "title": "冠冕类装备"
+                }
+              ]
+            },
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "star": 3
+                },
+                {
+                  "title": "冠冕类装备"
+                },
+                {
+                  "title": "光明版蓝霸符",
+                  "equipId": 1567
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seraphine",
+      "name": "独立音乐人 · 萨勒芬妮",
+      "subtitle": "累计升 3 星里程碑与各阶段战后赠送弈子概率",
+      "category": "trait",
+      "traitName": "独立音乐人",
+      "heroName": "萨勒芬妮",
+      "tiers": [
+        {
+          "label": "明日新星 · 累计1种弈子升至3星",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "超级巨星 · 累计4种弈子升至3星",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器"
+                },
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "战后赠送弈子 · 阶段1–3（选取方式）",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "尝试按阵容选取1名弈子"
+                }
+              ]
+            },
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "从商店候选池随机选取1名弈子"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "战后赠送弈子 · 阶段4（选取方式）",
+          "options": [
+            {
+              "percent": "60%",
+              "rewards": [
+                {
+                  "title": "尝试按阵容选取1名弈子"
+                }
+              ]
+            },
+            {
+              "percent": "40%",
+              "rewards": [
+                {
+                  "title": "从商店候选池随机选取1名弈子"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "战后赠送弈子 · 阶段5及以后（选取方式）",
+          "options": [
+            {
+              "percent": "75%",
+              "rewards": [
+                {
+                  "title": "尝试按阵容选取1名弈子"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "从商店候选池随机选取1名弈子"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8bit",
+      "name": "8比特音乐 · 厄运小姐",
+      "subtitle": "累计高分奖励表（50,000 ~ 1,000,000 分）",
+      "category": "trait",
+      "traitName": "8比特音乐",
+      "heroName": "厄运小姐",
+      "tiers": [
+        {
+          "label": "50000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "80000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "125000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "4费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "175000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "275000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "装备重铸器",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "500000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "神器锻造器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "700000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "光明版朔极之矛",
+                  "equipId": 1525
+                },
+                {
+                  "title": "光明版无尽之刃",
+                  "equipId": 1535
+                },
+                {
+                  "title": "光明版死亡之刃",
+                  "equipId": 1519
+                },
+                {
+                  "title": "金制装备拆卸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "1000000",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "英雄复制器",
+                  "count": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tango",
+      "name": "探戈 · 崔斯特",
+      "subtitle": "手牌 3 / 4 / 5 张同花或同名牌奖励表",
+      "category": "trait",
+      "traitName": "探戈",
+      "heroName": "崔斯特",
+      "tiers": [
+        {
+          "label": "3张",
+          "options": [
+            {
+              "percent": "75%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "4张",
+          "options": [
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "8金币",
+                  "count": "8"
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "5张 · 首次 · 持有3–5张卡牌大师",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "成装锻造器"
+                },
+                {
+                  "title": "12金币",
+                  "count": "12"
+                }
+              ]
+            },
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "5张 · 首次 · 持有少于3张或至少6张卡牌大师",
+          "options": [
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "成装锻造器"
+                },
+                {
+                  "title": "12金币",
+                  "count": "12"
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器"
+                },
+                {
+                  "title": "崔斯特",
+                  "count": 2,
+                  "heroName": "崔斯特"
+                },
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "5张 · 后续",
+          "options": [
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "1费卡"
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "12金币",
+                  "count": "12"
+                }
+              ]
+            },
+            {
+              "percent": "33.33%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "6金币",
+                  "count": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "fire started · 集齐4名K/DA成员",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "恶火小斧",
+                  "equipId": 32347
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "FOUR! · 恰好4个烬",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "暴风大剑",
+                  "count": 4,
+                  "equipId": 501
+                },
+                {
+                  "title": "免费刷新",
+                  "count": 4
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Partner in Crime · 至少4个格雷福斯",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "格雷福斯",
+                  "heroName": "格雷福斯",
+                  "star": 2
+                },
+                {
+                  "title": "海洋之歌纹章",
+                  "equipId": 33063
+                },
+                {
+                  "title": "永恒契约",
+                  "equipId": 32351
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Lucky 7s · 连续3张7费弈子",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "40金币",
+                  "count": "40"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Royal Flush · 5种不同的王室弈子",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Nothin’ But a Bunch of Jokers · 5个卡牌大师",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "崔斯特",
+                  "count": 27,
+                  "heroName": "崔斯特"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "完美五条 · 5个同名弈子",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "同名弈子",
+                  "count": 9
+                },
+                {
+                  "title": "成装"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beatdrop",
+      "name": "节拍降临（赛季机制）",
+      "subtitle": "普通奖励（82%）与高品质奖励（18%）掉落概率",
+      "category": "mechanic",
+      "tiers": [
+        {
+          "label": "普通奖励（82%）",
+          "options": [
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "25金币",
+                  "count": "25"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "金铲铲",
+                  "equipId": 508
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "金锅锅",
+                  "equipId": 31000
+                },
+                {
+                  "title": "10金币",
+                  "count": "10"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "成装锻造器"
+                },
+                {
+                  "title": "基础装备锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": 4
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "5费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "高品质奖励（18%）",
+          "options": [
+            {
+              "percent": "30%",
+              "rewards": [
+                {
+                  "title": "40金币",
+                  "count": "40"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "窃贼手套",
+                  "count": 2,
+                  "equipId": 607
+                },
+                {
+                  "title": "14金币",
+                  "count": "14"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "成装锻造器",
+                  "count": 2
+                },
+                {
+                  "title": "4金币",
+                  "count": "4"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器",
+                  "count": 2
+                },
+                {
+                  "title": "17金币",
+                  "count": "17"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "20金币",
+                  "count": "20"
+                },
+                {
+                  "title": "5费卡",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "光明武器"
+                },
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "光明版窃贼手套",
+                  "equipId": 1607
+                },
+                {
+                  "title": "3金币",
+                  "count": "3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traitladder",
+      "name": "羁绊天梯",
+      "subtitle": "激活不同数量羁绊（2 ~ 14 个）对应奖励",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "2 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "1金币"
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "3金币"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "4 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5金币"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "5 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "6 个羁绊",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "7金币"
+                }
+              ]
+            },
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "3费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "7 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器",
+                  "count": 3
+                },
+                {
+                  "title": "2金币"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8 个羁绊",
+          "options": [
+            {
+              "percent": "57.1%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "42.9%",
+              "rewards": [
+                {
+                  "title": "成装锻造器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "9 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "count": 2
+                },
+                {
+                  "title": "10金币"
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "13 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "15金币"
+                },
+                {
+                  "title": "光明版窃贼手套",
+                  "equipId": 1607
+                },
+                {
+                  "title": "英雄复制器"
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "14 个羁绊",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "杰作升级"
+                },
+                {
+                  "title": "10金币"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unearthed",
+      "name": "挖掘宝藏",
+      "subtitle": "选取奖励与阶段 2 ~ 6 普通 / 特殊奖励掉落",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "选取强化",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "塔里克",
+                  "heroName": "塔里克"
+                },
+                {
+                  "title": "佐伊",
+                  "heroName": "佐伊"
+                },
+                {
+                  "title": "雷克顿",
+                  "heroName": "雷克顿"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段2 · 普通奖励",
+          "options": [
+            {
+              "percent": "75%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "塔里克",
+                  "heroName": "塔里克"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "佐伊",
+                  "heroName": "佐伊"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "微型复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段3 · 普通奖励",
+          "options": [
+            {
+              "percent": "65%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "艾希",
+                  "heroName": "艾希"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "雷克顿",
+                  "heroName": "雷克顿"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段3 · 特殊奖励",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段4 · 普通奖励",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "辛德拉",
+                  "heroName": "辛德拉"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段4 · 特殊奖励",
+          "options": [
+            {
+              "percent": "40%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "40%",
+              "rewards": [
+                {
+                  "title": "格雷福斯",
+                  "heroName": "格雷福斯"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段5 · 普通奖励",
+          "options": [
+            {
+              "percent": "40%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "格雷福斯",
+                  "heroName": "格雷福斯"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段5 · 特殊奖励",
+          "options": [
+            {
+              "percent": "44.44%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "16.67%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "16.67%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                }
+              ]
+            },
+            {
+              "percent": "11.11%",
+              "rewards": [
+                {
+                  "title": "英雄复制器"
+                }
+              ]
+            },
+            {
+              "percent": "11.11%",
+              "rewards": [
+                {
+                  "title": "5金币",
+                  "count": "5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段6 · 普通奖励",
+          "options": [
+            {
+              "percent": "50%",
+              "rewards": [
+                {
+                  "title": "2金币",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "3金币",
+                  "count": "3"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "格雷福斯",
+                  "heroName": "格雷福斯"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "1金币",
+                  "count": "1"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段6 · 特殊奖励",
+          "options": [
+            {
+              "percent": "40%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                }
+              ]
+            },
+            {
+              "percent": "20%",
+              "rewards": [
+                {
+                  "title": "8金币",
+                  "count": "8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cheatcode",
+      "name": "秘籍口令",
+      "subtitle": "各阶段白银 / 黄金 / 棱彩秘籍口令对应奖励",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "阶段2 · 秘籍口令",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段2 · 秘籍口令 II",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "3金币",
+                  "count": "3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段2 · 秘籍口令 III",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "6金币",
+                  "count": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段3 · 秘籍口令",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4金币",
+                  "count": "4"
+                },
+                {
+                  "title": "3费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段3 · 秘籍口令 II",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "3金币",
+                  "count": "3"
+                },
+                {
+                  "title": "3费卡",
+                  "count": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段3 · 秘籍口令 III",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "3费卡",
+                  "count": 3
+                },
+                {
+                  "title": "6金币",
+                  "count": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段4 · 秘籍口令",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5金币",
+                  "count": "5"
+                },
+                {
+                  "title": "4费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段4 · 秘籍口令 II",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4金币",
+                  "count": "4"
+                },
+                {
+                  "title": "4费卡",
+                  "count": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段4 · 秘籍口令 III",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段5 · 秘籍口令",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "12金币",
+                  "count": "12"
+                },
+                {
+                  "title": "5费卡",
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段5 · 秘籍口令 II",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "5费卡",
+                  "count": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段5 · 秘籍口令 III",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "10金币",
+                  "count": "10"
+                },
+                {
+                  "title": "5费卡",
+                  "count": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段6及以后 · 秘籍口令",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "20金币",
+                  "count": "20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段6及以后 · 秘籍口令 II",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "23金币",
+                  "count": "23"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段6及以后 · 秘籍口令 III",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "28金币",
+                  "count": "28"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staroftheshow",
+      "name": "金色星光秀",
+      "subtitle": "可选英雄 + 对应纹章组合奖励表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "rewards": [
+                {
+                  "title": "卡特琳娜",
+                  "heroName": "卡特琳娜",
+                  "star": 2
+                },
+                {
+                  "title": "古典乐纹章",
+                  "equipId": 33069
+                },
+                {
+                  "title": "舞者纹章",
+                  "equipId": 33073
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "韦鲁斯",
+                  "heroName": "韦鲁斯",
+                  "star": 2
+                },
+                {
+                  "title": "摇滚恶魔纹章",
+                  "equipId": 33062
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "吉格斯",
+                  "heroName": "吉格斯",
+                  "star": 2
+                },
+                {
+                  "title": "法师纹章",
+                  "equipId": 33058
+                },
+                {
+                  "title": "迅击鼓手纹章",
+                  "equipId": 33067
+                },
+                {
+                  "title": "高能流行纹章",
+                  "equipId": 33076
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "凯隐",
+                  "heroName": "凯隐",
+                  "star": 2
+                },
+                {
+                  "title": "心之钢纹章",
+                  "equipId": 33057
+                },
+                {
+                  "title": "舞者纹章",
+                  "equipId": 33073
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "佐伊",
+                  "heroName": "佐伊",
+                  "star": 2
+                },
+                {
+                  "title": "法师纹章",
+                  "equipId": 33058
+                },
+                {
+                  "title": "海之歌纹章",
+                  "equipId": 33063
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "纳尔",
+                  "heroName": "纳尔",
+                  "star": 2
+                },
+                {
+                  "title": "五杀乐队纹章",
+                  "equipId": 33064
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "妮蔻",
+                  "heroName": "妮蔻",
+                  "star": 2
+                },
+                {
+                  "title": "K/DA纹章",
+                  "equipId": 33056
+                },
+                {
+                  "title": "天才纹章",
+                  "equipId": 33077
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "芸阿娜",
+                  "heroName": "芸阿娜",
+                  "star": 2
+                },
+                {
+                  "title": "离子火花纹章",
+                  "equipId": 33061
+                },
+                {
+                  "title": "迅击鼓手纹章",
+                  "equipId": 33067
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "westicktogether",
+      "name": "水乳交融",
+      "subtitle": "按对局可选转职纹章列表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "可获得的纹章（按对局筛选）",
+          "options": [
+            {
+              "rewards": [
+                {
+                  "title": "K/DA纹章",
+                  "equipId": 33056
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "心之钢纹章",
+                  "equipId": 33057
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "法师纹章",
+                  "equipId": 33058
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "离子火花纹章",
+                  "equipId": 33061
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "摇滚恶魔纹章",
+                  "equipId": 33062
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "海之歌纹章",
+                  "equipId": 33063
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "五杀乐队纹章",
+                  "equipId": 33064
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "真实伤害纹章",
+                  "equipId": 33066
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "迅击鼓手纹章",
+                  "equipId": 33067
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "非主流纹章",
+                  "equipId": 33068
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "古典乐纹章",
+                  "equipId": 33069
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "编舞师纹章",
+                  "equipId": 33070
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "舞者纹章",
+                  "equipId": 33073
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "音乐制作人纹章",
+                  "equipId": 33074
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "高能流行纹章",
+                  "equipId": 33076
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "天才纹章",
+                  "equipId": 33077
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goldenegg",
+      "name": "金蛋",
+      "subtitle": "金蛋孵化随机奖励组合概率表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "88金币"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "30金币"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "光明版窃贼手套",
+                  "equipId": 1607
+                },
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "25金币"
+                }
+              ]
+            },
+            {
+              "percent": "15%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "光明武器"
+                },
+                {
+                  "title": "光明武器"
+                },
+                {
+                  "title": "10金币"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "英雄复制器",
+                  "count": 2
+                },
+                {
+                  "title": "5费卡",
+                  "count": 4
+                },
+                {
+                  "title": "30金币"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "英雄复制器"
+                },
+                {
+                  "title": "三相之力",
+                  "equipId": 20004
+                },
+                {
+                  "title": "中娅悖论",
+                  "equipId": 20010
+                },
+                {
+                  "title": "顽强不屈",
+                  "equipId": 31007
+                },
+                {
+                  "title": "25金币"
+                },
+                {
+                  "title": "装备拆卸器",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "无尽之刃",
+                  "equipId": 535
+                },
+                {
+                  "title": "珠光护手",
+                  "equipId": 565
+                },
+                {
+                  "title": "强袭者的链枷",
+                  "equipId": 617
+                },
+                {
+                  "title": "正义之手",
+                  "equipId": 577
+                },
+                {
+                  "title": "水银",
+                  "equipId": 595
+                },
+                {
+                  "title": "10金币"
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "神器"
+                },
+                {
+                  "title": "10金币"
+                },
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                },
+                {
+                  "title": "光明武器"
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calltochaos",
+      "name": "混沌召唤",
+      "subtitle": "混沌召唤全部 9 种随机奖励概率",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "58金币"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "64经验值"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "40次商店刷新",
+                  "count": "40"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "窃贼手套",
+                  "equipId": 607
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "散件",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "金铲铲",
+                  "equipId": 508
+                },
+                {
+                  "title": "金锅锅",
+                  "equipId": 31000
+                },
+                {
+                  "title": "基础装备锻造器",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "金蛋"
+                },
+                {
+                  "title": "成装锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "11.1%",
+              "rewards": [
+                {
+                  "title": "光明版幸运装备宝箱",
+                  "count": 3,
+                  "equipId": 32312
+                },
+                {
+                  "title": "8金币"
+                },
+                {
+                  "title": "装备拆卸器"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warpath",
+      "name": "征战之路",
+      "subtitle": "选取奖励与造成 80 点玩家伤害宝箱奖励",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "选取强化",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "造成80点玩家伤害",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "5费卡",
+                  "count": 3
+                },
+                {
+                  "title": "成装锻造器"
+                },
+                {
+                  "title": "成装锻造器"
+                },
+                {
+                  "title": "4费卡",
+                  "star": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "name": "远征",
+      "subtitle": "远征宝箱奖励概率分布",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "percent": "100%",
+              "rewards": [
+                {
+                  "title": "15金币"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "基础装备锻造器"
+                },
+                {
+                  "title": "杰作升级"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slightlymagicroll",
+      "name": "轻量魔法投掷",
+      "subtitle": "骰子点数对应奖励表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "rewards": [
+                {
+                  "title": "6次商店刷新",
+                  "count": "6"
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "8金币"
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "3金币"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "+160"
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "金铲铲",
+                  "equipId": 508
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magicroll",
+      "name": "魔法投掷",
+      "subtitle": "骰子点数对应奖励表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "percent": "36.1%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "star": 2
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "31.5%",
+              "rewards": [
+                {
+                  "title": "相同散件",
+                  "count": 4
+                },
+                {
+                  "title": "装备重铸器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "弈子们获得250生命值"
+                }
+              ]
+            },
+            {
+              "percent": "4.2%",
+              "rewards": [
+                {
+                  "title": "金锅锅",
+                  "equipId": 31000
+                },
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "1.4%",
+              "rewards": [
+                {
+                  "title": "金锅铲冠冕",
+                  "equipId": 31003
+                }
+              ]
+            },
+            {
+              "percent": "1.4%",
+              "rewards": [
+                {
+                  "title": "4–6金币"
+                },
+                {
+                  "title": "次级英雄复制器"
+                },
+                {
+                  "title": "次级英雄复制器"
+                },
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            },
+            {
+              "percent": "0.5%",
+              "rewards": [
+                {
+                  "title": "小金蛋"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expectedunexpectedness",
+      "name": "意料之中的意外",
+      "subtitle": "阶段 2 / 3 / 4 随机点数奖励表",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "阶段 2",
+          "options": [
+            {
+              "percent": "36.1%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "4费卡"
+                }
+              ]
+            },
+            {
+              "percent": "31.9%",
+              "rewards": [
+                {
+                  "title": "基础装备锻造器"
+                },
+                {
+                  "title": "基础装备锻造器"
+                },
+                {
+                  "title": "装备重铸器",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "9金币"
+                }
+              ]
+            },
+            {
+              "percent": "4.2%",
+              "rewards": [
+                {
+                  "title": "神器锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "2.8%",
+              "rewards": [
+                {
+                  "title": "金铲铲冠冕",
+                  "equipId": 608
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段 3",
+          "options": [
+            {
+              "percent": "36.1%",
+              "rewards": [
+                {
+                  "title": "5金币"
+                },
+                {
+                  "title": "次级英雄复制器"
+                },
+                {
+                  "title": "次级英雄复制器"
+                }
+              ]
+            },
+            {
+              "percent": "31.9%",
+              "rewards": [
+                {
+                  "title": "3金币"
+                },
+                {
+                  "title": "成装锻造器"
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "15金币"
+                }
+              ]
+            },
+            {
+              "percent": "4.2%",
+              "rewards": [
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "2.8%",
+              "rewards": [
+                {
+                  "title": "随机纹章"
+                },
+                {
+                  "title": "随机纹章"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "阶段 4",
+          "options": [
+            {
+              "percent": "36.1%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "3金币"
+                }
+              ]
+            },
+            {
+              "percent": "31.9%",
+              "rewards": [
+                {
+                  "title": "5金币"
+                },
+                {
+                  "title": "幸运装备宝箱",
+                  "equipId": 32311
+                }
+              ]
+            },
+            {
+              "percent": "25%",
+              "rewards": [
+                {
+                  "title": "18金币"
+                }
+              ]
+            },
+            {
+              "percent": "4.2%",
+              "rewards": [
+                {
+                  "title": "成装"
+                },
+                {
+                  "title": "散件"
+                },
+                {
+                  "title": "散件"
+                }
+              ]
+            },
+            {
+              "percent": "2.8%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "英雄复制器"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontlinefoundation",
+      "name": "前线地基",
+      "subtitle": "完成条件奖励装备概率",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "伊莉丝",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33075
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "凯南",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33059
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "可酷伯",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33075
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "莉莉娅",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33059
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "奥拉夫",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33071
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "瑟提",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33075
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "塔里克",
+                  "star": 2
+                },
+                {
+                  "title": "",
+                  "equipId": 33071
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backlineblueprint",
+      "name": "后排蓝图",
+      "subtitle": "完成条件奖励装备概率",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "奖励列表",
+          "options": [
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "巴德"
+                },
+                {
+                  "title": "",
+                  "equipId": 33067
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "贝蕾亚"
+                },
+                {
+                  "title": "",
+                  "equipId": 33073
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "伊芙琳"
+                },
+                {
+                  "title": "",
+                  "equipId": 33068
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "玛尔扎哈"
+                },
+                {
+                  "title": "",
+                  "equipId": 33077
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "赛娜"
+                },
+                {
+                  "title": "",
+                  "equipId": 33074
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "辛德拉"
+                },
+                {
+                  "title": "",
+                  "equipId": 33070
+                }
+              ]
+            },
+            {
+              "rewards": [
+                {
+                  "title": "",
+                  "heroName": "佛耶戈"
+                },
+                {
+                  "title": "",
+                  "equipId": 33073
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boosterpack",
+      "name": "扩展包",
+      "subtitle": "白银 / 黄金 / 棱彩扩展包开启奖励",
+      "category": "augment",
+      "tiers": [
+        {
+          "label": "-",
+          "options": [
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "3"
+                }
+              ]
+            },
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "3费卡"
+                }
+              ]
+            },
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "1费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "13.5%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "count": "2",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "8%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "8%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "1.5%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "1.5%",
+              "rewards": [
+                {
+                  "title": "1费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "4费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "+",
+          "options": [
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "count": "4",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "4费卡",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "1费卡",
+                  "count": "2",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "11%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "10%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "star": 3
+                }
+              ]
+            },
+            {
+              "percent": "8%",
+              "rewards": [
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "8%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "5%",
+              "rewards": [
+                {
+                  "title": "2费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "4费卡",
+                  "count": "3"
+                }
+              ]
+            },
+            {
+              "percent": "3%",
+              "rewards": [
+                {
+                  "title": "3费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "5费卡"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "++",
+          "options": [
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 3
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "2费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "count": "2",
+                  "star": 2
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "5费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "2费卡",
+                  "count": "2",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": "4"
+                },
+                {
+                  "title": "5费卡",
+                  "count": "2"
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "4费卡",
+                  "count": "3"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "star": 2
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "12%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "5费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "1费卡",
+                  "star": 3
+                }
+              ]
+            },
+            {
+              "percent": "4%",
+              "rewards": [
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "5费卡",
+                  "count": "4"
+                }
+              ]
+            },
+            {
+              "percent": "4%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "1费卡",
+                  "count": "2",
+                  "star": 3
+                },
+                {
+                  "title": "2费卡"
+                }
+              ]
+            },
+            {
+              "percent": "4%",
+              "rewards": [
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "star": 2
+                },
+                {
+                  "title": "4费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "3%",
+              "rewards": [
+                {
+                  "title": "3费卡"
+                },
+                {
+                  "title": "5费卡"
+                },
+                {
+                  "title": "2费卡",
+                  "star": 2
+                },
+                {
+                  "title": "4费卡",
+                  "star": 2
+                }
+              ]
+            },
+            {
+              "percent": "1%",
+              "rewards": [
+                {
+                  "title": "1费卡"
+                },
+                {
+                  "title": "3费卡",
+                  "count": "2"
+                },
+                {
+                  "title": "4费卡"
+                },
+                {
+                  "title": "5费卡",
+                  "star": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

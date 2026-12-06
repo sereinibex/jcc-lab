@@ -291,6 +291,7 @@ export const App: React.FC = () => {
         data={s19Data}
         onClose={() => setDetailModal(null)}
         onOpenUnit={inspectUnit}
+        onOpenEquip={inspectEquip}
       />
       <EquipDetailModal
         equip={inspectedEquip}

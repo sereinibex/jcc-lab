@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Lock, Shield, Sparkles, Swords, Zap } from 'lucide-react';
+import { Gift, Lock, Shield, Sparkles, Swords, Zap } from 'lucide-react';
 import type {
   S19Data,
   S19Equip,
@@ -8,6 +8,7 @@ import type {
   S19Unit,
 } from '../../types/s19';
 import { BottomSheet, TraitIcon, UnitAvatar } from './Common';
+import { RewardTableView } from './RewardTableView';
 
 export const EquipIcon: React.FC<{
   equip: Pick<S19Equip, 'id' | 'name' | 'icon'> | { id: number; name?: string; icon?: string };
@@ -131,10 +132,21 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
     );
   }, [data.reference?.roles, unit]);
 
+  const [rewardExpanded, setRewardExpanded] = useState(false);
+
   const matchingComps = useMemo(() => {
     if (!unit) return [];
     return metaData.comps.filter((c) => c.units.some((u) => u.name === unit.name)).slice(0, 5);
   }, [metaData.comps, unit]);
+
+  const matchingRewardTables = useMemo(() => {
+    if (!unit || !data.rewardTables?.length) return [];
+    return data.rewardTables.filter(
+      (rt) =>
+        rt.heroName === unit.name ||
+        (rt.traitName && unit.traits.includes(rt.traitName))
+    );
+  }, [data.rewardTables, unit]);
 
   if (!unit) return null;
   const strength = metaData.unitStrength[unit.name];
@@ -346,6 +358,37 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
             </div>
           </div>
         )}
+
+        {/* Linked Trait Reward Table */}
+        {matchingRewardTables.length > 0 && (
+          <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+            <button
+              type="button"
+              onClick={() => setRewardExpanded((v) => !v)}
+              className="flex w-full items-center justify-between text-left"
+            >
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                <Gift className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+                <span>
+                  羁绊每层奖励表（{matchingRewardTables.map((t) => t.name).join(' / ')}）
+                </span>
+              </span>
+              <span className="text-[11px] font-medium text-[var(--accent-blue)]">
+                {rewardExpanded ? '收起' : `查看 (${matchingRewardTables[0].tiers.length} 档)`}
+              </span>
+            </button>
+            {rewardExpanded &&
+              matchingRewardTables.map((rt) => (
+                <RewardTableView
+                  key={rt.id}
+                  table={rt}
+                  data={data}
+                  compact
+                  onOpenEquip={onOpenEquip}
+                />
+              ))}
+          </div>
+        )}
       </div>
     </BottomSheet>
   );
@@ -356,6 +399,7 @@ interface TraitDetailModalProps {
   data: S19Data;
   onClose: () => void;
   onOpenUnit: (unitName: string) => void;
+  onOpenEquip?: (equipId: number) => void;
 }
 
 export const TraitDetailModal: React.FC<TraitDetailModalProps> = ({
@@ -363,6 +407,7 @@ export const TraitDetailModal: React.FC<TraitDetailModalProps> = ({
   data,
   onClose,
   onOpenUnit,
+  onOpenEquip,
 }) => {
   const unitsByName = useMemo(() => {
     const m = new Map<string, S19Unit>();
@@ -373,6 +418,7 @@ export const TraitDetailModal: React.FC<TraitDetailModalProps> = ({
   if (!trait) return null;
 
   const emblem = data.emblems.find((e) => e.trait === trait.name);
+  const rewardTable = (data.rewardTables || []).find((rt) => rt.traitName === trait.name);
   const memberUnits = (trait.unitNames || data.units.filter((u) => u.traits.includes(trait.name)).map((u) => u.name))
     .map((n) => unitsByName.get(n))
     .filter((x): x is S19Unit => Boolean(x));
@@ -431,6 +477,25 @@ export const TraitDetailModal: React.FC<TraitDetailModalProps> = ({
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {rewardTable && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                <Gift className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+                <span>每层奖励表（{rewardTable.tiers.length} 档）</span>
+              </span>
+              <span className="text-[10px] text-[var(--text-muted)]">{rewardTable.subtitle}</span>
+            </div>
+            <RewardTableView
+              table={rewardTable}
+              data={data}
+              compact
+              onOpenEquip={onOpenEquip}
+              onOpenUnit={onOpenUnit}
+            />
           </div>
         )}
 

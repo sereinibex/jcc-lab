@@ -204,6 +204,275 @@ function mapEquipCategory(type2) {
   }
 }
 
+const REWARD_TABLE_SPECS = [
+  // 5 S19 Trait Reward Tables
+  {
+    rawKey: '超流行乐',
+    id: 'glitterbomb',
+    name: '高能流行（热力值奖励）',
+    subtitle: '累计热力值解锁对应层数奖励（5 ~ 3750 热力值）',
+    category: 'trait',
+    traitName: '高能流行',
+  },
+  {
+    rawKey: '真实伤害',
+    id: 'truedamage',
+    name: '真实伤害（珠光贵气奖励）',
+    subtitle: '开启珠光贵气收菜奖励表（0 ~ 1000 层）',
+    category: 'trait',
+    traitName: '真实伤害',
+  },
+  {
+    rawKey: '萨勒芬妮',
+    id: 'seraphine',
+    name: '独立音乐人 · 萨勒芬妮',
+    subtitle: '累计升 3 星里程碑与各阶段战后赠送弈子概率',
+    category: 'trait',
+    traitName: '独立音乐人',
+    heroName: '萨勒芬妮',
+  },
+  {
+    rawKey: '8位电玩乐',
+    id: '8bit',
+    name: '8比特音乐 · 厄运小姐',
+    subtitle: '累计高分奖励表（50,000 ~ 1,000,000 分）',
+    category: 'trait',
+    traitName: '8比特音乐',
+    heroName: '厄运小姐',
+  },
+  {
+    rawKey: '探戈灵魂',
+    id: 'tango',
+    name: '探戈 · 崔斯特',
+    subtitle: '手牌 3 / 4 / 5 张同花或同名牌奖励表',
+    category: 'trait',
+    traitName: '探戈',
+    heroName: '崔斯特',
+  },
+  // 1 Season Mechanic Table
+  {
+    rawKey: '节拍降临',
+    id: 'beatdrop',
+    name: '节拍降临（赛季机制）',
+    subtitle: '普通奖励（82%）与高品质奖励（18%）掉落概率',
+    category: 'mechanic',
+  },
+  // 15 Augment Reward Tables
+  {
+    rawKey: '羁绊天梯',
+    id: 'traitladder',
+    name: '羁绊天梯',
+    subtitle: '激活不同数量羁绊（2 ~ 14 个）对应奖励',
+    category: 'augment',
+  },
+  {
+    rawKey: '挖掘宝藏',
+    id: 'unearthed',
+    name: '挖掘宝藏',
+    subtitle: '选取奖励与阶段 2 ~ 6 普通 / 特殊奖励掉落',
+    category: 'augment',
+  },
+  {
+    rawKey: '秘籍口令',
+    id: 'cheatcode',
+    name: '秘籍口令',
+    subtitle: '各阶段白银 / 黄金 / 棱彩秘籍口令对应奖励',
+    category: 'augment',
+  },
+  {
+    rawKey: '金色星光秀',
+    id: 'staroftheshow',
+    name: '金色星光秀',
+    subtitle: '可选英雄 + 对应纹章组合奖励表',
+    category: 'augment',
+  },
+  {
+    rawKey: '水乳交融',
+    id: 'westicktogether',
+    name: '水乳交融',
+    subtitle: '按对局可选转职纹章列表',
+    category: 'augment',
+  },
+  {
+    rawKey: '金蛋',
+    id: 'goldenegg',
+    name: '金蛋',
+    subtitle: '金蛋孵化随机奖励组合概率表',
+    category: 'augment',
+  },
+  {
+    rawKey: '混沌召唤',
+    id: 'calltochaos',
+    name: '混沌召唤',
+    subtitle: '混沌召唤全部 9 种随机奖励概率',
+    category: 'augment',
+  },
+  {
+    rawKey: '征战之路',
+    id: 'warpath',
+    name: '征战之路',
+    subtitle: '选取奖励与造成 80 点玩家伤害宝箱奖励',
+    category: 'augment',
+  },
+  {
+    rawKey: '远征',
+    id: 'expedition',
+    name: '远征',
+    subtitle: '远征宝箱奖励概率分布',
+    category: 'augment',
+  },
+  {
+    rawKey: '轻量魔法投掷jcc',
+    id: 'slightlymagicroll',
+    name: '轻量魔法投掷',
+    subtitle: '骰子点数对应奖励表',
+    category: 'augment',
+  },
+  {
+    rawKey: '魔法投掷',
+    id: 'magicroll',
+    name: '魔法投掷',
+    subtitle: '骰子点数对应奖励表',
+    category: 'augment',
+  },
+  {
+    rawKey: '意料之中的意外',
+    id: 'expectedunexpectedness',
+    name: '意料之中的意外',
+    subtitle: '阶段 2 / 3 / 4 随机点数奖励表',
+    category: 'augment',
+  },
+  {
+    rawKey: '前线地基19',
+    id: 'frontlinefoundation',
+    name: '前线地基',
+    subtitle: '完成条件奖励装备概率',
+    category: 'augment',
+  },
+  {
+    rawKey: '后排蓝图19',
+    id: 'backlineblueprint',
+    name: '后排蓝图',
+    subtitle: '完成条件奖励装备概率',
+    category: 'augment',
+  },
+  {
+    rawKey: '扩展包',
+    id: 'boosterpack',
+    name: '扩展包',
+    subtitle: '白银 / 黄金 / 棱彩扩展包开启奖励',
+    category: 'augment',
+  },
+];
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeRewardLabel(rawLabel) {
+  const s = String(rawLabel || '').trim();
+  if (!s) return '奖励列表';
+  if (/^\d+\s+Traits$/i.test(s)) {
+    return s.replace(/Traits/i, '个羁绊');
+  }
+  if (s === 'Perfect 5 of a Kind · 5个同名弈子') {
+    return '完美五条 · 5个同名弈子';
+  }
+  return s;
+}
+
+function extractBalancedArray(source, startIdx) {
+  let depth = 0;
+  let inStr = null;
+  let esc = false;
+  for (let i = startIdx; i < source.length; i++) {
+    const ch = source[i];
+    if (esc) {
+      esc = false;
+      continue;
+    }
+    if (inStr) {
+      if (ch === '\\') esc = true;
+      else if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      inStr = ch;
+      continue;
+    }
+    if (ch === '[') depth++;
+    else if (ch === ']') {
+      depth--;
+      if (depth === 0) {
+        return source.slice(startIdx, i + 1);
+      }
+    }
+  }
+  return null;
+}
+
+async function fetchJccRewardTables(unitsByChessId) {
+  const html = await fetch('https://jcc.datatft.com/').then((r) => {
+    if (!r.ok) throw new Error(`Failed jcc root HTML: ${r.status}`);
+    return r.text();
+  });
+  const indexMatch = html.match(/\/assets\/index-[^"']+\.js/);
+  if (!indexMatch) throw new Error('Could not find JCC index bundle URL');
+  const indexJs = await fetch(`https://jcc.datatft.com${indexMatch[0]}`).then((r) => {
+    if (!r.ok) throw new Error(`Failed index JS: ${r.status}`);
+    return r.text();
+  });
+  const bsMatch = indexJs.match(/assets\/bootstrap-[^"']+\.js/);
+  if (!bsMatch) throw new Error('Could not find JCC bootstrap bundle URL');
+  const bootstrapJs = await fetch(`https://jcc.datatft.com/${bsMatch[0]}`).then((r) => {
+    if (!r.ok) throw new Error(`Failed bootstrap JS: ${r.status}`);
+    return r.text();
+  });
+
+  const tables = [];
+  for (const spec of REWARD_TABLE_SPECS) {
+    const re = new RegExp(`(?:^|[,{])(?:"${escapeRegExp(spec.rawKey)}"|${escapeRegExp(spec.rawKey)}):\\[`);
+    const m = bootstrapJs.match(re);
+    if (!m) {
+      throw new Error(`Missing S19 reward table in JCC bundle: ${spec.rawKey}`);
+    }
+    const arrStart = bootstrapJs.indexOf('[', m.index);
+    const arrLiteral = extractBalancedArray(bootstrapJs, arrStart);
+    if (!arrLiteral) {
+      throw new Error(`Failed to parse array for reward table: ${spec.rawKey}`);
+    }
+    const rawTiers = new Function(`return ${arrLiteral}`)();
+    const tiers = rawTiers.map((t) => ({
+      label: normalizeRewardLabel(t.label),
+      options: (t.list || []).map((opt) => ({
+        ...(opt.percent ? { percent: String(opt.percent).trim() } : {}),
+        rewards: (opt.rewards || []).map((rw) => {
+          const heroName =
+            rw.heroId != null ? unitsByChessId.get(Number(rw.heroId)) : undefined;
+          return {
+            title: String(rw.title || '').trim(),
+            ...(rw.count != null ? { count: rw.count } : {}),
+            ...(rw.equipId != null ? { equipId: Number(rw.equipId) } : {}),
+            ...(heroName ? { heroName } : {}),
+            ...(rw.tier != null ? { star: Number(rw.tier) } : {}),
+          };
+        }),
+      })),
+    }));
+
+    tables.push({
+      id: spec.id,
+      name: spec.name,
+      subtitle: spec.subtitle,
+      category: spec.category,
+      ...(spec.traitName ? { traitName: spec.traitName } : {}),
+      ...(spec.heroName ? { heroName: spec.heroName } : {}),
+      tiers,
+    });
+  }
+  return tables;
+}
+
 async function main() {
   ensureDir(path.dirname(OUT_DATA_PATH));
   ensureDir(UNITS_DIR);
@@ -559,6 +828,12 @@ async function main() {
       : [],
   };
 
+  const unitsByChessId = new Map();
+  for (const u of units) {
+    if (u.chessId) unitsByChessId.set(u.chessId, u.name);
+  }
+  const rewardTables = await fetchJccRewardTables(unitsByChessId);
+
   const outData = {
     meta: {
       version: String((maomi.meta && maomi.meta.version) || 's19'),
@@ -572,11 +847,12 @@ async function main() {
     equips,
     augments,
     reference,
+    rewardTables,
   };
 
   fs.writeFileSync(OUT_DATA_PATH, JSON.stringify(outData, null, 2), 'utf-8');
   console.log(
-    `Wrote ${OUT_DATA_PATH}: ${units.length} units (${units.filter((u) => u.needUnlock).length} unlockable), ${traits.length} traits, ${equips.length} equips, ${augments.length} augments, ${emblems.length} emblems.`
+    `Wrote ${OUT_DATA_PATH}: ${units.length} units (${units.filter((u) => u.needUnlock).length} unlockable), ${traits.length} traits, ${equips.length} equips, ${augments.length} augments, ${emblems.length} emblems, ${rewardTables.length} rewardTables.`
   );
 
   console.log(`Downloading/checking ${downloadTasks.length} offline image assets...`);
