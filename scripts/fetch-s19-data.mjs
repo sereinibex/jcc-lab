@@ -369,16 +369,65 @@ function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function normalizeRewardLabel(rawLabel) {
+function normalizeRewardLabel(rawLabel, tableId) {
   const s = String(rawLabel || '').trim();
-  if (!s) return '奖励列表';
+  if (!s) {
+    if (tableId === 'slightlymagicroll' || tableId === 'magicroll') {
+      return '点数对应奖励';
+    }
+    return '奖励列表';
+  }
+  if (tableId === 'boosterpack') {
+    if (s === '-') return '白银扩展包';
+    if (s === '+') return '黄金扩展包';
+    if (s === '++') return '棱彩扩展包';
+  }
+  if (tableId === 'truedamage' && /^\d+$/.test(s)) {
+    return `${s} 层`;
+  }
+  if (tableId === '8bit' && /^\d+$/.test(s)) {
+    return `${Number(s).toLocaleString('en-US')} 分`;
+  }
+  if (tableId === 'tango' && /^[A-Za-z][^·]*·\s*/.test(s)) {
+    return s.replace(/^[A-Za-z][^·]*·\s*/, '彩蛋 · ');
+  }
   if (/^\d+\s+Traits$/i.test(s)) {
     return s.replace(/Traits/i, '个羁绊');
   }
-  if (s === 'Perfect 5 of a Kind · 5个同名弈子') {
-    return '完美五条 · 5个同名弈子';
-  }
   return s;
+}
+
+function consolidateRewards(rewards) {
+  const result = [];
+  const mergeableIdxByKey = new Map();
+
+  for (const rw of rewards) {
+    const canMerge =
+      !/^\d/.test(rw.title) &&
+      (rw.count == null || /^\d+$/.test(String(rw.count).trim()));
+    if (!canMerge) {
+      result.push(rw);
+      continue;
+    }
+
+    const key = `${rw.title}|${rw.equipId ?? ''}|${rw.heroName ?? ''}|${rw.star ?? ''}`;
+    const existingIdx = mergeableIdxByKey.get(key);
+    const addCount = rw.count != null ? Number(String(rw.count).trim()) : 1;
+
+    if (existingIdx != null) {
+      const existing = result[existingIdx];
+      const curCount = existing.count != null ? Number(String(existing.count).trim()) : 1;
+      existing.count = curCount + addCount;
+    } else {
+      mergeableIdxByKey.set(key, result.length);
+      result.push({
+        ...rw,
+        ...(rw.count != null ? { count: addCount } : {}),
+      });
+    }
+  }
+
+  return result;
 }
 
 function extractBalancedArray(source, startIdx) {
@@ -443,21 +492,31 @@ async function fetchJccRewardTables(unitsByChessId) {
     }
     const rawTiers = new Function(`return ${arrLiteral}`)();
     const tiers = rawTiers.map((t) => ({
-      label: normalizeRewardLabel(t.label),
-      options: (t.list || []).map((opt) => ({
-        ...(opt.percent ? { percent: String(opt.percent).trim() } : {}),
-        rewards: (opt.rewards || []).map((rw) => {
+      label: normalizeRewardLabel(t.label, spec.id),
+      options: (t.list || []).map((opt) => {
+        const desc = opt.desc != null ? String(opt.desc).trim() : '';
+        const mappedRewards = (opt.rewards || []).map((rw) => {
           const heroName =
             rw.heroId != null ? unitsByChessId.get(Number(rw.heroId)) : undefined;
+          const rawTitle = String(rw.title || '').trim();
+          const title =
+            rw.icon === 'hp' && /^\+\d+$/.test(rawTitle)
+              ? `弈子们获得${rawTitle.slice(1)}生命值`
+              : rawTitle;
           return {
-            title: String(rw.title || '').trim(),
+            title,
             ...(rw.count != null ? { count: rw.count } : {}),
             ...(rw.equipId != null ? { equipId: Number(rw.equipId) } : {}),
             ...(heroName ? { heroName } : {}),
             ...(rw.tier != null ? { star: Number(rw.tier) } : {}),
           };
-        }),
-      })),
+        });
+        return {
+          ...(opt.percent ? { percent: String(opt.percent).trim() } : {}),
+          ...(desc ? { desc } : {}),
+          rewards: consolidateRewards(mappedRewards),
+        };
+      }),
     }));
 
     tables.push({

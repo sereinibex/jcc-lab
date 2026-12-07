@@ -147,6 +147,7 @@ export interface S19RewardItem {
 
 export interface S19RewardOption {
   percent?: string;
+  desc?: string;
   rewards: S19RewardItem[];
 }
 

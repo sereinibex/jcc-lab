@@ -21,6 +21,7 @@ import {
   computeCompActiveTraits,
 } from '../compAnalyzer';
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
+import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -313,5 +314,87 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(byTrait.get('独立音乐人')?.tiers.length).toBeGreaterThanOrEqual(5);
     expect(byTrait.get('8比特音乐')?.tiers.length).toBeGreaterThanOrEqual(7);
     expect(byTrait.get('探戈')?.tiers.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('preserves reward star, quantity, dice desc, and normalized tier labels across S19 tables', () => {
+    const tables = data.rewardTables || [];
+    const byId = new Map(tables.map((t) => [t.id, t]));
+
+    const trueDamage = byId.get('truedamage')!;
+    expect(trueDamage.tiers.some((t) => t.label === '30 层')).toBe(true);
+    const tier30 = trueDamage.tiers.find((t) => t.label === '30 层')!;
+    expect(tier30.options.some((o) => o.rewards.some((r) => r.title === '2费卡'))).toBe(true);
+    const tier600 = trueDamage.tiers.find((t) => t.label === '600 层')!;
+    expect(
+      tier600.options.some((o) => o.rewards.some((r) => r.title === '5费卡' && r.star === 2))
+    ).toBe(true);
+    const tier800 = trueDamage.tiers.find((t) => t.label === '800 层')!;
+    expect(
+      tier800.options.some((o) => o.rewards.some((r) => r.title === '5费卡' && r.star === 2))
+    ).toBe(true);
+    const tier1000 = trueDamage.tiers.find((t) => t.label === '1000 层')!;
+    expect(
+      tier1000.options.some((o) => o.rewards.some((r) => r.title === '5费卡' && r.star === 3))
+    ).toBe(true);
+
+    const tango = byId.get('tango')!;
+    const allTangoRewards = tango.tiers.flatMap((t) => t.options.flatMap((o) => o.rewards));
+    expect(allTangoRewards.some((r) => r.heroName === '崔斯特' && r.count === 2)).toBe(true);
+    expect(allTangoRewards.some((r) => r.heroName === '崔斯特' && r.count === 27)).toBe(true);
+    expect(tango.tiers.some((t) => t.label.includes('Nothin’ But'))).toBe(false);
+
+    const lightRoll = byId.get('slightlymagicroll')!;
+    expect(lightRoll.tiers[0].options.every((o) => Boolean(o.desc))).toBe(true);
+    const lightRewards = lightRoll.tiers.flatMap((t) => t.options.flatMap((o) => o.rewards));
+    expect(lightRewards.some((r) => r.title === '+160')).toBe(false);
+    expect(lightRewards.some((r) => r.title === '弈子们获得160生命值')).toBe(true);
+
+    const magicRoll = byId.get('magicroll')!;
+    expect(magicRoll.tiers[0].options.every((o) => Boolean(o.desc))).toBe(true);
+
+    const booster = byId.get('boosterpack')!;
+    expect(booster.tiers.map((t) => t.label)).toEqual([
+      '白银扩展包',
+      '黄金扩展包',
+      '棱彩扩展包',
+    ]);
+  });
+
+  it('formats card/hero star & quantity and non-card rewards unambiguously', () => {
+    expect(formatRewardDisplay({ title: '2费卡' })).toEqual({
+      star: 1,
+      label: '2费卡',
+      qtyText: '×1张',
+    });
+    expect(formatRewardDisplay({ title: '5费卡', star: 2 })).toEqual({
+      star: 2,
+      label: '5费卡',
+      qtyText: '×1张',
+    });
+    expect(formatRewardDisplay({ title: '5费卡', star: 3 })).toEqual({
+      star: 3,
+      label: '5费卡',
+      qtyText: '×1张',
+    });
+    expect(formatRewardDisplay({ title: '1费卡', star: 2, count: '4' })).toEqual({
+      star: 2,
+      label: '1费卡',
+      qtyText: '×4张',
+    });
+    expect(formatRewardDisplay({ title: '崔斯特', heroName: '崔斯特', count: 27 }, '崔斯特')).toEqual({
+      star: 1,
+      label: '崔斯特',
+      qtyText: '×27张',
+    });
+    expect(formatRewardDisplay({ title: '50金币', count: '50' })).toEqual({
+      label: '50金币',
+    });
+    expect(formatRewardDisplay({ title: '6次商店刷新', count: '6' })).toEqual({
+      label: '6次商店刷新',
+    });
+    expect(formatRewardDisplay({ title: '散件' })).toEqual({
+      label: '散件',
+      qtyText: '×1',
+    });
   });
 });

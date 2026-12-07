@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-06T14:03:14.852Z",
+    "updatedAt": "2026-12-07T01:14:38.904Z",
     "targetTraits": 9
   },
   "units": [
@@ -15724,7 +15724,7 @@
       "traitName": "真实伤害",
       "tiers": [
         {
-          "label": "0",
+          "label": "0 层",
           "options": [
             {
               "percent": "50%",
@@ -15745,7 +15745,7 @@
           ]
         },
         {
-          "label": "30",
+          "label": "30 层",
           "options": [
             {
               "percent": "33.3%",
@@ -15777,7 +15777,7 @@
           ]
         },
         {
-          "label": "60",
+          "label": "60 层",
           "options": [
             {
               "percent": "33.3%",
@@ -15810,7 +15810,7 @@
           ]
         },
         {
-          "label": "100",
+          "label": "100 层",
           "options": [
             {
               "percent": "25%",
@@ -15854,7 +15854,7 @@
           ]
         },
         {
-          "label": "150",
+          "label": "150 层",
           "options": [
             {
               "percent": "25%",
@@ -15914,7 +15914,7 @@
           ]
         },
         {
-          "label": "225",
+          "label": "225 层",
           "options": [
             {
               "percent": "25%",
@@ -15967,7 +15967,7 @@
           ]
         },
         {
-          "label": "300",
+          "label": "300 层",
           "options": [
             {
               "percent": "25%",
@@ -16032,7 +16032,7 @@
           ]
         },
         {
-          "label": "400",
+          "label": "400 层",
           "options": [
             {
               "percent": "20%",
@@ -16115,7 +16115,7 @@
           ]
         },
         {
-          "label": "500",
+          "label": "500 层",
           "options": [
             {
               "percent": "25%",
@@ -16186,7 +16186,7 @@
           ]
         },
         {
-          "label": "600",
+          "label": "600 层",
           "options": [
             {
               "percent": "25%",
@@ -16299,7 +16299,7 @@
           ]
         },
         {
-          "label": "800",
+          "label": "800 层",
           "options": [
             {
               "percent": "33.3%",
@@ -16395,7 +16395,7 @@
           ]
         },
         {
-          "label": "1000",
+          "label": "1000 层",
           "options": [
             {
               "percent": "50%",
@@ -16549,7 +16549,7 @@
       "heroName": "厄运小姐",
       "tiers": [
         {
-          "label": "50000",
+          "label": "50,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16563,7 +16563,7 @@
           ]
         },
         {
-          "label": "80000",
+          "label": "80,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16580,7 +16580,7 @@
           ]
         },
         {
-          "label": "125000",
+          "label": "125,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16596,7 +16596,7 @@
           ]
         },
         {
-          "label": "175000",
+          "label": "175,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16610,7 +16610,7 @@
           ]
         },
         {
-          "label": "275000",
+          "label": "275,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16627,7 +16627,7 @@
           ]
         },
         {
-          "label": "500000",
+          "label": "500,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16640,7 +16640,7 @@
           ]
         },
         {
-          "label": "700000",
+          "label": "700,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16665,7 +16665,7 @@
           ]
         },
         {
-          "label": "1000000",
+          "label": "1,000,000 分",
           "options": [
             {
               "percent": "100%",
@@ -16869,7 +16869,7 @@
           ]
         },
         {
-          "label": "fire started · 集齐4名K/DA成员",
+          "label": "彩蛋 · 集齐4名K/DA成员",
           "options": [
             {
               "percent": "100%",
@@ -16886,7 +16886,7 @@
           ]
         },
         {
-          "label": "FOUR! · 恰好4个烬",
+          "label": "彩蛋 · 恰好4个烬",
           "options": [
             {
               "percent": "100%",
@@ -16909,7 +16909,7 @@
           ]
         },
         {
-          "label": "Partner in Crime · 至少4个格雷福斯",
+          "label": "彩蛋 · 至少4个格雷福斯",
           "options": [
             {
               "percent": "100%",
@@ -16935,7 +16935,7 @@
           ]
         },
         {
-          "label": "Lucky 7s · 连续3张7费弈子",
+          "label": "彩蛋 · 连续3张7费弈子",
           "options": [
             {
               "percent": "100%",
@@ -16949,7 +16949,7 @@
           ]
         },
         {
-          "label": "Royal Flush · 5种不同的王室弈子",
+          "label": "彩蛋 · 5种不同的王室弈子",
           "options": [
             {
               "percent": "100%",
@@ -16963,7 +16963,7 @@
           ]
         },
         {
-          "label": "Nothin’ But a Bunch of Jokers · 5个卡牌大师",
+          "label": "彩蛋 · 5个卡牌大师",
           "options": [
             {
               "percent": "100%",
@@ -16978,7 +16978,7 @@
           ]
         },
         {
-          "label": "完美五条 · 5个同名弈子",
+          "label": "彩蛋 · 5个同名弈子",
           "options": [
             {
               "percent": "100%",
@@ -18374,11 +18374,8 @@
               "rewards": [
                 {
                   "title": "金铲铲冠冕",
-                  "equipId": 608
-                },
-                {
-                  "title": "金铲铲冠冕",
-                  "equipId": 608
+                  "equipId": 608,
+                  "count": 2
                 },
                 {
                   "title": "窃贼手套",
@@ -18417,10 +18414,8 @@
                   "equipId": 608
                 },
                 {
-                  "title": "光明武器"
-                },
-                {
-                  "title": "光明武器"
+                  "title": "光明武器",
+                  "count": 2
                 },
                 {
                   "title": "10金币"
@@ -18576,15 +18571,8 @@
               "rewards": [
                 {
                   "title": "窃贼手套",
-                  "equipId": 607
-                },
-                {
-                  "title": "窃贼手套",
-                  "equipId": 607
-                },
-                {
-                  "title": "窃贼手套",
-                  "equipId": 607
+                  "equipId": 607,
+                  "count": 3
                 },
                 {
                   "title": "装备拆卸器"
@@ -18596,15 +18584,8 @@
               "rewards": [
                 {
                   "title": "幸运装备宝箱",
-                  "equipId": 32311
-                },
-                {
-                  "title": "幸运装备宝箱",
-                  "equipId": 32311
-                },
-                {
-                  "title": "幸运装备宝箱",
-                  "equipId": 32311
+                  "equipId": 32311,
+                  "count": 3
                 },
                 {
                   "title": "装备拆卸器"
@@ -18699,10 +18680,8 @@
                   "count": 3
                 },
                 {
-                  "title": "成装锻造器"
-                },
-                {
-                  "title": "成装锻造器"
+                  "title": "成装锻造器",
+                  "count": 2
                 },
                 {
                   "title": "4费卡",
@@ -18754,9 +18733,10 @@
       "category": "augment",
       "tiers": [
         {
-          "label": "奖励列表",
+          "label": "点数对应奖励",
           "options": [
             {
+              "desc": "1",
               "rewards": [
                 {
                   "title": "6次商店刷新",
@@ -18765,6 +18745,7 @@
               ]
             },
             {
+              "desc": "2",
               "rewards": [
                 {
                   "title": "8金币"
@@ -18772,6 +18753,7 @@
               ]
             },
             {
+              "desc": "3",
               "rewards": [
                 {
                   "title": "3金币"
@@ -18783,6 +18765,7 @@
               ]
             },
             {
+              "desc": "4",
               "rewards": [
                 {
                   "title": "成装"
@@ -18793,13 +18776,15 @@
               ]
             },
             {
+              "desc": "5",
               "rewards": [
                 {
-                  "title": "+160"
+                  "title": "弈子们获得160生命值"
                 }
               ]
             },
             {
+              "desc": "6",
               "rewards": [
                 {
                   "title": "金铲铲",
@@ -18821,10 +18806,11 @@
       "category": "augment",
       "tiers": [
         {
-          "label": "奖励列表",
+          "label": "点数对应奖励",
           "options": [
             {
               "percent": "36.1%",
+              "desc": "9/10/11",
               "rewards": [
                 {
                   "title": "1费卡",
@@ -18846,6 +18832,7 @@
             },
             {
               "percent": "31.5%",
+              "desc": "12/13/14/15",
               "rewards": [
                 {
                   "title": "相同散件",
@@ -18858,6 +18845,7 @@
             },
             {
               "percent": "25%",
+              "desc": "4/5/6/7/8",
               "rewards": [
                 {
                   "title": "弈子们获得250生命值"
@@ -18866,21 +18854,21 @@
             },
             {
               "percent": "4.2%",
+              "desc": "16/17",
               "rewards": [
                 {
                   "title": "金锅锅",
                   "equipId": 31000
                 },
                 {
-                  "title": "散件"
-                },
-                {
-                  "title": "散件"
+                  "title": "散件",
+                  "count": 2
                 }
               ]
             },
             {
               "percent": "1.4%",
+              "desc": "444,555,666",
               "rewards": [
                 {
                   "title": "金锅铲冠冕",
@@ -18890,23 +18878,20 @@
             },
             {
               "percent": "1.4%",
+              "desc": "111,222,333",
               "rewards": [
                 {
                   "title": "4–6金币"
                 },
                 {
-                  "title": "次级英雄复制器"
-                },
-                {
-                  "title": "次级英雄复制器"
-                },
-                {
-                  "title": "次级英雄复制器"
+                  "title": "次级英雄复制器",
+                  "count": 3
                 }
               ]
             },
             {
               "percent": "0.5%",
+              "desc": "626",
               "rewards": [
                 {
                   "title": "小金蛋"
@@ -18941,10 +18926,8 @@
               "percent": "31.9%",
               "rewards": [
                 {
-                  "title": "基础装备锻造器"
-                },
-                {
-                  "title": "基础装备锻造器"
+                  "title": "基础装备锻造器",
+                  "count": 2
                 },
                 {
                   "title": "装备重铸器",
@@ -18989,10 +18972,8 @@
                   "title": "5金币"
                 },
                 {
-                  "title": "次级英雄复制器"
-                },
-                {
-                  "title": "次级英雄复制器"
+                  "title": "次级英雄复制器",
+                  "count": 2
                 }
               ]
             },
@@ -19019,13 +19000,8 @@
               "percent": "4.2%",
               "rewards": [
                 {
-                  "title": "散件"
-                },
-                {
-                  "title": "散件"
-                },
-                {
-                  "title": "散件"
+                  "title": "散件",
+                  "count": 3
                 }
               ]
             },
@@ -19033,10 +19009,8 @@
               "percent": "2.8%",
               "rewards": [
                 {
-                  "title": "随机纹章"
-                },
-                {
-                  "title": "随机纹章"
+                  "title": "随机纹章",
+                  "count": 2
                 }
               ]
             }
@@ -19086,10 +19060,8 @@
                   "title": "成装"
                 },
                 {
-                  "title": "散件"
-                },
-                {
-                  "title": "散件"
+                  "title": "散件",
+                  "count": 2
                 }
               ]
             },
@@ -19322,7 +19294,7 @@
       "category": "augment",
       "tiers": [
         {
-          "label": "-",
+          "label": "白银扩展包",
           "options": [
             {
               "percent": "13.5%",
@@ -19503,7 +19475,7 @@
           ]
         },
         {
-          "label": "+",
+          "label": "黄金扩展包",
           "options": [
             {
               "percent": "11%",
@@ -19696,7 +19668,7 @@
           ]
         },
         {
-          "label": "++",
+          "label": "棱彩扩展包",
           "options": [
             {
               "percent": "12%",
