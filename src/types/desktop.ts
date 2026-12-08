@@ -4,6 +4,12 @@ export interface DesktopFetchResult {
   text: string;
 }
 
+export interface DesktopOtaCheckResult {
+  status: 'ready' | 'up-to-date' | 'error';
+  version?: string;
+  error?: string;
+}
+
 export interface DesktopAPI {
   isDesktop: boolean;
   setOverlayMode: (enabled: boolean) => Promise<void>;
@@ -15,6 +21,10 @@ export interface DesktopAPI {
   close: () => Promise<void>;
   openExternal: (url: string) => Promise<void>;
   fetchJson: (url: string) => Promise<DesktopFetchResult>;
+  confirmOtaReady: () => Promise<{ version: string }>;
+  checkOtaUpdate: () => Promise<DesktopOtaCheckResult>;
+  applyOtaUpdate: () => Promise<{ applied: boolean; version?: string }>;
+  onOtaReady: (cb: (payload: { version: string }) => void) => () => void;
   onOverlayChange: (cb: (enabled: boolean) => void) => () => void;
 }
 

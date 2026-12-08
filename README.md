@@ -1,9 +1,9 @@
 # 铲研所 · JCC Lab
 
-面向 **金铲铲之战** 玩家的跨平台全离线对局工具箱（支持 **Web PWA 在线直开**、**iOS 无签 IPA** 与 **Windows 桌面悬浮窗**），当前完整适配 **S19 强音对决** 赛季。应用采用浅白 / 深黑双主题，全部静态数据与图标均随包离线缓存，热门上分榜单支持免重装热更新。
+面向 **金铲铲之战** 玩家的跨平台全离线对局工具箱（支持 **Web PWA 在线直开**、**iOS 无签 IPA** 与 **Windows 桌面悬浮窗**），当前完整适配 **S19 强音对决** 赛季。应用采用浅白 / 深黑双主题，全部静态数据与图标均随包离线缓存，支持 **实时榜单数据** 与 **iOS / Windows 双端离线 UI 热更新（OTA）**，安装一次即可免重装持续同步新功能与新页面。
 
 - **在线网页版（PWA 全离线）**：**[https://jcc.74759809.xyz](https://jcc.74759809.xyz)**（托管于 Cloudflare Pages，推送更新自动上线；iPhone Safari 点「分享 → 添加到主屏幕」即可免签永不掉签使用）
-- **安装包下载**：**[GitHub Releases (`v1.5.0`)](https://github.com/sereinibex/jcc-lab/releases/latest)**
+- **安装包下载**：**[GitHub Releases (`v1.6.0`)](https://github.com/sereinibex/jcc-lab/releases/latest)**
 
 ---
 
@@ -55,21 +55,24 @@
 | 平台 | 推荐方式 | 说明 |
 | --- | --- | --- |
 | **Web / 手机 PWA** | 访问 **[https://jcc.74759809.xyz](https://jcc.74759809.xyz)** | 托管于 Cloudflare Pages，支持全离线 PWA；iPhone Safari「分享 → 添加到主屏幕」即可免签永不掉签使用 |
-| **iOS 无签包** | 下载 **[JccLab-unsigned.ipa](https://github.com/sereinibex/jcc-lab/releases/latest)** | 可通过巨魔商店（TrollStore）永久安装，或使用 AltStore / Sideloadly / 爱思助手自签安装 |
-| **Windows 桌面端** | 下载 **`JccLab-Win64.zip`** 或 **`JccLab-Setup-<version>.exe`** | 便携版解压即运行 `JccLab.exe`，安装版提供中文向导与桌面快捷方式（桌面端随重要版本节点打包发布） |
+| **iOS 无签包** | 下载 **[JccLab-unsigned.ipa](https://github.com/sereinibex/jcc-lab/releases/latest)** | 首次通过巨魔商店（TrollStore）永久安装或 AltStore / Sideloadly / 爱思助手自签安装后，后续页面与功能更新支持**离线 OTA 免重装热更** |
+| **Windows 桌面端** | 下载 **`JccLab-Win64.zip`** 或 **`JccLab-Setup-1.6.0.exe`** | 便携版解压即运行 `JccLab.exe`，安装版提供中文向导与快捷方式；内置**离线 OTA 热更新与异常自动回退**，无需频繁重下安装包 |
 
 ---
 
-## 自动化维护与发布机制
+## 自动化维护与双端热更新机制
 
-仓库针对长期多赛季维护设计，数据抓取与多端打包均已流水线化：
+仓库针对长期多赛季维护设计，数据同步、OTA 热更与多端打包均已流水线化：
 
+- **双端离线优先 OTA 热更新（方案 B）**：
+  - 每次 `npm run build` 自动生成全量资源哈希清单（`dist/ota/manifest.json`）与更新包（`dist/ota/bundle.zip`），由 Cloudflare Pages 托管于 `https://jcc.74759809.xyz/ota/`。
+  - **iOS IPA**（基于 `@capgo/capacitor-updater`）与 **Windows 桌面端**（Electron 主进程校验 SHA-256 并原子解压到用户目录）平时从本地离线包秒开，后台检测到新版本并静默下载完毕后提示「**发现新版资源 · 点击热更新**」（点按即原地刷新，或下次启动自动生效），异常启动自动回退至上一可用版本。
 - **每日自动同步上分榜单与符文评级**：[`.github/workflows/sync-jcc-meta.yml`](.github/workflows/sync-jcc-meta.yml) 每日北京时间 `06:00` 与 `18:00` 自动运行 `scripts/sync-jcc-meta.mjs`，抓取最新阵容梯度、官方金铲铲阵容码、4×7 棋盘站位坐标、前期过渡阵容、中文运营思路、阵容推荐符文及 S19 符文强度评级，更新至 `public/data/s19-meta.json` 和 `src/data/s19-meta.json`（提交带 `[skip ci]`）。
 - **每 4 小时自动同步官网公告**：[`.github/workflows/sync-jcc-notices.yml`](.github/workflows/sync-jcc-notices.yml) 按 `10 */4 * * *` 每 4 小时自动运行 `scripts/sync-jcc-notices.mjs`，检查《金铲铲之战》官网最新热修、问题修复与版本更新公告，仅在存在新公告时提交至 `public/data/jcc-notices.json` 与 `src/data/jcc-notices.json`（提交带 `[skip ci]`）。
 - **静态赛季资料同步**：赛季更新或平衡调整时运行 `npm run sync-data`（`scripts/fetch-s19-data.mjs`），一键刷新英雄、羁绊、装备、符文、21 张奖励表与离线图标资源。
-- **Web 自动部署**：`main` 分支的非 `[skip ci]` 提交由 Cloudflare Pages 自动构建并发布至 `https://jcc.74759809.xyz`。
-- **客户端按需打包**：
-  - iOS 无签端（`.ipa`）：[`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml)（手动触发打包 `JccLab-unsigned.ipa`）。
+- **Web 与 OTA 包自动部署**：`main` 分支的非 `[skip ci]` 提交由 Cloudflare Pages 自动构建并同时更新线上网站与 `https://jcc.74759809.xyz/ota/` 热更源。
+- **原生壳按需打包**：
+  - iOS 无签端（`.ipa`）：[`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml)（手动触发或发布 `v*` Tag 时打包 `JccLab-unsigned.ipa`）。
   - Windows 桌面端（`.zip` + `.exe`）：[`.github/workflows/build-windows-exe.yml`](.github/workflows/build-windows-exe.yml)（手动触发或发布 `v*` Tag 时打包）。
 
 ---
@@ -81,8 +84,9 @@
 - **测试**：Vitest（`npm test`）
 
 ```text
-├── desktop/                     # Electron 主进程与桌面打包配置
+├── desktop/                     # Electron 主进程、OTA ZIP 解压与桌面打包配置
 │   ├── main.cjs
+│   ├── otaZip.cjs
 │   ├── preload.cjs
 │   └── package.json
 ├── public/                      # 静态图标、PWA 清单及热更新 s19-meta.json / jcc-notices.json
@@ -90,6 +94,7 @@
 │   ├── fetch-s19-data.mjs       # 抓取全量 S19 静态资料、21 张奖励表与离线图标
 │   ├── sync-jcc-meta.mjs        # 抓取 JCC 实时榜单、阵容码、4×7 站位、过渡攻略与符文评级
 │   ├── sync-jcc-notices.mjs     # 抓取《金铲铲之战》官网更新、热修与平衡调整公告
+│   ├── build-ota-bundle.mjs     # 生成 dist/ota/manifest.json 与 dist/ota/bundle.zip 热更包
 │   └── generate-icons.mjs       # 生成多端图标资产
 └── src/
     ├── components/
@@ -97,8 +102,8 @@
     │   ├── tabs/                # 史密奇、上分阵容、图鉴、解锁、试算器五大主视图
     │   └── ui/                  # 4×7 六边形棋盘、奖励表、公告抽屉、D 牌概率计算器等组件
     ├── data/                    # 内置 s19-data.json、s19-meta.json 与 jcc-notices.json
-    ├── engine/                  # 求解器、Web Worker、阵容分析、D 牌概率与热更新同步
-    └── types/                   # S19 数据、榜单与公告类型定义
+    ├── engine/                  # 求解器、Web Worker、阵容分析、D 牌概率与数据/OTA 热更新
+    └── types/                   # S19 数据、榜单、公告与桌面桥接类型定义
 ```
 
 ---

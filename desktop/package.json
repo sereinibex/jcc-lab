@@ -1,6 +1,6 @@
 {
   "name": "jcc-lab-desktop",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "铲研所 · JCC Lab Windows 桌面端",
   "main": "main.cjs",
@@ -21,10 +21,11 @@
     "files": [
       "main.cjs",
       "preload.cjs",
+      "otaZip.cjs",
       {
         "from": "../dist",
         "to": "dist",
-        "filter": ["**/*"]
+        "filter": ["**/*", "!ota/**"]
       }
     ],
     "win": {

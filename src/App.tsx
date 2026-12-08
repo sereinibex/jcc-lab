@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bell,
   BookOpen,
+  Download,
   FlaskConical,
   Library,
   Maximize2,
@@ -31,6 +32,11 @@ import {
   getLastSeenNoticeId,
   markNoticeSeen,
 } from './engine/noticesSync';
+import {
+  checkForOtaUpdate,
+  notifyOtaAppReady,
+  type OtaUpdateReady,
+} from './engine/otaUpdater';
 import { SmeechTab } from './components/tabs/SmeechTab';
 import { CompsTab } from './components/tabs/CompsTab';
 import { WikiTab } from './components/tabs/WikiTab';
@@ -71,6 +77,8 @@ export const App: React.FC = () => {
   );
   const [noticesOpen, setNoticesOpen] = useState(false);
   const [refreshingMeta, setRefreshingMeta] = useState(false);
+  const [otaUpdate, setOtaUpdate] = useState<OtaUpdateReady | null>(null);
+  const [otaDismissed, setOtaDismissed] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [detailModal, setDetailModal] = useState<
     | { kind: 'unit'; name: string }
@@ -120,6 +128,32 @@ export const App: React.FC = () => {
   }, [toastMsg]);
 
   useEffect(() => {
+    notifyOtaAppReady();
+
+    const unsubOta = window.desktopAPI?.onOtaReady?.((payload) => {
+      if (!payload?.version) return;
+      setOtaUpdate({
+        hasUpdate: true,
+        version: payload.version,
+        apply: async () => {
+          await window.desktopAPI?.applyOtaUpdate();
+        },
+      });
+    });
+
+    const otaTimer = window.setTimeout(() => {
+      void checkForOtaUpdate().then((res) => {
+        if (res.hasUpdate) setOtaUpdate(res);
+      });
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(otaTimer);
+      unsubOta?.();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!window.desktopAPI?.onOverlayChange) return;
     return window.desktopAPI.onOverlayChange((enabled) => {
       setOverlayMode(enabled);
@@ -158,6 +192,12 @@ export const App: React.FC = () => {
         fetchLatestMeta(state.customMetaUrl, metaData),
         fetchLatestNotices(noticesData),
       ]);
+      void checkForOtaUpdate().then((otaRes) => {
+        if (otaRes.hasUpdate) {
+          setOtaUpdate(otaRes);
+          setOtaDismissed(false);
+        }
+      });
       setRefreshingMeta(false);
       if (noticeRes.ok) {
         setNoticesData(noticeRes.data);
@@ -674,6 +714,29 @@ export const App: React.FC = () => {
       />
 
       {renderDetailModals()}
+
+      {/* Offline OTA Update Prompt (iOS IPA & Desktop EXE) */}
+      {otaUpdate && !otaDismissed && (
+        <div className="fixed bottom-20 lg:bottom-5 right-4 z-40 flex items-center gap-1 rounded-full border border-[var(--accent-blue)]/40 bg-[var(--bg-surface)] p-1 pl-3 shadow-xl">
+          <button
+            type="button"
+            onClick={() => void otaUpdate.apply()}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-blue)] hover:opacity-85"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>发现新版资源 · 点击热更新</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setOtaDismissed(true)}
+            className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
+            aria-label="稍后提醒"
+            title="下次打开自动应用"
+          >
+            <X className="h-3 w-3" />
+          </button>
+        </div>
+      )}
 
       {/* Toast */}
       {toastMsg && (

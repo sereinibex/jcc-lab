@@ -24,6 +24,9 @@ jobs:
           npm ci
           npm run build
 
+      - name: Exclude web OTA archive from IPA bundle
+        run: rm -rf dist/ota
+
       - name: Initialize & sync Capacitor iOS project
         run: |
           if [ ! -d "ios" ]; then

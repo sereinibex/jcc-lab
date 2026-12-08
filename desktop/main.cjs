@@ -1,12 +1,194 @@
 const { app, BrowserWindow, globalShortcut, ipcMain, net, protocol, screen, shell } = require('electron');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { extractZipBuffer } = require('./otaZip.cjs');
 
 const DIST_DIR = path.join(__dirname, 'dist');
 const DEV_DIST_DIR = path.join(__dirname, '../dist');
+const OTA_MANIFEST_URL = 'https://jcc.74759809.xyz/ota/manifest.json';
 
-function resolveDistDir() {
+function resolveBuiltinDistDir() {
   return fs.existsSync(DIST_DIR) ? DIST_DIR : DEV_DIST_DIR;
+}
+
+function readBuiltinOtaVersion() {
+  try {
+    const raw = fs.readFileSync(path.join(resolveBuiltinDistDir(), 'ota-version.json'), 'utf-8');
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.version === 'string' ? parsed.version : app.getVersion();
+  } catch {
+    return app.getVersion();
+  }
+}
+
+function otaBundlesRoot() {
+  return path.join(app.getPath('userData'), 'ota-bundles');
+}
+
+function otaStateFile() {
+  return path.join(app.getPath('userData'), 'ota-state.json');
+}
+
+function loadOtaState() {
+  try {
+    const raw = fs.readFileSync(otaStateFile(), 'utf-8');
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveOtaState(state) {
+  try {
+    fs.mkdirSync(path.dirname(otaStateFile()), { recursive: true });
+    fs.writeFileSync(otaStateFile(), JSON.stringify(state, null, 2), 'utf-8');
+  } catch {
+    // ignore write failures
+  }
+}
+
+function isValidOtaBundle(version) {
+  if (!version) return false;
+  const dir = path.join(otaBundlesRoot(), version);
+  return fs.existsSync(path.join(dir, 'index.html'));
+}
+
+function pruneOldOtaBundles(keepVersions) {
+  try {
+    const root = otaBundlesRoot();
+    if (!fs.existsSync(root)) return;
+    for (const ent of fs.readdirSync(root, { withFileTypes: true })) {
+      if (!ent.isDirectory()) continue;
+      if (keepVersions.has(ent.name)) continue;
+      fs.rmSync(path.join(root, ent.name), { recursive: true, force: true });
+    }
+  } catch {
+    // ignore cleanup errors
+  }
+}
+
+let currentBuiltinVersion = '';
+let currentActiveVersion = '';
+let currentDistRoot = resolveBuiltinDistDir();
+let otaCheckInFlight = null;
+
+function resolveInitialDistState() {
+  const builtinDir = resolveBuiltinDistDir();
+  currentBuiltinVersion = readBuiltinOtaVersion();
+  let state = loadOtaState();
+
+  // If the user upgraded the native EXE/ZIP installer, discard stale OTA state
+  if (state.builtinVersion && state.builtinVersion !== currentBuiltinVersion) {
+    state = { builtinVersion: currentBuiltinVersion };
+    saveOtaState(state);
+    pruneOldOtaBundles(new Set());
+    currentActiveVersion = currentBuiltinVersion;
+    currentDistRoot = builtinDir;
+    return;
+  }
+
+  // Previous boot tried an OTA bundle and never called confirmOtaReady -> auto rollback
+  if (state.pendingVerify) {
+    const fallback =
+      state.lastGoodVersion &&
+      state.lastGoodVersion !== state.activeVersion &&
+      isValidOtaBundle(state.lastGoodVersion)
+        ? state.lastGoodVersion
+        : null;
+    state = {
+      builtinVersion: currentBuiltinVersion,
+      activeVersion: fallback,
+      lastGoodVersion: fallback,
+    };
+    saveOtaState(state);
+  }
+
+  if (state.activeVersion && state.activeVersion !== currentBuiltinVersion && isValidOtaBundle(state.activeVersion)) {
+    state.builtinVersion = currentBuiltinVersion;
+    state.pendingVerify = true;
+    saveOtaState(state);
+    currentActiveVersion = state.activeVersion;
+    currentDistRoot = path.join(otaBundlesRoot(), state.activeVersion);
+    return;
+  }
+
+  currentActiveVersion = currentBuiltinVersion;
+  currentDistRoot = builtinDir;
+}
+
+async function fetchBufferWithTimeout(url, timeoutMs = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await net.fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ab = await res.arrayBuffer();
+    return Buffer.from(ab);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function checkDesktopOtaUpdate() {
+  if (otaCheckInFlight) return otaCheckInFlight;
+  otaCheckInFlight = (async () => {
+    try {
+      const bust = Math.floor(Date.now() / 60000);
+      const manifestBuf = await fetchBufferWithTimeout(`${OTA_MANIFEST_URL}?t=${bust}`, 10000);
+      const remote = JSON.parse(manifestBuf.toString('utf-8'));
+      const version = typeof remote?.version === 'string' ? remote.version.trim() : '';
+      const url = typeof remote?.url === 'string' ? remote.url.trim() : '';
+      const sha256 = typeof remote?.sha256 === 'string' ? remote.sha256.trim().toLowerCase() : '';
+      if (!version || !url || !url.startsWith('https://')) {
+        return { status: 'error', error: 'Invalid OTA manifest' };
+      }
+      if (version === currentActiveVersion || version === currentBuiltinVersion) {
+        return { status: 'up-to-date', version: currentActiveVersion };
+      }
+
+      if (!isValidOtaBundle(version)) {
+        const zipBuf = await fetchBufferWithTimeout(`${url}?v=${encodeURIComponent(version)}`, 30000);
+        if (sha256) {
+          const actual = crypto.createHash('sha256').update(zipBuf).digest('hex').toLowerCase();
+          if (actual !== sha256) {
+            return { status: 'error', error: 'OTA SHA-256 checksum mismatch' };
+          }
+        }
+        const safeName = version.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const targetDir = path.join(otaBundlesRoot(), safeName);
+        const tmpDir = `${targetDir}.tmp`;
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+        extractZipBuffer(zipBuf, tmpDir);
+        if (!fs.existsSync(path.join(tmpDir, 'index.html'))) {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+          return { status: 'error', error: 'Extracted OTA bundle missing index.html' };
+        }
+        fs.rmSync(targetDir, { recursive: true, force: true });
+        fs.renameSync(tmpDir, targetDir);
+      }
+
+      const safeName = version.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const state = loadOtaState();
+      saveOtaState({
+        ...state,
+        builtinVersion: currentBuiltinVersion,
+        activeVersion: safeName,
+        stagedVersion: safeName,
+        lastGoodVersion: state.lastGoodVersion || (currentActiveVersion !== safeName ? currentActiveVersion : undefined),
+        pendingVerify: false,
+      });
+      pruneOldOtaBundles(new Set([safeName, state.lastGoodVersion, currentActiveVersion].filter(Boolean)));
+      mainWin?.webContents.send('desktop:otaReady', { version: safeName });
+      return { status: 'ready', version: safeName };
+    } catch (err) {
+      return { status: 'error', error: err instanceof Error ? err.message : String(err) };
+    } finally {
+      otaCheckInFlight = null;
+    }
+  })();
+  return otaCheckInFlight;
 }
 
 const MIME_TYPES = {
@@ -107,7 +289,7 @@ function scheduleSaveOverlayBounds() {
 }
 
 function resolveAppIcon() {
-  const distIcon = path.join(resolveDistDir(), 'icons/app.ico');
+  const distIcon = path.join(resolveBuiltinDistDir(), 'icons/app.ico');
   if (fs.existsSync(distIcon)) return distIcon;
   const devIcon = path.join(__dirname, '../public/icons/app.ico');
   return fs.existsSync(devIcon) ? devIcon : undefined;
@@ -169,9 +351,10 @@ if (gotSingleInstanceLock) {
   });
 
   app.whenReady().then(() => {
-    const rootDist = resolveDistDir();
+    resolveInitialDistState();
 
     protocol.handle('app', async (request) => {
+      const rootDist = currentDistRoot;
       const reqUrl = new URL(request.url);
       let relPath = decodeURIComponent(reqUrl.pathname || '/');
       if (relPath === '/' || relPath === '') relPath = '/index.html';
@@ -180,14 +363,14 @@ if (gotSingleInstanceLock) {
         const fallback = path.join(rootDist, 'index.html');
         return new Response(fs.readFileSync(fallback), {
           status: 200,
-          headers: { 'content-type': 'text/html; charset=utf-8' },
+          headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
         });
       }
       const ext = path.extname(target).toLowerCase();
       const contentType = MIME_TYPES[ext] || 'application/octet-stream';
       return new Response(fs.readFileSync(target), {
         status: 200,
-        headers: { 'content-type': contentType },
+        headers: { 'content-type': contentType, 'cache-control': 'no-store' },
       });
     });
 
@@ -330,4 +513,39 @@ ipcMain.handle('desktop:fetchJson', async (_ev, url) => {
   } finally {
     clearTimeout(timer);
   }
+});
+
+ipcMain.handle('desktop:confirmOtaReady', () => {
+  const state = loadOtaState();
+  saveOtaState({
+    ...state,
+    builtinVersion: currentBuiltinVersion,
+    pendingVerify: false,
+    lastGoodVersion: currentActiveVersion,
+  });
+  return { version: currentActiveVersion };
+});
+
+ipcMain.handle('desktop:checkOtaUpdate', async () => {
+  return checkDesktopOtaUpdate();
+});
+
+ipcMain.handle('desktop:applyOtaUpdate', () => {
+  const state = loadOtaState();
+  const nextVer = state.stagedVersion || state.activeVersion;
+  if (!nextVer || !isValidOtaBundle(nextVer)) {
+    return { applied: false };
+  }
+  currentActiveVersion = nextVer;
+  currentDistRoot = path.join(otaBundlesRoot(), nextVer);
+  saveOtaState({
+    ...state,
+    builtinVersion: currentBuiltinVersion,
+    activeVersion: nextVer,
+    pendingVerify: true,
+  });
+  if (mainWin) {
+    void mainWin.loadURL('app://s19/index.html');
+  }
+  return { applied: true, version: nextVer };
 });

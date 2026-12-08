@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { createRequire } from 'node:module';
 import s19DataRaw from '../../data/s19-data.json';
 import s19MetaRaw from '../../data/s19-meta.json';
 import jccNoticesRaw from '../../data/jcc-notices.json';
@@ -503,5 +508,70 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(res30.shopCostProb).toBeCloseTo(0.3, 5);
     expect(res50.probReachTarget).toBeGreaterThan(res30.probReachTarget);
     expect(res30.expectedGoldForTarget!).toBeGreaterThan(0);
+  });
+
+  it('extracts stored and deflated OTA ZIP archives safely and blocks Zip-Slip traversal', () => {
+    const req = createRequire(import.meta.url);
+    const { extractZipBuffer } = req('../../../desktop/otaZip.cjs') as {
+      extractZipBuffer: (buf: Buffer, destDir: string) => number;
+    };
+
+    const makeZip = (files: { name: string; content: Buffer; deflate?: boolean }[]) => {
+      const locals: Buffer[] = [];
+      const centrals: Buffer[] = [];
+      let offset = 0;
+      for (const f of files) {
+        const nameBuf = Buffer.from(f.name, 'utf-8');
+        const method = f.deflate ? 8 : 0;
+        const payload = f.deflate ? zlib.deflateRawSync(f.content) : f.content;
+        const lh = Buffer.alloc(30);
+        lh.writeUInt32LE(0x04034b50, 0);
+        lh.writeUInt16LE(20, 4);
+        lh.writeUInt16LE(0x0800, 6);
+        lh.writeUInt16LE(method, 8);
+        lh.writeUInt32LE(payload.length >>> 0, 18);
+        lh.writeUInt32LE(f.content.length >>> 0, 22);
+        lh.writeUInt16LE(nameBuf.length, 26);
+        locals.push(lh, nameBuf, payload);
+
+        const ch = Buffer.alloc(46);
+        ch.writeUInt32LE(0x02014b50, 0);
+        ch.writeUInt16LE(20, 4);
+        ch.writeUInt16LE(20, 6);
+        ch.writeUInt16LE(0x0800, 8);
+        ch.writeUInt16LE(method, 10);
+        ch.writeUInt32LE(payload.length >>> 0, 20);
+        ch.writeUInt32LE(f.content.length >>> 0, 24);
+        ch.writeUInt16LE(nameBuf.length, 28);
+        ch.writeUInt32LE(offset >>> 0, 42);
+        centrals.push(ch, nameBuf);
+        offset += lh.length + nameBuf.length + payload.length;
+      }
+      const cd = Buffer.concat(centrals);
+      const eocd = Buffer.alloc(22);
+      eocd.writeUInt32LE(0x06054b50, 0);
+      eocd.writeUInt16LE(files.length, 8);
+      eocd.writeUInt16LE(files.length, 10);
+      eocd.writeUInt32LE(cd.length >>> 0, 12);
+      eocd.writeUInt32LE(offset >>> 0, 16);
+      return Buffer.concat([...locals, cd, eocd]);
+    };
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jcc-ota-test-'));
+    try {
+      const okZip = makeZip([
+        { name: 'index.html', content: Buffer.from('<h1>ok</h1>'), deflate: true },
+        { name: 'ota-version.json', content: Buffer.from('{"version":"1.6.0-test"}'), deflate: false },
+      ]);
+      const count = extractZipBuffer(okZip, tmpDir);
+      expect(count).toBe(2);
+      expect(fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf-8')).toBe('<h1>ok</h1>');
+      expect(fs.readFileSync(path.join(tmpDir, 'ota-version.json'), 'utf-8')).toContain('1.6.0-test');
+
+      const slipZip = makeZip([{ name: '../evil.txt', content: Buffer.from('bad'), deflate: false }]);
+      expect(() => extractZipBuffer(slipZip, tmpDir)).toThrow(/unsafe ZIP path/);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

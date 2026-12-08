@@ -8,6 +8,14 @@ const config: CapacitorConfig = {
     contentInset: 'never',
     backgroundColor: '#f6f7f9',
   },
+  plugins: {
+    CapacitorUpdater: {
+      autoUpdate: false,
+      resetWhenUpdate: true,
+      appReadyTimeout: 10000,
+      statsUrl: '',
+    },
+  },
 };
 
 export default config;
