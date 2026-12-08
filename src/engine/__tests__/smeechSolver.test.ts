@@ -25,7 +25,6 @@ import {
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 import { calculateRollOdds } from '../rollOdds';
-import { matchCompNotices } from '../noticeMatcher';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -504,21 +503,5 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(res30.shopCostProb).toBeCloseTo(0.3, 5);
     expect(res50.probReachTarget).toBeGreaterThan(res30.probReachTarget);
     expect(res30.expectedGoldForTarget!).toBeGreaterThan(0);
-  });
-
-  it('matches comps against recent official JCC notices accurately', () => {
-    const melComp = metaData.comps.find((c) => c.units.some((u) => u.name === '梅尔'));
-    expect(melComp).toBeDefined();
-    if (melComp) {
-      const traits = computeCompActiveTraits(
-        melComp,
-        Object.fromEntries(data.units.map((u) => [u.name, u])),
-        Object.fromEntries(data.traits.map((t) => [t.name, t]))
-      ).map((x) => x.trait.name);
-      const matches = matchCompNotices(melComp, noticesData.notices, traits);
-      expect(matches.length).toBeGreaterThan(0);
-      expect(matches[0].notice.date).toBe('2026-12-08');
-      expect(matches[0].matchedEntities).toContain('梅尔');
-    }
   });
 });

@@ -31,7 +31,6 @@ import {
   computeUnitsActiveTraits,
   hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
-import { matchCompNotices, type CompNoticeMatch } from '../../engine/noticeMatcher';
 import {
   matchesUnitSearch,
   TraitIcon,
@@ -46,11 +45,9 @@ interface CompsTabProps {
   metaData: S19MetaData;
   refreshing: boolean;
   isDesktop?: boolean;
-  notices?: JccNotice[];
   latestNotice?: JccNotice | null;
   hasUnreadNotice?: boolean;
   onOpenNotices?: () => void;
-  onOpenNotice?: (noticeId: string, highlightEntities?: string[]) => void;
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;
@@ -81,11 +78,9 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   metaData,
   refreshing,
   isDesktop = false,
-  notices = [],
   latestNotice,
   hasUnreadNotice = false,
   onOpenNotices,
-  onOpenNotice,
   onPinComp,
   onRefreshMeta,
   onSendCompToPivot,
@@ -127,19 +122,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   }, [data.augments]);
 
   const allComps = metaData.comps;
-
-  const compNoticeMap = useMemo(() => {
-    const map = new Map<string, CompNoticeMatch[]>();
-    if (!notices.length) return map;
-    for (const c of allComps) {
-      const traits = computeCompActiveTraits(c, unitsByName, traitsByName).map(
-        (x) => x.trait.name
-      );
-      const matches = matchCompNotices(c, notices, traits);
-      if (matches.length > 0) map.set(c.id, matches);
-    }
-    return map;
-  }, [allComps, notices, unitsByName, traitsByName]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -247,8 +229,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       ? expandedUnlockKey.slice(comp.id.length + 1)
       : null;
     const activeUnlockUnit = unlockInfoOpenKey ? unitsByName[unlockInfoOpenKey] : null;
-    const compNotices = compNoticeMap.get(comp.id) || [];
-    const topNoticeMatch = compNotices[0] || null;
     const recAugments = (officialStrategy?.recommendedAugments || [])
       .map((id) => augmentsById.get(id))
       .filter((x): x is S19Augment => Boolean(x));
@@ -259,26 +239,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
 
     return (
       <>
-        {topNoticeMatch && onOpenNotice && (
-          <button
-            type="button"
-            onClick={() =>
-              onOpenNotice(topNoticeMatch.notice.id, topNoticeMatch.matchedEntities)
-            }
-            className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--accent-rose)]/35 bg-[var(--accent-rose-soft)] px-3 py-2 text-left text-xs transition hover:opacity-90"
-          >
-            <span className="truncate font-medium text-[var(--accent-rose)]">
-              {topNoticeMatch.notice.date.slice(5)}{' '}
-              {topNoticeMatch.notice.kind === 'hotfix' ? '热修' : '版本'}涉及：
-              {topNoticeMatch.matchedEntities.join('、')}
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[var(--accent-rose)]">
-              查看改动
-              <ChevronRight className="h-3.5 w-3.5" />
-            </span>
-          </button>
-        )}
-
         {/* 4-Column Tabular Stats */}
         {(comp.avgRank != null || comp.top4Rate != null || comp.top1Rate != null) && (
           <div className="grid grid-cols-4 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-center tabular-nums">
@@ -822,12 +782,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                     带史密奇
                   </span>
                 )}
-                {compNoticeMap.get(comp.id)?.[0] && (
-                  <span className="rounded bg-[var(--accent-rose-soft)] px-1.5 py-0.5 font-semibold text-[var(--accent-rose)]">
-                    {compNoticeMap.get(comp.id)![0].notice.date.slice(5)}
-                    {compNoticeMap.get(comp.id)![0].notice.kind === 'hotfix' ? '热修' : '改动'}
-                  </span>
-                )}
               </div>
             </div>
           </div>
@@ -1103,11 +1057,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                     <span className="truncate">
                       {c.playstyle || '推荐阵容'}
                       {c.hasSmeech ? ' · 史密奇' : ''}
-                      {compNoticeMap.get(c.id)?.[0]
-                        ? ` · ${compNoticeMap.get(c.id)![0].notice.date.slice(5)}${
-                            compNoticeMap.get(c.id)![0].notice.kind === 'hotfix' ? '热修' : '改动'
-                          }`
-                        : ''}
                     </span>
                     {c.top4Rate != null && (
                       <span className="shrink-0 tabular-nums text-[var(--accent-emerald)]">
