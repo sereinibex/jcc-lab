@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-08T02:30:18.832Z",
+    "updatedAt": "2026-12-08T02:32:22.272Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 34
@@ -38,11 +38,11 @@
             "name": "韦鲁斯"
           }
         ],
-        "open": "If you open with Two to Three Concerto, have enough quality to survive and pick up an economic Hex, consider playing this comp.",
-        "core": "Rely on Three Concerto to shore up economy and survive the mid game, then use economic Hexes to fast-push to level 10 and unlock Sona, keeping Three Concerto. Sona can use every damage item except Spear of Shojin; give her the K/DA trait to reduce her mana bar. (There are 40 Concerto deck setups — except for the fixed units marked flex, build traits around each game's Concerto units.)",
-        "earlyDesc": "Open Three Concerto as early as possible in stage 2. If the Concerto set has unlock units, unlock them — go Five Concerto whenever you can. Basically any damage item except Spear of Shojin can be slammed.",
-        "midDesc": "Take economic Hexes in the mid game whenever offered. If your HP is unhealthy and the Concerto set includes a 4-cost that fits a meta comp, you can drop down to a level 8/4-cost reroll. After unlocking Smolder at level 9, don't roll — save gold and push straight to level 10 to unlock Sona.",
-        "finalDesc": "At level 10, unlock Sona and roll the overall board quality up until everyone is 2-star to complete the comp."
+        "open": "本局合奏池容易开、能自然挂上3合奏，或拿到经济／经验／连胜强化时再考虑进场。前期以场面质量和血量优先：连胜不要为挂合奏拆强阵；连败可更早挂3合奏攒次数。装备先合通用输出装与前排装，保留转阵空间。",
+        "core": "以3合奏尽早累计灵光，9级先用四费与低费拼出 9个非单人羁绊解锁史密奇，同时保留3合奏。其余格子随本局合奏池和自然来牌灵活拼，不硬 D 固定组合；经济、血量允许再冲 10。娑娜蓝条长，预留蓝霸符或适应性头盔等启动装。",
+        "earlyDesc": "2 阶段按最强质量过渡，能自然开出 3 合奏就上，不为凑羁绊强抽。优先做能立即提升战力的成装稳血，配合经济强化为速 9 留钱；若合奏牌明显拖累场面，先留在备战席，等前排与后排质量足够再回补。",
+        "midDesc": "3—4阶段围绕自然来牌补主 C 与前排，保持3合奏累计20次灵光；5合奏只在不拆关键羁绊、场面还能稳血时升级。优势局存钱速9，提前准备9羁绊组件和史密奇战士装；血量或经济不足则在8级先D出质量稳血，放弃硬冲10。",
+        "finalDesc": "9 级先凑齐9个非单人羁绊解锁史密奇并稳血，保留3合奏；灵光满20次且经济允许，再升10解锁娑娜。娑娜携带启动装，客串乐队优先补关键羁绊，随后提升双7费与主力前后排星级。若9级仍稳不住，或升10后没钱搜卡，就留9级吃分。"
       },
       "units": [
         {
@@ -135,11 +135,11 @@
             "name": "吉格斯"
           }
         ],
-        "open": "Start with a free 2-star Ziggs and AP items",
-        "core": "A 1-cost reroll comp centered on Ziggs and Kobuko. Slow roll at level 5 to chase 3-star Ziggs and Kobuko; prioritize giving damage items to Ziggs.",
-        "earlyDesc": "Early game, use your strong units to transition and bank interest; roll the shop four times before the carousel round to unlock Seraphine. Prioritize building damage items that Ziggs can use from your components.",
-        "midDesc": "At level 5, roll until everyone is 2-star, then slow roll while staying above 30 gold. Craft as many items as possible to hit your power spike.",
-        "finalDesc": "After Ziggs hits 3-star, push to level 6, round out traits and frontline, then roll at level 6 for 3-star Seraphine, Lulu, and Tristana, after which you can level up and add high-cost units."
+        "open": "开局吉格斯数量多、羊刀或法爆散件合适，并且有经济或刷新类强化时再考虑进场。确定玩这套后，在二阶段选秀前累计刷新4次解锁萨勒芬妮；二星吉格斯携带一件装备即可解锁可酷伯。前期以保留体系牌、对子和经济为主，不盲目拉人口，也不要为了凑羁绊连续硬 D。",
+        "core": "高能流行吉格斯是一套低人口、多三星的慢 D 阵容。5 级优先追出吉格斯、可酷伯双三星；6 级再顺追萨勒芬妮、璐璐和崔丝塔娜，凑够四个三星让萨勒芬妮升级为超级巨星。900热力解锁提莫后及时升7上场，开出5高能流行。吉格斯优先羊刀、法爆，第三件补纳什之牙、帽子或虚空之杖；可酷伯携带石像鬼、狂徒等肉装，多余回蓝与法术装备分给萨勒芬妮、提莫。",
+        "earlyDesc": "2 阶段用现有高能流行弈子搭配普通前后排过渡，优先保证吉格斯装备和可酷伯肉装。石头人后上 5 人口，卡50金币利息慢D吉格斯与可酷伯，双三星后再升6。来牌不顺时先搜出二星质量保血，不要一次性抽空经济；璐璐、崔丝塔娜等体系牌根据对子情况保留，为6级继续追三做准备。",
+        "midDesc": "吉格斯、可酷伯双三星后升 6，补斯维因开出2主唱、2法师，根据来牌从萨勒芬妮、璐璐和崔丝塔娜中继续追两张三星，尽快凑齐四个三星。900热力尚未解锁提莫时，可先补盖伦等质量卡稳血；解锁后及时升7上场，一星提莫即可提供范围伤害。血量健康再补齐低费三星，血量较低则优先保住双三星与关键装备，不为第四个三星拖垮节奏。",
+        "finalDesc": "7 人口以吉格斯、可酷伯、璐璐、崔丝塔娜、提莫组成 5 高能流行，搭配萨勒芬妮和斯维因。8、9 人口根据来牌补盖伦、梅尔、芮尔、奈德丽等质量卡；有努努和威朗普、加里奥时优先开 4 主唱增强前排。后期优先将提莫升至二星，关键低费卡三星即可，不必强求全员三星。"
       },
       "units": [
         {
@@ -231,7 +231,12 @@
           {
             "name": "妮蔻"
           }
-        ]
+        ],
+        "open": "优先在野怪给三费真伤牌、商店真伤单位较顺时进入，开局装备围绕无尽与正义准备。常规先走真伤 A 面打连胜，外部质量明显提升后切换 B 面连败；血量或来牌不支持连胜，也可以从一开始就连败。",
+        "core": "亚索主C优先无尽＋正义，饮血可替但暴击明显下降，再补夜刃或血手。理想层数是 500 以上，但不要在只剩一血时硬贪；真伤转还能帮助提前开5真伤。",
+        "earlyDesc": "二阶段用凯南、艾克、赛娜等真伤牌打工，保持血量并观察外面强度；能连胜就不急着转 B 面。三阶段质量下滑后，七级可提前拉人口找亚索，通过真伤或舞者单位累计 7 个独特星级完成解锁，然后立即开出5真伤。此后转B面连败攒 Bling，但别让血量低到无法完成收菜。",
+        "midDesc": "八级保留充足金币，一波D出两星亚索、永恩、蕾欧娜，随后赢收取层奖励；血量危险就提前收，不要为更高层数把容错打没。收菜后血量健康再升九，血量不足则在八级先补齐前排两星。",
+        "finalDesc": "九级优先找两星真伤阿卡丽、女枪，蒙多配蕾欧娜或芮尔替换八级主坦。成型为亚索、阿卡丽、蒙多、女枪、永恩、蕾欧娜、赛娜、艾克、凯南，开出5真伤、2护卫、2舞者等羁绊；经济与血量允许再上十挂五费。"
       },
       "units": [
         {
@@ -326,11 +331,11 @@
             "name": "妮蔻"
           }
         ],
-        "open": "Riftbeast dropping Guinsoo's Rageblade is optimal. A 2-star Yunara, 2-star Gnar, and 2-star Bomber can all transition perfectly into this comp.",
-        "core": "A standard level-8 reroll comp built around three carries—Yuumi, Jinx, and Mel. The comp needs multiple item sets, so grab as many item-based augments as possible.",
-        "earlyDesc": "Early game, run 3 Ionic Spark with two Rapidfire Drummers to transition. Slam items whenever possible, prioritize attack speed and Needlessly Large Rod in carousel, and try to win-streak through the early game.",
-        "midDesc": "At level 7, put the three items on Ionic Spark or The Producer to unlock Jinx. Start rolling at 4-1—how much you roll depends on your HP. With high HP, a small roll is fine, then coast to level 9 and unlock Smeech first for a higher ceiling. With low HP, you need to hit 2-star Yuumi, Shyvana, and Jinx before you can save gold and push to 9.",
-        "finalDesc": "At level 9, unlock Smeech to activate 3 Jazz. If you hit a 2-star Miss Fortune, she can replace Lucian. With all 5-costs at 2-star, the comp reaches full power."
+        "open": "野怪爆出羊刀最优，两星芸阿娜、两星纳尔、两星炸弹人都能完美过渡到这套阵容",
+        "core": "以悠米、金克丝、梅尔三个C位为核心的常规八四拼多多阵容，阵容需要多套装备，多拿装备类海克斯。",
+        "earlyDesc": "前期用三离子火花搭配两迅击鼓手过渡，装备能做的直接做，选秀优先拿攻速大棒，尽量连胜过渡。",
+        "midDesc": "7级把三件装备给到离子或制作人解锁金克丝，4-1开始d牌 d多少看血量 血量高可以接受小d然后划水上9先解锁史密奇 那样上限较高 血量低需抽到猫咪 龙女 金克丝二星才可存钱上9。",
+        "finalDesc": "九级解锁史密奇，开出3爵士乐，抽到女枪二星可以替换掉卢锡安，五费卡全员二星阵容大成。"
       },
       "units": [
         {
@@ -420,11 +425,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "Play this comp when you get mostly AD items early or open with Draven.",
-        "core": "A 3-cost reroll comp built around Draven and Kai'Sa. At level 7, slow roll to 3-star three 3-cost units, prioritizing damage items on Draven.",
-        "earlyDesc": "Early game, pair two Vocalists with any AD unit to transition. Prioritize B.F. Sword on the carousel, and pick the percussion Touch effect first for gold generation and scaling.",
-        "midDesc": "Start slow rolling at level 7 until Draven and Braum are both 2-star, then bank to 50 and keep slow rolling. Prioritize hitting 4 Marksman; once all are 3-star, push to 9. Whether to chase Kai'Sa depends on her copies.",
-        "finalDesc": "After Draven hits 3-star, push levels; at level 8, find a Yuumi to open the big Touch, choosing the Attack Damage option for the Touch effect. If you have card-based units, swap out the low-cost marksman."
+        "open": "开局保留五杀乐队、主宰与花式射手牌，优先做羊刀、无尽。已有羊刀且场上有两星质量时，2-1 升四、2阶段升五争连胜；牌弱则不强行拉人口，先攒利息。选秀继续补大剑、攻速和前排肉装，不要为等体系三费卡而降低当前战力。",
+        "core": "三费慢搜体系，七级追三、八级补全羁绊。主C德莱文优先无尽，后续补青龙刀、轻语；副C卡莎优先羊刀，主坦布隆带石像鬼、狂徒、救赎。全队必须补足破甲与重伤。",
+        "earlyDesc": "前期以两星纳尔携带羊刀，搭配已能上阵的花式射手，前排补五杀乐队与主宰；输出装先给纳尔打工，肉装交给两星前排。德莱文、卡莎或布隆提前到手就直接换上，逐步保留奥拉夫等体系牌。连胜保持压制，弱开则保经济，3-2 升六补质量。",
+        "midDesc": "常规 3-5 升七启动，一波搜出两星德莱文、卡莎、布隆及基本前排便停手，随后用利息慢追多张三费三星。四阶段血量偏低就加大搜牌先稳血，血量健康则保持经济；若有同行且牌运较差，不要继续死磕，可预留升八转烬的84退路。",
+        "finalDesc": "八级成型为卡莎、德莱文、布隆、崔斯特、约里克、古拉加斯、奥拉夫、纳尔，开出4花式射手、4 主宰、3五杀、2大触打击乐。优先追三星德莱文、卡莎与布隆，拿到两个三费三星后优先升八；纳尔由前期打工位转为羁绊位，后排注意避开战士、刺客。"
       },
       "units": [
         {
@@ -514,11 +519,11 @@
             "name": "卡尔萨斯"
           }
         ],
-        "open": "Open with lots of Five Kills units and a starting Guinsoo's Rageblade; if you hit an econ augment, this comp is the best pick.",
-        "core": "Rely on Jazz for high durability and damage amp, Kayle handles output frequency, Mel cleans up leftovers, leveling to 9 auto-unlocks Smithy to raise the ceiling",
-        "earlyDesc": "Run two Juggernaut with three Five Kills as early workers, craft as many items as you can, and prioritize Guinsoo's Rageblade components in the carousel.",
-        "midDesc": "On a winstreak you can sacrifice a gold or two of interest at stage 3 to push 7 and unlock Kayle to keep the streak going, then at 4-1 push 8 and roll for 2-star Yorick and Kayle, then save gold to level up.",
-        "finalDesc": "Leveling to 9 auto-unlocks Smithy; you can adjust Team Building based on the emblems Smithy gives to swap in high-cost units, try not to lose too many traits, and a 2-star Smithy means the comp is complete."
+        "open": "开局五杀弈子数量多且起手有羊刀，拿到经济海克斯玩这套最优。",
+        "core": "依靠爵士乐提供高坦度增伤，凯尔负责输出频率，梅尔负责清理残局，上9自动解锁史密奇提高上限",
+        "earlyDesc": "三五杀两主宰打工，装备能做的尽量都做，选秀优先拿羊刀散件。",
+        "midDesc": "连胜可以三阶段亏一两块钱利息拉7解锁凯尔续连胜，4-1拉8D约里克凯尔双2星，随后存钱上人口。",
+        "finalDesc": "上9自动解锁史密奇，可以根据史密奇发的文章调整阵容构筑换成高费卡，尽量不要亏太多羁绊，史密奇二星阵容大成。"
       },
       "units": [
         {
@@ -608,11 +613,11 @@
             "name": "拉克丝"
           }
         ],
-        "open": "Consider this if you get Malzahar early or have lots of Needlessly Large Rod; hold extra Malzahar copies in the early game.",
-        "core": "A 3-cost reroll comp built around Malzahar as the core. Slow roll at level 7 to 3-star Malzahar, and prioritize damage items on Malzahar. Malzahar has built-in MR shred, so the comp doesn't strictly need Void Staff. If you have a Mage emblem, you can put it on Amumu; without an emblem, decide whether to chase 3-star based on how many Amumu copies you have.",
-        "earlyDesc": "Early on, pair low-cost Juggernaut with Mages to transition, try to win-streak, bank interest, and prioritize building Malzahar's three core items from components",
-        "midDesc": "At level 7, roll until everyone is 2-star, field 4 Mages or Heart of Steel to unlock Alune, then save gold and slow roll",
-        "finalDesc": "After 3-starring Malzahar, Ekko, and Amumu, push levels to fill out traits and frontline; at level 9 you can swap out Yuumi for Nashor's Tooth Baron"
+        "open": "早来玛尔扎哈或天才牌、散件偏大棒，并有经济或搜牌类强化时优先进场。装备优先完成玛尔扎哈的珠光护手、强袭者的链枷、海克斯科技枪刃，以及艾克的石像鬼石板甲、振奋盔甲、狂徒铠甲。没有玛尔扎哈时，用拉克丝带法装过渡。",
+        "core": "以5天才为框架，玛尔扎哈主C、阿木木主坦。7级上场4名不同的天才或心之钢弈子解锁拉露恩，先搜出玛尔扎哈与前排二星稳血，再慢搜阿木木、玛尔扎哈双三星。玛尔扎哈站经纪人提供的聚光灯，持续累计作曲家伤害，为后期解锁纳什男爵做准备。",
+        "earlyDesc": "有升级弈子和成装时，2-1升4、2-5升 5、3-2升 6。逐步补入艾克与玛尔扎哈，三阶段尽量补齐主 C装备。前期不硬 D，优先保血、攒经济，并让玛尔扎哈尽早上场累计伤害；5天才提供充足回蓝，玛尔扎哈优先堆伤害与续航，其技能自带减魔抗，虚空之杖和离子火花的优先级相对较低。",
+        "midDesc": "经济好可在3-5提前升7，常规在3-7至4-1升7。先D出两星玛尔扎哈和两星前排，再慢搜阿木木、玛尔扎哈双三星，艾克来得多可以顺带追三。4-1后先保证场面质量，避免为存利息持续掉血。",
+        "finalDesc": "7级基础阵容为：妮蔻、拉克丝、艾克、玛尔扎哈、拉露恩、阿木木、布隆，组成 5 天才、2主宰。双三星稳血后不要一直停在 7 级，继续集齐五件乐器，并让玛尔扎哈累计造成6万伤害。解锁后升8，下俄洛伊、上纳什男爵。站位上玛尔扎哈站聚光灯，阿木木单顶时注意防止敌方绕后。"
       },
       "units": [
         {
@@ -698,7 +703,12 @@
               539
             ]
           }
-        ]
+        ],
+        "open": "2-1拉 4、2-5拉 5，三高能流行搭芸阿娜+瑟提。羊刀先给炸弹人打工。",
+        "core": "厄斐琉斯每 4 次攻击攒 1 把飞轮，攒满 15 把后获 30% 物攻与无限射程，主动技能裂成 16 发穿透弹扫场，靠和璐璐的联动附魔伤害暴涨。",
+        "earlyDesc": "炸弹人带羊刀。",
+        "midDesc": "4-1或 4-2拉8大 D，先出二星拉露恩解锁厄斐琉斯。到位立刻成型。",
+        "finalDesc": "厄斐琉斯璐璐盖伦神装大成。"
       },
       "units": [
         {
@@ -786,11 +796,11 @@
             "name": "芸阿娜"
           }
         ],
-        "open": "At the start, there are many Ionic Spark trait units; open with physical items",
-        "core": "7Ionic Spark to supplement economy and fast level to 9. Acceptable to force level 7 to unlock Jinx and preserve HP. Use 7Ionic Spark to supplement economy",
-        "earlyDesc": "You can build physical items for a 2-star Yunara or any 2-star physical unit. For the frontline, two Headliners or two Defender, or two Juggernaut all work. Mainly check whether unit quality is solid; win-streak whenever possible. In carousel, prioritize grabbing Recurve Bow or B.F. Sword.",
-        "midDesc": "At stage 4, push level 8 and big roll to upgrade overall quality until everyone is 2-star. Rely on the 7Ionic Spark reward every two rounds to coast to level 9",
-        "finalDesc": "At level 9, you can break the seven Ionic Spark and use 5-cost units to fill in the minor traits in the comp to raise the comp's ceiling."
+        "open": "开局优先拿反曲弓、暴风大剑，能够较早开出离子火花，并且拿到经济类强化时更适合选择这套阵容。前期如果弈子星级和装备较好，可以走连胜保血、快速攒经济；装备优先准备金克丝的鬼索的狂暴之刃、无尽之刃，随后补最后的轻语以及希瓦娜的坦克装备。",
+        "core": "这是一套以金克丝主C、希瓦娜主坦的高费运营阵容，阿萝拉、格温承担法系副C。前期尽早开出 3 离子火花，累计250次欢呼解锁格温；做出携带一件装备的二星安妮，解锁提伯斯；7级携带三件装备解锁金克丝。升8后重点搜出二星金克丝和二星希瓦娜，再将装备转移给核心弈子。",
+        "earlyDesc": "参考节奏为2-1升 4、2-5 升 5、3-2 升 6，实际根据血量、经济和场面质量灵活调整。物理装交给卢锡安，法强装可以交给拉克丝，尽早完成二星安妮携带一件装备的条件以解锁提伯斯。低人口阶段以保血、攒经济和推进离子火花解锁进度为主，不建议提前大量搜牌。",
+        "midDesc": "4-1左右升 7，让卢锡安携带三件装备完成金克丝解锁；核心四费弈子提前到来时可以先直接上场。4-2前后升8后开始集中搜牌，逐步凑齐 7 离子火花，优先找到二星金克丝和二星希瓦娜，再转移装备完成主C、主坦换装；格温到来后，一星即可替换拉克丝承接法系装备。",
+        "finalDesc": "8 人口成型名单为：金克丝、希瓦娜、格温、阿萝拉、提伯斯、安妮、伊莉丝、蕾欧娜，组成7离子火花、2主唱、2护卫；升9后优先补入厄运小姐。装备方面，金克丝推荐羊刀、无尽、轻语，希瓦娜携带狂徒铠甲、坚定之心、石像鬼石板甲等肉装，法强装分给阿萝拉和格温。如果队伍已经能通过薄暮效果稳定破甲，可以将轻语换成其他输出装。"
       },
       "units": [
         {
@@ -875,11 +885,11 @@
             "name": "卡特琳娜"
           }
         ],
-        "open": "Start with high-quality units and lots of AD items; consider this if you get an econ augment.",
-        "core": "You can rush to level 9 for the Fast 9 comp, relying on Jazz's HP and damage amp to let you flex your board, with Zeri's ability covering the whole screen",
-        "earlyDesc": "In the early game, use strong 2-star units to transition, slam all usable items to try for a win streak, and prioritize B.F. Sword on the carousel.",
-        "midDesc": "With a big win streak, you can afford to tank stage 4 and rush straight to level 9; at level 9, play 8 traits to unlock Smeech, then roll for 2-star Zeri and Mundo. Without a big win streak, do a small roll at level 8 to stabilize your HP; fast-rolling on 3 econ augments off a loss streak is not recommended.",
-        "finalDesc": "Once Zeri and Mundo are both 2-star, if you have gold, keep pushing levels and add strong 5-cost units."
+        "open": "适合有AD 散件和经济强化时进场。2-1升4，2-5升5，围绕两星单位组最强过渡，优先合成泽丽启动装、输出装与前排肉装打连胜；AD 装备可由伊泽瑞尔或卢锡安携带。",
+        "core": "以泽丽主C、蒙多主坦，努努与史密奇补充上限，巴德＋加里奥开爵士乐，用更多非独特羁绊放大全队生命与增伤。泽丽优先青龙刀、无尽、轻语，蒙多带狂徒、振奋、石像鬼；阵容属于速9体系，优先经济强化，不必硬追高爵士。",
+        "earlyDesc": "3-2升6，继续以最强拼多多保血，不主动D牌；伊泽瑞尔、卢锡安谁星级高就由谁带AD装，前排逐步补入加里奥、蕾欧娜等体系卡。经济好可提前升级维持连胜，目标是带着充足血量和金币进入四阶段。",
+        "midDesc": "3-5至4-1升7，4-2左右升8。血量高、经济好时在8级少 D 或不 D，四阶段适当放血，力争 5-1 至 5-2 升 9 并留足搜牌预算；血量低则先D出两星前排和可用的四费卡稳血，再重新攒钱。",
+        "finalDesc": "9级大搜泽丽、蒙多、蔚、努努两星。基础框架为加里奥、贾克斯、蕾欧娜、芮尔、蒙多、努努、巴德、泽丽，先用古拉加斯补羁绊；激活9个非独特羁绊解锁史密奇后，用史密奇替换古拉加斯，开出 3爵士。泽丽站经纪人聚光灯，蒙多的唱片合约优先给泽丽，其次史密奇、努努；核心全二后可升 10 补琴女或其他上限卡。"
       },
       "units": [
         {
@@ -968,11 +978,11 @@
             "name": "萨勒芬妮"
           }
         ],
-        "open": "Commit to this comp when you get lots of Neekos from Riftbeast rounds, lots of AP items, or a super-strong economy augment like Stars Are Born.",
-        "core": "Each KDA trait tier grants powerful combat stats. Neeko permanently stacks AP on kills, and Seraphine sends units at the end of each round — she'll send even more rewards once units hit 3-star and reroll missions are completed.",
-        "earlyDesc": "Early on, run Lillia in the front line with any Defender, and Neeko in the back with any Arcanist to transition. Roll 4 times before the Stage 2 carousel to unlock Seraphine and see if you can hit 2-star core units.",
-        "midDesc": "After the Stage 3-1 monster round, start rolling for Neeko at level 5 while staying above 50 gold for interest. Once Neeko is 3-star, push to level 6 and chase Gragas 3-star, leveling up along the way to add other high-cost KDA units. Grab a spatula from the carousel or augments if available — it's a big upgrade. If you have few Seraphines, you can swap to other KDA units at Stage 4 for stronger combat power.",
-        "finalDesc": "Get the remaining KDA units to the required star levels — hitting 15 total star levels is the game-changing spike."
+        "open": "野怪环节妮蔻数量多，法系装备多，或海克斯拿到数星星这种超强经济可定阵。",
+        "core": "kda羁绊每提高一层会提供强大的战力，妮蔻完成击杀永久叠加法强，萨勒芬妮会在每回合结束后发棋子，棋子三星以及完成D牌任务后萨勒芬妮还会发更多奖励。",
+        "earlyDesc": "前期前排莉莉娅搭配任意护卫，后排妮蔻搭配任意天才过渡，2阶段选秀前D四下解锁萨勒芬妮顺便看看能不能d到二星体系卡。",
+        "midDesc": "3-1出野后开始5级d妮蔻，尽量卡50利息，妮蔻三星以后上6级追古拉加斯三星，随口可上人口补充其他高费kda。选秀或海克斯有铲可拿，提升较大。如果萨勒芬妮数量少，可在4阶段换成其余KDA棋子，保证有更高的战力。",
+        "finalDesc": "凑齐其余KDA棋子星级，到达15星级后是质变。"
       },
       "units": [
         {
@@ -1062,11 +1072,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "If your opening gives mostly AP items and your board isn't strong enough for a big win streak into a level 9 comp, you can choose to play this comp. (Smitty unlock: level 9 Bard with any Rapidfire  or Lucian with any Conductor)",
-        "core": "Built around Ahri and Mel, a standard 4-cost reroll-and-level comp that pairs Jazz's high damage amp and health bonus.",
-        "earlyDesc": "Run two Spellweaver with any frontline combo to transition, and craft items whenever you can. If you can't transition well, look to three True Damage or three Emo for extra economy, and prioritize grabbing Needlessly Large Rod and Tear Of The Goddess in the carousel.",
-        "midDesc": "At 4-1 or 4-2, level to 8 and roll heavily for two-star Mel, two-star Ahri, and two-star 4-cost frontline. Use whichever of Leona or Garen hits 2-star as your main tank; if you have room for error, prioritize investing in Mundo.",
-        "finalDesc": "At level 9, unlock Smitty to replace Bard, and you can add one of Rell, Mundo, or Nidalee; if you can unlock Rakan, prioritize adding Rakan. If you hard-push to level 9 with no gold left to improve your board quality, you can run three Jazz."
+        "open": "标准84节奏，2阶段用卡尔萨斯（死歌）带法装打工，优先做青龙刀和珠光护手，装备先给打工棋子戴着。2-1拉4、2-5拉5，装备对且打工牌能两星就上5打连胜，否则满利息正常过渡；全程少D牌攒经济，为4-1升8大D找两星阿狸、梅尔、盖伦、蕾欧娜蓄力。",
+        "core": "4费运营阵容，核心主C阿狸。编舞师是整套阵容的攻防一体引擎，主C阿狸靠狐火叠层输出，需要盖伦顶前排、梅尔副C补重伤破魔来拖时间。",
+        "earlyDesc": "用K/DA低费（莉莉娅、妮蔻、伊芙琳、古拉加斯）铺底，卡尔萨斯带青龙刀＋法爆站后排输出，顺手拼出法师与合奏；多余的编舞师低费留着凑编舞师护盾，坦装先丢给莉莉娅。",
+        "midDesc": "3-2拉6、3-5拉7，阿狸4-1前能来就直接上；同时盯外面同行数量，包括KDA阿狸体系。4-1若有2家以上同行就立刻上8抢牌，没有就4-2再上。8级一波大D，先把阿狸＋盖伦＋佛耶戈的3编舞师凑齐，再补加里奥＋史密奇开2爵士乐、斯维因补法师与主唱，把羁绊宽度拉起来吃爵士乐收益（6个非唯一羁绊约9%生命＋6%增伤）。",
+        "finalDesc": "9人口成型：阿狸、史密奇、梅尔、盖伦、蕾欧娜、佛耶戈、斯维因、奎桑提、加里奥，凑3编舞师、2爵士乐、2法师、2护卫、2舞者、2主唱、1合成器浪潮、1心之钢、1R&B。阿狸带青龙刀＋珠光护手＋帽子，梅尔带虚空之杖＋莫雷洛秘典，蕾欧娜扛狂徒＋石像鬼＋守护者誓约；聚光灯格给阿狸。"
       },
       "units": [
         {
@@ -1152,11 +1162,11 @@
             "name": "烈娜塔·戈拉斯克"
           }
         ],
-        "open": "If you have two Classical Music at the start, you can play this comp, since unlocking Thresh requires enemies to be Intoxicated by Classical Music units for 275 seconds",
-        "core": "Classical music provides a lot of damage amplification, and Jhin pairs with Vladimir to deal damage",
-        "earlyDesc": "Open with Nasus paired with any Defender, backline Katarina with Kayn to transition; if you have Renata, swap out Kayn, since Renata stacks Intoxicate faster.",
-        "midDesc": "After unlocking Thresh, push to level 8 at 4-1, then roll hard for 2-star Jhin and 2-star Thresh. Don't forget to place only one unit in the front two rows to unlock Vladimir.",
-        "finalDesc": "After Jhin and Thresh are 2-star, save gold and push levels; it's fine to raw-level to unlock Smeech, then slowly roll until all your 5-cost units are 2-star to complete the comp."
+        "open": "开局有两古典乐时可以玩这套，因为解锁锤石需要敌人被古典乐棋子沉醉275秒",
+        "core": "古典乐提供大量增伤，烬与弗拉基米尔配合打伤害",
+        "earlyDesc": "开局用内瑟斯搭配任意护卫，后排卡特琳娜先搭配凯隐过度，有烈娜塔可以把凯隐换掉，烈娜塔叠沉醉较快。",
+        "midDesc": "解锁锤石后4-1拉8，大D两星烬与两星锤石，不要忘记前两排只站一个棋子解锁弗拉基米尔。",
+        "finalDesc": "烬与锤石二星后存钱上人口，可以接受干拉解锁史密奇，慢慢搜到五费卡全二阵容即可大成。"
       },
       "units": [
         {
@@ -1247,11 +1257,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "If you start with Guinsoo's Rageblade or have many Pentakill units, this comp is a good choice.",
-        "core": "7 Pentakill high stats and execute, Kayle for attack frequency, Mordekaiser for crowd control.",
-        "earlyDesc": "Three Pentakill with any Juggernaut frontline, Gnar holding Guinsoo's Rageblade as a temp carry. Win-streak whenever possible; if you don't have Guinsoo's Rageblade, grab Needlessly Large Rod or attack speed from the carousel.",
-        "midDesc": "Combine Pentakill units at two stars immediately, since unlocking Mordekaiser requires star levels. At 4-1, if you have enough gold, push to level 8 and roll hard to find two-star Kayle and Yorick, then save gold to reach 9.",
-        "finalDesc": "Push to level 9 and find a two-star Mordekaiser to complete the comp; with a Pentakill emblem you can drop Gnar and add a strong 5-cost unit."
+        "open": "起手有鬼索的狂暴之刃或五杀乐队弈子数量多可以选择这套阵容。",
+        "core": "7五杀乐队高属性和处决，凯尔打频率，莫德凯撒打控制。",
+        "earlyDesc": "三五杀乐队搭配任意主宰前排，纳尔带鬼索的狂暴之刃打工，能连胜尽量连胜，没鬼索的狂暴之刃选秀拿无用大棒攻速。",
+        "midDesc": "五杀乐队棋子二星直接合，因为解锁莫德凯撒需要星级。4-1钱够直接拉到8级大D，找出凯尔和约里克双二星，随后存钱上9。",
+        "finalDesc": "上到9级找到二星莫德凯撒阵容即可大成，有五杀乐队转可以下掉纳尔补优质五费弈子。"
       },
       "units": [
         {
@@ -1344,11 +1354,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "Start with an econ augment and lots of AD items",
-        "core": "A 4-cost Chinese-style flex comp with Xayah as the main carry. Win-streak early, push to level 8 fast, and roll for a two-star Xayah plus any two-star frontline. Use Jinx until Miss Fortune shows up. If you can unlock Lee Sin, run four Chinese-style units and give the scroll to Janna; if not, fill with strong 5-costs.",
-        "earlyDesc": "Early on, use two-star AD units with any frontline; prioritize B.F. Sword on the carousel.",
-        "midDesc": "In Stage 3, if you don't have Xayah yet and you're win-streaking, push levels to unlock Jinx and keep the streak alive. Around 4-1, go to level 8 and roll for Xayah plus a strong frontline combo. If you can unlock Wukong, use him as your main tank right away to complete the Chinese-style trait.",
-        "finalDesc": "Once Xayah hits two stars, push levels to find two-star Lee Sin and Janna, then look for two-star 5-costs that fit."
+        "open": "开局拿到经济海克斯且物理装备多",
+        "core": "以霞为主C的国风4费运营阵容，前期尽量走连胜，快速上8级找出两星霞和任意两星前排搭配，厄运小姐没来之前先用金克丝。能够解锁李青就开四国风，把卷轴给风女，解锁不了就拼优质橙卡",
+        "earlyDesc": "前期用二星物理棋子搭配任意前排，选秀优先拿暴风大剑",
+        "midDesc": "3阶段没有霞时如果连胜可拉人口解金克丝保连胜，4-1左右上8级，搜霞和优质前排组合，如果解锁孙悟空可直接孙悟空承担主坦，以便凑出国风羁绊。",
+        "finalDesc": "霞两星成型后，可上人口找到李青与风女的二星，搜可搭配的橙卡二星"
       },
       "units": [
         {
@@ -1420,11 +1430,11 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MzcyNzQ3",
       "strategyId": 16369,
       "strategy": {
-        "open": "Pick this comp when you start with Guinsoo's Rageblade or have an economy augment.",
-        "core": "A Rolling 4-cost reroll comp with Vayne and Pyke as main carries. Preserve HP early, push to level 8 fast to find Vayne or Pyke, and prioritize damage items on Vayne or Pyke.",
-        "earlyDesc": "Early on, field any AD units as fillers, gradually transitioning into a Rolling board to unlock Vayne. On carousel, prioritize grabbing attack speed B.F. Sword.",
-        "midDesc": "Don't rush level 7 in stage 3 — save gold and swap units. Make sure to hit level 7 at 3-7 to unlock Vayne; with 85 gold, unlock Pyke. At 4-1, roll deep for any 2-star 4-cost Juggernaut and Headliner, then once Vayne is 2-star, save gold to push level 9.",
-        "finalDesc": "At level 9, find 2-star Pyke and 2-star Twisted Fate to complete the comp."
+        "open": "起手羊刀或有经济海克斯时选择完这套阵容。",
+        "core": "以薇恩和派克为主C的摇滚乐4费运营阵容，前期保血，快速上8级找薇恩或派克，输出装优先给薇恩或派克。",
+        "earlyDesc": "前期物理棋子随意搭配过渡，慢慢转变成摇滚乐的过渡板子方便解锁薇恩，选秀优先拿攻速大剑。",
+        "midDesc": "3阶段不要着急升7级，存钱多换怪。保证3-7拉7解锁薇恩，有85块解锁派克，4-1大d，主宰和主唱任意4费二星，薇恩二星即可存钱上9。",
+        "finalDesc": "九级找出二星派克和二星卡牌阵容大成。"
       },
       "units": [
         {
@@ -1510,7 +1520,12 @@
           {
             "name": "伊泽瑞尔"
           }
-        ]
+        ],
+        "open": "开局保留五杀乐队、主宰与花式射手牌，优先做羊刀、无尽。已有羊刀且场上有两星质量时，2-1 升四、2阶段升五争连胜；牌弱则不强行拉人口，先攒利息。选秀继续补大剑、攻速和前排肉装，不要为等体系三费卡而降低当前战力。",
+        "core": "三费慢搜体系，七级追三、八级补全羁绊。主C德莱文优先无尽，后续补青龙刀、轻语；副C卡莎优先羊刀，主坦布隆带石像鬼、狂徒、救赎。全队必须补足破甲与重伤。",
+        "earlyDesc": "前期以两星纳尔携带羊刀，搭配已能上阵的花式射手，前排补五杀乐队与主宰；输出装先给纳尔打工，肉装交给两星前排。德莱文、卡莎或布隆提前到手就直接换上，逐步保留奥拉夫等体系牌。连胜保持压制，弱开则保经济，3-2 升六补质量。",
+        "midDesc": "常规 3-5 升七启动，一波搜出两星德莱文、卡莎、布隆及基本前排便停手，随后用利息慢追多张三费三星。四阶段血量偏低就加大搜牌先稳血，血量健康则保持经济；若有同行且牌运较差，不要继续死磕，可预留升八转烬的84退路。",
+        "finalDesc": "八级成型为卡莎、德莱文、布隆、崔斯特、约里克、古拉加斯、奥拉夫、纳尔，开出4花式射手、4 主宰、3五杀、2大触打击乐。优先追三星德莱文、卡莎与布隆，拿到两个三费三星后优先升八；纳尔由前期打工位转为羁绊位，后排注意避开战士、刺客。"
       },
       "units": [
         {
@@ -1594,11 +1609,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "When you start with lots of Defender units, hit Renata early, or get a Seraphim's Staff augment",
-        "core": "Six Defender units with high dual resistances, paired with Renata's sustained poison damage and Nasus's team healing",
-        "earlyDesc": "Can use two Defender units with any 2-star AP backline unit",
-        "midDesc": "Prioritize grabbing Needlessly Large Rod and Tear Of The Goddess at carousel; at 3-2 push to level 6 and roll for Renata and Nasus 2-star, use Tibbers as a placeholder if Leona hasn't shown up, and once Renata and Nasus are both 3-star you can push levels; decide whether to chase Weapon 3-star based on copies and whether you have suitable items",
-        "finalDesc": "Push levels to add high-cost Choreographers; if Weapon is 3-star he can hold Vi's items, and if you have a Defender emblem you can replace Lillia"
+        "open": "开局护卫数量多或爆出烈娜塔，或有炽天使之拥海克斯时",
+        "core": "六护卫高双抗，搭配烈娜塔持续毒伤和内瑟斯的团队回血",
+        "earlyDesc": "可用两护卫搭配任意二星法系后排棋子",
+        "midDesc": "选秀优先拿大棒眼泪，3-2拉6D到烈娜塔和内瑟斯二星，蕾欧娜没来时先用提伯斯代替，烈娜塔和内瑟斯双三可上人口，武器看数量与是否有合适装备再决定追不追三",
+        "finalDesc": "上人口补充高费编舞师，武器三星可带蔚，如有护卫转可以替换掉莉莉娅"
       },
       "units": [
         {
@@ -1685,11 +1700,11 @@
             "name": "拉克丝"
           }
         ],
-        "open": "Lots of Riftbeast Kennen and you got the Kennen exclusive augment.",
-        "core": "After getting the Kennen exclusive augment, he becomes a magic assassin; kills permanently stack true damage, so his damage scales higher and higher late game.",
-        "earlyDesc": "Run two Defender with any trait to transition; as long as you have upgraded units to swap in, it's fine. Prioritize Sparring Gloves and Needlessly Large Rod at carousel.",
-        "midDesc": "At 3-1, roll to get your board to 2-star overall; if you have lots of Kennen, roll a bit more, then slow roll at 50 gold for Nasus and Kennen 3-star.",
-        "finalDesc": "After Kennen hits 3-star, push levels, go to 8 to find a Leona, then go to 9 to add Mundo or Rell."
+        "open": "野怪凯南数量多且拿到凯南专属强化。",
+        "core": "拿到凯南专属强化后，变成一个魔法刺客，击杀可永久叠加真伤，后期伤害越打越高。",
+        "earlyDesc": "两护卫搭配任意羁绊过渡，有质量能换怪就可以，选秀优先拿拳套大棒。",
+        "midDesc": "3-1出野d到整体两星，凯南数量多可以多d一点，随后卡50慢d内瑟斯与凯南三星。",
+        "finalDesc": "凯南三星后再提升人口，上8找出一张蕾欧娜，随后上9可补蒙多或芮尔"
       },
       "units": [
         {
@@ -1765,11 +1780,11 @@
             "name": "奥拉夫"
           }
         ],
-        "open": "If a Riftbeast drops a Guinsoo's Rageblade, you can go straight into this comp. Take an economy augment first if possible, then one item augment and one combat augment. Economy secures your floor, while items and combat secure your ceiling.",
-        "core": "A standard 4-cost comp built around Vayne. Vayne handles single-target picks, Aurora can reach the enemy backline, and Pyke secures fast kills and cleans up. The comp has multiple damage slots, so grab as many item and augment options as possible while keeping your economy intact.",
-        "earlyDesc": "Early on, use any three Demons or three Executioners to transition. Three Demons with Summoner Aatrox gives you an extra unit, making win streaks easy. Prioritize attack speed and B.F. Sword in the carousel. If you're on AP items, opening Jeweled Gauntlet Rabadon's Deathcap is also fine to prep Aurora's items.",
-        "midDesc": "In stage 3, don't rush to level 7 to unlock Vayne. Save up 85 gold, hit level 7, and unlock Pyke and Vayne together. Then push to level 8 and roll, completing Vladimir's unlock quest. The comp doesn't strictly need 4-cost tanks; it relies on burst damage. With your main carry fully itemized, try to give Pyke a survivability item so he can reliably clean up every fight.",
-        "finalDesc": "Push to level 9 and add Yone or Kayn to reach nine traits and unlock Smeech. If Twisted Fate or Rell hits 2-star, swap out Camille for them. Once all 5-costs are 2-star, the comp is fully online."
+        "open": "野怪爆出羊刀可直接选择这套阵容，海克斯尽量第一个拿经济，剩下一装备，一战力，经济保证下限，装备战力保证上限。",
+        "core": "以薇恩为核心的常规四费阵容，薇恩负责点杀，阿萝拉能打到敌方后排，派克负责快速斩杀收割。阵容多个输出位，保证经济情况下尽量多拿装备海克斯。",
+        "earlyDesc": "前期先用任意三恶魔或三五杀过渡，三恶魔召唤剑魔多一个单位很容易打出连胜，选秀优先拿攻速和大剑，法系装备开法爆帽子也可以准备阿萝拉装备。",
+        "midDesc": "三阶段中期不要着急拉7解锁薇恩，存够85金币七级把派克和薇恩一同解锁，随后拉8D牌，做吸血鬼解锁任务。阵容不刚需4费坦克，主要依靠爆杀，主c装备齐全尽量给派克做一个保命装让他稳定全场收割。",
+        "finalDesc": "拉到9级上永恩或凯隐凑够九个羁绊解锁史密奇，卡牌或芮尔二星下掉卡米尔换上去，五费卡全二星阵容即大成。"
       },
       "units": [
         {
@@ -1865,11 +1880,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "After taking the 【Lift Him High, Tibbers! I Can't See the Stage】 augment as your first Hex",
-        "core": "After getting the 【Lift Him High, Tibbers! I Can't See the Stage】 augment, Annie becomes a Spellweaver. At the start of combat, Annie jumps directly onto Tibbers, and Tibbers takes all the damage.",
-        "earlyDesc": "Early on, run two Vocalists or two Juggernaut alongside any three Ionic Spark to transition. Prioritize Needlessly Large Rod at carousel and try to win-streak.",
-        "midDesc": "At 3-2, push level 6 and roll until everyone is 2-star to switch into a win streak; once Annie is 3-star, push levels. Play 7 Ionic Spark to collect rewards and go to level 9.",
-        "finalDesc": "Once Annie is 3-star, coast with the rewards from 7 Ionic Spark to level 9, then add Vlad at level 9 to give Annie the Spellweaver trait; rolling 2-star Vlad and Gwen completes the comp."
+        "open": "第一个海克斯拿到【举高点，提伯斯！我看不见舞台】强化后",
+        "core": "拿到【举高点，提伯斯！我看不见舞台】强化后，安妮变成魔法术士，开局安妮直接跳到提伯斯身上，由提伯斯承受所有伤害。",
+        "earlyDesc": "前期两主唱或者两主宰搭配任意三离子火花过渡，选秀优先拿大棒，尽量走连胜。",
+        "midDesc": "3-2拉6搜到全员两星转连胜，安妮三星后即可上人口。开7离子火花吃奖励上9。",
+        "finalDesc": "安妮三星后用7离子火花给的奖励划水上9，9级补上吸血鬼给安妮开法师羁绊，d到吸血鬼与格温的二星阵容即可大成。"
       },
       "units": [
         {
@@ -1958,11 +1973,11 @@
             "name": "卡尔萨斯"
           }
         ],
-        "open": "Best opener is dropping Viego so you can start stacking kills in stage 2. Alternatively, if you open with lots of AD items and see the 4-cost AD slots are already taken, you can opt into this comp.",
-        "core": "A standard 3-cost reroll comp built around Draven, with Draven's sustained damage and Viego's infinitely-scaling skill as the ceiling.",
-        "earlyDesc": "In stage 2, use 3 Rockstar + 2 Juggernaut to transition. Slam whatever items you can, prioritize B.F. Sword on the carousel, and plan Draven's items first.",
-        "midDesc": "Standard reroll tempo: on a loss streak, level to 7 at 3-5 and roll for overall 2-star quality to start winning. On a win streak, roll lightly or not at all, bank more gold, and start slow-rolling at 4-1 while staying above interest thresholds.",
-        "finalDesc": "Once Draven, Viego, and Braum are all 3-star, push levels and add more Snipers, then at level 9 roll the card to 2-star to complete the comp."
+        "open": "最优开局最好爆出佛耶戈，2阶段就可以开始叠击杀层数。或是开局物理装备较多观察外面四费物理坑位已经占满可以选择玩这套阵容。",
+        "core": "以德莱文为核心的常规三费赌狗阵容，依靠德莱文的持续输出和佛耶戈无限成长的技能作为上限。",
+        "earlyDesc": "2阶段用三摇滚二主宰过渡，能做的装备尽量做，选秀优先拿大剑，装备要先规划德莱文的。",
+        "midDesc": "常规赌狗运营节奏，连败就3-5拉7d出整体二星质量开始反打。连胜的话可以小d或不d多存一点钱4-1启动卡利息慢d。",
+        "finalDesc": "德莱文佛耶戈布隆三个三星以后上人口继续补充花式射手，最后9级把卡牌d到二星阵容即可大成。"
       },
       "units": [
         {
@@ -2032,11 +2047,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "If you start with a 2-star Ziggs, you can go for this comp.",
-        "core": "Lulu lets allies' basic attacks deal bonus magic damage, and Ashe's ability turns one attack into three, triggering the magic damage at high frequency.",
-        "earlyDesc": "Early on, a 2-star Ziggs unlocks Kobuko. Slam items whenever you can, and unlock Lulu as early as possible. Prioritize B.F. Sword on the carousel.",
-        "midDesc": "At 3-2, level to 6 and roll for all 2-stars, then slow roll above 50 gold. For frontliners, prioritize chasing Annie; if you can't hit her, chase Renekton, but make sure to field one Headliner.",
-        "finalDesc": "Once all three 2-costs are 3-star, push levels and add 5 Song of the Sea, then round out the board by getting everyone to 2-star to complete the comp."
+        "open": "起手有两星吉格斯可以选择玩这套阵容。",
+        "core": "露露能让队友普攻附加魔法伤害，而艾希技能是一次普攻变成三次，能高频率触发魔法伤害。",
+        "earlyDesc": "前期两星吉格斯开解锁可酷伯，尽量能合装备就合，要尽早解锁露露。选秀优先拿暴风之剑",
+        "midDesc": "3-2拉6D全员二星，随后卡50利息慢D,前排坦克最好追安妮，追不出来就追雷克顿，但要构筑一个主唱上场。",
+        "finalDesc": "三个二费全部三星后上人口补出五海之歌，把质量补出全员二星阵容即可大成。"
       },
       "units": [
         {
@@ -2124,11 +2139,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "When Sett shows up a lot in the Riftbeast round and you get the Meme Punch augment, this comp is a solid pick.",
-        "core": "After taking the 【Meme Punch】 augment, Sett becomes an AD bruiser — build a 7-Heart of Steel 1-cost reroll comp with Sett as the core.",
-        "earlyDesc": "Early game, use the standard 3-Heart of Steel + 2 Main Singer transition. Slam items whenever you can, and prioritize B.F. Sword on the carousel. Even if you can't win-streak in stage 2, still cycle units aggressively.",
-        "midDesc": "At 3-1, roll a bit. While chasing Sett, also hold copies of Kayn — the double-bruiser carry duo bridges you into stage 4. For frontline, pick Rakan, Irelia, or Elise — whichever you have the most copies of, chase that one.",
-        "finalDesc": "With Sett, start saving gold once Kayn hits 3-star. If you're low on room for error, roll heavily at level 8 for a 2-star Yone to inherit Kayn's items; if you hit 2-star Leona, she directly inherits the main tank's items. You can then keep saving to chase 5-cost ceiling."
+        "open": "野怪环节瑟提数量多，海克斯拿到 爆梗重拳 可以选择这套阵容。",
+        "core": "拿到【爆梗重拳】强化后，瑟提变为物理战士，构筑以瑟提为核心的七心之钢1费赌狗阵容。",
+        "earlyDesc": "前期用常规的三心之钢两主唱过渡，装备能做的就做，选秀优先拿大剑。二阶段不能连胜也要多换怪。",
+        "midDesc": "3-1出野可以小抽一点，追瑟提的同时也要保留凯隐的数量，双战士c位作为四阶段前期的支撑点，前排可以选择俄洛伊或蜘蛛，哪个数量多追哪个。",
+        "finalDesc": "瑟提，凯隐三星后开始存钱，容错少可以在8级大抽两星永恩继承凯隐装备，抽到二星蕾欧娜直接继承主坦装备，可继续存钱寻求五费卡的上限。"
       },
       "units": [
         {
@@ -2217,11 +2232,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "Once you get the 【Lifeguard On Duty】 augment as your first Hex, you can play this comp.",
-        "core": "After getting the 【Lifeguard On Duty】 augment, Renekton becomes an AD bruiser; in Stage 3, a 2-star Renekton dealing damage from the front line paired with a 2-star Ashe clearing the back line is very strong.",
-        "earlyDesc": "Early game, run three Sea Song with two Lead Singers or two Juggernaut to transition; prioritize B.F. Sword or Recurve Bow in the carousel.",
-        "midDesc": "At 3-1, push to level 6 and roll to find 2-star Renekton and Ashe, then start saving gold and slow rolling; at 4-1, do a big roll to find 3-star Renekton and Ashe.",
-        "finalDesc": "After 3-starring both 2-costs, push to level 7; pick either Galio or Swain to 3-star based on whichever you have more copies of. If neither count looks good, push to level 8 and look for a 2-star Shyvana as the main tank. At level 9, you can add Zeri, Nunu, or a utility 5-cost."
+        "open": "第一个海克斯拿到【救生员值班中】强化后可玩这套阵容。",
+        "core": "拿到【救生员值班中】强化后，雷克顿变成物理战士，3阶段二星雷克顿前排输出配合二星艾希后排清场十分强势。",
+        "earlyDesc": "前期三海之歌搭配两主唱或两主宰过渡，选秀优先拿暴风大剑或反曲之弓。",
+        "midDesc": "3-1拉6搜卡，搜到雷克顿和艾希双2星以后开始存钱慢D，4-1大搜一波找出雷克顿和艾希三星。",
+        "finalDesc": "2费双三后拉7，加里奥乌鸦可以选一个数量多的追三，数量如果都不可观，则拉8找龙女二星作为阵容主坦。9级可补泽丽，努努或功能性五费卡。"
       },
       "units": [
         {
@@ -2297,11 +2312,11 @@
             "name": "纳尔"
           }
         ],
-        "open": "Take a Hex that gives Graves a suitable artifact or emblem (e.g.: Titanic Hydra, Hellfire Hatchet, Juggernaut emblem, Rapidfire Drummer emblem)",
-        "core": "Juggernaut frontline provides durability so Graves can output explosive damage. Graves' artifacts and emblems further raise the comp's ceiling\n(Rapidfire emblem can additionally trigger on-hit effects) (Juggernaut emblem makes Graves immune to crowd control for the whole fight)",
-        "earlyDesc": "Watch other players' swaps closely, keep an eye on Demon and Fancy Shot pairs to set up Vayne's unlock; if you have econ at stage 3, level to 7 but only after calculating your gold—you need to save up to 85 gold to unlock the comp's core unit Pyke",
-        "midDesc": "At 4-1 push to level 8 and roll for two-star Graves, Vayne, and any 4-cost frontline, then save gold and go to 9",
-        "finalDesc": "Push to level 9 and roll for two-star Pyke, can add Twisted Fate or Rell; full two-star board completes the comp."
+        "open": "海克斯拿到适合男枪的神器或转职（如：巨型九头蛇、恶火小斧、主宰转、迅击鼓手转）",
+        "core": "主宰前排坦度支撑格雷福斯打出爆炸输出。男枪的神器以及转职能进一步提高阵容上限  \n（迅击转能额外触发平a特效）（主宰转让男枪全场免控）",
+        "earlyDesc": "多观察外面换怪，留意恶魔和花式射手的对子准备解锁薇恩，三阶段有经济拉7算好钱再拉，需存到85金币解锁阵容核心卡派克",
+        "midDesc": "4-1拉8搜出男枪薇恩与任意四费前排的两星即可存钱上9",
+        "finalDesc": "上9搜出派克两星，可补充崔斯特或芮尔，全员二星阵容大成。"
       },
       "units": [
         {
@@ -2383,11 +2398,11 @@
             "name": "拉克丝"
           }
         ],
-        "open": "If you open with mostly AP items, grab an econ augment and you can play this comp.",
-        "core": "Prioritize Ahri's items. Pyke can execute enemies—give him Edge of Night so he survives longer. Mel holds utility items. If possible, give Rakan a Thief's Gloves. Position Alistar second from left/right to stun the enemy carry; position Rakan third from left/right to snipe the enemy's back-corner carry.",
-        "earlyDesc": "During the Riftbeast round, hold extra AP pairs—use whichever of Genius or Spellweaver hits 2 first. For the frontline, Frontliner Juggernaut or Defender both work. Win-streak whenever possible, and prioritize grabbing Needlessly Large Rod in the carousel.",
-        "midDesc": "Don't rush to level 7 in the mid game to unlock Alistar, because you need to save up 85 gold to unlock Pyke. The best tempo is to hit level 7 at 3-7 right when you have 85 gold, unlocking Alistar and Pyke together. Start big rolling at 4-1; once Ahri and Alistar are both 2-star, save gold and level up.",
-        "finalDesc": "Once Alistar Ahri is 2-star, push to level 9 and add Rell for the two-RNB. If you're low on gold, add Lucian for three Jazz. Just roll all 5-costs to 2-star and the comp is complete."
+        "open": "开局法系装备居多，拿到经济海克斯即可玩这套阵容。",
+        "core": "优先做阿萝拉装备，派克能处决敌人最好有夜刃存活久一些，梅尔带功能装，有条件给洛克做一个偷偷。牛头左二右二站位眩晕对手C位，洛克左三右三掏对手底角C位。",
+        "earlyDesc": "野怪环节多留法系对子，天才或者法师谁2了用谁，前排用主唱主宰护卫都可以，能连胜尽量连胜，选秀优先拿大棒。",
+        "midDesc": "中期不能急着拉7解牛头，因为要凑够85金币解锁派克。最好的节奏是3-7拉7正好有85金币，牛头派克一起解锁。4-1开始大D，阿萝拉牛头双二即可攒钱上人口。",
+        "finalDesc": "牛头阿萝拉二星以后拉9，可以补芮尔开两RNB,没钱可以补卢锡安开三爵士。把五费卡全D到二星阵容即可大成。"
       },
       "units": [
         {
@@ -2474,11 +2489,11 @@
             "name": "佐伊"
           }
         ],
-        "open": "When you have lots of Elise copies in the Riftbeast round, get AP items and the Spider Fang mark augment, go for this comp.",
-        "core": "After getting the Toothmark augment, run a 1-cost reroll comp centered on Elise, using the tankiness of 6 Choir to give Elise room to deal damage.",
-        "earlyDesc": "Run Elise with any Choir unit plus three Ionic Spark for the transition; prioritize Needlessly Large Rod in the carousel. If you can't win-streak, take a 5-loss streak to secure your economy.",
-        "midDesc": "Start slow rolling at 3-1; if you have lots of Elise copies, roll a bit more, and if few, roll to 2-star then start saving, slow rolling at 50 gold interest. Before 4-1, find 3-star Elise and 3-star Rakan. Before Shyvana shows up, use any Ionic Spark units to activate three Ionic Spark.",
-        "finalDesc": "After 3-starring Elise and Rakan, push levels; with high HP you can go straight to level 9 and add a 2-star Gwen, or if Gwen isn't unlocked, add a strong 5-cost to boost damage."
+        "open": "野怪环节伊莉丝数量多，法系装备开且拿到蛛牙印记强化时走这套",
+        "core": "拿到齿痕强化后，以伊莉丝为核心的1费赌狗阵容，依靠6主唱的坦度让蜘蛛有输出空间。",
+        "earlyDesc": "用伊莉丝搭配任意主唱加三离子火花过渡，选秀优先拿大棒，不能连胜就走五连败保证经济。",
+        "midDesc": "3-1开始慢D，蜘蛛数量多就多D一点，数量少D到二星就开始存钱，卡50利息慢D。4-1之前搜出3星蜘蛛三星俄洛伊即可。没来龙女之前先用任意离子火花牌开三离子火花。",
+        "finalDesc": "伊莉丝，俄洛伊三星后再提升人口，血量多可直接跳九补出两星格温，没有解锁格温可补优质五费卡增加输出。"
       },
       "units": [
         {
@@ -2562,11 +2577,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "If a Riftbeast drops Lucian or you get All Ears at the start, you can go for this comp.",
-        "core": "Getting the Jazz-exclusive augment (All Ears) gives a huge boost to Jazz units; without this augment, the comp drops a tier in strength.",
-        "earlyDesc": "Early on, if you have two Jazz units, run 2 Jazz with a Headliner and Encore to transition; slam items for a win streak, and prioritize B.F. Sword on the carousel.",
-        "midDesc": "At 3-2, level to 6 and roll for 2-star Lucian; if Galio isn't 2-star yet, put items on another 2-star Headliner first. If you have lots of Lucians, you can push to level 7 and roll for Bard and Galio; if no Jhin, use Ezreal as a substitute.",
-        "finalDesc": "After Lucian and Galio hit 3-star, push levels, add Miss Fortune at level 9, swap in 2-star Jhin for Ezreal and the comp is complete."
+        "open": "野怪爆出卢锡安或开局拿到洗耳恭听可以选择这套阵容。",
+        "core": "拿到爵士乐专属海克斯（洗耳恭听）会给爵士乐棋子带来巨额加成，没有此海克斯强度降档。",
+        "earlyDesc": "前期有两爵士就两爵士搭配主唱和安可过渡，装备尽量合了打连胜，选秀优先拿暴风大剑。",
+        "midDesc": "3-2拉6d出卢锡安二星，加里奥不2先给其他2星主唱带装备，卢锡安数量多可以直接拉7级d巴德和加里奥，没有烬先用ez代替。",
+        "finalDesc": "卢锡安加里奥三星后上人口，9级补出女枪，二星烬换掉EZ阵容成型。"
       },
       "units": [
         {
@@ -2643,11 +2658,11 @@
             "name": "伊泽瑞尔"
           }
         ],
-        "open": "Consider this if you open with lots of Katarinas or Kayns; with a Baby or No Scout No Pivot augment, it has what it takes to win out.",
-        "core": "A 1-cost reroll comp built around Katarina and Kayn. Slow roll at levels 4 and 5 to hit both 3-stars.",
-        "earlyDesc": "Open with three Steadfast Heart and two Dancers to transition; grab component pieces for Katarina or Kayn at carousel, and win-streak whenever possible.",
-        "midDesc": "After minions, start rolling at level 4 on 3-1; once everyone is 2-star you can econ, then slow roll at 50 gold each round, hitting Katarina and Kayn 3-stars before going to level 6 to find Nasus 3-star. Position other tanks within two hexes of Nasus so they get the healing.",
-        "finalDesc": "Level up to find a 2-star Yone to inherit Kayn's items; with high HP you can keep econning to 9 and add Nidalee, a 2-star Garen, or another strong 5-cost."
+        "open": "开局卡特琳娜或者凯隐数量多可以考虑，海克斯拿到宝宝或者不侦察有吃鸡实力。",
+        "core": "以卡特琳娜，凯隐为核心的1费赌狗阵容。在4，5级慢d双三星。",
+        "earlyDesc": "前期三心之刚两舞者过渡，选秀先拿卡特琳娜或者凯隐装备的散件，能连胜尽量连胜。",
+        "midDesc": "出野3-1在4级开始d卡，d到全员2星可以存钱，每波卡50开始慢d，卡特凯隐双3上6级找出内瑟斯三星。其他坦克站在狗头两格内能吃到回血。",
+        "finalDesc": "上人口找出二星永恩继承凯隐装备，血量高可以继续存钱上9补豹女，二星盖伦或其他优质五费卡"
       },
       "units": [
         {
@@ -2722,11 +2737,11 @@
             "name": "卡特琳娜"
           }
         ],
-        "open": "Recommended if Riftbeast drops Viego or Briar",
-        "core": "Viego offers high burst, Briar's backline access quickly thins out the enemy, and Amumu brings solid tankiness",
-        "earlyDesc": "Early on, pair Kayn with Katarina and fill in any front line. Slam items whenever possible and avoid a big loss streak. Grab B.F. Sword at carousel — this comp can use plenty of B.F. Sword.",
-        "midDesc": "If you're on a big win streak with lots of pairs, push to level 7 and roll for all 2-stars. Don't stress too much about interest; before you have Yorick, any Pentakill unit works to activate 3 Pentakill.",
-        "finalDesc": "After Viego or Briar hits 3-star, push levels and swap out non-3-star low-cost Dancers for high-cost Choreographers to chase the comp's ceiling."
+        "open": "建议野怪爆出佛耶戈或贝蕾亚在考虑",
+        "core": "佛耶戈高爆发，贝蕾亚的切后排快速给对手减员，阿木木的不俗坦度",
+        "earlyDesc": "前期用凯隐搭配卡特琳娜拼任意前排，装备能做尽量做，尽量不要大连败，选秀多拿暴风大剑，阵容能消化很多暴风大剑",
+        "midDesc": "如果大连胜且对子多可拉7级d到全员两星，不要太纠结利息，没有掘墓之前任意五杀棋子开三五杀即可",
+        "finalDesc": "佛耶戈或贝蕾亚三星后再提升人口，可把没有三星的低费舞者替换成高费的编舞师追求阵容上限。"
       },
       "units": [
         {
@@ -2807,11 +2822,11 @@
             "name": "韦鲁斯"
           }
         ],
-        "open": "If you get lots of Lillia copies early and the first Hextech gives you the Lillia-exclusive augment, you can play this comp.",
-        "core": "After getting the \"I Bounce and Sing\" augment, Lillia becomes a magic warrior—build a high-KDA comp around Lillia; hitting 15 star levels is the big power spike.",
-        "earlyDesc": "Early game, pair Lillia with three KDA, use any two Defenders to transition; you can roll for Seraphine before stage 2 carousel, and prioritize Needlessly Large Rod and Tear Of The Goddess on carousel.",
-        "midDesc": "Roll at level 4 on 3-1; if you have lots of Lillia copies, roll a bit more, if few, stop at 2-star and slow roll while holding 50 gold. After Lillia 3-star, push to level 6 and roll for the 3-star drunken brawler.",
-        "finalDesc": "After Lillia 3-star and Infinity Force on the drunken brawler, push levels, fill out traits and frontline, then save gold to level up and complete the 15-star-level KDA comp for the power spike."
+        "open": "开局莉莉娅数量多，第一个海克斯拿到莉莉娅专属即可玩这套阵容。",
+        "core": "拿到 我又蹦又唱 强化后，莉莉娅变成魔法战士，以莉莉娅为核心构筑高kda阵容，15星级是质变。",
+        "earlyDesc": "前期用莉莉娅搭配三kda，任意两护卫过渡，2阶段选秀之前可以d萨勒芬妮，选秀优先拿大棒眼泪。",
+        "midDesc": "3-1在4级d牌，莉莉娅数量多可以多d一点，数量少d到二星停手，攒50块慢d。莉莉娅三星后拉6d三星酒桶。",
+        "finalDesc": "莉莉娅三星酒桶三相后再提升人口，补齐羁绊和前排，攒钱拉人口凑齐15星级kda阵容质变。"
       },
       "units": [
         {
@@ -2895,11 +2910,11 @@
             "name": "卡尔萨斯"
           }
         ],
-        "open": "The Riftbeast stage drops lots of AD items, Olaf copies are plentiful, and you picked up the 【Crescendo Axe】 augment",
-        "core": "After getting the 【Crescendo Axe】 augment, Olaf becomes an AD marksman. Slow reroll at level 5 to 3-star Olaf, prioritize giving damage items to Olaf.",
-        "earlyDesc": "Early game, use any Juggernaut unit to transition. Prioritize Recurve Bow and B.F. Sword in carousel",
-        "midDesc": "After clearing the Riftbeast, start slow rerolling at level 5, keep interest around 50 gold, get frontline to 2-star. If you don't have a 3-star low-cost Juggernaut or a 2-star 4-cost Juggernaut, use a 2-star Swain to hold items",
-        "finalDesc": "After Olaf hits 3-star, push levels. Pick up Gnar along the way if there are enough copies, fill out traits and frontline. If you don't have Yorick, use any Slayer unit to complete the trait for now, and later replace the filler Juggernaut with Vi."
+        "open": "野怪环节爆物理装多，奥拉夫数量多，拿到【狂斧渐强音】强化",
+        "core": "拿到【狂斧渐强音】强化后，奥拉夫变成物理射手。在5级慢D追奥拉夫三星，输出装优先给奥拉夫。",
+        "earlyDesc": "前期搭配任意主宰棋子过度，选秀优先拿反曲之弓和暴风大剑",
+        "midDesc": "打完野怪5级开始慢D，保持50金币左右利息，把前排补到2星，没有三星低费主宰和二星四费主宰，就用二星乌鸦带装备",
+        "finalDesc": "奥拉夫三星后再提升人口，纳尔看数量顺带着追，补齐羁绊和前排，没有约里克先用任意五杀棋子凑羁绊，后期有蔚替换掉挂件主宰。"
       },
       "units": [
         {
@@ -2984,11 +2999,11 @@
             "name": "妮蔻"
           }
         ],
-        "open": "If Riftbeast drops Ezreal at the start and you have lots of AD items, you can run this comp.",
-        "core": "Built around the Encore trait, relying on Ezreal's high burst damage in the mid game to set a perfect tempo. Jazz provides solid damage amplification, Encore provides extra missile damage, and three Steadfast Heart grants Ezreal a skill upgrade.",
-        "earlyDesc": "In the early game, rely on three Steadfast Heart and two Main Vocalist to transition. Win-streak whenever possible, and prioritize grabbing B.F. Sword in the carousel.",
-        "midDesc": "Start rolling at level 6 on 3-1 or 3-2. Roll until everyone is two-star, then slow roll while staying above 50 gold. Once Ezreal and Nasus are both three-star, you can push levels. Decide whether to chase Lucian based on how many copies you have. If you don't have Jhin, you can use Varus to complete the 4 Encore trait. (If there are many Nasus boards in the lobby, you can just three-star Ezreal and push levels to look for three-star K'Sante or three-star Galio.)",
-        "finalDesc": "If you don't have enough econ or HP to push levels, you can add Bard or Jinx. Optimally, you can save gold to reach level 9 and find a two-star Miss Fortune."
+        "open": "开局野怪爆出ez，物理装备多可以走这套阵容。",
+        "core": "以安可羁绊为核心，依靠ez中期的高爆发打出完美节奏。爵士乐提供不俗增伤，安可提供额外飞弹伤害，三心之刚给予ez技能升级。",
+        "earlyDesc": "前期依靠三心之刚二主唱过渡，能连胜尽量连胜，选秀优先拿暴风大剑",
+        "midDesc": "3-1或3-2开始上6级D牌，d到全员整体二星随后卡50块慢D，ez和内瑟斯双三星后可上人口，卢锡安看数量决定追不追，没有烬可以先用维鲁斯凑齐4安可羁绊。（如果外面带内瑟斯的阵容多，可以只三星ez上人口搜三星奎桑提或三星加里奥）",
+        "finalDesc": "上人口经济与血量不够可补巴德或金克丝。最优可存钱上9找出二星厄运小姐。"
       },
       "units": [
         {
