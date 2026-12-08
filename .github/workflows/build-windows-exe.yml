@@ -8,6 +8,7 @@ on:
     paths-ignore:
       - 'public/data/s19-meta.json'
       - 'src/data/s19-meta.json'
+      - 'README.md'
     tags:
       - 'v*'
 
@@ -42,13 +43,13 @@ jobs:
       - name: Upload Windows Pre-installed ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: S19UnlockHelper-Win64-zip
-          path: desktop/release/S19UnlockHelper-Win64.zip
+          name: JccLab-Win64-zip
+          path: desktop/release/JccLab-Win64.zip
           retention-days: 30
 
       - name: Upload Windows Setup Installer EXE
         uses: actions/upload-artifact@v4
         with:
-          name: S19UnlockHelper-Win-Setup-exe
-          path: desktop/release/S19UnlockHelper-Setup-*.exe
+          name: JccLab-Win-Setup-exe
+          path: desktop/release/JccLab-Setup-*.exe
           retention-days: 30

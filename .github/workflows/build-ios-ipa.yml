@@ -34,13 +34,19 @@ jobs:
       - name: Configure iOS AppIcon, display name & status bar
         run: |
           APP_ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
-          if [ -d "$APP_ICON_DIR" ] && [ -f "public/icons/icon-512.png" ]; then
-            sips -z 1024 1024 public/icons/icon-512.png --out "$APP_ICON_DIR/AppIcon-512@2x.png"
+          SRC_ICON=""
+          if [ -f "public/icons/icon-1024.png" ]; then
+            SRC_ICON="public/icons/icon-1024.png"
+          elif [ -f "public/icons/icon-512.png" ]; then
+            SRC_ICON="public/icons/icon-512.png"
+          fi
+          if [ -d "$APP_ICON_DIR" ] && [ -n "$SRC_ICON" ]; then
+            sips -z 1024 1024 "$SRC_ICON" --out "$APP_ICON_DIR/AppIcon-512@2x.png"
           fi
           PLIST="ios/App/App/Info.plist"
           if [ -f "$PLIST" ]; then
-            /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName S19解锁助手" "$PLIST" || \
-            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string S19解锁助手" "$PLIST"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 铲研所" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 铲研所" "$PLIST"
             /usr/libexec/PlistBuddy -c "Set :UIStatusBarStyle UIStatusBarStyleLightContent" "$PLIST" || \
             /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string UIStatusBarStyleLightContent" "$PLIST"
           fi
@@ -65,12 +71,12 @@ jobs:
           codesign --force --deep --sign - "$APP_PATH"
           mkdir -p Payload
           cp -r "$APP_PATH" Payload/App.app
-          zip -qry S19UnlockHelper-unsigned.ipa Payload
-          ls -lh S19UnlockHelper-unsigned.ipa
+          zip -qry JccLab-unsigned.ipa Payload
+          ls -lh JccLab-unsigned.ipa
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: S19UnlockHelper-unsigned-ipa
-          path: S19UnlockHelper-unsigned.ipa
+          name: JccLab-unsigned-ipa
+          path: JccLab-unsigned.ipa
           retention-days: 30

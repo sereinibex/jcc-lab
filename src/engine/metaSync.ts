@@ -2,9 +2,9 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type { S19MetaData } from '../types/s19';
 
 export const DEFAULT_RAW_URL =
-  'https://raw.githubusercontent.com/sereinibex/jcc-s19-unlock-helper/main/public/data/s19-meta.json';
+  'https://raw.githubusercontent.com/sereinibex/jcc-lab/main/public/data/s19-meta.json';
 export const DEFAULT_CDN_URL =
-  'https://cdn.jsdelivr.net/gh/sereinibex/jcc-s19-unlock-helper@main/public/data/s19-meta.json';
+  'https://cdn.jsdelivr.net/gh/sereinibex/jcc-lab@main/public/data/s19-meta.json';
 
 const META_CACHE_KEY = 'jcc_s19_meta_cache_v2';
 const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v2';

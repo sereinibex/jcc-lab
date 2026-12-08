@@ -380,11 +380,11 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <img
               src="./icons/icon-192.png"
-              alt="S19"
+              alt="铲研所 · JCC Lab"
               className="h-6 w-6 rounded-md border border-[var(--border-hairline)]"
             />
             <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-              S19 阵容助手
+              铲研所 · JCC Lab
             </span>
           </div>
 

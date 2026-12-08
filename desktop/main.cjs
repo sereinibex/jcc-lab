@@ -36,6 +36,15 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.jcclab.desktop');
+}
+
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
+  app.quit();
+}
+
 let mainWin = null;
 let isOverlay = false;
 let isCollapsed = false;
@@ -97,10 +106,20 @@ function scheduleSaveOverlayBounds() {
   }, 250);
 }
 
+function resolveAppIcon() {
+  const distIcon = path.join(resolveDistDir(), 'icons/app.ico');
+  if (fs.existsSync(distIcon)) return distIcon;
+  const devIcon = path.join(__dirname, '../public/icons/app.ico');
+  return fs.existsSync(devIcon) ? devIcon : undefined;
+}
+
 function createWindow() {
   savedOverlayBounds = loadOverlayBounds();
+  const appIcon = resolveAppIcon();
 
   mainWin = new BrowserWindow({
+    title: '铲研所 · JCC Lab',
+    ...(appIcon ? { icon: appIcon } : {}),
     width: savedNormalBounds.width,
     height: savedNormalBounds.height,
     minWidth: 760,
@@ -124,6 +143,9 @@ function createWindow() {
 
   mainWin.on('resize', scheduleSaveOverlayBounds);
   mainWin.on('move', scheduleSaveOverlayBounds);
+  mainWin.on('closed', () => {
+    mainWin = null;
+  });
 
   mainWin.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('http://') || url.startsWith('https://')) {
@@ -135,43 +157,55 @@ function createWindow() {
   void mainWin.loadURL('app://s19/index.html');
 }
 
-app.whenReady().then(() => {
-  const rootDist = resolveDistDir();
-
-  protocol.handle('app', async (request) => {
-    const reqUrl = new URL(request.url);
-    let relPath = decodeURIComponent(reqUrl.pathname || '/');
-    if (relPath === '/' || relPath === '') relPath = '/index.html';
-    const target = path.normalize(path.join(rootDist, relPath));
-    if (!target.startsWith(rootDist) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
-      const fallback = path.join(rootDist, 'index.html');
-      return new Response(fs.readFileSync(fallback), {
-        status: 200,
-        headers: { 'content-type': 'text/html; charset=utf-8' },
-      });
+if (gotSingleInstanceLock) {
+  app.on('second-instance', () => {
+    if (!mainWin) return;
+    if (mainWin.isMinimized()) mainWin.restore();
+    if (!mainWin.isVisible()) mainWin.show();
+    mainWin.focus();
+    if (isOverlay) {
+      mainWin.setAlwaysOnTop(true, 'screen-saver');
     }
-    const ext = path.extname(target).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    return new Response(fs.readFileSync(target), {
-      status: 200,
-      headers: { 'content-type': contentType },
+  });
+
+  app.whenReady().then(() => {
+    const rootDist = resolveDistDir();
+
+    protocol.handle('app', async (request) => {
+      const reqUrl = new URL(request.url);
+      let relPath = decodeURIComponent(reqUrl.pathname || '/');
+      if (relPath === '/' || relPath === '') relPath = '/index.html';
+      const target = path.normalize(path.join(rootDist, relPath));
+      if (!target.startsWith(rootDist) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+        const fallback = path.join(rootDist, 'index.html');
+        return new Response(fs.readFileSync(fallback), {
+          status: 200,
+          headers: { 'content-type': 'text/html; charset=utf-8' },
+        });
+      }
+      const ext = path.extname(target).toLowerCase();
+      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+      return new Response(fs.readFileSync(target), {
+        status: 200,
+        headers: { 'content-type': contentType },
+      });
+    });
+
+    createWindow();
+
+    globalShortcut.register('Alt+Q', () => {
+      if (!mainWin) return;
+      if (mainWin.isVisible()) {
+        mainWin.hide();
+      } else {
+        mainWin.show();
+        if (isOverlay) {
+          mainWin.setAlwaysOnTop(true, 'screen-saver');
+        }
+      }
     });
   });
-
-  createWindow();
-
-  globalShortcut.register('Alt+Q', () => {
-    if (!mainWin) return;
-    if (mainWin.isVisible()) {
-      mainWin.hide();
-    } else {
-      mainWin.show();
-      if (isOverlay) {
-        mainWin.setAlwaysOnTop(true, 'screen-saver');
-      }
-    }
-  });
-});
+}
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll();

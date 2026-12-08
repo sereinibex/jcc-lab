@@ -1,8 +1,8 @@
 {
-  "name": "s19-unlock-helper-desktop",
-  "version": "1.4.0",
+  "name": "jcc-lab-desktop",
+  "version": "1.5.0",
   "private": true,
-  "description": "S19 阵容助手 Windows 桌面端",
+  "description": "铲研所 · JCC Lab Windows 桌面端",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -13,8 +13,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.jcc.s19unlock.desktop",
-    "productName": "S19UnlockHelper",
+    "appId": "com.jcclab.desktop",
+    "productName": "JccLab",
     "directories": {
       "output": "release"
     },
@@ -39,16 +39,16 @@
         }
       ],
       "icon": "../public/icons/app.ico",
-      "artifactName": "S19UnlockHelper-Win64.${ext}"
+      "artifactName": "JccLab-Win64.${ext}"
     },
     "nsis": {
-      "artifactName": "S19UnlockHelper-Setup-${version}.${ext}",
+      "artifactName": "JccLab-Setup-${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "S19 阵容助手",
-      "uninstallDisplayName": "S19 阵容助手",
+      "shortcutName": "铲研所 · JCC Lab",
+      "uninstallDisplayName": "铲研所 · JCC Lab",
       "language": "2052"
     }
   }

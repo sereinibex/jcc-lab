@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.jcc.s19unlock',
-  appName: 'S19解锁助手',
+  appId: 'com.jcclab.app',
+  appName: '铲研所',
   webDir: 'dist',
   ios: {
     contentInset: 'never',

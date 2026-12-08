@@ -1,7 +1,8 @@
 {
-  "name": "jcc-s19-unlock-helper",
+  "name": "jcc-lab",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.5.0",
+  "description": "铲研所 · JCC Lab",
   "type": "module",
   "scripts": {
     "dev": "vite",

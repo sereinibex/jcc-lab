@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*.png', 'assets/**/*'],
       manifest: {
-        name: 'S19 阵容助手',
-        short_name: 'S19助手',
-        description: 'S19 史密奇9羁绊求解、热门阵容与32解锁卡速查',
+        name: '铲研所 · JCC Lab',
+        short_name: '铲研所',
+        description: '铲研所 · JCC Lab — 金铲铲 S19 热门阵容、史密奇 9 羁绊求解、全 32 解锁卡与 21 张层数奖励表速查',
         theme_color: '#f6f7f9',
         background_color: '#f6f7f9',
         display: 'standalone',
