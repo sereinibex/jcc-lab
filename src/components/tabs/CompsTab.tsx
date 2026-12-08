@@ -99,6 +99,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [expandedUnlockKey, setExpandedUnlockKey] = useState<string | null>(null);
+  const [expandedMobileCompId, setExpandedMobileCompId] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -190,7 +191,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     }
   };
 
-  const renderCompDetail = (comp: MetaComp, isSplitDesktop: boolean) => {
+  const renderCompDetailSections = (comp: MetaComp, isSplitDesktop: boolean) => {
     const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName);
     const gearedList = classifyCompGear(comp, unitsByName, equipsById);
     const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
@@ -229,92 +230,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     const activeUnlockUnit = unlockInfoOpenKey ? unitsByName[unlockInfoOpenKey] : null;
 
     return (
-      <article
-        key={comp.id}
-        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] space-y-3.5"
-      >
-        {/* Title & Actions Row */}
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs ${tierBadgeStyle(
-                comp.tier
-              )}`}
-            >
-              {comp.source === 'custom' ? '藏' : comp.tier}
-            </span>
-            <div className="min-w-0">
-              <h3 className="truncate text-base font-bold text-[var(--text-primary)]">{comp.name}</h3>
-              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                {comp.playstyle && (
-                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
-                    {comp.playstyle}
-                  </span>
-                )}
-                {comp.difficulty && (
-                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
-                    {comp.difficulty}
-                  </span>
-                )}
-                {comp.hasSmeech && (
-                  <span className="rounded bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-semibold text-[var(--accent-blue)]">
-                    带史密奇
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-            {isDesktop && onPinComp && (
-              <button
-                type="button"
-                onClick={() => onPinComp(comp.id)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
-                title="置顶显示在游戏页面上"
-              >
-                <Pin className="h-3.5 w-3.5" />
-                置顶悬浮
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => handleCopyCode(comp)}
-              disabled={!comp.jccCode}
-              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
-              title={comp.jccCode ? '复制金铲铲大数据官方阵容码' : '该阵容暂无官方阵容码'}
-            >
-              <Copy className="h-3.5 w-3.5" />
-              {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                onSendCompToPivot(
-                  comp.units.map((u) => u.name),
-                  comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
-                )
-              }
-              className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              改阵解锁史密奇
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                onSendCompToSandbox(
-                  comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
-                )
-              }
-              className="inline-flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-              title="带入羁绊试算器"
-            >
-              <FlaskConical className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
+      <>
         {/* 4-Column Tabular Stats */}
         {(comp.avgRank != null || comp.top4Rate != null || comp.top1Rate != null) && (
           <div className="grid grid-cols-4 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-center tabular-nums">
@@ -719,6 +635,271 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             )}
           </div>
         )}
+      </>
+    );
+  };
+
+  const renderCompDetail = (comp: MetaComp, isSplitDesktop: boolean) => (
+    <article
+      key={comp.id}
+      className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] space-y-3.5"
+    >
+      {/* Title & Actions Row */}
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs ${tierBadgeStyle(
+              comp.tier
+            )}`}
+          >
+            {comp.source === 'custom' ? '藏' : comp.tier}
+          </span>
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-bold text-[var(--text-primary)]">{comp.name}</h3>
+            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+              {comp.playstyle && (
+                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
+                  {comp.playstyle}
+                </span>
+              )}
+              {comp.difficulty && (
+                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
+                  {comp.difficulty}
+                </span>
+              )}
+              {comp.hasSmeech && (
+                <span className="rounded bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-semibold text-[var(--accent-blue)]">
+                  带史密奇
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {isDesktop && onPinComp && (
+            <button
+              type="button"
+              onClick={() => onPinComp(comp.id)}
+              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              title="置顶显示在游戏页面上"
+            >
+              <Pin className="h-3.5 w-3.5" />
+              置顶悬浮
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => handleCopyCode(comp)}
+            disabled={!comp.jccCode}
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
+            title={comp.jccCode ? '复制金铲铲大数据官方阵容码' : '该阵容暂无官方阵容码'}
+          >
+            <Copy className="h-3.5 w-3.5" />
+            {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onSendCompToPivot(
+                comp.units.map((u) => u.name),
+                comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
+              )
+            }
+            className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            改阵解锁史密奇
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onSendCompToSandbox(
+                comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
+              )
+            }
+            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+            title="带入羁绊试算器"
+          >
+            <FlaskConical className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {renderCompDetailSections(comp, isSplitDesktop)}
+    </article>
+  );
+
+  const renderMobileCompCard = (comp: MetaComp) => {
+    const isExpanded = expandedMobileCompId === comp.id;
+    const toggleExpand = () =>
+      setExpandedMobileCompId((cur) => (cur === comp.id ? null : comp.id));
+
+    return (
+      <article
+        key={comp.id}
+        className={`rounded-2xl border bg-[var(--bg-surface)] shadow-[var(--shadow-card)] overflow-hidden transition ${
+          isExpanded
+            ? 'border-[var(--accent-blue)]'
+            : 'border-[var(--border-hairline)]'
+        }`}
+      >
+        {/* Compact Accordion Header */}
+        <button
+          type="button"
+          onClick={toggleExpand}
+          aria-expanded={isExpanded}
+          className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left transition hover:bg-[var(--bg-subtle)]"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs ${tierBadgeStyle(
+                comp.tier
+              )}`}
+            >
+              {comp.source === 'custom' ? '藏' : comp.tier}
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">
+                  {comp.name}
+                </h3>
+              </div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px]">
+                {comp.playstyle && (
+                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
+                    {comp.playstyle}
+                  </span>
+                )}
+                {isExpanded && comp.difficulty && (
+                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
+                    {comp.difficulty}
+                  </span>
+                )}
+                {comp.hasSmeech && (
+                  <span className="rounded bg-[var(--accent-blue-soft)] px-1.5 py-0.5 font-semibold text-[var(--accent-blue)]">
+                    带史密奇
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="text-right tabular-nums leading-tight">
+              {comp.avgRank != null && (
+                <div className="text-xs font-bold text-[var(--text-primary)]">
+                  均{comp.avgRank.toFixed(2)}
+                </div>
+              )}
+              {comp.top4Rate != null && (
+                <div className="text-[10px] font-medium text-[var(--accent-emerald)]">
+                  前四 {(comp.top4Rate * 100).toFixed(0)}%
+                </div>
+              )}
+            </div>
+            {isExpanded ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            )}
+          </div>
+        </button>
+
+        {/* Collapsed Lineup Preview Strip + Quick Copy (sibling buttons, no nesting) */}
+        {!isExpanded && (
+          <div className="flex items-center justify-between gap-2 px-3.5 pb-2.5 pt-0.5">
+            <button
+              type="button"
+              onClick={toggleExpand}
+              className="flex flex-1 min-w-0 flex-wrap items-center gap-1 text-left"
+              aria-label={`展开「${comp.name}」详情`}
+            >
+              {comp.units.map((cu) => {
+                const u = unitsByName[cu.name];
+                if (!u) return null;
+                return (
+                  <div
+                    key={cu.name}
+                    className={
+                      cu.isCarry
+                        ? 'rounded-md ring-1 ring-[var(--accent-amber)]'
+                        : undefined
+                    }
+                  >
+                    <UnitAvatar unit={u} size="xs" />
+                  </div>
+                );
+              })}
+            </button>
+            {comp.jccCode && (
+              <button
+                type="button"
+                onClick={() => handleCopyCode(comp)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                title="复制金铲铲大数据官方阵容码"
+              >
+                <Copy className="h-3 w-3" />
+                复制码
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Expanded Detail Body */}
+        {isExpanded && (
+          <div className="border-t border-[var(--border-hairline)] px-3.5 pb-3.5 pt-3 space-y-3.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleCopyCode(comp)}
+                disabled={!comp.jccCode}
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
+                title={comp.jccCode ? '复制金铲铲大数据官方阵容码' : '该阵容暂无官方阵容码'}
+              >
+                <Copy className="h-3.5 w-3.5" />
+                {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSendCompToPivot(
+                    comp.units.map((u) => u.name),
+                    comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
+                  )
+                }
+                className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                改阵解锁史密奇
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSendCompToSandbox(
+                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
+                  )
+                }
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                title="带入羁绊试算器"
+              >
+                <FlaskConical className="h-3.5 w-3.5" />
+                试算
+              </button>
+            </div>
+
+            {renderCompDetailSections(comp, false)}
+
+            <button
+              type="button"
+              onClick={() => setExpandedMobileCompId(null)}
+              className="flex w-full items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+            >
+              <ChevronUp className="h-3.5 w-3.5" />
+              收起详情
+            </button>
+          </div>
+        )}
       </article>
     );
   };
@@ -868,8 +1049,8 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       {/* MOBILE / NARROW STACKED VIEW (< lg) */}
       <div className="lg:hidden space-y-3">
         {renderFilterToolbar(false)}
-        <div className="space-y-3.5">
-          {filtered.map((comp) => renderCompDetail(comp, false))}
+        <div className="space-y-2.5">
+          {filtered.map((comp) => renderMobileCompCard(comp))}
           {filtered.length === 0 && (
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-10 text-center text-xs text-[var(--text-muted)]">
               没有符合条件的 S19 阵容
