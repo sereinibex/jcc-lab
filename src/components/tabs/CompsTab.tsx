@@ -35,6 +35,7 @@ import {
   UnitAvatar,
 } from '../ui/Common';
 import { EquipIcon } from '../ui/DetailModals';
+import { HexBoardView } from '../ui/HexBoardView';
 
 interface CompsTabProps {
   data: S19Data;
@@ -99,6 +100,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [expandedUnlockKey, setExpandedUnlockKey] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
+  const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const unitsByName = useMemo(() => {
@@ -193,7 +195,30 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     const gearedList = classifyCompGear(comp, unitsByName, equipsById);
     const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
     const officialStrategy = hasOfficialStrategy(comp) ? comp.strategy! : null;
+    const finalPosUnits = (officialStrategy?.finalUnits || []).filter((u) => u.pos != null);
     const earlyUnits = officialStrategy?.earlyUnits || [];
+    const earlyPosUnits = earlyUnits.filter((u) => u.pos != null);
+    const hasBoardPos = finalPosUnits.length > 0 || earlyPosUnits.length > 0;
+    const rawBoardStage = boardStageMap[comp.id] || 'final';
+    const boardStage: 'final' | 'early' =
+      rawBoardStage === 'early' && earlyPosUnits.length > 0
+        ? 'early'
+        : finalPosUnits.length > 0
+          ? 'final'
+          : 'early';
+    const fallbackEquipsByUnit = new Map(
+      comp.units
+        .filter((cu) => cu.equipIds && cu.equipIds.length > 0)
+        .map((cu) => [cu.name, cu.equipIds!])
+    );
+    const hasTransitionOrNotes = Boolean(
+      earlyUnits.length ||
+        officialStrategy?.open ||
+        officialStrategy?.core ||
+        officialStrategy?.earlyDesc ||
+        officialStrategy?.midDesc ||
+        officialStrategy?.finalDesc
+    );
     const earlyTraits = earlyUnits.length
       ? computeUnitsActiveTraits(earlyUnits, unitsByName, traitsByName)
       : [];
@@ -466,8 +491,55 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           </div>
         )}
 
+        {/* Official 4x7 Hex Board Positioning */}
+        {hasBoardPos && (
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">推荐站位</span>
+              {finalPosUnits.length > 0 && earlyPosUnits.length > 0 && (
+                <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBoardStageMap((m) => ({ ...m, [comp.id]: 'final' }))
+                    }
+                    className={`rounded-md px-2 py-0.5 font-medium transition ${
+                      boardStage === 'final'
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    成型站位
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBoardStageMap((m) => ({ ...m, [comp.id]: 'early' }))
+                    }
+                    className={`rounded-md px-2 py-0.5 font-medium transition ${
+                      boardStage === 'early'
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    前期过渡
+                  </button>
+                </div>
+              )}
+            </div>
+            <HexBoardView
+              units={boardStage === 'early' ? earlyPosUnits : finalPosUnits}
+              unitsByName={unitsByName}
+              equipsById={equipsById}
+              fallbackEquipsByUnit={boardStage === 'final' ? fallbackEquipsByUnit : undefined}
+              onInspectUnit={onInspectUnit}
+              onInspectEquip={onInspectEquip}
+            />
+          </div>
+        )}
+
         {/* Official Early Transition & Strategy Notes from jcc.datatft.com */}
-        {officialStrategy && (
+        {officialStrategy && hasTransitionOrNotes && (
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
             {!isSplitDesktop ? (
               <button

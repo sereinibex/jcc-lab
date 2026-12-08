@@ -312,7 +312,8 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(hasOfficialStrategy(sonaComp)).toBe(
       Boolean(
         sonaComp.strategy &&
-          (sonaComp.strategy.earlyUnits?.length ||
+          (sonaComp.strategy.finalUnits?.length ||
+            sonaComp.strategy.earlyUnits?.length ||
             sonaComp.strategy.open ||
             sonaComp.strategy.core ||
             sonaComp.strategy.earlyDesc ||
@@ -323,9 +324,30 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(
       hasOfficialStrategy({
         ...sonaComp,
+        strategy: { finalUnits: [{ name: '娑娜', pos: 24 }] },
+      })
+    ).toBe(true);
+    expect(
+      hasOfficialStrategy({
+        ...sonaComp,
         strategy: { earlyDesc: '2-1 升4级，前期护卫过渡' },
       })
     ).toBe(true);
+
+    for (const c of metaData.comps) {
+      for (const u of c.strategy?.finalUnits || []) {
+        if (u.pos != null) {
+          expect(u.pos).toBeGreaterThanOrEqual(0);
+          expect(u.pos).toBeLessThan(28);
+        }
+      }
+      for (const u of c.strategy?.earlyUnits || []) {
+        if (u.pos != null) {
+          expect(u.pos).toBeGreaterThanOrEqual(0);
+          expect(u.pos).toBeLessThan(28);
+        }
+      }
+    }
   });
 
   it('includes all 21 official JCC S19 trait/augment reward tables', () => {

@@ -189,9 +189,11 @@ export interface MetaCompUnit {
   equipIds?: number[];
   isThreeStar?: boolean;
   star?: number;
+  pos?: number;
 }
 
 export interface MetaCompStrategy {
+  finalUnits?: MetaCompUnit[];
   earlyUnits?: MetaCompUnit[];
   open?: string;
   core?: string;

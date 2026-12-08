@@ -81,7 +81,8 @@ export function hasOfficialStrategy(comp: MetaComp): boolean {
   const st = comp.strategy;
   if (!st) return false;
   return Boolean(
-    st.earlyUnits?.length ||
+    st.finalUnits?.length ||
+      st.earlyUnits?.length ||
       st.open ||
       st.core ||
       st.earlyDesc ||

@@ -440,6 +440,7 @@ function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByN
         seenNames.add(canonical);
         units.push({
           name: canonical,
+          pos: posIdx,
           ...(isMain ? { isCarry: true } : {}),
           ...(equipIds.length ? { equipIds: equipIds.slice(0, 3) } : {}),
           ...(star === 3 ? { isThreeStar: true } : {}),
@@ -698,6 +699,9 @@ async function scrapeLiveJccComps(unitByName, maps) {
       if (!comp.jccCode && st.jccCode) {
         comp.jccCode = String(st.jccCode).trim();
       }
+      const finalUnits = st.teamUrl
+        ? decodeJccTeamUrl(st.teamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
+        : [];
       const earlyUnits = st.earlyTeamUrl
         ? decodeJccTeamUrl(st.earlyTeamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
         : [];
@@ -706,8 +710,9 @@ async function scrapeLiveJccComps(unitByName, maps) {
       const earlyDesc = cleanStrategyText(st.earlyDesc);
       const midDesc = cleanStrategyText(st.midDesc);
       const finalDesc = cleanStrategyText(st.finalDesc);
-      if (earlyUnits.length || open || core || earlyDesc || midDesc || finalDesc) {
+      if (finalUnits.length || earlyUnits.length || open || core || earlyDesc || midDesc || finalDesc) {
         comp.strategy = {
+          ...(finalUnits.length ? { finalUnits } : {}),
           ...(earlyUnits.length ? { earlyUnits } : {}),
           ...(open ? { open } : {}),
           ...(core ? { core } : {}),
@@ -720,9 +725,14 @@ async function scrapeLiveJccComps(unitByName, maps) {
 
     const withCodeCnt = mapped.filter((c) => c.jccCode).length;
     const withStratCnt = mapped.filter((c) => c.strategy).length;
-    const withEarlyCnt = mapped.filter((c) => c.strategy?.earlyUnits?.length).length;
+    const withFinalPosCnt = mapped.filter((c) =>
+      c.strategy?.finalUnits?.some((u) => u.pos != null)
+    ).length;
+    const withEarlyPosCnt = mapped.filter((c) =>
+      c.strategy?.earlyUnits?.some((u) => u.pos != null)
+    ).length;
     console.log(
-      `Matched jccCode: ${withCodeCnt}/${mapped.length}, strategies: ${withStratCnt}/${uniqueStrategyIds.length}, earlyUnits: ${withEarlyCnt}`
+      `Matched jccCode: ${withCodeCnt}/${mapped.length}, strategies: ${withStratCnt}/${uniqueStrategyIds.length}, finalPos: ${withFinalPosCnt}, earlyPos: ${withEarlyPosCnt}`
     );
 
     return mapped;
@@ -736,16 +746,23 @@ function buildMetaPayload(rawList, unitByName) {
     const carrySet = new Set(c.carries || []);
     const equipMap = c.unitEquips || {};
     const threeStarSet = new Set(c.threeStarUnits || []);
+    const finalPosByName = new Map(
+      (c.strategy?.finalUnits || [])
+        .filter((fu) => fu.pos != null)
+        .map((fu) => [fu.name, fu.pos])
+    );
     const units = c.units.map((uName) => {
       if (!unitByName.has(uName)) {
         throw new Error(`Invalid unit "${uName}" in comp "${c.name}"`);
       }
       const equipIds = Array.isArray(equipMap[uName]) ? equipMap[uName] : [];
+      const pos = finalPosByName.get(uName);
       return {
         name: uName,
         ...(carrySet.has(uName) ? { isCarry: true } : {}),
         ...(equipIds.length ? { equipIds } : {}),
         ...(threeStarSet.has(uName) ? { isThreeStar: true } : {}),
+        ...(pos != null ? { pos } : {}),
       };
     });
     const unlockUnits = c.units.filter((uName) => Boolean(unitByName.get(uName)?.needUnlock));

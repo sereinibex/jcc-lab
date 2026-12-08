@@ -57,6 +57,7 @@ import { useSolverWorker } from '../../engine/useSolverWorker';
 import { getUnlockMetaList } from '../../engine/unlockEvaluator';
 import { costBadgeClass, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
 import { EquipIcon } from '../ui/DetailModals';
+import { HexBoardView } from '../ui/HexBoardView';
 import { RewardTableView } from '../ui/RewardTableView';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
@@ -132,6 +133,8 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
   const [compFilter, setCompFilter] = useState<OverlayCompFilter>('all');
   const [compSearch, setCompSearch] = useState('');
   const [compDrawerOpen, setCompDrawerOpen] = useState(false);
+  const [boardOpen, setBoardOpen] = useState(true);
+  const [boardStage, setBoardStage] = useState<'final' | 'early'>('final');
   const [transitionOpen, setTransitionOpen] = useState(true);
   const compSearchRef = useRef<HTMLInputElement>(null);
 
@@ -426,6 +429,26 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
     if (!selectedCompStrategy?.earlyUnits?.length) return [];
     return computeUnitsActiveTraits(selectedCompStrategy.earlyUnits, unitsByName, traitsByName);
   }, [selectedCompStrategy, unitsByName, traitsByName]);
+
+  const selectedCompBoardData = useMemo(() => {
+    if (!selectedComp) return null;
+    const finalPos = (selectedComp.strategy?.finalUnits || []).filter((u) => u.pos != null);
+    const earlyPos = (selectedComp.strategy?.earlyUnits || []).filter((u) => u.pos != null);
+    if (!finalPos.length && !earlyPos.length) return null;
+    const fallbackEquips = new Map(
+      selectedComp.units
+        .filter((cu) => cu.equipIds && cu.equipIds.length > 0)
+        .map((cu) => [cu.name, cu.equipIds!])
+    );
+    return { finalPos, earlyPos, fallbackEquips };
+  }, [selectedComp]);
+
+  const activeBoardStage: 'final' | 'early' =
+    boardStage === 'early' && selectedCompBoardData?.earlyPos.length
+      ? 'early'
+      : selectedCompBoardData?.finalPos.length
+        ? 'final'
+        : 'early';
 
   const unlockList = useMemo(() => getUnlockMetaList(data), [data]);
   const filteredUnlocks = useMemo(() => {
@@ -1371,8 +1394,82 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                         </div>
                       )}
 
+                      {/* Official 4x7 Hex Board Positioning */}
+                      {selectedCompBoardData && (
+                        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setBoardOpen((v) => !v)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-primary)]"
+                            >
+                              <span>推荐站位</span>
+                              {boardOpen ? (
+                                <ChevronUp className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                              ) : (
+                                <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                              )}
+                            </button>
+                            {boardOpen &&
+                              selectedCompBoardData.finalPos.length > 0 &&
+                              selectedCompBoardData.earlyPos.length > 0 && (
+                                <div className="inline-flex rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[10px]">
+                                  <button
+                                    type="button"
+                                    onClick={() => setBoardStage('final')}
+                                    className={`rounded px-1.5 py-0.5 font-medium ${
+                                      activeBoardStage === 'final'
+                                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                        : 'text-[var(--text-secondary)]'
+                                    }`}
+                                  >
+                                    成型
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setBoardStage('early')}
+                                    className={`rounded px-1.5 py-0.5 font-medium ${
+                                      activeBoardStage === 'early'
+                                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                        : 'text-[var(--text-secondary)]'
+                                    }`}
+                                  >
+                                    前期
+                                  </button>
+                                </div>
+                              )}
+                          </div>
+
+                          {boardOpen && (
+                            <HexBoardView
+                              compact
+                              units={
+                                activeBoardStage === 'early'
+                                  ? selectedCompBoardData.earlyPos
+                                  : selectedCompBoardData.finalPos
+                              }
+                              unitsByName={unitsByName}
+                              equipsById={equipsById}
+                              fallbackEquipsByUnit={
+                                activeBoardStage === 'final'
+                                  ? selectedCompBoardData.fallbackEquips
+                                  : undefined
+                              }
+                              onInspectUnit={onInspectUnit}
+                              onInspectEquip={onInspectEquip}
+                            />
+                          )}
+                        </div>
+                      )}
+
                       {/* Official Early Transition & Strategy Notes */}
-                      {selectedCompStrategy && (
+                      {selectedCompStrategy &&
+                        (selectedCompStrategy.earlyUnits?.length ||
+                          selectedCompStrategy.open ||
+                          selectedCompStrategy.core ||
+                          selectedCompStrategy.earlyDesc ||
+                          selectedCompStrategy.midDesc ||
+                          selectedCompStrategy.finalDesc) && (
                         <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
                           <button
                             type="button"
