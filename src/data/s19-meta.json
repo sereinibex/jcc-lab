@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-08T02:23:33.381Z",
+    "updatedAt": "2026-12-08T02:30:18.832Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 34
@@ -21,11 +21,28 @@
       "jccCode": "【阵容码】#合奏娑娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI2OTQ1Njk5",
       "strategyId": 16415,
       "strategy": {
-        "open": "①发牌员开局就送 2~3 张韦鲁斯；②有大剑（选秀优先抢大剑）",
-        "core": "1费赌狗，5星命门。 主C韦鲁斯（1费·迅捷射手/地狱火），爆发极高。整套阵容成败在 5张三星——韦鲁斯、猪妹、天使、女坦、慎、洛六选五。机制：5三星后40%魔法伤害转真伤——成型后伤害在线，冷门易吃分但上限有限，常规8级玩到底。",
-        "earlyDesc": "2-1不升人口（或正常2-1升4、2-5升5），体系牌全留：韦鲁斯/女坦/洛/天使/猪妹/慎。经济为王，不D牌，平稳攒钱等3-1。",
-        "midDesc": "3-1启动小D追三星韦鲁斯——只D20金币左右，千万别D干，卡30/50利息继续慢D，顺手拿2费牌。最晚3-5前把韦鲁斯和女坦蕾欧娜追出三星，随后升6人口挂猪妹/天使/慎。",
-        "finalDesc": "5-1前成功凑满5张三费三星、激活40%真伤后强度飙升。"
+        "earlyUnits": [
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "拉克丝"
+          },
+          {
+            "name": "韦鲁斯"
+          }
+        ],
+        "open": "If you open with Two to Three Concerto, have enough quality to survive and pick up an economic Hex, consider playing this comp.",
+        "core": "Rely on Three Concerto to shore up economy and survive the mid game, then use economic Hexes to fast-push to level 10 and unlock Sona, keeping Three Concerto. Sona can use every damage item except Spear of Shojin; give her the K/DA trait to reduce her mana bar. (There are 40 Concerto deck setups — except for the fixed units marked flex, build traits around each game's Concerto units.)",
+        "earlyDesc": "Open Three Concerto as early as possible in stage 2. If the Concerto set has unlock units, unlock them — go Five Concerto whenever you can. Basically any damage item except Spear of Shojin can be slammed.",
+        "midDesc": "Take economic Hexes in the mid game whenever offered. If your HP is unhealthy and the Concerto set includes a 4-cost that fits a meta comp, you can drop down to a level 8/4-cost reroll. After unlocking Smolder at level 9, don't roll — save gold and push straight to level 10 to unlock Sona.",
+        "finalDesc": "At level 10, unlock Sona and roll the overall board quality up until everyone is 2-star to complete the comp."
       },
       "units": [
         {
@@ -97,6 +114,33 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】#高能流行吉格斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MDE0MTcy",
       "strategyId": 16351,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "可酷伯",
+            "equipIds": [
+              581
+            ]
+          },
+          {
+            "name": "璐璐"
+          },
+          {
+            "name": "萨勒芬妮"
+          },
+          {
+            "name": "提莫"
+          },
+          {
+            "name": "吉格斯"
+          }
+        ],
+        "open": "Start with a free 2-star Ziggs and AP items",
+        "core": "A 1-cost reroll comp centered on Ziggs and Kobuko. Slow roll at level 5 to chase 3-star Ziggs and Kobuko; prioritize giving damage items to Ziggs.",
+        "earlyDesc": "Early game, use your strong units to transition and bank interest; roll the shop four times before the carousel round to unlock Seraphine. Prioritize building damage items that Ziggs can use from your components.",
+        "midDesc": "At level 5, roll until everyone is 2-star, then slow roll while staying above 30 gold. Craft as many items as possible to hit your power spike.",
+        "finalDesc": "After Ziggs hits 3-star, push to level 6, round out traits and frontline, then roll at level 6 for 3-star Seraphine, Lulu, and Tristana, after which you can level up and add high-cost units."
+      },
       "units": [
         {
           "name": "可酷伯",
@@ -170,6 +214,25 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2NDgxNDA0NTg1",
       "strategyId": 16412,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "奇亚娜"
+          },
+          {
+            "name": "赛娜"
+          },
+          {
+            "name": "妮蔻"
+          }
+        ]
+      },
       "units": [
         {
           "name": "凯南"
@@ -245,6 +308,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4OTM5ODc4",
       "strategyId": 16409,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "拉克丝"
+          },
+          {
+            "name": "妮蔻"
+          }
+        ],
+        "open": "Riftbeast dropping Guinsoo's Rageblade is optimal. A 2-star Yunara, 2-star Gnar, and 2-star Bomber can all transition perfectly into this comp.",
+        "core": "A standard level-8 reroll comp built around three carries—Yuumi, Jinx, and Mel. The comp needs multiple item sets, so grab as many item-based augments as possible.",
+        "earlyDesc": "Early game, run 3 Ionic Spark with two Rapidfire Drummers to transition. Slam items whenever possible, prioritize attack speed and Needlessly Large Rod in carousel, and try to win-streak through the early game.",
+        "midDesc": "At level 7, put the three items on Ionic Spark or The Producer to unlock Jinx. Start rolling at 4-1—how much you roll depends on your HP. With high HP, a small roll is fine, then coast to level 9 and unlock Smeech first for a higher ceiling. With low HP, you need to hit 2-star Yuumi, Shyvana, and Jinx before you can save gold and push to 9.",
+        "finalDesc": "At level 9, unlock Smeech to activate 3 Jazz. If you hit a 2-star Miss Fortune, she can replace Lucian. With all 5-costs at 2-star, the comp reaches full power."
+      },
       "units": [
         {
           "name": "安妮"
@@ -315,6 +402,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#主宰花射VN-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDMzNjg0NDg3",
       "strategyId": 16365,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "俄洛伊"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "Play this comp when you get mostly AD items early or open with Draven.",
+        "core": "A 3-cost reroll comp built around Draven and Kai'Sa. At level 7, slow roll to 3-star three 3-cost units, prioritizing damage items on Draven.",
+        "earlyDesc": "Early game, pair two Vocalists with any AD unit to transition. Prioritize B.F. Sword on the carousel, and pick the percussion Touch effect first for gold generation and scaling.",
+        "midDesc": "Start slow rolling at level 7 until Draven and Braum are both 2-star, then bank to 50 and keep slow rolling. Prioritize hitting 4 Marksman; once all are 3-star, push to 9. Whether to chase Kai'Sa depends on her copies.",
+        "finalDesc": "After Draven hits 3-star, push levels; at level 8, find a Yuumi to open the big Touch, choosing the Attack Damage option for the Touch effect. If you have card-based units, swap out the low-cost marksman."
+      },
       "units": [
         {
           "name": "奥拉夫"
@@ -385,6 +496,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#爵士乐凯尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMjE5OTU1",
       "strategyId": 16402,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "佐伊"
+          },
+          {
+            "name": "纳尔"
+          },
+          {
+            "name": "卡尔萨斯"
+          }
+        ],
+        "open": "Open with lots of Five Kills units and a starting Guinsoo's Rageblade; if you hit an econ augment, this comp is the best pick.",
+        "core": "Rely on Jazz for high durability and damage amp, Kayle handles output frequency, Mel cleans up leftovers, leveling to 9 auto-unlocks Smithy to raise the ceiling",
+        "earlyDesc": "Run two Juggernaut with three Five Kills as early workers, craft as many items as you can, and prioritize Guinsoo's Rageblade components in the carousel.",
+        "midDesc": "On a winstreak you can sacrifice a gold or two of interest at stage 3 to push 7 and unlock Kayle to keep the streak going, then at 4-1 push 8 and roll for 2-star Yorick and Kayle, then save gold to level up.",
+        "finalDesc": "Leveling to 9 auto-unlocks Smithy; you can adjust Team Building based on the emblems Smithy gives to swap in high-cost units, try not to lose too many traits, and a 2-star Smithy means the comp is complete."
+      },
       "units": [
         {
           "name": "奥拉夫"
@@ -455,6 +590,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MzUxMTMx",
       "strategyId": 16362,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "韦鲁斯"
+          },
+          {
+            "name": "拉克丝"
+          }
+        ],
+        "open": "Consider this if you get Malzahar early or have lots of Needlessly Large Rod; hold extra Malzahar copies in the early game.",
+        "core": "A 3-cost reroll comp built around Malzahar as the core. Slow roll at level 7 to 3-star Malzahar, and prioritize damage items on Malzahar. Malzahar has built-in MR shred, so the comp doesn't strictly need Void Staff. If you have a Mage emblem, you can put it on Amumu; without an emblem, decide whether to chase 3-star based on how many Amumu copies you have.",
+        "earlyDesc": "Early on, pair low-cost Juggernaut with Mages to transition, try to win-streak, bank interest, and prioritize building Malzahar's three core items from components",
+        "midDesc": "At level 7, roll until everyone is 2-star, field 4 Mages or Heart of Steel to unlock Alune, then save gold and slow roll",
+        "finalDesc": "After 3-starring Malzahar, Ekko, and Amumu, push levels to fill out traits and frontline; at level 9 you can swap out Yuumi for Nashor's Tooth Baron"
+      },
       "units": [
         {
           "name": "妮蔻"
@@ -519,6 +678,28 @@
       "difficulty": "困难",
       "jccCode": "【阵容码】#月男璐璐-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDQzMDE3MDQ5",
       "strategyId": 16420,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "可酷伯"
+          },
+          {
+            "name": "芸阿娜"
+          },
+          {
+            "name": "璐璐"
+          },
+          {
+            "name": "吉格斯",
+            "equipIds": [
+              539
+            ]
+          }
+        ]
+      },
       "units": [
         {
           "name": "璐璐",
@@ -587,6 +768,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwNjIzMDk0",
       "strategyId": 16396,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "吉格斯"
+          },
+          {
+            "name": "芸阿娜"
+          }
+        ],
+        "open": "At the start, there are many Ionic Spark trait units; open with physical items",
+        "core": "7Ionic Spark to supplement economy and fast level to 9. Acceptable to force level 7 to unlock Jinx and preserve HP. Use 7Ionic Spark to supplement economy",
+        "earlyDesc": "You can build physical items for a 2-star Yunara or any 2-star physical unit. For the frontline, two Headliners or two Defender, or two Juggernaut all work. Mainly check whether unit quality is solid; win-streak whenever possible. In carousel, prioritize grabbing Recurve Bow or B.F. Sword.",
+        "midDesc": "At stage 4, push level 8 and big roll to upgrade overall quality until everyone is 2-star. Rely on the 7Ionic Spark reward every two rounds to coast to level 9",
+        "finalDesc": "At level 9, you can break the seven Ionic Spark and use 5-cost units to fill in the minor traits in the comp to raise the comp's ceiling."
+      },
       "units": [
         {
           "name": "伊莉丝"
@@ -652,6 +857,30 @@
       "difficulty": "困难",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NTg3ODQy",
       "strategyId": 16377,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "伊泽瑞尔"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          }
+        ],
+        "open": "Start with high-quality units and lots of AD items; consider this if you get an econ augment.",
+        "core": "You can rush to level 9 for the Fast 9 comp, relying on Jazz's HP and damage amp to let you flex your board, with Zeri's ability covering the whole screen",
+        "earlyDesc": "In the early game, use strong 2-star units to transition, slam all usable items to try for a win streak, and prioritize B.F. Sword on the carousel.",
+        "midDesc": "With a big win streak, you can afford to tank stage 4 and rush straight to level 9; at level 9, play 8 traits to unlock Smeech, then roll for 2-star Zeri and Mundo. Without a big win streak, do a small roll at level 8 to stabilize your HP; fast-rolling on 3 econ augments off a loss streak is not recommended.",
+        "finalDesc": "Once Zeri and Mundo are both 2-star, if you have gold, keep pushing levels and add strong 5-cost units."
+      },
       "units": [
         {
           "name": "奎桑提"
@@ -721,6 +950,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMDU3NDI5",
       "strategyId": 16352,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "古拉加斯"
+          },
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "萨勒芬妮"
+          }
+        ],
+        "open": "Commit to this comp when you get lots of Neekos from Riftbeast rounds, lots of AP items, or a super-strong economy augment like Stars Are Born.",
+        "core": "Each KDA trait tier grants powerful combat stats. Neeko permanently stacks AP on kills, and Seraphine sends units at the end of each round — she'll send even more rewards once units hit 3-star and reroll missions are completed.",
+        "earlyDesc": "Early on, run Lillia in the front line with any Defender, and Neeko in the back with any Arcanist to transition. Roll 4 times before the Stage 2 carousel to unlock Seraphine and see if you can hit 2-star core units.",
+        "midDesc": "After the Stage 3-1 monster round, start rolling for Neeko at level 5 while staying above 50 gold for interest. Once Neeko is 3-star, push to level 6 and chase Gragas 3-star, leveling up along the way to add other high-cost KDA units. Grab a spatula from the carousel or augments if available — it's a big upgrade. If you have few Seraphines, you can swap to other KDA units at Stage 4 for stronger combat power.",
+        "finalDesc": "Get the remaining KDA units to the required star levels — hitting 15 total star levels is the game-changing spike."
+      },
       "units": [
         {
           "name": "莉莉娅",
@@ -791,6 +1044,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NzgzMTYw",
       "strategyId": 16408,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "雷克顿"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "If your opening gives mostly AP items and your board isn't strong enough for a big win streak into a level 9 comp, you can choose to play this comp. (Smitty unlock: level 9 Bard with any Rapidfire  or Lucian with any Conductor)",
+        "core": "Built around Ahri and Mel, a standard 4-cost reroll-and-level comp that pairs Jazz's high damage amp and health bonus.",
+        "earlyDesc": "Run two Spellweaver with any frontline combo to transition, and craft items whenever you can. If you can't transition well, look to three True Damage or three Emo for extra economy, and prioritize grabbing Needlessly Large Rod and Tear Of The Goddess in the carousel.",
+        "midDesc": "At 4-1 or 4-2, level to 8 and roll heavily for two-star Mel, two-star Ahri, and two-star 4-cost frontline. Use whichever of Leona or Garen hits 2-star as your main tank; if you have room for error, prioritize investing in Mundo.",
+        "finalDesc": "At level 9, unlock Smitty to replace Bard, and you can add one of Rell, Mundo, or Nidalee; if you can unlock Rakan, prioritize adding Rakan. If you hard-push to level 9 with no gold left to improve your board quality, you can run three Jazz."
+      },
       "units": [
         {
           "name": "奎桑提"
@@ -857,6 +1134,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#古典乐烬#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NTA3MjIz",
       "strategyId": 16372,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "内瑟斯"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          },
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "烈娜塔·戈拉斯克"
+          }
+        ],
+        "open": "If you have two Classical Music at the start, you can play this comp, since unlocking Thresh requires enemies to be Intoxicated by Classical Music units for 275 seconds",
+        "core": "Classical music provides a lot of damage amplification, and Jhin pairs with Vladimir to deal damage",
+        "earlyDesc": "Open with Nasus paired with any Defender, backline Katarina with Kayn to transition; if you have Renata, swap out Kayn, since Renata stacks Intoxicate faster.",
+        "midDesc": "After unlocking Thresh, push to level 8 at 4-1, then roll hard for 2-star Jhin and 2-star Thresh. Don't forget to place only one unit in the front two rows to unlock Vladimir.",
+        "finalDesc": "After Jhin and Thresh are 2-star, save gold and push levels; it's fine to raw-level to unlock Smeech, then slowly roll until all your 5-cost units are 2-star to complete the comp."
+      },
       "units": [
         {
           "name": "内瑟斯"
@@ -928,6 +1229,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzcwMDg1Njc3",
       "strategyId": 16397,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "纳尔"
+          },
+          {
+            "name": "卡尔萨斯"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "If you start with Guinsoo's Rageblade or have many Pentakill units, this comp is a good choice.",
+        "core": "7 Pentakill high stats and execute, Kayle for attack frequency, Mordekaiser for crowd control.",
+        "earlyDesc": "Three Pentakill with any Juggernaut frontline, Gnar holding Guinsoo's Rageblade as a temp carry. Win-streak whenever possible; if you don't have Guinsoo's Rageblade, grab Needlessly Large Rod or attack speed from the carousel.",
+        "midDesc": "Combine Pentakill units at two stars immediately, since unlocking Mordekaiser requires star levels. At 4-1, if you have enough gold, push to level 8 and roll hard to find two-star Kayle and Yorick, then save gold to reach 9.",
+        "finalDesc": "Push to level 9 and find a two-star Mordekaiser to complete the comp; with a Pentakill emblem you can drop Gnar and add a strong 5-cost unit."
+      },
       "units": [
         {
           "name": "纳尔"
@@ -1001,6 +1326,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#国风霞#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5ODcwNDQ2",
       "strategyId": 16367,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "Start with an econ augment and lots of AD items",
+        "core": "A 4-cost Chinese-style flex comp with Xayah as the main carry. Win-streak early, push to level 8 fast, and roll for a two-star Xayah plus any two-star frontline. Use Jinx until Miss Fortune shows up. If you can unlock Lee Sin, run four Chinese-style units and give the scroll to Janna; if not, fill with strong 5-costs.",
+        "earlyDesc": "Early on, use two-star AD units with any frontline; prioritize B.F. Sword on the carousel.",
+        "midDesc": "In Stage 3, if you don't have Xayah yet and you're win-streaking, push levels to unlock Jinx and keep the streak alive. Around 4-1, go to level 8 and roll for Xayah plus a strong frontline combo. If you can unlock Wukong, use him as your main tank right away to complete the Chinese-style trait.",
+        "finalDesc": "Once Xayah hits two stars, push levels to find two-star Lee Sin and Janna, then look for two-star 5-costs that fit."
+      },
       "units": [
         {
           "name": "孙悟空",
@@ -1070,6 +1419,13 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MzcyNzQ3",
       "strategyId": 16369,
+      "strategy": {
+        "open": "Pick this comp when you start with Guinsoo's Rageblade or have an economy augment.",
+        "core": "A Rolling 4-cost reroll comp with Vayne and Pyke as main carries. Preserve HP early, push to level 8 fast to find Vayne or Pyke, and prioritize damage items on Vayne or Pyke.",
+        "earlyDesc": "Early on, field any AD units as fillers, gradually transitioning into a Rolling board to unlock Vayne. On carousel, prioritize grabbing attack speed B.F. Sword.",
+        "midDesc": "Don't rush level 7 in stage 3 — save gold and swap units. Make sure to hit level 7 at 3-7 to unlock Vayne; with 85 gold, unlock Pyke. At 4-1, roll deep for any 2-star 4-cost Juggernaut and Headliner, then once Vayne is 2-star, save gold to push level 9.",
+        "finalDesc": "At level 9, find 2-star Pyke and 2-star Twisted Fate to complete the comp."
+      },
       "units": [
         {
           "name": "奥拉夫"
@@ -1137,6 +1493,25 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#四射德莱文#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MDk5MjU4",
       "strategyId": 16421,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "俄洛伊"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ]
+      },
       "units": [
         {
           "name": "纳尔"
@@ -1201,6 +1576,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】#6护卫烈娜塔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MzkwMDg4",
       "strategyId": 16398,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "拉克丝"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "When you start with lots of Defender units, hit Renata early, or get a Seraphim's Staff augment",
+        "core": "Six Defender units with high dual resistances, paired with Renata's sustained poison damage and Nasus's team healing",
+        "earlyDesc": "Can use two Defender units with any 2-star AP backline unit",
+        "midDesc": "Prioritize grabbing Needlessly Large Rod and Tear Of The Goddess at carousel; at 3-2 push to level 6 and roll for Renata and Nasus 2-star, use Tibbers as a placeholder if Leona hasn't shown up, and once Renata and Nasus are both 3-star you can push levels; decide whether to chase Weapon 3-star based on copies and whether you have suitable items",
+        "finalDesc": "Push levels to add high-cost Choreographers; if Weapon is 3-star he can hold Vi's items, and if you have a Defender emblem you can replace Lillia"
+      },
       "units": [
         {
           "name": "莉莉娅"
@@ -1268,6 +1667,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NzU4NTEx",
       "strategyId": 16350,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "韦鲁斯"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "拉克丝"
+          }
+        ],
+        "open": "Lots of Riftbeast Kennen and you got the Kennen exclusive augment.",
+        "core": "After getting the Kennen exclusive augment, he becomes a magic assassin; kills permanently stack true damage, so his damage scales higher and higher late game.",
+        "earlyDesc": "Run two Defender with any trait to transition; as long as you have upgraded units to swap in, it's fine. Prioritize Sparring Gloves and Needlessly Large Rod at carousel.",
+        "midDesc": "At 3-1, roll to get your board to 2-star overall; if you have lots of Kennen, roll a bit more, then slow roll at 50 gold for Nasus and Kennen 3-star.",
+        "finalDesc": "After Kennen hits 3-star, push levels, go to 8 to find a Leona, then go to 9 to add Mundo or Rell."
+      },
       "units": [
         {
           "name": "莉莉娅",
@@ -1333,6 +1756,21 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MjE1NDMz",
       "strategyId": 16414,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "奥拉夫"
+          }
+        ],
+        "open": "If a Riftbeast drops a Guinsoo's Rageblade, you can go straight into this comp. Take an economy augment first if possible, then one item augment and one combat augment. Economy secures your floor, while items and combat secure your ceiling.",
+        "core": "A standard 4-cost comp built around Vayne. Vayne handles single-target picks, Aurora can reach the enemy backline, and Pyke secures fast kills and cleans up. The comp has multiple damage slots, so grab as many item and augment options as possible while keeping your economy intact.",
+        "earlyDesc": "Early on, use any three Demons or three Executioners to transition. Three Demons with Summoner Aatrox gives you an extra unit, making win streaks easy. Prioritize attack speed and B.F. Sword in the carousel. If you're on AP items, opening Jeweled Gauntlet Rabadon's Deathcap is also fine to prep Aurora's items.",
+        "midDesc": "In stage 3, don't rush to level 7 to unlock Vayne. Save up 85 gold, hit level 7, and unlock Pyke and Vayne together. Then push to level 8 and roll, completing Vladimir's unlock quest. The comp doesn't strictly need 4-cost tanks; it relies on burst damage. With your main carry fully itemized, try to give Pyke a survivability item so he can reliably clean up every fight.",
+        "finalDesc": "Push to level 9 and add Yone or Kayn to reach nine traits and unlock Smeech. If Twisted Fate or Rell hits 2-star, swap out Camille for them. Once all 5-costs are 2-star, the comp is fully online."
+      },
       "units": [
         {
           "name": "莎弥拉"
@@ -1409,6 +1847,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#安妮专属强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5Njk4Mzgw",
       "strategyId": 16356,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "拉克丝"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "After taking the 【Lift Him High, Tibbers! I Can't See the Stage】 augment as your first Hex",
+        "core": "After getting the 【Lift Him High, Tibbers! I Can't See the Stage】 augment, Annie becomes a Spellweaver. At the start of combat, Annie jumps directly onto Tibbers, and Tibbers takes all the damage.",
+        "earlyDesc": "Early on, run two Vocalists or two Juggernaut alongside any three Ionic Spark to transition. Prioritize Needlessly Large Rod at carousel and try to win-streak.",
+        "midDesc": "At 3-2, push level 6 and roll until everyone is 2-star to switch into a win streak; once Annie is 3-star, push levels. Play 7 Ionic Spark to collect rewards and go to level 9.",
+        "finalDesc": "Once Annie is 3-star, coast with the rewards from 7 Ionic Spark to level 9, then add Vlad at level 9 to give Annie the Spellweaver trait; rolling 2-star Vlad and Gwen completes the comp."
+      },
       "units": [
         {
           "name": "伊莉丝"
@@ -1481,6 +1943,27 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MTY4Nzc1",
       "strategyId": 16407,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "纳尔"
+          },
+          {
+            "name": "卡尔萨斯"
+          }
+        ],
+        "open": "Best opener is dropping Viego so you can start stacking kills in stage 2. Alternatively, if you open with lots of AD items and see the 4-cost AD slots are already taken, you can opt into this comp.",
+        "core": "A standard 3-cost reroll comp built around Draven, with Draven's sustained damage and Viego's infinitely-scaling skill as the ceiling.",
+        "earlyDesc": "In stage 2, use 3 Rockstar + 2 Juggernaut to transition. Slam whatever items you can, prioritize B.F. Sword on the carousel, and plan Draven's items first.",
+        "midDesc": "Standard reroll tempo: on a loss streak, level to 7 at 3-5 and roll for overall 2-star quality to start winning. On a win streak, roll lightly or not at all, bank more gold, and start slow-rolling at 4-1 while staying above interest thresholds.",
+        "finalDesc": "Once Draven, Viego, and Braum are all 3-star, push levels and add more Snipers, then at level 9 roll the card to 2-star to complete the comp."
+      },
       "units": [
         {
           "name": "纳尔"
@@ -1534,6 +2017,27 @@
       "playstyle": "6级追三星",
       "difficulty": "简单",
       "strategyId": 16417,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "可酷伯"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "吉格斯"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "If you start with a 2-star Ziggs, you can go for this comp.",
+        "core": "Lulu lets allies' basic attacks deal bonus magic damage, and Ashe's ability turns one attack into three, triggering the magic damage at high frequency.",
+        "earlyDesc": "Early on, a 2-star Ziggs unlocks Kobuko. Slam items whenever you can, and unlock Lulu as early as possible. Prioritize B.F. Sword on the carousel.",
+        "midDesc": "At 3-2, level to 6 and roll for all 2-stars, then slow roll above 50 gold. For frontliners, prioritize chasing Annie; if you can't hit her, chase Renekton, but make sure to field one Headliner.",
+        "finalDesc": "Once all three 2-costs are 3-star, push levels and add 5 Song of the Sea, then round out the board by getting everyone to 2-star to complete the comp."
+      },
       "units": [
         {
           "name": "塔里克",
@@ -1605,6 +2109,27 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NjQxMjAz",
       "strategyId": 16347,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "When Sett shows up a lot in the Riftbeast round and you get the Meme Punch augment, this comp is a solid pick.",
+        "core": "After taking the 【Meme Punch】 augment, Sett becomes an AD bruiser — build a 7-Heart of Steel 1-cost reroll comp with Sett as the core.",
+        "earlyDesc": "Early game, use the standard 3-Heart of Steel + 2 Main Singer transition. Slam items whenever you can, and prioritize B.F. Sword on the carousel. Even if you can't win-streak in stage 2, still cycle units aggressively.",
+        "midDesc": "At 3-1, roll a bit. While chasing Sett, also hold copies of Kayn — the double-bruiser carry duo bridges you into stage 4. For frontline, pick Rakan, Irelia, or Elise — whichever you have the most copies of, chase that one.",
+        "finalDesc": "With Sett, start saving gold once Kayn hits 3-star. If you're low on room for error, roll heavily at level 8 for a 2-star Yone to inherit Kayn's items; if you hit 2-star Leona, she directly inherits the main tank's items. You can then keep saving to chase 5-cost ceiling."
+      },
       "units": [
         {
           "name": "伊莉丝",
@@ -1674,6 +2199,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NjM3MjE0",
       "strategyId": 16355,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "雷克顿"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "Once you get the 【Lifeguard On Duty】 augment as your first Hex, you can play this comp.",
+        "core": "After getting the 【Lifeguard On Duty】 augment, Renekton becomes an AD bruiser; in Stage 3, a 2-star Renekton dealing damage from the front line paired with a 2-star Ashe clearing the back line is very strong.",
+        "earlyDesc": "Early game, run three Sea Song with two Lead Singers or two Juggernaut to transition; prioritize B.F. Sword or Recurve Bow in the carousel.",
+        "midDesc": "At 3-1, push to level 6 and roll to find 2-star Renekton and Ashe, then start saving gold and slow rolling; at 4-1, do a big roll to find 3-star Renekton and Ashe.",
+        "finalDesc": "After 3-starring both 2-costs, push to level 7; pick either Galio or Swain to 3-star based on whichever you have more copies of. If neither count looks good, push to level 8 and look for a 2-star Shyvana as the main tank. At level 9, you can add Zeri, Nunu, or a utility 5-cost."
+      },
       "units": [
         {
           "name": "佐伊"
@@ -1733,6 +2282,27 @@
       "difficulty": "困难",
       "jccCode": "【阵容码】#主宰格雷福斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MjY4MTU0",
       "strategyId": 16371,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "卡尔萨斯"
+          },
+          {
+            "name": "纳尔"
+          }
+        ],
+        "open": "Take a Hex that gives Graves a suitable artifact or emblem (e.g.: Titanic Hydra, Hellfire Hatchet, Juggernaut emblem, Rapidfire Drummer emblem)",
+        "core": "Juggernaut frontline provides durability so Graves can output explosive damage. Graves' artifacts and emblems further raise the comp's ceiling\n(Rapidfire emblem can additionally trigger on-hit effects) (Juggernaut emblem makes Graves immune to crowd control for the whole fight)",
+        "earlyDesc": "Watch other players' swaps closely, keep an eye on Demon and Fancy Shot pairs to set up Vayne's unlock; if you have econ at stage 3, level to 7 but only after calculating your gold—you need to save up to 85 gold to unlock the comp's core unit Pyke",
+        "midDesc": "At 4-1 push to level 8 and roll for two-star Graves, Vayne, and any 4-cost frontline, then save gold and go to 9",
+        "finalDesc": "Push to level 9 and roll for two-star Pyke, can add Twisted Fate or Rell; full two-star board completes the comp."
+      },
       "units": [
         {
           "name": "塔里克"
@@ -1795,6 +2365,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4ODA2ODA1",
       "strategyId": 16413,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "韦鲁斯"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "拉克丝"
+          }
+        ],
+        "open": "If you open with mostly AP items, grab an econ augment and you can play this comp.",
+        "core": "Prioritize Ahri's items. Pyke can execute enemies—give him Edge of Night so he survives longer. Mel holds utility items. If possible, give Rakan a Thief's Gloves. Position Alistar second from left/right to stun the enemy carry; position Rakan third from left/right to snipe the enemy's back-corner carry.",
+        "earlyDesc": "During the Riftbeast round, hold extra AP pairs—use whichever of Genius or Spellweaver hits 2 first. For the frontline, Frontliner Juggernaut or Defender both work. Win-streak whenever possible, and prioritize grabbing Needlessly Large Rod in the carousel.",
+        "midDesc": "Don't rush to level 7 in the mid game to unlock Alistar, because you need to save up 85 gold to unlock Pyke. The best tempo is to hit level 7 at 3-7 right when you have 85 gold, unlocking Alistar and Pyke together. Start big rolling at 4-1; once Ahri and Alistar are both 2-star, save gold and level up.",
+        "finalDesc": "Once Alistar Ahri is 2-star, push to level 9 and add Rell for the two-RNB. If you're low on gold, add Lucian for three Jazz. Just roll all 5-costs to 2-star and the comp is complete."
+      },
       "units": [
         {
           "name": "斯维因"
@@ -1862,6 +2456,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】#伊莉丝强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5ODM4MjEx",
       "strategyId": 16349,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "安妮"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "芸阿娜"
+          },
+          {
+            "name": "佐伊"
+          }
+        ],
+        "open": "When you have lots of Elise copies in the Riftbeast round, get AP items and the Spider Fang mark augment, go for this comp.",
+        "core": "After getting the Toothmark augment, run a 1-cost reroll comp centered on Elise, using the tankiness of 6 Choir to give Elise room to deal damage.",
+        "earlyDesc": "Run Elise with any Choir unit plus three Ionic Spark for the transition; prioritize Needlessly Large Rod in the carousel. If you can't win-streak, take a 5-loss streak to secure your economy.",
+        "midDesc": "Start slow rolling at 3-1; if you have lots of Elise copies, roll a bit more, and if few, roll to 2-star then start saving, slow rolling at 50 gold interest. Before 4-1, find 3-star Elise and 3-star Rakan. Before Shyvana shows up, use any Ionic Spark units to activate three Ionic Spark.",
+        "finalDesc": "After 3-starring Elise and Rakan, push levels; with high HP you can go straight to level 9 and add a 2-star Gwen, or if Gwen isn't unlocked, add a strong 5-cost to boost damage."
+      },
       "units": [
         {
           "name": "伊莉丝",
@@ -1926,6 +2544,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMTQzMzU1",
       "strategyId": 16360,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "加里奥"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "卢锡安"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "If a Riftbeast drops Lucian or you get All Ears at the start, you can go for this comp.",
+        "core": "Getting the Jazz-exclusive augment (All Ears) gives a huge boost to Jazz units; without this augment, the comp drops a tier in strength.",
+        "earlyDesc": "Early on, if you have two Jazz units, run 2 Jazz with a Headliner and Encore to transition; slam items for a win streak, and prioritize B.F. Sword on the carousel.",
+        "midDesc": "At 3-2, level to 6 and roll for 2-star Lucian; if Galio isn't 2-star yet, put items on another 2-star Headliner first. If you have lots of Lucians, you can push to level 7 and roll for Bard and Galio; if no Jhin, use Ezreal as a substitute.",
+        "finalDesc": "After Lucian and Galio hit 3-star, push levels, add Miss Fortune at level 9, swap in 2-star Jhin for Ezreal and the comp is complete."
+      },
       "units": [
         {
           "name": "瑟提"
@@ -1983,6 +2625,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】#赌卡特琳娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMDAxMDEy",
       "strategyId": 16353,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "卡特琳娜"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "伊泽瑞尔"
+          }
+        ],
+        "open": "Consider this if you open with lots of Katarinas or Kayns; with a Baby or No Scout No Pivot augment, it has what it takes to win out.",
+        "core": "A 1-cost reroll comp built around Katarina and Kayn. Slow roll at levels 4 and 5 to hit both 3-stars.",
+        "earlyDesc": "Open with three Steadfast Heart and two Dancers to transition; grab component pieces for Katarina or Kayn at carousel, and win-streak whenever possible.",
+        "midDesc": "After minions, start rolling at level 4 on 3-1; once everyone is 2-star you can econ, then slow roll at 50 gold each round, hitting Katarina and Kayn 3-stars before going to level 6 to find Nasus 3-star. Position other tanks within two hexes of Nasus so they get the healing.",
+        "finalDesc": "Level up to find a 2-star Yone to inherit Kayn's items; with high HP you can keep econning to 9 and add Nidalee, a 2-star Garen, or another strong 5-cost."
+      },
       "units": [
         {
           "name": "卡特琳娜",
@@ -2041,6 +2707,27 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMzQ1MTE0",
       "strategyId": 16366,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "卡特琳娜"
+          }
+        ],
+        "open": "Recommended if Riftbeast drops Viego or Briar",
+        "core": "Viego offers high burst, Briar's backline access quickly thins out the enemy, and Amumu brings solid tankiness",
+        "earlyDesc": "Early on, pair Kayn with Katarina and fill in any front line. Slam items whenever possible and avoid a big loss streak. Grab B.F. Sword at carousel — this comp can use plenty of B.F. Sword.",
+        "midDesc": "If you're on a big win streak with lots of pairs, push to level 7 and roll for all 2-stars. Don't stress too much about interest; before you have Yorick, any Pentakill unit works to activate 3 Pentakill.",
+        "finalDesc": "After Viego or Briar hits 3-star, push levels and swap out non-3-star low-cost Dancers for high-cost Choreographers to chase the comp's ceiling."
+      },
       "units": [
         {
           "name": "奥拉夫"
@@ -2102,6 +2789,30 @@
       "difficulty": "适中",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxNTUwNjA5",
       "strategyId": 16348,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "莉莉娅"
+          },
+          {
+            "name": "凯南"
+          },
+          {
+            "name": "妮蔻"
+          },
+          {
+            "name": "拉克丝"
+          },
+          {
+            "name": "韦鲁斯"
+          }
+        ],
+        "open": "If you get lots of Lillia copies early and the first Hextech gives you the Lillia-exclusive augment, you can play this comp.",
+        "core": "After getting the \"I Bounce and Sing\" augment, Lillia becomes a magic warrior—build a high-KDA comp around Lillia; hitting 15 star levels is the big power spike.",
+        "earlyDesc": "Early game, pair Lillia with three KDA, use any two Defenders to transition; you can roll for Seraphine before stage 2 carousel, and prioritize Needlessly Large Rod and Tear Of The Goddess on carousel.",
+        "midDesc": "Roll at level 4 on 3-1; if you have lots of Lillia copies, roll a bit more, if few, stop at 2-star and slow roll while holding 50 gold. After Lillia 3-star, push to level 6 and roll for the 3-star drunken brawler.",
+        "finalDesc": "After Lillia 3-star and Infinity Force on the drunken brawler, push levels, fill out traits and frontline, then save gold to level up and complete the 15-star-level KDA comp for the power spike."
+      },
       "units": [
         {
           "name": "莉莉娅",
@@ -2169,6 +2880,27 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2Mjk2ODYxNjMx",
       "strategyId": 16346,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "塔里克"
+          },
+          {
+            "name": "奥拉夫"
+          },
+          {
+            "name": "纳尔"
+          },
+          {
+            "name": "卡尔萨斯"
+          }
+        ],
+        "open": "The Riftbeast stage drops lots of AD items, Olaf copies are plentiful, and you picked up the 【Crescendo Axe】 augment",
+        "core": "After getting the 【Crescendo Axe】 augment, Olaf becomes an AD marksman. Slow reroll at level 5 to 3-star Olaf, prioritize giving damage items to Olaf.",
+        "earlyDesc": "Early game, use any Juggernaut unit to transition. Prioritize Recurve Bow and B.F. Sword in carousel",
+        "midDesc": "After clearing the Riftbeast, start slow rerolling at level 5, keep interest around 50 gold, get frontline to 2-star. If you don't have a 3-star low-cost Juggernaut or a 2-star 4-cost Juggernaut, use a 2-star Swain to hold items",
+        "finalDesc": "After Olaf hits 3-star, push levels. Pick up Gnar along the way if there are enough copies, fill out traits and frontline. If you don't have Yorick, use any Slayer unit to complete the trait for now, and later replace the filler Juggernaut with Vi."
+      },
       "units": [
         {
           "name": "奥拉夫",
@@ -2234,6 +2966,30 @@
       "difficulty": "简单",
       "jccCode": "【阵容码】#4安可伊泽瑞尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NDg2MTU0",
       "strategyId": 16399,
+      "strategy": {
+        "earlyUnits": [
+          {
+            "name": "瑟提"
+          },
+          {
+            "name": "凯隐"
+          },
+          {
+            "name": "伊莉丝"
+          },
+          {
+            "name": "伊泽瑞尔"
+          },
+          {
+            "name": "妮蔻"
+          }
+        ],
+        "open": "If Riftbeast drops Ezreal at the start and you have lots of AD items, you can run this comp.",
+        "core": "Built around the Encore trait, relying on Ezreal's high burst damage in the mid game to set a perfect tempo. Jazz provides solid damage amplification, Encore provides extra missile damage, and three Steadfast Heart grants Ezreal a skill upgrade.",
+        "earlyDesc": "In the early game, rely on three Steadfast Heart and two Main Vocalist to transition. Win-streak whenever possible, and prioritize grabbing B.F. Sword in the carousel.",
+        "midDesc": "Start rolling at level 6 on 3-1 or 3-2. Roll until everyone is two-star, then slow roll while staying above 50 gold. Once Ezreal and Nasus are both three-star, you can push levels. Decide whether to chase Lucian based on how many copies you have. If you don't have Jhin, you can use Varus to complete the 4 Encore trait. (If there are many Nasus boards in the lobby, you can just three-star Ezreal and push levels to look for three-star K'Sante or three-star Galio.)",
+        "finalDesc": "If you don't have enough econ or HP to push levels, you can add Bard or Jinx. Optimally, you can save gold to reach level 9 and find a two-star Miss Fortune."
+      },
       "units": [
         {
           "name": "瑟提"
