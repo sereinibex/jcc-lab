@@ -463,7 +463,17 @@ async function scrapeLiveJccComps(unitByName, maps) {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const page = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+      locale: 'zh-CN',
+    });
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('language', 'CN');
+      } catch {
+        // ignore
+      }
+    });
     let apiTeamList = [];
     page.on('response', async (res) => {
       try {
