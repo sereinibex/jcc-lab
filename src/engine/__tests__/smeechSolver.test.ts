@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import s19DataRaw from '../../data/s19-data.json';
 import s19MetaRaw from '../../data/s19-meta.json';
-import type { S19Data, S19MetaData } from '../../types/s19';
+import jccNoticesRaw from '../../data/jcc-notices.json';
+import type { JccNoticesData, S19Data, S19MetaData } from '../../types/s19';
 import {
   activeList,
   assignEmblems,
@@ -26,6 +27,7 @@ import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
+const noticesData = jccNoticesRaw as JccNoticesData;
 const model = buildSolverModel(data);
 const strengthContext = buildStrengthContext(metaData);
 
@@ -441,5 +443,21 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       label: '散件',
       qtyText: '×1',
     });
+  });
+
+  it('stores official JCC update and hotfix notices without residual HTML entities', () => {
+    expect(noticesData.meta.source).toBe('jcc.qq.com');
+    expect(noticesData.notices.length).toBeGreaterThanOrEqual(10);
+    const raw = JSON.stringify(noticesData);
+    expect(raw.match(/&[a-zA-Z0-9#]+;/)).toBeNull();
+    for (const n of noticesData.notices) {
+      expect(n.id.length).toBeGreaterThan(0);
+      expect(n.shortTitle.length).toBeGreaterThan(0);
+      expect(n.sections.length).toBeGreaterThan(0);
+      expect(n.url.startsWith('https://jcc.qq.com/#/news/')).toBe(true);
+    }
+    expect(noticesData.notices.some((n) => n.date === '2026-12-08' && n.kind === 'hotfix')).toBe(
+      true
+    );
   });
 });

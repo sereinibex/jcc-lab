@@ -239,3 +239,32 @@ export interface S19MetaData {
   comps: MetaComp[];
   unitStrength: Record<string, UnitStrengthInfo>;
 }
+
+export type NoticeKind = 'hotfix' | 'patch' | 'maintenance' | 'other';
+
+export interface JccNoticeSection {
+  heading?: string;
+  lines: string[];
+}
+
+export interface JccNotice {
+  id: string;
+  title: string;
+  shortTitle: string;
+  publishedAt: string;
+  date: string;
+  kind: NoticeKind;
+  versionTag?: string;
+  summary: string;
+  sections: JccNoticeSection[];
+  url: string;
+}
+
+export interface JccNoticesData {
+  meta: {
+    updatedAt: string;
+    source: string;
+    count: number;
+  };
+  notices: JccNotice[];
+}

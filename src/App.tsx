@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Bell,
   BookOpen,
   FlaskConical,
   Library,
@@ -15,7 +16,8 @@ import {
 } from 'lucide-react';
 import s19DataRaw from './data/s19-data.json';
 import s19MetaRaw from './data/s19-meta.json';
-import type { S19Data, S19MetaData } from './types/s19';
+import jccNoticesRaw from './data/jcc-notices.json';
+import type { JccNoticesData, S19Data, S19MetaData } from './types/s19';
 import './types/desktop';
 import { useAppStore, type AppTab, type SandboxEntry } from './store/useAppStore';
 import {
@@ -23,6 +25,12 @@ import {
   getInitialMetaData,
   shouldAutoRefresh,
 } from './engine/metaSync';
+import {
+  fetchLatestNotices,
+  getInitialNoticesData,
+  getLastSeenNoticeId,
+  markNoticeSeen,
+} from './engine/noticesSync';
 import { SmeechTab } from './components/tabs/SmeechTab';
 import { CompsTab } from './components/tabs/CompsTab';
 import { WikiTab } from './components/tabs/WikiTab';
@@ -34,9 +42,11 @@ import {
   TraitDetailModal,
   UnitDetailModal,
 } from './components/ui/DetailModals';
+import { NoticesSheet } from './components/ui/NoticesSheet';
 
 const s19Data = s19DataRaw as S19Data;
 const bundledMeta = s19MetaRaw as S19MetaData;
+const bundledNotices = jccNoticesRaw as JccNoticesData;
 
 export const App: React.FC = () => {
   const {
@@ -53,6 +63,13 @@ export const App: React.FC = () => {
   const isDesktop = Boolean(window.desktopAPI?.isDesktop);
   const [overlayMode, setOverlayMode] = useState(false);
   const [metaData, setMetaData] = useState<S19MetaData>(() => getInitialMetaData(bundledMeta));
+  const [noticesData, setNoticesData] = useState<JccNoticesData>(() =>
+    getInitialNoticesData(bundledNotices)
+  );
+  const [lastSeenNoticeId, setLastSeenNoticeId] = useState<string | null>(() =>
+    getLastSeenNoticeId()
+  );
+  const [noticesOpen, setNoticesOpen] = useState(false);
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [detailModal, setDetailModal] = useState<
@@ -80,6 +97,17 @@ export const App: React.FC = () => {
   const inspectUnit = useCallback((name: string) => setDetailModal({ kind: 'unit', name }), []);
   const inspectTrait = useCallback((name: string) => setDetailModal({ kind: 'trait', name }), []);
   const inspectEquip = useCallback((id: number) => setDetailModal({ kind: 'equip', id }), []);
+
+  const latestNotice = noticesData.notices[0] || null;
+  const hasUnreadNotice = Boolean(latestNotice && latestNotice.id !== lastSeenNoticeId);
+
+  const openNotices = useCallback(() => {
+    setNoticesOpen(true);
+    if (latestNotice) {
+      markNoticeSeen(latestNotice.id);
+      setLastSeenNoticeId(latestNotice.id);
+    }
+  }, [latestNotice]);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -126,18 +154,32 @@ export const App: React.FC = () => {
     async (silent = false) => {
       if (refreshingMeta) return;
       setRefreshingMeta(true);
-      const res = await fetchLatestMeta(state.customMetaUrl, metaData);
+      const [metaRes, noticeRes] = await Promise.all([
+        fetchLatestMeta(state.customMetaUrl, metaData),
+        fetchLatestNotices(noticesData),
+      ]);
       setRefreshingMeta(false);
-      if (res.ok) {
-        setMetaData(res.data);
+      if (noticeRes.ok) {
+        setNoticesData(noticeRes.data);
+      }
+      if (metaRes.ok) {
+        setMetaData(metaRes.data);
         if (!silent) {
-          showToast(`已同步最新阵容（${res.data.comps.length} 套）`);
+          showToast(
+            noticeRes.ok
+              ? `已同步最新阵容（${metaRes.data.comps.length} 套）与更新公告`
+              : `已同步最新阵容（${metaRes.data.comps.length} 套）`
+          );
+        }
+      } else if (noticeRes.ok) {
+        if (!silent) {
+          showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
         }
       } else if (!silent) {
-        showToast(res.error || '同步失败，当前显示本地最新阵容');
+        showToast(metaRes.error || '同步失败，当前显示本地最新数据');
       }
     },
-    [refreshingMeta, state.customMetaUrl, metaData, showToast]
+    [refreshingMeta, state.customMetaUrl, metaData, noticesData, showToast]
   );
 
   useEffect(() => {
@@ -323,7 +365,18 @@ export const App: React.FC = () => {
           onInspectEquip={inspectEquip}
           onToast={showToast}
         />
-        {renderDetailModals()}
+        <NoticesSheet
+        open={noticesOpen}
+        onClose={() => setNoticesOpen(false)}
+        noticesData={noticesData}
+        data={s19Data}
+        refreshing={refreshingMeta}
+        onRefresh={() => void handleRefreshMeta(false)}
+        onInspectUnit={inspectUnit}
+        onInspectTrait={inspectTrait}
+      />
+
+      {renderDetailModals()}
         {toastMsg && (
           <div className="pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--accent-solid-fg)] shadow-lg">
             {toastMsg}
@@ -369,6 +422,20 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 no-drag">
+            <button
+              type="button"
+              onClick={openNotices}
+              className="relative inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
+              title="查看金铲铲官方更新与热修公告"
+              aria-label="更新公告"
+            >
+              <Bell className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">更新公告</span>
+              {hasUnreadNotice && (
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-rose)]" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => void handleRefreshMeta(false)}
@@ -514,6 +581,9 @@ export const App: React.FC = () => {
                 metaData={metaData}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
+                latestNotice={latestNotice}
+                hasUnreadNotice={hasUnreadNotice}
+                onOpenNotices={openNotices}
                 onPinComp={(compId) => void enterOverlay('comps', { compId })}
                 onRefreshMeta={() => void handleRefreshMeta(false)}
                 onSendCompToPivot={handleSendCompToPivot}
@@ -590,6 +660,17 @@ export const App: React.FC = () => {
           })}
         </div>
       </nav>
+
+      <NoticesSheet
+        open={noticesOpen}
+        onClose={() => setNoticesOpen(false)}
+        noticesData={noticesData}
+        data={s19Data}
+        refreshing={refreshingMeta}
+        onRefresh={() => void handleRefreshMeta(false)}
+        onInspectUnit={inspectUnit}
+        onInspectTrait={inspectTrait}
+      />
 
       {renderDetailModals()}
 

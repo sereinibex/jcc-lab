@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bell,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   Copy,
   FlaskConical,
@@ -13,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  JccNotice,
   MetaComp,
   S19Data,
   S19Equip,
@@ -40,6 +43,9 @@ interface CompsTabProps {
   metaData: S19MetaData;
   refreshing: boolean;
   isDesktop?: boolean;
+  latestNotice?: JccNotice | null;
+  hasUnreadNotice?: boolean;
+  onOpenNotices?: () => void;
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;
@@ -70,6 +76,9 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   metaData,
   refreshing,
   isDesktop = false,
+  latestNotice,
+  hasUnreadNotice = false,
+  onOpenNotices,
   onPinComp,
   onRefreshMeta,
   onSendCompToPivot,
@@ -898,10 +907,51 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     </div>
   );
 
+  const desktopPaneHeight =
+    latestNotice && onOpenNotices
+      ? 'lg:h-[calc(100vh-132px)]'
+      : 'lg:h-[calc(100vh-84px)]';
+
   return (
-    <div className="pb-6 lg:pb-0">
+    <div className="pb-6 lg:pb-0 space-y-2.5 lg:space-y-3">
+      {latestNotice && onOpenNotices && (
+        <button
+          type="button"
+          onClick={onOpenNotices}
+          className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-blue)] hover:bg-[var(--bg-subtle)]"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                latestNotice.kind === 'hotfix'
+                  ? 'bg-[var(--accent-rose-soft)] text-[var(--accent-rose)]'
+                  : 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+              }`}
+            >
+              {latestNotice.kind === 'hotfix' ? '热修' : '版本'}
+            </span>
+            <span className="truncate text-xs font-medium text-[var(--text-primary)]">
+              {latestNotice.shortTitle}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0 text-[11px] text-[var(--text-muted)]">
+            <span className="tabular-nums">{latestNotice.date.slice(5)}</span>
+            <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-blue)]">
+              <Bell className="h-3 w-3" />
+              全部公告
+              {hasUnreadNotice && (
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-rose)]" />
+              )}
+              <ChevronRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </button>
+      )}
+
       {/* DESKTOP MASTER-DETAIL WORKSPACE (lg+) */}
-      <div className="hidden lg:grid lg:grid-cols-[310px_1fr] xl:grid-cols-[340px_1fr] lg:gap-4 lg:h-[calc(100vh-84px)]">
+      <div
+        className={`hidden lg:grid lg:grid-cols-[310px_1fr] xl:grid-cols-[340px_1fr] lg:gap-4 ${desktopPaneHeight}`}
+      >
         {/* Left Scrollable Master List */}
         <aside className="flex flex-col min-h-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">
           <div className="shrink-0 pb-2.5 border-b border-[var(--border-hairline)]">

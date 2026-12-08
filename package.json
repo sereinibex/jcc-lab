@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "sync-data": "node scripts/fetch-s19-data.mjs",
-    "sync-meta": "node scripts/sync-jcc-meta.mjs"
+    "sync-meta": "node scripts/sync-jcc-meta.mjs",
+    "sync-notices": "node scripts/sync-jcc-notices.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
