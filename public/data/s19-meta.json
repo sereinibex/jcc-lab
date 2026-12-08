@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T23:28:05.002Z",
+    "updatedAt": "2026-12-08T02:23:33.381Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 34
@@ -18,6 +18,15 @@
       "playRate": 0.0036,
       "playstyle": "速升8级",
       "difficulty": "困难",
+      "jccCode": "【阵容码】#合奏娑娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI2OTQ1Njk5",
+      "strategyId": 16415,
+      "strategy": {
+        "open": "①发牌员开局就送 2~3 张韦鲁斯；②有大剑（选秀优先抢大剑）",
+        "core": "1费赌狗，5星命门。 主C韦鲁斯（1费·迅捷射手/地狱火），爆发极高。整套阵容成败在 5张三星——韦鲁斯、猪妹、天使、女坦、慎、洛六选五。机制：5三星后40%魔法伤害转真伤——成型后伤害在线，冷门易吃分但上限有限，常规8级玩到底。",
+        "earlyDesc": "2-1不升人口（或正常2-1升4、2-5升5），体系牌全留：韦鲁斯/女坦/洛/天使/猪妹/慎。经济为王，不D牌，平稳攒钱等3-1。",
+        "midDesc": "3-1启动小D追三星韦鲁斯——只D20金币左右，千万别D干，卡30/50利息继续慢D，顺手拿2费牌。最晚3-5前把韦鲁斯和女坦蕾欧娜追出三星，随后升6人口挂猪妹/天使/慎。",
+        "finalDesc": "5-1前成功凑满5张三费三星、激活40%真伤后强度飙升。"
+      },
       "units": [
         {
           "name": "斯维因"
@@ -86,6 +95,8 @@
       "playRate": 0.0091,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】#高能流行吉格斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MDE0MTcy",
+      "strategyId": 16351,
       "units": [
         {
           "name": "可酷伯",
@@ -157,6 +168,8 @@
       "playRate": 0.004,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2NDgxNDA0NTg1",
+      "strategyId": 16412,
       "units": [
         {
           "name": "凯南"
@@ -230,6 +243,8 @@
       "playRate": 0.006,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4OTM5ODc4",
+      "strategyId": 16409,
       "units": [
         {
           "name": "安妮"
@@ -298,6 +313,8 @@
       "playRate": 0.0022,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#主宰花射VN-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDMzNjg0NDg3",
+      "strategyId": 16365,
       "units": [
         {
           "name": "奥拉夫"
@@ -366,6 +383,8 @@
       "playRate": 0.0033,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#爵士乐凯尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMjE5OTU1",
+      "strategyId": 16402,
       "units": [
         {
           "name": "奥拉夫"
@@ -434,6 +453,8 @@
       "playRate": 0.0011,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MzUxMTMx",
+      "strategyId": 16362,
       "units": [
         {
           "name": "妮蔻"
@@ -496,6 +517,8 @@
       "playRate": 0.0015,
       "playstyle": "速升8级",
       "difficulty": "困难",
+      "jccCode": "【阵容码】#月男璐璐-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDQzMDE3MDQ5",
+      "strategyId": 16420,
       "units": [
         {
           "name": "璐璐",
@@ -562,6 +585,8 @@
       "playRate": 0.003,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwNjIzMDk0",
+      "strategyId": 16396,
       "units": [
         {
           "name": "伊莉丝"
@@ -625,6 +650,8 @@
       "playRate": 0.002,
       "playstyle": "速升8级",
       "difficulty": "困难",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NTg3ODQy",
+      "strategyId": 16377,
       "units": [
         {
           "name": "奎桑提"
@@ -692,6 +719,8 @@
       "playRate": 0.0009,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMDU3NDI5",
+      "strategyId": 16352,
       "units": [
         {
           "name": "莉莉娅",
@@ -760,6 +789,8 @@
       "playRate": 0.0025,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NzgzMTYw",
+      "strategyId": 16408,
       "units": [
         {
           "name": "奎桑提"
@@ -824,6 +855,8 @@
       "playRate": 0.0011,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#古典乐烬#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NTA3MjIz",
+      "strategyId": 16372,
       "units": [
         {
           "name": "内瑟斯"
@@ -893,6 +926,8 @@
       "playRate": 0.0025,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzcwMDg1Njc3",
+      "strategyId": 16397,
       "units": [
         {
           "name": "纳尔"
@@ -964,6 +999,8 @@
       "playRate": 0.001,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#国风霞#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5ODcwNDQ2",
+      "strategyId": 16367,
       "units": [
         {
           "name": "孙悟空",
@@ -1031,6 +1068,8 @@
       "playRate": 0.0017,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MzcyNzQ3",
+      "strategyId": 16369,
       "units": [
         {
           "name": "奥拉夫"
@@ -1096,6 +1135,8 @@
       "playRate": 0.0031,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#四射德莱文#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MDk5MjU4",
+      "strategyId": 16421,
       "units": [
         {
           "name": "纳尔"
@@ -1158,6 +1199,8 @@
       "playRate": 0.0015,
       "playstyle": "6级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】#6护卫烈娜塔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MzkwMDg4",
+      "strategyId": 16398,
       "units": [
         {
           "name": "莉莉娅"
@@ -1223,6 +1266,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NzU4NTEx",
+      "strategyId": 16350,
       "units": [
         {
           "name": "莉莉娅",
@@ -1286,6 +1331,8 @@
       "playRate": 0.0003,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MjE1NDMz",
+      "strategyId": 16414,
       "units": [
         {
           "name": "莎弥拉"
@@ -1360,6 +1407,8 @@
       "playRate": null,
       "playstyle": "6级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#安妮专属强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5Njk4Mzgw",
+      "strategyId": 16356,
       "units": [
         {
           "name": "伊莉丝"
@@ -1430,6 +1479,8 @@
       "playRate": 0.0004,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MTY4Nzc1",
+      "strategyId": 16407,
       "units": [
         {
           "name": "纳尔"
@@ -1482,6 +1533,7 @@
       "playRate": 0.0002,
       "playstyle": "6级追三星",
       "difficulty": "简单",
+      "strategyId": 16417,
       "units": [
         {
           "name": "塔里克",
@@ -1551,6 +1603,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NjQxMjAz",
+      "strategyId": 16347,
       "units": [
         {
           "name": "伊莉丝",
@@ -1618,6 +1672,8 @@
       "playRate": null,
       "playstyle": "6级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NjM3MjE0",
+      "strategyId": 16355,
       "units": [
         {
           "name": "佐伊"
@@ -1675,6 +1731,8 @@
       "playRate": 0.0004,
       "playstyle": "速升8级",
       "difficulty": "困难",
+      "jccCode": "【阵容码】#主宰格雷福斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MjY4MTU0",
+      "strategyId": 16371,
       "units": [
         {
           "name": "塔里克"
@@ -1735,6 +1793,8 @@
       "playRate": 0.0002,
       "playstyle": "速升8级",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4ODA2ODA1",
+      "strategyId": 16413,
       "units": [
         {
           "name": "斯维因"
@@ -1800,6 +1860,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】#伊莉丝强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5ODM4MjEx",
+      "strategyId": 16349,
       "units": [
         {
           "name": "伊莉丝",
@@ -1862,6 +1924,8 @@
       "playRate": null,
       "playstyle": "6级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMTQzMzU1",
+      "strategyId": 16360,
       "units": [
         {
           "name": "瑟提"
@@ -1917,6 +1981,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】#赌卡特琳娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMDAxMDEy",
+      "strategyId": 16353,
       "units": [
         {
           "name": "卡特琳娜",
@@ -1973,6 +2039,8 @@
       "playRate": 0.0008,
       "playstyle": "7/8级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMzQ1MTE0",
+      "strategyId": 16366,
       "units": [
         {
           "name": "奥拉夫"
@@ -2032,6 +2100,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "适中",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxNTUwNjA5",
+      "strategyId": 16348,
       "units": [
         {
           "name": "莉莉娅",
@@ -2097,6 +2167,8 @@
       "playRate": null,
       "playstyle": "4/5级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2Mjk2ODYxNjMx",
+      "strategyId": 16346,
       "units": [
         {
           "name": "奥拉夫",
@@ -2160,6 +2232,8 @@
       "playRate": 0.0008,
       "playstyle": "6级追三星",
       "difficulty": "简单",
+      "jccCode": "【阵容码】#4安可伊泽瑞尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NDg2MTU0",
+      "strategyId": 16399,
       "units": [
         {
           "name": "瑟提"
