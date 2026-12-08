@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  AugmentTierRank,
   EquipCategory,
   S19Augment,
   S19Data,
@@ -23,10 +24,12 @@ import type {
 import { costBadgeClass, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
 import { EquipIcon, equipCategoryLabel } from '../ui/DetailModals';
 import { RewardTableView } from '../ui/RewardTableView';
+import { RollOddsCalculator } from '../ui/RollOddsCalculator';
 
 interface WikiTabProps {
   data: S19Data;
   metaData: S19MetaData;
+  unlocked?: string[];
   onInspectUnit: (name: string) => void;
   onInspectTrait: (name: string) => void;
   onInspectEquip: (id: number) => void;
@@ -54,6 +57,29 @@ const AUGMENT_TIERS: { id: 'all' | S19Augment['tier']; label: string }[] = [
 ];
 
 const AUGMENT_ROUNDS = ['all', '2-1', '3-2', '4-2'] as const;
+const AUGMENT_RANKS: ('all' | AugmentTierRank)[] = ['all', 'S', 'A', 'B', 'C', 'D'];
+const AUGMENT_RANK_ORDER: Record<AugmentTierRank, number> = {
+  S: 0,
+  A: 1,
+  B: 2,
+  C: 3,
+  D: 4,
+};
+
+export function augmentRankBadgeClass(rank: AugmentTierRank): string {
+  switch (rank) {
+    case 'S':
+      return 'bg-[var(--accent-rose)] text-white font-bold';
+    case 'A':
+      return 'bg-[var(--accent-amber)] text-white font-bold';
+    case 'B':
+      return 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] font-semibold';
+    case 'C':
+      return 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] font-semibold';
+    default:
+      return 'bg-[var(--bg-subtle)] text-[var(--text-muted)] font-medium';
+  }
+}
 
 function augmentTierStyle(tier: S19Augment['tier']): { label: string; cls: string } {
   switch (tier) {
@@ -86,6 +112,7 @@ function oddsCellTone(raw: string): string {
 export const WikiTab: React.FC<WikiTabProps> = ({
   data,
   metaData,
+  unlocked = [],
   onInspectUnit,
   onInspectTrait,
   onInspectEquip,
@@ -107,6 +134,8 @@ export const WikiTab: React.FC<WikiTabProps> = ({
   // Augments filter
   const [augTier, setAugTier] = useState<'all' | S19Augment['tier']>('all');
   const [augRound, setAugRound] = useState<(typeof AUGMENT_ROUNDS)[number]>('all');
+  const [augRankFilter, setAugRankFilter] = useState<'all' | AugmentTierRank>('all');
+  const [augSort, setAugSort] = useState<'tier' | 'rarity'>('tier');
 
   // Rewards filter
   const [rewardCat, setRewardCat] = useState<'all' | 'trait' | 'other'>('all');
@@ -179,11 +208,15 @@ export const WikiTab: React.FC<WikiTabProps> = ({
     });
   }, [data.equips, equipCat, pickedParts, search]);
 
+  const augmentTiersMap = metaData.augmentTiers || {};
+  const hasAugmentTiers = Object.keys(augmentTiersMap).length > 0;
+
   const filteredAugments = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return (data.augments || []).filter((a) => {
+    const list = (data.augments || []).filter((a) => {
       if (augTier !== 'all' && a.tier !== augTier) return false;
       if (augRound !== 'all' && !a.rounds.includes(augRound)) return false;
+      if (augRankFilter !== 'all' && augmentTiersMap[a.id]?.tier !== augRankFilter) return false;
       if (!q) return true;
       return (
         a.name.toLowerCase().includes(q) ||
@@ -191,7 +224,19 @@ export const WikiTab: React.FC<WikiTabProps> = ({
         a.aliases.some((al) => al.toLowerCase().includes(q))
       );
     });
-  }, [data.augments, augTier, augRound, search]);
+    if (augSort === 'tier' && hasAugmentTiers) {
+      return [...list].sort((a, b) => {
+        const ra = augmentTiersMap[a.id];
+        const rb = augmentTiersMap[b.id];
+        const oa = ra ? AUGMENT_RANK_ORDER[ra.tier] : 99;
+        const ob = rb ? AUGMENT_RANK_ORDER[rb.tier] : 99;
+        if (oa !== ob) return oa - ob;
+        if ((rb?.score ?? -1) !== (ra?.score ?? -1)) return (rb?.score ?? -1) - (ra?.score ?? -1);
+        return a.name.localeCompare(b.name, 'zh-CN');
+      });
+    }
+    return list;
+  }, [data.augments, augTier, augRound, augRankFilter, augSort, augmentTiersMap, hasAugmentTiers, search]);
 
   const filteredRewards = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -795,19 +840,83 @@ export const WikiTab: React.FC<WikiTabProps> = ({
             </div>
           </div>
 
+          {hasAugmentTiers && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {AUGMENT_RANKS.map((rk) => (
+                  <button
+                    key={rk}
+                    type="button"
+                    onClick={() => setAugRankFilter(rk)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      augRankFilter === rk
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+                    }`}
+                  >
+                    {rk === 'all' ? '全部评级' : `${rk} 级`}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setAugSort('tier')}
+                  className={`rounded-md px-2 py-1 font-medium transition ${
+                    augSort === 'tier'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  强度优先
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAugSort('rarity')}
+                  className={`rounded-md px-2 py-1 font-medium transition ${
+                    augSort === 'rarity'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  默认顺序
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>共 {filteredAugments.length} 个强化符文</span>
+            {hasAugmentTiers && metaData.meta.augmentTierVersion && (
+              <span>{metaData.meta.augmentTierVersion} 符文强度榜</span>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
             {filteredAugments.map((aug) => {
               const tStyle = augmentTierStyle(aug.tier);
+              const rankInfo = augmentTiersMap[aug.id];
               return (
                 <article
                   key={aug.id}
                   className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)] space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">{aug.name}</h3>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      {rankInfo && (
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] ${augmentRankBadgeClass(
+                            rankInfo.tier
+                          )}`}
+                          title={`强度评级 ${rankInfo.tier}`}
+                        >
+                          {rankInfo.tier}
+                        </span>
+                      )}
+                      <h3 className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                        {aug.name}
+                      </h3>
+                    </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {aug.rounds.length > 0 && (
                         <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
@@ -829,9 +938,12 @@ export const WikiTab: React.FC<WikiTabProps> = ({
         </div>
       )}
 
-      {/* 5. SHOP ODDS, POOL SIZES & ROLES */}
+      {/* 5. D-ROLL CALCULATOR, SHOP ODDS, POOL SIZES & ROLES */}
       {subTab === 'rules' && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
+          <RollOddsCalculator data={data} unlockedNames={unlocked} />
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="space-y-4">
             {/* Shop Odds Table */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-card)] space-y-2.5">
@@ -924,6 +1036,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
               ))}
             </div>
           </section>
+          </div>
         </div>
       )}
     </div>

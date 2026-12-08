@@ -17,6 +17,8 @@ interface NoticesSheetProps {
   noticesData: JccNoticesData;
   data: S19Data;
   refreshing: boolean;
+  initialNoticeId?: string | null;
+  highlightEntities?: string[];
   onRefresh: () => void;
   onInspectUnit: (name: string) => void;
   onInspectTrait: (name: string) => void;
@@ -64,6 +66,8 @@ export const NoticesSheet: React.FC<NoticesSheetProps> = ({
   noticesData,
   data,
   refreshing,
+  initialNoticeId,
+  highlightEntities = [],
   onRefresh,
   onInspectUnit,
   onInspectTrait,
@@ -124,14 +128,25 @@ export const NoticesSheet: React.FC<NoticesSheetProps> = ({
 
   useEffect(() => {
     if (!open) return;
-    if (!filtered.length) {
-      setExpandedId(null);
-      return;
+    if (initialNoticeId && noticesData.notices.some((n) => n.id === initialNoticeId)) {
+      setFilter('all');
+      setSearch('');
+      setExpandedId(initialNoticeId);
+    } else if (!expandedId || !noticesData.notices.some((n) => n.id === expandedId)) {
+      setExpandedId(noticesData.notices[0]?.id ?? null);
     }
-    if (!expandedId || !filtered.some((n) => n.id === expandedId)) {
-      setExpandedId(filtered[0].id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initialNoticeId]);
+
+  useEffect(() => {
+    if (!open) return;
+    if (expandedId !== null && !filtered.some((n) => n.id === expandedId)) {
+      setExpandedId(filtered[0]?.id ?? null);
     }
-  }, [open, filtered, expandedId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered]);
+
+  const highlightSet = useMemo(() => new Set(highlightEntities), [highlightEntities]);
 
   if (!open) return null;
 
@@ -260,13 +275,18 @@ export const NoticesSheet: React.FC<NoticesSheetProps> = ({
                 <div className="space-y-1">
                   {sec.lines.map((line, li) => {
                     const isChangeLine = line.includes('⇒') || line.includes('→');
+                    const isHighlighted =
+                      highlightSet.size > 0 &&
+                      Array.from(highlightSet).some((tok) => line.includes(tok));
                     return (
                       <p
                         key={`${notice.id}-line-${idx}-${li}`}
                         className={`text-xs leading-relaxed ${
-                          isChangeLine
-                            ? 'rounded-lg bg-[var(--bg-subtle)] px-2 py-1 font-medium text-[var(--text-primary)]'
-                            : 'text-[var(--text-secondary)]'
+                          isHighlighted
+                            ? 'rounded-lg border-l-2 border-[var(--accent-rose)] bg-[var(--accent-rose-soft)]/55 px-2 py-1 font-medium text-[var(--text-primary)]'
+                            : isChangeLine
+                              ? 'rounded-lg bg-[var(--bg-subtle)] px-2 py-1 font-medium text-[var(--text-primary)]'
+                              : 'text-[var(--text-secondary)]'
                         }`}
                       >
                         {renderInteractiveLine(line)}

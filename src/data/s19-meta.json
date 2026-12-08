@@ -1,9 +1,11 @@
 {
   "meta": {
-    "updatedAt": "2026-12-08T02:44:10.044Z",
+    "updatedAt": "2026-12-08T07:13:11.569Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
-    "compCount": 34
+    "compCount": 34,
+    "augmentTierPlatform": "tft",
+    "augmentTierVersion": "19.1"
   },
   "comps": [
     {
@@ -5691,6 +5693,1388 @@
       "tier": "S",
       "metaCount": 1,
       "bestCompName": "玛尔扎哈阿木木"
+    }
+  },
+  "augmentTiers": {
+    "DA_CheatCode": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_CapitalGainsI": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_SilverDestinyPlusPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_ForgeAFriend": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_ChampDeliveryPlusPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BackupBows": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_FlowingTears": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_FourFourTime": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_FeelingLuckyPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_KnowledgeDownloadI": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_RollingForDays": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TankApprentice": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_FighterApprentice": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_Kennen19_HeroAugment": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_MarksmanApprentice": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CasterApprentice": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_MissedConnections": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_PartialAscension": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_QuickStreaks": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_PatienceIsAVirtue": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BoxingLessons": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SmallGrabBag": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ChampDelivery": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ChampDeliveryPlus": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_GroupHugI": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CaretakersAlly": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_GoodForSomethingI": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CarveAPath": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ExtraBuckles": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BlindBox": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_StatsOnStats": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_Lillia19_HeroAugment": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ThreeFourTime": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BranchingOutPlus": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ReunionShowI": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BundleOShroomsSilver": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TheDrop": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_Olaf19_HeroAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Sett19_HeroAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Elise19_HeroAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CritQuintessencePlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_LateGameSpecialist": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Recombobulator": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PandorasBench": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SilverDestinyPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SilverDestiny": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GlassCannon_Silver": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Corrosion": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_IronAssets": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CraftedCrafting": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BandOfThieves": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SlightlyMagicRoll": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SliceOfLife": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Kingslayer": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_FeelingLucky": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_TwinGuardians": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_LatentForge": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_OneTwoFive": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_OneTwosThree": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SilverSpoon": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_MakeshiftArmorI": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Expedition": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ItemGrabBag": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_FindYourCenter": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CritQuintessence": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BeltSmith1": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SwordSmith1": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StaffSmith1": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BlindBoxPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BlindBoxPlusPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_WorldTour": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StrangeDuet": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BranchingOut": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Dummify": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_TeamBuilding": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_KickStart": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_YoungAndWildAndFree": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_ElectrochargeI": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_TheTower": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_FutureFocused": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_FocusedFire": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_PandorasItemsI": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_AugmentedPower": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_VerticalityI": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_KeepingTempo": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_FighterFlight": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_CalledShot": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_CelestialBlessingI": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_HealingOrbsI": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_CheatCodeGold": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_EpicRolldown": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_AllThatShimmers": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_PromisedProtection": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_AdvancedLoan": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_AdvancedLoanPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_Swordsmith": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BoosterPackPlusPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_PatientStudy": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_Swiftstriker19_DeathByAThousandCuts": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_DuoQueue": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_Staffsmith": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BeltSmith2": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BonusGiftPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BonusGift": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_GainGoldPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_KnowledgeDownloadII": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_GoodFOURtune": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_BigGrabBag": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_AllThatShimmers+": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BacklineBlueprint": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CalculatedLoss": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CapitalGainsII": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TheGoldenDragon": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SpiritOfRedemption": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_PortableForge": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_MaxBuild": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SoloLeveling": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_GildedSteel": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_WovenMagic": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ClutteredMind": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_LateGameScaling": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_HardBargain": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SpreadingRoots": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BundleOShroomsGold": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ClearMind": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_InfinityProtection": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TimeSkip": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SpeedyDoubleKill": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_HeroicGrabBagPlusPlus": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TradeSector": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_19_AimHigh": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ArmorStand": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ChampionAirdrop": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ZekesHeraldAugment": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ChaliceOfPowerAugment": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ThatsThatEspresso": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_18_FOURcing": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_Renekton19_HeroAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_KDA19_StarPower": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_KDA19_RunningWild": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ExclusiveCustomization": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CyberneticUplink_Gold": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_JeweledLotus_I": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PandorasItemsIIPlusPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PandorasItemsIIMinus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PandorasItemsIIPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Pinata": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Glitterbomb19_RerollExe": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ArcaneViktory": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CaretakersFavor": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Slammin": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SlamminPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ItsMeBaby": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_FrontlineFoundation": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SpreadingRootsPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_MagicRoll": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BirthdayReunion": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_DoubleTrouble": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Replication": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BoosterPackPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SoloPlate": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SeraphimsStaff": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ArmedAndGenerous": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CryMeARiver": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_TheDropGold": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_TradeSectorPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GlassCannon_Gold": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_URF": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PlotArmor": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CyberneticImplants_Gold": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SalvageBin": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SalvageBinPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Ascension": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CognitiveOverload": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GainGold": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Renegade19_HighRolling": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_MoneyHungry_NotBroken": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_MoneyHungryPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CookingPot": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SubmitToThePit": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_19_RareCollection": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_LegionOfThrees": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_RanduinsOmenAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_DemonVision19_Deathbringer": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_InvestmentStrategyI": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Pilfer": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Epoch": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_EpochPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_HeroicGrabBagPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GroupHugII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Warpath": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BodyguardTraining": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StatsOnStatsII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BattleOfTheBands": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StrangeDuetII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ReunionShowII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Omelas": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ZZRotAugment": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_EarlyLearnings": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_NoScoutNoPivot": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_TonsOfStatsI": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_DemonVision19_RockAllNite": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_GoldDestiny": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_GoldDestinyPlus": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_BoosterPack": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_ConstructACompanion": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Choreographer19_DanceParty": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_HeartOfSteel": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_MakeshiftArmorII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_HeroicGrabBag": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_WorththeWait": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_VerticalityII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_IonicSpark19_LightUpTheSky": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_IonicSpark19_ForeverBurningBrighter": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_IonicSpark19_OurHeartsAligned": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Augment19_Heartsteel_SmallSquad": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_18_WeightTheWorth": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Annie19_HeroAugment": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_FighterFlightII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Augment19_Heartsteel_BigSolo": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_ElectrochargeII": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_Hustler": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_CelestialBlessingII": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_HealingOrbsII": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_BlindBoxII": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_BlindBoxIIPlus": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_Classical19_CombatAugment": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_Jazz19_DigOnThis": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_Pentakill19_GatheringStorm": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_OneBuffTwoBuff": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_TacticiansKitchen": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_TheTraitTree": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_HoldTheLine": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_ShimmerscaleEssence": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_UpwardMobility": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_LevelUp": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_InvestedPlusPlus": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_19_PyramidScheme": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_CheatCodePrismatic": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_ThreeStepsAhead": {
+      "tier": "S",
+      "score": 4
+    },
+    "DA_TheTraitTreePlus": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_TraitLadder": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ForgedInStrength": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_SwordOverflow": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_HedgeFund": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_WandOverflow": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_DeadlierCaps": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_Flexible": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_CommerceCore": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BaronsLair": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_LuxurySubscription": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BirthdayPresent": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_WeStickTogether": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_LuckyGlovesPlus": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BeltOverflow": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_MoneyMonsoon": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_ExpectedUnexpectedness": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BuriedTreasuresIII": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_BoosterBox": {
+      "tier": "A",
+      "score": 3
+    },
+    "DA_WorththeWaitII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Royalties": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_InvestedPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_MadScience": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BandOfThievesIIPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_BandOfThievesIIPlusPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_LuckyGloves": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ComebackStory": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ComponentQuest": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_RadiantRascal": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_UrfsGrabBag": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PandorasItemsIII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GiantAndMighty": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_ShoppingSpree": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_NestingAnvils": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_NestingAnvilsPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_DeadlierBlades": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_RadiantRelic": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GoldenGamble": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GoldenGamblePlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_GoldenGamblePlusPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CallToChaos": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Min_Max": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_PrismaticTicket": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SoulAwakening": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_SweetTreats": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_InvestmentStrategy": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_CursedCrown": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_19_IonicSparkPrismaticTour": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_19_IonicSparkPrismaticTourPlus": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_Augment19_Manager_ManagementTrack": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StarOfTheShow": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_StrangeDuetIII": {
+      "tier": "B",
+      "score": 2
+    },
+    "DA_JeweledLotus_II": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_BandOfThievesII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_TonsOfStatsII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Cloning": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_LivingForge": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_VerticalityIII": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_ChoreographerCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_ChoreographerCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_VirtuososCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_VirtuososCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_TrueDamage19_PainIntoPassion": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_JazzCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_JazzCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_IonicSparkCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_IonicSparkCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_HeartsteelCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_HeartsteelCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Heavenscale19_TheImmortalJourney": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_TrueDamageCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_TrueDamageCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_ArcanistCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_DemonVisionCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_HitmakerCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_IllBeatsCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_KDACrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_MosherCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_OceanSongCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_PentakillCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_RenegadeCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_SwiftstrikerCrown": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_ArcanistCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_DemonVisionCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_HitmakerCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_IllBeatsCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_KDACirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_MosherCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_OceanSongCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_PentakillCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_RenegadeCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_SwiftstrikerCirclet": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_KDAPrismaticTour": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_KDAPrismaticTourPlus": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_PentakillPrismaticTour": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_19_PentakillPrismaticTourPlus": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Oceansong19_EconAugment": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_Augment19_Manager_ManagementTrackPlus": {
+      "tier": "C",
+      "score": 1
+    },
+    "DA_CelestialBlessingIII": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_GoldenEgg": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_PrismaticDestiny": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_PrismaticDestinyPlus": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_19_HeartsteelPrismaticTour": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_19_HeartsteelPrismaticTourPlus": {
+      "tier": "D",
+      "score": 0
+    },
+    "DA_BuildABud": {
+      "tier": "D",
+      "score": 0
     }
   }
 }

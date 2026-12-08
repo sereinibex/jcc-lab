@@ -70,6 +70,10 @@ export const App: React.FC = () => {
     getLastSeenNoticeId()
   );
   const [noticesOpen, setNoticesOpen] = useState(false);
+  const [focusedNoticeState, setFocusedNoticeState] = useState<{
+    noticeId: string;
+    highlightEntities?: string[];
+  } | null>(null);
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [detailModal, setDetailModal] = useState<
@@ -102,12 +106,25 @@ export const App: React.FC = () => {
   const hasUnreadNotice = Boolean(latestNotice && latestNotice.id !== lastSeenNoticeId);
 
   const openNotices = useCallback(() => {
+    setFocusedNoticeState(null);
     setNoticesOpen(true);
     if (latestNotice) {
       markNoticeSeen(latestNotice.id);
       setLastSeenNoticeId(latestNotice.id);
     }
   }, [latestNotice]);
+
+  const openSpecificNotice = useCallback(
+    (noticeId: string, highlightEntities?: string[]) => {
+      setFocusedNoticeState({ noticeId, highlightEntities });
+      setNoticesOpen(true);
+      if (latestNotice) {
+        markNoticeSeen(latestNotice.id);
+        setLastSeenNoticeId(latestNotice.id);
+      }
+    },
+    [latestNotice]
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -367,10 +384,15 @@ export const App: React.FC = () => {
         />
         <NoticesSheet
         open={noticesOpen}
-        onClose={() => setNoticesOpen(false)}
+        onClose={() => {
+          setNoticesOpen(false);
+          setFocusedNoticeState(null);
+        }}
         noticesData={noticesData}
         data={s19Data}
         refreshing={refreshingMeta}
+        initialNoticeId={focusedNoticeState?.noticeId}
+        highlightEntities={focusedNoticeState?.highlightEntities}
         onRefresh={() => void handleRefreshMeta(false)}
         onInspectUnit={inspectUnit}
         onInspectTrait={inspectTrait}
@@ -581,9 +603,11 @@ export const App: React.FC = () => {
                 metaData={metaData}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
+                notices={noticesData.notices}
                 latestNotice={latestNotice}
                 hasUnreadNotice={hasUnreadNotice}
                 onOpenNotices={openNotices}
+                onOpenNotice={openSpecificNotice}
                 onPinComp={(compId) => void enterOverlay('comps', { compId })}
                 onRefreshMeta={() => void handleRefreshMeta(false)}
                 onSendCompToPivot={handleSendCompToPivot}
@@ -598,6 +622,7 @@ export const App: React.FC = () => {
               <WikiTab
                 data={s19Data}
                 metaData={metaData}
+                unlocked={state.unlocked}
                 onInspectUnit={inspectUnit}
                 onInspectTrait={inspectTrait}
                 onInspectEquip={inspectEquip}
@@ -663,10 +688,15 @@ export const App: React.FC = () => {
 
       <NoticesSheet
         open={noticesOpen}
-        onClose={() => setNoticesOpen(false)}
+        onClose={() => {
+          setNoticesOpen(false);
+          setFocusedNoticeState(null);
+        }}
         noticesData={noticesData}
         data={s19Data}
         refreshing={refreshingMeta}
+        initialNoticeId={focusedNoticeState?.noticeId}
+        highlightEntities={focusedNoticeState?.highlightEntities}
         onRefresh={() => void handleRefreshMeta(false)}
         onInspectUnit={inspectUnit}
         onInspectTrait={inspectTrait}

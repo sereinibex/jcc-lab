@@ -195,6 +195,7 @@ export interface MetaCompUnit {
 export interface MetaCompStrategy {
   finalUnits?: MetaCompUnit[];
   earlyUnits?: MetaCompUnit[];
+  recommendedAugments?: string[];
   open?: string;
   core?: string;
   earlyDesc?: string;
@@ -229,15 +230,25 @@ export interface UnitStrengthInfo {
   bestCompName?: string;
 }
 
+export type AugmentTierRank = 'S' | 'A' | 'B' | 'C' | 'D';
+
+export interface AugmentTierInfo {
+  tier: AugmentTierRank;
+  score: number;
+}
+
 export interface S19MetaData {
   meta: {
     updatedAt: string;
     source: string;
     version: string;
     compCount: number;
+    augmentTierPlatform?: string;
+    augmentTierVersion?: string;
   };
   comps: MetaComp[];
   unitStrength: Record<string, UnitStrengthInfo>;
+  augmentTiers?: Record<string, AugmentTierInfo>;
 }
 
 export type NoticeKind = 'hotfix' | 'patch' | 'maintenance' | 'other';

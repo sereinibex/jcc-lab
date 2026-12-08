@@ -328,6 +328,7 @@ async function buildDatatftMaps() {
   const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   const chessIdMap = new Map();
   const heroCodeMap = new Map();
+  const hexCodeMap = new Map();
   let equipIdMap = new Map();
   let equipCodeMap = new Map();
 
@@ -350,15 +351,23 @@ async function buildDatatftMaps() {
           heroCodeMap.set(String(code), Number(h.chessId));
         }
       }
+      const flatHexes = Array.isArray(data.hexs19) ? data.hexs19.flat() : [];
+      flatHexes.forEach((h, i) => {
+        if (!h?.hexId) return;
+        const code =
+          h.code ||
+          `${alpha[Math.floor(i / alpha.length)] || ''}${alpha[i % alpha.length] || ''}`;
+        if (code) hexCodeMap.set(String(code), String(h.hexId));
+      });
       const eqMaps = buildEquipCodeMaps(data);
       equipIdMap = eqMaps.equipIdMap;
       equipCodeMap = eqMaps.equipCodeMap;
-      return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap };
+      return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, hexCodeMap };
     } catch {
       // try next URL
     }
   }
-  return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap };
+  return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, hexCodeMap };
 }
 
 const JCC_MAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!<>.';
@@ -453,6 +462,130 @@ function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByN
   return units;
 }
 
+function decodeJccTeamUrlHexes(rawUrl, hexCodeMap) {
+  let e = String(rawUrl || '')
+    .trim()
+    .replace(/^https?:\/\/(?:www|jcc)\.datatft\.com\/(?:team-builder|simulator)\//i, '')
+    .replace('%7C', '|')
+    .replace(' ', '');
+  if (e.endsWith('.')) e = e.slice(0, -1);
+  const seasonMatch = e.match(/s(\d{1,2})$/);
+  if (seasonMatch) e = e.slice(0, -(seasonMatch[1].length + 1));
+  if (!e) return [];
+  try {
+    e = decodeURIComponent(e);
+  } catch {
+    // keep raw string
+  }
+  const pipeIdx = e.indexOf('|');
+  if (pipeIdx === -1) return [];
+  const hexIds = [];
+  const seen = new Set();
+  for (let s = pipeIdx + 1; s + 1 < e.length; s += 2) {
+    const code = e.slice(s, s + 2);
+    const hexId = hexCodeMap.get(code);
+    if (hexId && !seen.has(hexId)) {
+      seen.add(hexId);
+      hexIds.push(hexId);
+    }
+  }
+  return hexIds;
+}
+
+function parseAugmentCodeSegment(seg) {
+  const codes = [];
+  let idx = 0;
+  const skipBracket = (endChar) => {
+    idx++;
+    while (idx < seg.length && seg[idx] !== endChar) idx += 2;
+    if (idx >= seg.length || seg[idx] !== endChar) return false;
+    idx++;
+    return true;
+  };
+  while (idx < seg.length) {
+    const code = seg.slice(idx, idx + 2);
+    if (!/^[A-Za-z0-9]{2}$/.test(code)) return codes;
+    idx += 2;
+    if (seg[idx] === '1' || seg[idx] === '(') {
+      if (!skipBracket(seg[idx] === '1' ? '1' : ')')) return codes;
+    }
+    if (seg[idx] === '2' || seg[idx] === '[') {
+      if (!skipBracket(seg[idx] === '2' ? '2' : ']')) return codes;
+    }
+    codes.push(code);
+  }
+  return codes;
+}
+
+async function fetchAugmentTiers(hexCodeMap) {
+  const rankLetters = ['S', 'A', 'B', 'C', 'D'];
+  const thresholds = [3.25, 2.5, 1.75, 1];
+  for (const platform of ['jcc', 'tft']) {
+    try {
+      const res = await fetch(
+        `https://api.datatft.com/augment-tier/config?platform=${platform}&season=19`,
+        {
+          headers: {
+            Origin: 'https://jcc.datatft.com',
+            Referer: 'https://jcc.datatft.com/',
+          },
+        }
+      );
+      if (!res.ok) continue;
+      const json = await res.json();
+      const cfg = json?.data;
+      const authors = Array.isArray(cfg?.authors)
+        ? cfg.authors.filter(
+            (a) => a?.enabled && Number.isFinite(Number(a.weight)) && Number(a.weight) > 0
+          )
+        : [];
+      if (!authors.length) continue;
+
+      const scoreMap = new Map();
+      for (const author of authors) {
+        const w = Number(author.weight);
+        for (const cat of ['silver', 'gold', 'prismatic']) {
+          const raw = String(author[cat] || '').trim();
+          const parts = raw.split('*');
+          if (parts.length !== 6) continue;
+          const seenForCat = new Set();
+          parts.slice(0, 5).forEach((seg, d) => {
+            for (const code of parseAugmentCodeSegment(seg)) {
+              const hexId = hexCodeMap.get(code);
+              if (!hexId || seenForCat.has(hexId)) continue;
+              seenForCat.add(hexId);
+              const cur = scoreMap.get(hexId) || { score: 0, weight: 0 };
+              cur.score += (4 - d) * w;
+              cur.weight += w;
+              scoreMap.set(hexId, cur);
+            }
+          });
+        }
+      }
+
+      if (scoreMap.size > 0) {
+        const augmentTiers = {};
+        for (const [hexId, { score, weight }] of scoreMap.entries()) {
+          const avg = score / weight;
+          const rankIdx = thresholds.findIndex((th) => avg >= th);
+          augmentTiers[hexId] = {
+            tier: rankLetters[rankIdx === -1 ? 4 : rankIdx],
+            score: Number(avg.toFixed(2)),
+          };
+        }
+        return {
+          augmentTiers,
+          augmentTierPlatform: platform,
+          augmentTierVersion: String(cfg?.version || '19.1').trim(),
+        };
+      }
+    } catch {
+      // try next platform
+    }
+  }
+  return { augmentTiers: undefined, augmentTierPlatform: undefined, augmentTierVersion: undefined };
+}
+
 function cleanStrategyText(raw) {
   return String(raw || '')
     .replace(/\r/g, '')
@@ -460,7 +593,7 @@ function cleanStrategyText(raw) {
 }
 
 async function scrapeLiveJccComps(unitByName, maps) {
-  const { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap } = maps;
+  const { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, hexCodeMap } = maps;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
@@ -702,6 +835,9 @@ async function scrapeLiveJccComps(unitByName, maps) {
       const finalUnits = st.teamUrl
         ? decodeJccTeamUrl(st.teamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
         : [];
+      const recommendedAugments = st.teamUrl
+        ? decodeJccTeamUrlHexes(st.teamUrl, hexCodeMap)
+        : [];
       const earlyUnits = st.earlyTeamUrl
         ? decodeJccTeamUrl(st.earlyTeamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
         : [];
@@ -710,10 +846,20 @@ async function scrapeLiveJccComps(unitByName, maps) {
       const earlyDesc = cleanStrategyText(st.earlyDesc);
       const midDesc = cleanStrategyText(st.midDesc);
       const finalDesc = cleanStrategyText(st.finalDesc);
-      if (finalUnits.length || earlyUnits.length || open || core || earlyDesc || midDesc || finalDesc) {
+      if (
+        finalUnits.length ||
+        earlyUnits.length ||
+        recommendedAugments.length ||
+        open ||
+        core ||
+        earlyDesc ||
+        midDesc ||
+        finalDesc
+      ) {
         comp.strategy = {
           ...(finalUnits.length ? { finalUnits } : {}),
           ...(earlyUnits.length ? { earlyUnits } : {}),
+          ...(recommendedAugments.length ? { recommendedAugments } : {}),
           ...(open ? { open } : {}),
           ...(core ? { core } : {}),
           ...(earlyDesc ? { earlyDesc } : {}),
@@ -741,7 +887,7 @@ async function scrapeLiveJccComps(unitByName, maps) {
   }
 }
 
-function buildMetaPayload(rawList, unitByName) {
+function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
   const comps = rawList.map((c, idx) => {
     const carrySet = new Set(c.carries || []);
     const equipMap = c.unitEquips || {};
@@ -833,18 +979,60 @@ function buildMetaPayload(rawList, unitByName) {
     meta: {
       updatedAt: new Date().toISOString(),
       source: 'jcc.datatft.com',
-      version: '19.1',
+      version: augmentTierBundle.augmentTierVersion || '19.1',
       compCount: comps.length,
+      ...(augmentTierBundle.augmentTierPlatform
+        ? { augmentTierPlatform: augmentTierBundle.augmentTierPlatform }
+        : {}),
+      ...(augmentTierBundle.augmentTierVersion
+        ? { augmentTierVersion: augmentTierBundle.augmentTierVersion }
+        : {}),
     },
     comps,
     unitStrength,
+    ...(augmentTierBundle.augmentTiers
+      ? { augmentTiers: augmentTierBundle.augmentTiers }
+      : {}),
   };
 }
 
 async function main() {
   const useSeed = process.argv.includes('--seed');
+  const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
+
+  const maps = await buildDatatftMaps();
+  const augmentTierBundle = await fetchAugmentTiers(maps.hexCodeMap);
+  const tierCount = augmentTierBundle.augmentTiers
+    ? Object.keys(augmentTierBundle.augmentTiers).length
+    : 0;
+  console.log(
+    `Fetched ${tierCount} augment tiers (platform=${augmentTierBundle.augmentTierPlatform || 'none'}, ver=${augmentTierBundle.augmentTierVersion || '-'})`
+  );
+
+  if (augmentTiersOnly && fs.existsSync(OUT_SRC_PATH)) {
+    const existing = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
+    existing.meta = {
+      ...existing.meta,
+      updatedAt: new Date().toISOString(),
+      ...(augmentTierBundle.augmentTierPlatform
+        ? { augmentTierPlatform: augmentTierBundle.augmentTierPlatform }
+        : {}),
+      ...(augmentTierBundle.augmentTierVersion
+        ? { augmentTierVersion: augmentTierBundle.augmentTierVersion }
+        : {}),
+    };
+    if (augmentTierBundle.augmentTiers) {
+      existing.augmentTiers = augmentTierBundle.augmentTiers;
+    }
+    const jsonText = JSON.stringify(existing, null, 2) + '\n';
+    fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
+    fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
+    fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
+    console.log('Updated augmentTiers on existing s19-meta.json.');
+    return;
+  }
 
   let rawList;
   if (useSeed) {
@@ -852,19 +1040,18 @@ async function main() {
     console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
   } else {
     console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
-    const maps = await buildDatatftMaps();
     rawList = await scrapeLiveJccComps(unitByName, maps);
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 
-  const payload = buildMetaPayload(rawList, unitByName);
+  const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle);
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
   fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
   fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
   console.log(
-    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored) to src/data and public/data.`
+    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers) to src/data and public/data.`
   );
 }
 

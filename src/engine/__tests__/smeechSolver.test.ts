@@ -24,6 +24,8 @@ import {
 } from '../compAnalyzer';
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
+import { calculateRollOdds } from '../rollOdds';
+import { matchCompNotices } from '../noticeMatcher';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -459,5 +461,64 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(noticesData.notices.some((n) => n.date === '2026-12-08' && n.kind === 'hotfix')).toBe(
       true
     );
+  });
+
+  it('includes decoded S19 augment tier ratings in s19-meta.json', () => {
+    const tierEntries = Object.values(metaData.augmentTiers || {});
+    expect(tierEntries.length).toBeGreaterThanOrEqual(300);
+    for (const entry of tierEntries) {
+      expect(['S', 'A', 'B', 'C', 'D']).toContain(entry.tier);
+    }
+  });
+
+  it('calculates exact S19 D-roll probabilities and pool depletion accurately', () => {
+    // 5-cost at Lv.5 has 0% odds
+    const impossibleLevel = calculateRollOdds(
+      { level: 5, cost: 5, owned: 0, contested: 0, otherSameCostTaken: 0, gold: 50 },
+      data
+    );
+    expect(impossibleLevel.shopCostProb).toBe(0);
+    expect(impossibleLevel.probReachTarget).toBe(0);
+    expect(impossibleLevel.expectedGoldForTarget).toBeNull();
+
+    // Contested 4-cost leaving fewer than needed for 2★ (owned=1 -> need 2, pool=10, contested=8 -> 1 left)
+    const insufficientPool = calculateRollOdds(
+      { level: 8, cost: 4, owned: 1, contested: 8, otherSameCostTaken: 0, gold: 100 },
+      data
+    );
+    expect(insufficientPool.remainingInPool).toBe(1);
+    expect(insufficientPool.probReachTarget).toBe(0);
+    expect(insufficientPool.probAtLeastOne).toBeGreaterThan(0.4);
+    expect(insufficientPool.probAtLeastOne).toBeLessThan(0.6);
+    expect(insufficientPool.expectedGoldForTarget).toBeNull();
+
+    // Standard Lv.8 4-cost 2★ check: monotonic with gold
+    const res30 = calculateRollOdds(
+      { level: 8, cost: 4, owned: 1, contested: 0, otherSameCostTaken: 10, gold: 30 },
+      data
+    );
+    const res50 = calculateRollOdds(
+      { level: 8, cost: 4, owned: 1, contested: 0, otherSameCostTaken: 10, gold: 50 },
+      data
+    );
+    expect(res30.shopCostProb).toBeCloseTo(0.3, 5);
+    expect(res50.probReachTarget).toBeGreaterThan(res30.probReachTarget);
+    expect(res30.expectedGoldForTarget!).toBeGreaterThan(0);
+  });
+
+  it('matches comps against recent official JCC notices accurately', () => {
+    const melComp = metaData.comps.find((c) => c.units.some((u) => u.name === '梅尔'));
+    expect(melComp).toBeDefined();
+    if (melComp) {
+      const traits = computeCompActiveTraits(
+        melComp,
+        Object.fromEntries(data.units.map((u) => [u.name, u])),
+        Object.fromEntries(data.traits.map((t) => [t.name, t]))
+      ).map((x) => x.trait.name);
+      const matches = matchCompNotices(melComp, noticesData.notices, traits);
+      expect(matches.length).toBeGreaterThan(0);
+      expect(matches[0].notice.date).toBe('2026-12-08');
+      expect(matches[0].matchedEntities).toContain('梅尔');
+    }
   });
 });
