@@ -20,7 +20,6 @@ import {
   Shield,
   Sparkles,
   Sun,
-  Swords,
   Trash2,
   X,
   Zap,
@@ -61,7 +60,6 @@ import { HexBoardView } from '../ui/HexBoardView';
 import { RewardTableView } from '../ui/RewardTableView';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
-import { gearRoleBadgeClass } from '../tabs/CompsTab';
 
 interface FloatingOverlayCardProps {
   data: S19Data;
@@ -1353,46 +1351,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                           );
                         })}
                       </div>
-
-                      {/* ALL Geared Units (主C / 主坦 / 副C / 功能) */}
-                      {selectedCompGeared.length > 0 && (
-                        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
-                          <div className="flex items-center gap-1 text-[11px] font-semibold text-[var(--text-primary)]">
-                            <Swords className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-                            <span>全队装备推荐（主C / 主坦 / 副C / 功能）</span>
-                          </div>
-                          {selectedCompGeared.map((g) => (
-                            <div key={g.unit.id} className="flex flex-wrap items-center gap-1">
-                              <span
-                                className={`rounded px-1 py-0.5 text-[9px] font-bold ${gearRoleBadgeClass(
-                                  g.roleTag
-                                )}`}
-                              >
-                                {g.roleTag}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => onInspectUnit(g.unit.name)}
-                                className="inline-flex items-center gap-1 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--accent-blue)]"
-                              >
-                                <UnitAvatar unit={g.unit} size="xs" />
-                                <span>{g.unit.name}</span>
-                              </button>
-                              {g.items.map((eq) => (
-                                <button
-                                  key={eq.id}
-                                  type="button"
-                                  onClick={() => onInspectEquip(eq.id)}
-                                  className="inline-flex items-center gap-1 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--accent-blue)]"
-                                >
-                                  <EquipIcon equip={eq} size="xs" />
-                                  <span>{eq.name}</span>
-                                </button>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      )}
 
                       {/* Official 4x7 Hex Board Positioning */}
                       {selectedCompBoardData && (
