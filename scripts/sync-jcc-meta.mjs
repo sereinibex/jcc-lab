@@ -631,35 +631,60 @@ async function scrapeLiveJccComps(unitByName, maps) {
       });
     }
 
-    // Fetch official transition boards & strategy notes for comps with strategyId
+    // Fetch official transition boards & strategy notes via intent-wheel S19 detail route
     const uniqueStrategyIds = Array.from(
       new Set(mapped.map((m) => m.strategyId).filter((id) => Number.isFinite(id)))
     );
     const strategyById = new Map();
-    for (const sid of uniqueStrategyIds) {
+    page.on('response', async (res) => {
       try {
-        const respPromise = page.waitForResponse(
-          (r) => r.url().includes('/team/strategy') && r.status() === 200,
-          { timeout: 12000 }
-        );
-        await page.goto(`https://jcc.datatft.com/comps/tier?id=${sid}&season=19`, {
-          waitUntil: 'domcontentloaded',
-          timeout: 15000,
-        });
-        const resp = await respPromise;
-        const json = await resp.json();
-        if (json?.code === 1 && json?.data) {
-          strategyById.set(sid, json.data);
+        if (res.url().includes('/team/strategy') && res.status() === 200) {
+          const json = await res.json();
+          const id = Number(json?.data?.id);
+          if (json?.code === 1 && Number.isFinite(id) && id > 0) {
+            strategyById.set(id, json.data);
+          }
         }
       } catch {
-        // skip slow or missing strategy without failing the entire scrape
+        // ignore non-json responses
+      }
+    });
+
+    if (uniqueStrategyIds.length > 0) {
+      const firstId = uniqueStrategyIds[0];
+      try {
+        await page.goto(
+          `https://jcc.datatft.com/service/tool/intent-wheel.html?season=19#/comps/a/${firstId}/detail`,
+          { waitUntil: 'networkidle', timeout: 35000 }
+        );
+        const deadline0 = Date.now() + 6000;
+        while (!strategyById.has(firstId) && Date.now() < deadline0) {
+          await page.waitForTimeout(150);
+        }
+      } catch {
+        // continue to hash updates if initial networkidle timed out
+      }
+
+      for (const sid of uniqueStrategyIds.slice(1)) {
+        if (strategyById.has(sid)) continue;
+        try {
+          await page.evaluate((id) => {
+            window.location.hash = `#/comps/a/${id}/detail`;
+          }, sid);
+          const deadline = Date.now() + 4500;
+          while (!strategyById.has(sid) && Date.now() < deadline) {
+            await page.waitForTimeout(150);
+          }
+        } catch {
+          // skip individual strategy failures
+        }
       }
     }
 
     for (const comp of mapped) {
       if (!comp.strategyId) continue;
       const st = strategyById.get(comp.strategyId);
-      if (!st) continue;
+      if (!st || Number(st.id) !== comp.strategyId) continue;
       if (!comp.jccCode && st.jccCode) {
         comp.jccCode = String(st.jccCode).trim();
       }
@@ -682,6 +707,13 @@ async function scrapeLiveJccComps(unitByName, maps) {
         };
       }
     }
+
+    const withCodeCnt = mapped.filter((c) => c.jccCode).length;
+    const withStratCnt = mapped.filter((c) => c.strategy).length;
+    const withEarlyCnt = mapped.filter((c) => c.strategy?.earlyUnits?.length).length;
+    console.log(
+      `Matched jccCode: ${withCodeCnt}/${mapped.length}, strategies: ${withStratCnt}/${uniqueStrategyIds.length}, earlyUnits: ${withEarlyCnt}`
+    );
 
     return mapped;
   } finally {
