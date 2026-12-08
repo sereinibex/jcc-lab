@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-08T02:32:22.272Z",
+    "updatedAt": "2026-12-08T02:44:10.044Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 34
@@ -21,21 +21,83 @@
       "jccCode": "【阵容码】#合奏娑娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI2OTQ1Njk5",
       "strategyId": 16415,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "盖伦",
+            "pos": 0
+          },
+          {
+            "name": "斯维因",
+            "pos": 1
+          },
+          {
+            "name": "奎桑提",
+            "pos": 2
+          },
+          {
+            "name": "加里奥",
+            "pos": 3
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 4
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 5,
+            "equipIds": [
+              581,
+              597,
+              620
+            ]
+          },
+          {
+            "name": "史密奇",
+            "pos": 13
+          },
+          {
+            "name": "阿狸",
+            "pos": 21
+          },
+          {
+            "name": "梅尔",
+            "pos": 25,
+            "equipIds": [
+              31008,
+              624,
+              525
+            ]
+          },
+          {
+            "name": "娑娜",
+            "pos": 27,
+            "equipIds": [
+              567,
+              539,
+              621
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 2
           },
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 8
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 22
           },
           {
-            "name": "韦鲁斯"
+            "name": "韦鲁斯",
+            "pos": 23
           }
         ],
         "open": "本局合奏池容易开、能自然挂上3合奏，或拿到经济／经验／连胜强化时再考虑进场。前期以场面质量和血量优先：连胜不要为挂合奏拆强阵；连败可更早挂3合奏攒次数。装备先合通用输出装与前排装，保留转阵空间。",
@@ -46,25 +108,32 @@
       },
       "units": [
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 1
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 2
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 3
         },
         {
-          "name": "盖伦"
+          "name": "盖伦",
+          "pos": 0
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 4
         },
         {
-          "name": "阿狸"
+          "name": "阿狸",
+          "pos": 21
         },
         {
-          "name": "梅尔"
+          "name": "梅尔",
+          "pos": 25
         },
         {
           "name": "蒙多医生",
@@ -73,7 +142,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 5
         },
         {
           "name": "史密奇",
@@ -82,7 +152,8 @@
             529,
             618,
             613
-          ]
+          ],
+          "pos": 13
         },
         {
           "name": "娑娜",
@@ -91,7 +162,8 @@
             621,
             567,
             539
-          ]
+          ],
+          "pos": 27
         }
       ],
       "hasSmeech": true,
@@ -115,24 +187,89 @@
       "jccCode": "【阵容码】#高能流行吉格斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MDE0MTcy",
       "strategyId": 16351,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "可酷伯",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "斯维因",
+            "pos": 9
+          },
+          {
+            "name": "盖伦",
+            "pos": 10
+          },
+          {
+            "name": "崔丝塔娜",
+            "pos": 23
+          },
+          {
+            "name": "璐璐",
+            "pos": 24,
+            "isCarry": true,
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "萨勒芬妮",
+            "pos": 25,
+            "isCarry": true,
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "提莫",
+            "pos": 26,
+            "equipIds": [
+              31008,
+              525,
+              561
+            ]
+          },
+          {
+            "name": "吉格斯",
+            "pos": 27,
+            "isCarry": true,
+            "equipIds": [
+              539,
+              565,
+              617
+            ],
+            "isThreeStar": true,
+            "star": 3
+          }
+        ],
         "earlyUnits": [
           {
             "name": "可酷伯",
+            "pos": 3,
             "equipIds": [
               581
             ]
           },
           {
-            "name": "璐璐"
+            "name": "璐璐",
+            "pos": 24
           },
           {
-            "name": "萨勒芬妮"
+            "name": "萨勒芬妮",
+            "pos": 25
           },
           {
-            "name": "提莫"
+            "name": "提莫",
+            "pos": 26
           },
           {
-            "name": "吉格斯"
+            "name": "吉格斯",
+            "pos": 27
           }
         ],
         "open": "开局吉格斯数量多、羊刀或法爆散件合适，并且有经济或刷新类强化时再考虑进场。确定玩这套后，在二阶段选秀前累计刷新4次解锁萨勒芬妮；二星吉格斯携带一件装备即可解锁可酷伯。前期以保留体系牌、对子和经济为主，不盲目拉人口，也不要为了凑羁绊连续硬 D。",
@@ -150,7 +287,8 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "吉格斯",
@@ -160,15 +298,18 @@
             565,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 27
         },
         {
           "name": "崔丝塔娜",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 23
         },
         {
           "name": "璐璐",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 24
         },
         {
           "name": "萨勒芬妮",
@@ -178,17 +319,21 @@
             553,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 25
         },
         {
           "name": "斯维因",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 9
         },
         {
-          "name": "盖伦"
+          "name": "盖伦",
+          "pos": 10
         },
         {
-          "name": "提莫"
+          "name": "提莫",
+          "pos": 26
         }
       ],
       "hasSmeech": false,
@@ -215,21 +360,85 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2NDgxNDA0NTg1",
       "strategyId": 16412,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "蕾欧娜",
+            "pos": 0
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 1
+          },
+          {
+            "name": "凯南",
+            "pos": 2
+          },
+          {
+            "name": "艾克",
+            "pos": 3,
+            "equipIds": [
+              607
+            ]
+          },
+          {
+            "name": "永恩",
+            "pos": 4,
+            "equipIds": [
+              607
+            ]
+          },
+          {
+            "name": "亚索",
+            "pos": 5,
+            "equipIds": [
+              615,
+              577,
+              535
+            ]
+          },
+          {
+            "name": "阿卡丽 (真实伤害)",
+            "pos": 6,
+            "equipIds": [
+              577,
+              565,
+              615
+            ]
+          },
+          {
+            "name": "厄运小姐",
+            "pos": 21
+          },
+          {
+            "name": "赛娜",
+            "pos": 27,
+            "equipIds": [
+              535,
+              525,
+              551
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 2
           },
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 3
           },
           {
-            "name": "奇亚娜"
+            "name": "奇亚娜",
+            "pos": 7
           },
           {
-            "name": "赛娜"
+            "name": "赛娜",
+            "pos": 21
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 22
           }
         ],
         "open": "优先在野怪给三费真伤牌、商店真伤单位较顺时进入，开局装备围绕无尽与正义准备。常规先走真伤 A 面打连胜，外部质量明显提升后切换 B 面连败；血量或来牌不支持连胜，也可以从一开始就连败。",
@@ -240,7 +449,8 @@
       },
       "units": [
         {
-          "name": "凯南"
+          "name": "凯南",
+          "pos": 2
         },
         {
           "name": "艾克",
@@ -250,7 +460,8 @@
             581,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "赛娜",
@@ -260,13 +471,16 @@
             551,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 27
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 0
         },
         {
-          "name": "永恩"
+          "name": "永恩",
+          "pos": 4
         },
         {
           "name": "亚索",
@@ -275,10 +489,12 @@
             615,
             577,
             535
-          ]
+          ],
+          "pos": 5
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 1
         },
         {
           "name": "阿卡丽 (真实伤害)",
@@ -287,10 +503,12 @@
             615,
             577,
             565
-          ]
+          ],
+          "pos": 6
         },
         {
-          "name": "厄运小姐"
+          "name": "厄运小姐",
+          "pos": 21
         }
       ],
       "hasSmeech": false,
@@ -314,21 +532,82 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4OTM5ODc4",
       "strategyId": 16409,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "希瓦娜",
+            "pos": 3,
+            "equipIds": [
+              597,
+              581,
+              31012
+            ]
+          },
+          {
+            "name": "加里奥",
+            "pos": 9
+          },
+          {
+            "name": "安妮",
+            "pos": 10
+          },
+          {
+            "name": "布隆",
+            "pos": 11
+          },
+          {
+            "name": "悠米",
+            "pos": 21,
+            "equipIds": [
+              567,
+              565,
+              617
+            ]
+          },
+          {
+            "name": "梅尔",
+            "pos": 22,
+            "equipIds": [
+              31008
+            ]
+          },
+          {
+            "name": "史密奇",
+            "pos": 23
+          },
+          {
+            "name": "金克丝",
+            "pos": 26,
+            "equipIds": [
+              535,
+              539,
+              551
+            ]
+          },
+          {
+            "name": "卢锡安",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 3
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 9
           },
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 10
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 21
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 22
           }
         ],
         "open": "野怪爆出羊刀最优，两星芸阿娜、两星纳尔、两星炸弹人都能完美过渡到这套阵容",
@@ -339,19 +618,23 @@
       },
       "units": [
         {
-          "name": "安妮"
+          "name": "安妮",
+          "pos": 10
         },
         {
-          "name": "卢锡安"
+          "name": "卢锡安",
+          "pos": 27
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 9
         },
         {
           "name": "布隆",
           "equipIds": [
             623
-          ]
+          ],
+          "pos": 11
         },
         {
           "name": "希瓦娜",
@@ -360,10 +643,12 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
-          "name": "悠米"
+          "name": "悠米",
+          "pos": 21
         },
         {
           "name": "梅尔",
@@ -372,7 +657,8 @@
             567,
             561,
             31008
-          ]
+          ],
+          "pos": 22
         },
         {
           "name": "金克丝",
@@ -381,10 +667,12 @@
             539,
             535,
             551
-          ]
+          ],
+          "pos": 26
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "pos": 23
         }
       ],
       "hasSmeech": true,
@@ -408,21 +696,74 @@
       "jccCode": "【阵容码】#主宰花射VN-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDMzNjg0NDg3",
       "strategyId": 16365,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "奥拉夫",
+            "pos": 0
+          },
+          {
+            "name": "约里克",
+            "pos": 1
+          },
+          {
+            "name": "芮尔",
+            "pos": 2
+          },
+          {
+            "name": "布隆",
+            "pos": 3
+          },
+          {
+            "name": "扎克",
+            "pos": 4,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ]
+          },
+          {
+            "name": "纳尔",
+            "pos": 21
+          },
+          {
+            "name": "德莱文",
+            "pos": 25
+          },
+          {
+            "name": "薇恩",
+            "pos": 26,
+            "equipIds": [
+              539,
+              535,
+              31010
+            ]
+          },
+          {
+            "name": "崔斯特",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 2
           },
           {
-            "name": "俄洛伊"
+            "name": "俄洛伊",
+            "pos": 8
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 15
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 16
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           }
         ],
         "open": "开局保留五杀乐队、主宰与花式射手牌，优先做羊刀、无尽。已有羊刀且场上有两星质量时，2-1 升四、2阶段升五争连胜；牌弱则不强行拉人口，先攒利息。选秀继续补大剑、攻速和前排肉装，不要为等体系三费卡而降低当前战力。",
@@ -433,13 +774,16 @@
       },
       "units": [
         {
-          "name": "奥拉夫"
+          "name": "奥拉夫",
+          "pos": 0
         },
         {
-          "name": "纳尔"
+          "name": "纳尔",
+          "pos": 21
         },
         {
-          "name": "布隆"
+          "name": "布隆",
+          "pos": 3
         },
         {
           "name": "德莱文",
@@ -448,13 +792,15 @@
             535,
             551,
             525
-          ]
+          ],
+          "pos": 25
         },
         {
           "name": "约里克",
           "equipIds": [
             623
-          ]
+          ],
+          "pos": 1
         },
         {
           "name": "扎克",
@@ -463,7 +809,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 4
         },
         {
           "name": "薇恩",
@@ -472,13 +819,16 @@
             539,
             535,
             31010
-          ]
+          ],
+          "pos": 26
         },
         {
-          "name": "芮尔"
+          "name": "芮尔",
+          "pos": 2
         },
         {
-          "name": "崔斯特"
+          "name": "崔斯特",
+          "pos": 27
         }
       ],
       "hasSmeech": false,
@@ -502,21 +852,37 @@
       "jccCode": "【阵容码】#爵士乐凯尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMjE5OTU1",
       "strategyId": 16402,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "约里克",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 2
           },
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 8
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 14
           },
           {
-            "name": "纳尔"
+            "name": "纳尔",
+            "pos": 21
           },
           {
-            "name": "卡尔萨斯"
+            "name": "卡尔萨斯",
+            "pos": 22
           }
         ],
         "open": "开局五杀弈子数量多且起手有羊刀，拿到经济海克斯玩这套最优。",
@@ -551,7 +917,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
           "name": "凯尔",
@@ -596,21 +963,84 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MzUxMTMx",
       "strategyId": 16362,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "阿木木",
+            "pos": 3,
+            "isCarry": true,
+            "equipIds": [
+              581,
+              33077,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "艾克",
+            "pos": 9,
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 16
+          },
+          {
+            "name": "纳什男爵",
+            "pos": 17
+          },
+          {
+            "name": "拉克丝",
+            "pos": 21
+          },
+          {
+            "name": "妮蔻",
+            "pos": 23
+          },
+          {
+            "name": "拉露恩",
+            "pos": 26,
+            "isCarry": true,
+            "equipIds": [
+              561,
+              565,
+              31008
+            ]
+          },
+          {
+            "name": "玛尔扎哈",
+            "pos": 27,
+            "isCarry": true,
+            "equipIds": [
+              617,
+              565,
+              553
+            ],
+            "isThreeStar": true,
+            "star": 3
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 2
           },
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 8
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "韦鲁斯"
+            "name": "韦鲁斯",
+            "pos": 22
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 23
           }
         ],
         "open": "早来玛尔扎哈或天才牌、散件偏大棒，并有经济或搜牌类强化时优先进场。装备优先完成玛尔扎哈的珠光护手、强袭者的链枷、海克斯科技枪刃，以及艾克的石像鬼石板甲、振奋盔甲、狂徒铠甲。没有玛尔扎哈时，用拉克丝带法装过渡。",
@@ -621,10 +1051,12 @@
       },
       "units": [
         {
-          "name": "妮蔻"
+          "name": "妮蔻",
+          "pos": 23
         },
         {
-          "name": "拉克丝"
+          "name": "拉克丝",
+          "pos": 21
         },
         {
           "name": "阿木木",
@@ -634,11 +1066,13 @@
             597,
             33077
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "艾克",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 9
         },
         {
           "name": "玛尔扎哈",
@@ -648,19 +1082,23 @@
             553,
             617
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 27
         },
         {
           "name": "拉露恩",
           "equipIds": [
             624
-          ]
+          ],
+          "pos": 26
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 16
         },
         {
-          "name": "纳什男爵"
+          "name": "纳什男爵",
+          "pos": 17
         }
       ],
       "hasSmeech": false,
@@ -684,21 +1122,79 @@
       "jccCode": "【阵容码】#月男璐璐-小鱼一图流#MjE5OTE0MDkxODI4MDc2MDkxNzk2NDQzMDE3MDQ5",
       "strategyId": 16420,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "奎桑提",
+            "pos": 0
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 3
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 4
+          },
+          {
+            "name": "盖伦",
+            "pos": 5,
+            "equipIds": [
+              581,
+              618,
+              620
+            ]
+          },
+          {
+            "name": "阿狸",
+            "pos": 21
+          },
+          {
+            "name": "奈德丽",
+            "pos": 22
+          },
+          {
+            "name": "拉露恩",
+            "pos": 25
+          },
+          {
+            "name": "璐璐",
+            "pos": 26,
+            "equipIds": [
+              525,
+              567,
+              621
+            ]
+          },
+          {
+            "name": "厄斐琉斯",
+            "pos": 27,
+            "equipIds": [
+              539,
+              535,
+              551
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 4
           },
           {
-            "name": "可酷伯"
+            "name": "可酷伯",
+            "pos": 5
           },
           {
-            "name": "芸阿娜"
+            "name": "芸阿娜",
+            "pos": 21
           },
           {
-            "name": "璐璐"
+            "name": "璐璐",
+            "pos": 26
           },
           {
             "name": "吉格斯",
+            "pos": 27,
             "equipIds": [
               539
             ]
@@ -718,13 +1214,16 @@
             567,
             553,
             525
-          ]
+          ],
+          "pos": 26
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 0
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 4
         },
         {
           "name": "盖伦",
@@ -733,19 +1232,24 @@
             620,
             581,
             618
-          ]
+          ],
+          "pos": 5
         },
         {
-          "name": "阿狸"
+          "name": "阿狸",
+          "pos": 21
         },
         {
-          "name": "拉露恩"
+          "name": "拉露恩",
+          "pos": 25
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 3
         },
         {
-          "name": "奈德丽"
+          "name": "奈德丽",
+          "pos": 22
         },
         {
           "name": "厄斐琉斯",
@@ -754,7 +1258,8 @@
             539,
             535,
             31010
-          ]
+          ],
+          "pos": 27
         }
       ],
       "hasSmeech": false,
@@ -779,21 +1284,83 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwNjIzMDk0",
       "strategyId": 16396,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "希瓦娜",
+            "pos": 4,
+            "equipIds": [
+              597,
+              581,
+              31012
+            ]
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 5
+          },
+          {
+            "name": "提伯斯",
+            "pos": 10
+          },
+          {
+            "name": "格温",
+            "pos": 11,
+            "equipIds": [
+              565,
+              577,
+              624
+            ]
+          },
+          {
+            "name": "伊莉丝",
+            "pos": 12
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 18
+          },
+          {
+            "name": "安妮",
+            "pos": 19
+          },
+          {
+            "name": "阿萝拉",
+            "pos": 25
+          },
+          {
+            "name": "厄运小姐",
+            "pos": 26
+          },
+          {
+            "name": "金克丝",
+            "pos": 27,
+            "equipIds": [
+              535,
+              539,
+              551
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 4
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 10
           },
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 11
           },
           {
-            "name": "吉格斯"
+            "name": "吉格斯",
+            "pos": 26
           },
           {
-            "name": "芸阿娜"
+            "name": "芸阿娜",
+            "pos": 27
           }
         ],
         "open": "开局优先拿反曲弓、暴风大剑，能够较早开出离子火花，并且拿到经济类强化时更适合选择这套阵容。前期如果弈子星级和装备较好，可以走连胜保血、快速攒经济；装备优先准备金克丝的鬼索的狂暴之刃、无尽之刃，随后补最后的轻语以及希瓦娜的坦克装备。",
@@ -804,13 +1371,16 @@
       },
       "units": [
         {
-          "name": "伊莉丝"
+          "name": "伊莉丝",
+          "pos": 12
         },
         {
-          "name": "安妮"
+          "name": "安妮",
+          "pos": 19
         },
         {
-          "name": "提伯斯"
+          "name": "提伯斯",
+          "pos": 10
         },
         {
           "name": "希瓦娜",
@@ -819,13 +1389,16 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 4
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 5
         },
         {
-          "name": "阿萝拉"
+          "name": "阿萝拉",
+          "pos": 25
         },
         {
           "name": "金克丝",
@@ -834,16 +1407,20 @@
             539,
             535,
             551
-          ]
+          ],
+          "pos": 27
         },
         {
-          "name": "格温"
+          "name": "格温",
+          "pos": 11
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 18
         },
         {
-          "name": "厄运小姐"
+          "name": "厄运小姐",
+          "pos": 26
         }
       ],
       "hasSmeech": false,
@@ -868,21 +1445,82 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NTg3ODQy",
       "strategyId": 16377,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "蕾欧娜",
+            "pos": 0
+          },
+          {
+            "name": "奎桑提",
+            "pos": 1
+          },
+          {
+            "name": "加里奥",
+            "pos": 2
+          },
+          {
+            "name": "芮尔",
+            "pos": 3
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 4,
+            "equipIds": [
+              625,
+              31012,
+              581
+            ]
+          },
+          {
+            "name": "努努和威朗普",
+            "pos": 10,
+            "equipIds": [
+              561
+            ]
+          },
+          {
+            "name": "巴德",
+            "pos": 21
+          },
+          {
+            "name": "史密奇",
+            "pos": 26,
+            "equipIds": [
+              535,
+              615,
+              618
+            ]
+          },
+          {
+            "name": "泽丽",
+            "pos": 27,
+            "equipIds": [
+              535,
+              525,
+              551
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 3
           },
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 9
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 22
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 23
           }
         ],
         "open": "适合有AD 散件和经济强化时进场。2-1升4，2-5升5，围绕两星单位组最强过渡，优先合成泽丽启动装、输出装与前排肉装打连胜；AD 装备可由伊泽瑞尔或卢锡安携带。",
@@ -893,22 +1531,27 @@
       },
       "units": [
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 1
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 2
         },
         {
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 21
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 0
         },
         {
-          "name": "芮尔"
+          "name": "芮尔",
+          "pos": 3
         },
         {
           "name": "蒙多医生",
@@ -917,10 +1560,12 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 4
         },
         {
-          "name": "努努和威朗普"
+          "name": "努努和威朗普",
+          "pos": 10
         },
         {
           "name": "泽丽",
@@ -929,7 +1574,8 @@
             535,
             551,
             525
-          ]
+          ],
+          "pos": 27
         },
         {
           "name": "史密奇",
@@ -938,7 +1584,8 @@
             529,
             618,
             613
-          ]
+          ],
+          "pos": 26
         }
       ],
       "hasSmeech": true,
@@ -961,21 +1608,85 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMDU3NDI5",
       "strategyId": 16352,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "古拉加斯",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "艾克",
+            "pos": 9
+          },
+          {
+            "name": "伊芙琳",
+            "pos": 10
+          },
+          {
+            "name": "莉莉娅",
+            "pos": 11,
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 12
+          },
+          {
+            "name": "妮蔻",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              565,
+              525,
+              617
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "萨勒芬妮",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              561,
+              525,
+              31008
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "阿卡丽 (K/DA)",
+            "pos": 23
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "古拉加斯"
+            "name": "古拉加斯",
+            "pos": 3
           },
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 9
           },
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 10
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "萨勒芬妮"
+            "name": "萨勒芬妮",
+            "pos": 22
           }
         ],
         "open": "野怪环节妮蔻数量多，法系装备多，或海克斯拿到数星星这种超强经济可定阵。",
@@ -987,7 +1698,8 @@
       "units": [
         {
           "name": "莉莉娅",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 11
         },
         {
           "name": "妮蔻",
@@ -997,7 +1709,8 @@
             525,
             617
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "古拉加斯",
@@ -1007,7 +1720,8 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "萨勒芬妮",
@@ -1017,20 +1731,25 @@
             33056,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 22
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "pos": 9
         },
         {
           "name": "伊芙琳",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 10
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 12
         },
         {
-          "name": "阿卡丽 (K/DA)"
+          "name": "阿卡丽 (K/DA)",
+          "pos": 23
         }
       ],
       "hasSmeech": false,
@@ -1055,21 +1774,79 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3NzgzMTYw",
       "strategyId": 16408,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "盖伦",
+            "pos": 3,
+            "equipIds": [
+              579,
+              618,
+              618
+            ]
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 7
+          },
+          {
+            "name": "奎桑提",
+            "pos": 8
+          },
+          {
+            "name": "加里奥",
+            "pos": 9
+          },
+          {
+            "name": "斯维因",
+            "pos": 10
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 11
+          },
+          {
+            "name": "史密奇",
+            "pos": 25
+          },
+          {
+            "name": "梅尔",
+            "pos": 26,
+            "equipIds": [
+              525,
+              31008,
+              561
+            ]
+          },
+          {
+            "name": "阿狸",
+            "pos": 27,
+            "equipIds": [
+              565,
+              525,
+              617
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 2
           },
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 3
           },
           {
-            "name": "雷克顿"
+            "name": "雷克顿",
+            "pos": 8
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 9
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 21
           }
         ],
         "open": "标准84节奏，2阶段用卡尔萨斯（死歌）带法装打工，优先做青龙刀和珠光护手，装备先给打工棋子戴着。2-1拉4、2-5拉5，装备对且打工牌能两星就上5打连胜，否则满利息正常过渡；全程少D牌攒经济，为4-1升8大D找两星阿狸、梅尔、盖伦、蕾欧娜蓄力。",
@@ -1080,13 +1857,16 @@
       },
       "units": [
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 8
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 9
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 10
         },
         {
           "name": "盖伦",
@@ -1095,10 +1875,12 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 7
         },
         {
           "name": "梅尔",
@@ -1107,7 +1889,8 @@
             561,
             525,
             31008
-          ]
+          ],
+          "pos": 26
         },
         {
           "name": "阿狸",
@@ -1116,13 +1899,16 @@
             565,
             553,
             525
-          ]
+          ],
+          "pos": 27
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 11
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "pos": 25
         }
       ],
       "hasSmeech": true,
@@ -1145,21 +1931,79 @@
       "jccCode": "【阵容码】#古典乐烬#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NTA3MjIz",
       "strategyId": 16372,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "锤石",
+            "pos": 3,
+            "equipIds": [
+              581,
+              620,
+              31012
+            ]
+          },
+          {
+            "name": "加里奥",
+            "pos": 8
+          },
+          {
+            "name": "弗拉基米尔",
+            "pos": 9,
+            "equipIds": [
+              561,
+              567,
+              565
+            ]
+          },
+          {
+            "name": "内瑟斯",
+            "pos": 10
+          },
+          {
+            "name": "奎桑提",
+            "pos": 11
+          },
+          {
+            "name": "史密奇",
+            "pos": 17
+          },
+          {
+            "name": "烬",
+            "pos": 21,
+            "equipIds": [
+              535,
+              519,
+              551
+            ]
+          },
+          {
+            "name": "卢锡安",
+            "pos": 22
+          },
+          {
+            "name": "梅尔",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "内瑟斯"
+            "name": "内瑟斯",
+            "pos": 2
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 7
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 8
           },
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 9
           },
           {
-            "name": "烈娜塔·戈拉斯克"
+            "name": "烈娜塔·戈拉斯克",
+            "pos": 21
           }
         ],
         "open": "开局有两古典乐时可以玩这套，因为解锁锤石需要敌人被古典乐棋子沉醉275秒",
@@ -1170,16 +2014,20 @@
       },
       "units": [
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "pos": 10
         },
         {
-          "name": "卢锡安"
+          "name": "卢锡安",
+          "pos": 22
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 8
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 11
         },
         {
           "name": "锤石",
@@ -1188,7 +2036,8 @@
             620,
             581,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
           "name": "烬",
@@ -1197,13 +2046,15 @@
             519,
             535,
             551
-          ]
+          ],
+          "pos": 21
         },
         {
           "name": "梅尔",
           "equipIds": [
             561
-          ]
+          ],
+          "pos": 27
         },
         {
           "name": "弗拉基米尔",
@@ -1212,10 +2063,12 @@
             567,
             577,
             565
-          ]
+          ],
+          "pos": 9
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "pos": 17
         }
       ],
       "hasSmeech": true,
@@ -1240,21 +2093,75 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzcwMDg1Njc3",
       "strategyId": 16397,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "约里克",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ]
+          },
+          {
+            "name": "斯维因",
+            "pos": 9
+          },
+          {
+            "name": "莫德凯撒",
+            "pos": 14,
+            "equipIds": [
+              539,
+              615,
+              595
+            ]
+          },
+          {
+            "name": "洛克",
+            "pos": 16
+          },
+          {
+            "name": "佛耶戈",
+            "pos": 17
+          },
+          {
+            "name": "凯尔",
+            "pos": 21,
+            "equipIds": [
+              539,
+              617,
+              565
+            ]
+          },
+          {
+            "name": "卡尔萨斯",
+            "pos": 22
+          },
+          {
+            "name": "纳尔",
+            "pos": 23
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 2
           },
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 3
           },
           {
-            "name": "纳尔"
+            "name": "纳尔",
+            "pos": 21
           },
           {
-            "name": "卡尔萨斯"
+            "name": "卡尔萨斯",
+            "pos": 22
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 23
           }
         ],
         "open": "起手有鬼索的狂暴之刃或五杀乐队弈子数量多可以选择这套阵容。",
@@ -1265,7 +2172,8 @@
       },
       "units": [
         {
-          "name": "纳尔"
+          "name": "纳尔",
+          "pos": 23
         },
         {
           "name": "奥拉夫"
@@ -1274,13 +2182,16 @@
           "name": "卡尔萨斯",
           "equipIds": [
             31008
-          ]
+          ],
+          "pos": 22
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 9
         },
         {
-          "name": "佛耶戈"
+          "name": "佛耶戈",
+          "pos": 17
         },
         {
           "name": "约里克",
@@ -1289,13 +2200,15 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
           "name": "洛克",
           "equipIds": [
             33064
-          ]
+          ],
+          "pos": 16
         },
         {
           "name": "凯尔",
@@ -1304,7 +2217,8 @@
             539,
             610,
             565
-          ]
+          ],
+          "pos": 21
         },
         {
           "name": "莫德凯撒",
@@ -1313,7 +2227,8 @@
             529,
             539,
             613
-          ]
+          ],
+          "pos": 14
         }
       ],
       "hasSmeech": false,
@@ -1337,21 +2252,82 @@
       "jccCode": "【阵容码】#国风霞#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5ODcwNDQ2",
       "strategyId": 16367,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "孙悟空",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              623
+            ]
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 9
+          },
+          {
+            "name": "芮尔",
+            "pos": 10
+          },
+          {
+            "name": "蒙多医生",
+            "pos": 11
+          },
+          {
+            "name": "拉露恩",
+            "pos": 21
+          },
+          {
+            "name": "厄运小姐",
+            "pos": 23
+          },
+          {
+            "name": "李青",
+            "pos": 24,
+            "equipIds": [
+              607
+            ]
+          },
+          {
+            "name": "迦娜",
+            "pos": 25,
+            "equipIds": [
+              567,
+              624,
+              31008
+            ]
+          },
+          {
+            "name": "霞",
+            "pos": 27,
+            "equipIds": [
+              535,
+              525,
+              617
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 3
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 4
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 18
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 19
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 27
           }
         ],
         "open": "开局拿到经济海克斯且物理装备多",
@@ -1368,13 +2344,16 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 9
         },
         {
-          "name": "拉露恩"
+          "name": "拉露恩",
+          "pos": 21
         },
         {
           "name": "霞",
@@ -1383,28 +2362,34 @@
             535,
             551,
             525
-          ]
+          ],
+          "pos": 27
         },
         {
-          "name": "芮尔"
+          "name": "芮尔",
+          "pos": 10
         },
         {
-          "name": "蒙多医生"
+          "name": "蒙多医生",
+          "pos": 11
         },
         {
-          "name": "厄运小姐"
+          "name": "厄运小姐",
+          "pos": 23
         },
         {
           "name": "李青",
           "equipIds": [
             33079
-          ]
+          ],
+          "pos": 24
         },
         {
           "name": "迦娜",
           "equipIds": [
             525
-          ]
+          ],
+          "pos": 25
         }
       ],
       "hasSmeech": false,
@@ -1430,6 +2415,17 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MzcyNzQ3",
       "strategyId": 16369,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "希瓦娜",
+            "pos": 3,
+            "equipIds": [
+              597,
+              31012,
+              581
+            ]
+          }
+        ],
         "open": "起手羊刀或有经济海克斯时选择完这套阵容。",
         "core": "以薇恩和派克为主C的摇滚乐4费运营阵容，前期保血，快速上8级找薇恩或派克，输出装优先给薇恩或派克。",
         "earlyDesc": "前期物理棋子随意搭配过渡，慢慢转变成摇滚乐的过渡板子方便解锁薇恩，选秀优先拿攻速大剑。",
@@ -1453,7 +2449,8 @@
           ]
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "pos": 3
         },
         {
           "name": "洛克",
@@ -1504,21 +2501,84 @@
       "jccCode": "【阵容码】#四射德莱文#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MDk5MjU4",
       "strategyId": 16421,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "布隆",
+            "pos": 3,
+            "isCarry": true,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "古拉加斯",
+            "pos": 9
+          },
+          {
+            "name": "俄洛伊",
+            "pos": 10
+          },
+          {
+            "name": "阿木木",
+            "pos": 13
+          },
+          {
+            "name": "德莱文",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              519,
+              535,
+              525
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "崔斯特",
+            "pos": 22
+          },
+          {
+            "name": "卡莎",
+            "pos": 23,
+            "isCarry": true,
+            "equipIds": [
+              539,
+              551,
+              624
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "纳尔",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 2
           },
           {
-            "name": "俄洛伊"
+            "name": "俄洛伊",
+            "pos": 8
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 15
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 16
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           }
         ],
         "open": "开局保留五杀乐队、主宰与花式射手牌，优先做羊刀、无尽。已有羊刀且场上有两星质量时，2-1 升四、2阶段升五争连胜；牌弱则不强行拉人口，先攒利息。选秀继续补大剑、攻速和前排肉装，不要为等体系三费卡而降低当前战力。",
@@ -1529,13 +2589,16 @@
       },
       "units": [
         {
-          "name": "纳尔"
+          "name": "纳尔",
+          "pos": 27
         },
         {
-          "name": "古拉加斯"
+          "name": "古拉加斯",
+          "pos": 9
         },
         {
-          "name": "俄洛伊"
+          "name": "俄洛伊",
+          "pos": 10
         },
         {
           "name": "布隆",
@@ -1545,10 +2608,12 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
-          "name": "阿木木"
+          "name": "阿木木",
+          "pos": 13
         },
         {
           "name": "德莱文",
@@ -1558,7 +2623,8 @@
             551,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "卡莎",
@@ -1568,10 +2634,12 @@
             539,
             31010
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 23
         },
         {
-          "name": "崔斯特"
+          "name": "崔斯特",
+          "pos": 22
         }
       ],
       "hasSmeech": false,
@@ -1592,21 +2660,83 @@
       "jccCode": "【阵容码】#6护卫烈娜塔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MzkwMDg4",
       "strategyId": 16398,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "内瑟斯",
+            "pos": 3,
+            "equipIds": [
+              31012,
+              611,
+              583
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "莉莉娅",
+            "pos": 9
+          },
+          {
+            "name": "凯南",
+            "pos": 10
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 16
+          },
+          {
+            "name": "盖伦",
+            "pos": 17
+          },
+          {
+            "name": "奎桑提",
+            "pos": 18
+          },
+          {
+            "name": "烈娜塔·戈拉斯克",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              555,
+              567,
+              610
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "贾克斯",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              525,
+              529,
+              613
+            ],
+            "isThreeStar": true,
+            "star": 3
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 3
           },
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 9
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 22
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 23
           }
         ],
         "open": "开局护卫数量多或爆出烈娜塔，或有炽天使之拥海克斯时",
@@ -1617,10 +2747,12 @@
       },
       "units": [
         {
-          "name": "莉莉娅"
+          "name": "莉莉娅",
+          "pos": 9
         },
         {
-          "name": "凯南"
+          "name": "凯南",
+          "pos": 10
         },
         {
           "name": "内瑟斯",
@@ -1630,7 +2762,8 @@
             613,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "烈娜塔·戈拉斯克",
@@ -1640,7 +2773,8 @@
             567,
             610
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "贾克斯",
@@ -1650,19 +2784,23 @@
             525,
             613
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 22
         },
         {
           "name": "奎桑提",
           "equipIds": [
             525
-          ]
+          ],
+          "pos": 18
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 16
         },
         {
-          "name": "盖伦"
+          "name": "盖伦",
+          "pos": 17
         }
       ],
       "hasSmeech": false,
@@ -1683,21 +2821,83 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NzU4NTEx",
       "strategyId": 16350,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "内瑟斯",
+            "pos": 1,
+            "equipIds": [
+              597,
+              583,
+              611
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "艾克",
+            "pos": 2
+          },
+          {
+            "name": "莉莉娅",
+            "pos": 3
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 4
+          },
+          {
+            "name": "奎桑提",
+            "pos": 6
+          },
+          {
+            "name": "凯南",
+            "pos": 7,
+            "isCarry": true,
+            "equipIds": [
+              565,
+              615,
+              577
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "贾克斯",
+            "pos": 14,
+            "isCarry": true,
+            "equipIds": [
+              529,
+              525,
+              613
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "赛娜",
+            "pos": 21
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 3
           },
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 15
           },
           {
-            "name": "韦鲁斯"
+            "name": "韦鲁斯",
+            "pos": 16
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 22
           }
         ],
         "open": "野怪凯南数量多且拿到凯南专属强化。",
@@ -1709,7 +2909,8 @@
       "units": [
         {
           "name": "莉莉娅",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "凯南",
@@ -1719,7 +2920,8 @@
             611,
             565
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 7
         },
         {
           "name": "内瑟斯",
@@ -1729,7 +2931,8 @@
             555,
             613
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 1
         },
         {
           "name": "贾克斯",
@@ -1739,19 +2942,24 @@
             525,
             613
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 14
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "pos": 2
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 6
         },
         {
-          "name": "赛娜"
+          "name": "赛娜",
+          "pos": 21
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 4
         }
       ],
       "hasSmeech": false,
@@ -1772,12 +2980,25 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI3MjE1NDMz",
       "strategyId": 16414,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "芮尔",
+            "pos": 2,
+            "equipIds": [
+              581,
+              620,
+              31012
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 2
           },
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 3
           }
         ],
         "open": "野怪爆出羊刀可直接选择这套阵容，海克斯尽量第一个拿经济，剩下一装备，一战力，经济保证下限，装备战力保证上限。",
@@ -1821,7 +3042,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 2
         },
         {
           "name": "派克",
@@ -1863,21 +3085,80 @@
       "jccCode": "【阵容码】#安妮专属强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5Njk4Mzgw",
       "strategyId": 16356,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "提伯斯",
+            "pos": 4,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "希瓦娜",
+            "pos": 5
+          },
+          {
+            "name": "伊莉丝",
+            "pos": 10
+          },
+          {
+            "name": "格温",
+            "pos": 11,
+            "equipIds": [
+              31008,
+              565,
+              615
+            ]
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 18
+          },
+          {
+            "name": "安妮",
+            "pos": 19,
+            "isCarry": true,
+            "equipIds": [
+              565,
+              617,
+              619
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "金克丝",
+            "pos": 26
+          },
+          {
+            "name": "阿萝拉",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 2
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 8
           },
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 21
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 22
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 23
           }
         ],
         "open": "第一个海克斯拿到【举高点，提伯斯！我看不见舞台】强化后",
@@ -1888,7 +3169,8 @@
       },
       "units": [
         {
-          "name": "伊莉丝"
+          "name": "伊莉丝",
+          "pos": 10
         },
         {
           "name": "安妮",
@@ -1898,7 +3180,8 @@
             567,
             610
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 19
         },
         {
           "name": "提伯斯",
@@ -1907,16 +3190,19 @@
             581,
             611,
             597
-          ]
+          ],
+          "pos": 4
         },
         {
           "name": "希瓦娜",
           "equipIds": [
             583
-          ]
+          ],
+          "pos": 5
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 18
         },
         {
           "name": "金克丝",
@@ -1925,16 +3211,19 @@
             539,
             535,
             551
-          ]
+          ],
+          "pos": 26
         },
         {
-          "name": "阿萝拉"
+          "name": "阿萝拉",
+          "pos": 27
         },
         {
           "name": "格温",
           "equipIds": [
             529
-          ]
+          ],
+          "pos": 11
         }
       ],
       "hasSmeech": false,
@@ -1959,18 +3248,75 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4MTY4Nzc1",
       "strategyId": 16407,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "布隆",
+            "pos": 2,
+            "equipIds": [
+              581,
+              597,
+              31012
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "盖伦",
+            "pos": 12
+          },
+          {
+            "name": "约里克",
+            "pos": 13
+          },
+          {
+            "name": "德莱文",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              567,
+              535,
+              551
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "佛耶戈",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              577,
+              615
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "永恩",
+            "pos": 23
+          },
+          {
+            "name": "纳尔",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 3
           },
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 9
           },
           {
-            "name": "纳尔"
+            "name": "纳尔",
+            "pos": 21
           },
           {
-            "name": "卡尔萨斯"
+            "name": "卡尔萨斯",
+            "pos": 22
           }
         ],
         "open": "最优开局最好爆出佛耶戈，2阶段就可以开始叠击杀层数。或是开局物理装备较多观察外面四费物理坑位已经占满可以选择玩这套阵容。",
@@ -1981,7 +3327,8 @@
       },
       "units": [
         {
-          "name": "纳尔"
+          "name": "纳尔",
+          "pos": 27
         },
         {
           "name": "布隆",
@@ -1991,7 +3338,8 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 2
         },
         {
           "name": "德莱文",
@@ -2001,19 +3349,24 @@
             551,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
-          "name": "佛耶戈"
+          "name": "佛耶戈",
+          "pos": 22
         },
         {
-          "name": "盖伦"
+          "name": "盖伦",
+          "pos": 12
         },
         {
-          "name": "约里克"
+          "name": "约里克",
+          "pos": 13
         },
         {
-          "name": "永恩"
+          "name": "永恩",
+          "pos": 23
         }
       ],
       "hasSmeech": false,
@@ -2033,18 +3386,79 @@
       "difficulty": "简单",
       "strategyId": 16417,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "安妮",
+            "pos": 3,
+            "equipIds": [
+              581,
+              620,
+              31012
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "雷克顿",
+            "pos": 7
+          },
+          {
+            "name": "塔里克",
+            "pos": 8
+          },
+          {
+            "name": "格雷福斯",
+            "pos": 14
+          },
+          {
+            "name": "艾希",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              521,
+              535,
+              31010
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "璐璐",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              525,
+              555,
+              525
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "辛德拉",
+            "pos": 26
+          },
+          {
+            "name": "吉格斯",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "可酷伯"
+            "name": "可酷伯",
+            "pos": 2
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 8
           },
           {
-            "name": "吉格斯"
+            "name": "吉格斯",
+            "pos": 21
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 22
           }
         ],
         "open": "起手有两星吉格斯可以选择玩这套阵容。",
@@ -2059,10 +3473,12 @@
           "equipIds": [
             623
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 8
         },
         {
-          "name": "吉格斯"
+          "name": "吉格斯",
+          "pos": 27
         },
         {
           "name": "安妮",
@@ -2072,10 +3488,12 @@
             581,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
-          "name": "雷克顿"
+          "name": "雷克顿",
+          "pos": 7
         },
         {
           "name": "艾希",
@@ -2085,7 +3503,8 @@
             31010,
             551
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "璐璐",
@@ -2095,13 +3514,16 @@
             567,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 22
         },
         {
-          "name": "辛德拉"
+          "name": "辛德拉",
+          "pos": 26
         },
         {
-          "name": "格雷福斯"
+          "name": "格雷福斯",
+          "pos": 14
         }
       ],
       "hasSmeech": false,
@@ -2125,18 +3547,75 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4NjQxMjAz",
       "strategyId": 16347,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "伊莉丝",
+            "pos": 3,
+            "equipIds": [
+              623,
+              583,
+              581
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "奎桑提",
+            "pos": 17
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 19
+          },
+          {
+            "name": "永恩",
+            "pos": 21
+          },
+          {
+            "name": "拉露恩",
+            "pos": 24
+          },
+          {
+            "name": "瑟提",
+            "pos": 26,
+            "isCarry": true,
+            "equipIds": [
+              577,
+              535,
+              615
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "凯隐",
+            "pos": 27,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              577,
+              618
+            ],
+            "isThreeStar": true,
+            "star": 3
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 3
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 14
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 15
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           }
         ],
         "open": "野怪环节瑟提数量多，海克斯拿到 爆梗重拳 可以选择这套阵容。",
@@ -2154,7 +3633,8 @@
             581,
             583
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
           "name": "瑟提",
@@ -2164,7 +3644,8 @@
             577,
             535
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 26
         },
         {
           "name": "凯隐",
@@ -2174,25 +3655,30 @@
             577,
             618
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 27
         },
         {
           "name": "奎桑提",
           "equipIds": [
             623
-          ]
+          ],
+          "pos": 17
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 19
         },
         {
-          "name": "永恩"
+          "name": "永恩",
+          "pos": 21
         },
         {
           "name": "拉露恩",
           "equipIds": [
             561
-          ]
+          ],
+          "pos": 24
         }
       ],
       "hasSmeech": false,
@@ -2215,21 +3701,79 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NjM3MjE0",
       "strategyId": 16355,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "斯维因",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "加里奥",
+            "pos": 7
+          },
+          {
+            "name": "希瓦娜",
+            "pos": 8
+          },
+          {
+            "name": "雷克顿",
+            "pos": 14,
+            "isCarry": true,
+            "equipIds": [
+              618,
+              529,
+              535
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "佐伊",
+            "pos": 16
+          },
+          {
+            "name": "艾希",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              539,
+              31010,
+              551
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "巴德",
+            "pos": 22
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 1
           },
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 2
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 7
           },
           {
-            "name": "雷克顿"
+            "name": "雷克顿",
+            "pos": 15
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 21
           }
         ],
         "open": "第一个海克斯拿到【救生员值班中】强化后可玩这套阵容。",
@@ -2240,7 +3784,8 @@
       },
       "units": [
         {
-          "name": "佐伊"
+          "name": "佐伊",
+          "pos": 16
         },
         {
           "name": "雷克顿",
@@ -2250,7 +3795,8 @@
             529,
             33077
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 14
         },
         {
           "name": "艾希",
@@ -2260,22 +3806,27 @@
             535,
             31010
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 3
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 7
         },
         {
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 22
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "pos": 8
         }
       ],
       "hasSmeech": false,
@@ -2298,18 +3849,47 @@
       "jccCode": "【阵容码】#主宰格雷福斯#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5MjY4MTU0",
       "strategyId": 16371,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "约里克",
+            "pos": 1
+          },
+          {
+            "name": "扎克",
+            "pos": 2,
+            "equipIds": [
+              597,
+              581,
+              31012
+            ]
+          },
+          {
+            "name": "格雷福斯",
+            "pos": 7,
+            "isCarry": true,
+            "equipIds": [
+              617,
+              615,
+              577
+            ]
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 2
           },
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 8
           },
           {
-            "name": "卡尔萨斯"
+            "name": "卡尔萨斯",
+            "pos": 15
           },
           {
-            "name": "纳尔"
+            "name": "纳尔",
+            "pos": 21
           }
         ],
         "open": "海克斯拿到适合男枪的神器或转职（如：巨型九头蛇、恶火小斧、主宰转、迅击鼓手转）",
@@ -2326,7 +3906,8 @@
           "name": "奥拉夫"
         },
         {
-          "name": "约里克"
+          "name": "约里克",
+          "pos": 1
         },
         {
           "name": "扎克",
@@ -2335,7 +3916,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 2
         },
         {
           "name": "格雷福斯",
@@ -2344,7 +3926,8 @@
             529,
             618,
             613
-          ]
+          ],
+          "pos": 7
         },
         {
           "name": "薇恩"
@@ -2381,21 +3964,36 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI4ODA2ODA1",
       "strategyId": 16413,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "斯维因",
+            "pos": 1
+          },
+          {
+            "name": "加里奥",
+            "pos": 2
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 2
           },
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 3
           },
           {
-            "name": "韦鲁斯"
+            "name": "韦鲁斯",
+            "pos": 21
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 22
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 23
           }
         ],
         "open": "开局法系装备居多，拿到经济海克斯即可玩这套阵容。",
@@ -2406,10 +4004,12 @@
       },
       "units": [
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 1
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 2
         },
         {
           "name": "巴德",
@@ -2472,21 +4072,80 @@
       "jccCode": "【阵容码】#伊莉丝强化#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzY5ODM4MjEx",
       "strategyId": 16349,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "安妮",
+            "pos": 1
+          },
+          {
+            "name": "俄洛伊",
+            "pos": 2,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "伊莉丝",
+            "pos": 7,
+            "isCarry": true,
+            "equipIds": [
+              577,
+              565,
+              617
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "格温",
+            "pos": 8,
+            "equipIds": [
+              31008,
+              565,
+              553
+            ]
+          },
+          {
+            "name": "瑟提",
+            "pos": 9
+          },
+          {
+            "name": "希瓦娜",
+            "pos": 15
+          },
+          {
+            "name": "斯维因",
+            "pos": 16
+          },
+          {
+            "name": "加里奥",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "安妮"
+            "name": "安妮",
+            "pos": 1
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 2
           },
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 14
           },
           {
-            "name": "芸阿娜"
+            "name": "芸阿娜",
+            "pos": 21
           },
           {
-            "name": "佐伊"
+            "name": "佐伊",
+            "pos": 22
           }
         ],
         "open": "野怪环节伊莉丝数量多，法系装备开且拿到蛛牙印记强化时走这套",
@@ -2504,14 +4163,17 @@
             555,
             20004
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 7
         },
         {
           "name": "瑟提",
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 9
         },
         {
-          "name": "安妮"
+          "name": "安妮",
+          "pos": 1
         },
         {
           "name": "俄洛伊",
@@ -2520,10 +4182,12 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 2
         },
         {
-          "name": "斯维因"
+          "name": "斯维因",
+          "pos": 16
         },
         {
           "name": "加里奥",
@@ -2531,13 +4195,16 @@
           "equipIds": [
             30018,
             567
-          ]
+          ],
+          "pos": 27
         },
         {
-          "name": "希瓦娜"
+          "name": "希瓦娜",
+          "pos": 15
         },
         {
-          "name": "格温"
+          "name": "格温",
+          "pos": 8
         }
       ],
       "hasSmeech": false,
@@ -2560,21 +4227,79 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMTQzMzU1",
       "strategyId": 16360,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "加里奥",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "瑟提",
+            "pos": 9
+          },
+          {
+            "name": "奎桑提",
+            "pos": 10
+          },
+          {
+            "name": "内瑟斯",
+            "pos": 11
+          },
+          {
+            "name": "卢锡安",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              551,
+              525
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "巴德",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              31008,
+              561,
+              539
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "伊泽瑞尔",
+            "pos": 23
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "加里奥"
+            "name": "加里奥",
+            "pos": 3
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 15
           },
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 17
           },
           {
-            "name": "卢锡安"
+            "name": "卢锡安",
+            "pos": 21
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 22
           }
         ],
         "open": "野怪爆出卢锡安或开局拿到洗耳恭听可以选择这套阵容。",
@@ -2585,10 +4310,12 @@
       },
       "units": [
         {
-          "name": "瑟提"
+          "name": "瑟提",
+          "pos": 9
         },
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "pos": 11
         },
         {
           "name": "卢锡安",
@@ -2598,10 +4325,12 @@
             551,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
-          "name": "伊泽瑞尔"
+          "name": "伊泽瑞尔",
+          "pos": 23
         },
         {
           "name": "加里奥",
@@ -2611,16 +4340,19 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 10
         },
         {
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 22
         }
       ],
       "hasSmeech": false,
@@ -2641,21 +4373,83 @@
       "jccCode": "【阵容码】#赌卡特琳娜#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxMDAxMDEy",
       "strategyId": 16353,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "内瑟斯",
+            "pos": 3,
+            "equipIds": [
+              611,
+              583,
+              623
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "奎桑提",
+            "pos": 8
+          },
+          {
+            "name": "锤石",
+            "pos": 9
+          },
+          {
+            "name": "卡特琳娜",
+            "pos": 14,
+            "isCarry": true,
+            "equipIds": [
+              577,
+              617,
+              565
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "永恩",
+            "pos": 15
+          },
+          {
+            "name": "凯隐",
+            "pos": 16,
+            "isCarry": true,
+            "equipIds": [
+              613,
+              618,
+              529
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "佛耶戈",
+            "pos": 17
+          },
+          {
+            "name": "烈娜塔·戈拉斯克",
+            "pos": 21
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 2
           },
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 8
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 14
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 15
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           }
         ],
         "open": "开局卡特琳娜或者凯隐数量多可以考虑，海克斯拿到宝宝或者不侦察有吃鸡实力。",
@@ -2672,7 +4466,8 @@
             555,
             529,
             521
-          ]
+          ],
+          "pos": 14
         },
         {
           "name": "凯隐",
@@ -2682,25 +4477,32 @@
             551,
             613
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 16
         },
         {
-          "name": "内瑟斯"
+          "name": "内瑟斯",
+          "pos": 3
         },
         {
-          "name": "烈娜塔·戈拉斯克"
+          "name": "烈娜塔·戈拉斯克",
+          "pos": 21
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 8
         },
         {
-          "name": "佛耶戈"
+          "name": "佛耶戈",
+          "pos": 17
         },
         {
-          "name": "锤石"
+          "name": "锤石",
+          "pos": 9
         },
         {
-          "name": "永恩"
+          "name": "永恩",
+          "pos": 15
         }
       ],
       "hasSmeech": false,
@@ -2723,18 +4525,84 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMwMzQ1MTE0",
       "strategyId": 16366,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "阿木木",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              581
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "盖伦",
+            "pos": 8,
+            "equipIds": [
+              583,
+              623,
+              31012
+            ]
+          },
+          {
+            "name": "佛耶戈",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              615,
+              577,
+              535
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "贝蕾亚",
+            "pos": 23,
+            "isCarry": true,
+            "equipIds": [
+              613,
+              529,
+              618
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "约里克",
+            "pos": 24
+          },
+          {
+            "name": "卡蜜尔",
+            "pos": 25
+          },
+          {
+            "name": "奥拉夫",
+            "pos": 26
+          },
+          {
+            "name": "永恩",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 3
           },
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 10
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 19
           },
           {
-            "name": "卡特琳娜"
+            "name": "卡特琳娜",
+            "pos": 20
           }
         ],
         "open": "建议野怪爆出佛耶戈或贝蕾亚在考虑",
@@ -2745,10 +4613,12 @@
       },
       "units": [
         {
-          "name": "奥拉夫"
+          "name": "奥拉夫",
+          "pos": 26
         },
         {
-          "name": "卡蜜尔"
+          "name": "卡蜜尔",
+          "pos": 25
         },
         {
           "name": "阿木木",
@@ -2757,7 +4627,8 @@
             581,
             31012,
             597
-          ]
+          ],
+          "pos": 3
         },
         {
           "name": "佛耶戈",
@@ -2766,16 +4637,20 @@
             615,
             577,
             535
-          ]
+          ],
+          "pos": 21
         },
         {
-          "name": "贝蕾亚"
+          "name": "贝蕾亚",
+          "pos": 23
         },
         {
-          "name": "盖伦"
+          "name": "盖伦",
+          "pos": 8
         },
         {
-          "name": "约里克"
+          "name": "约里克",
+          "pos": 24
         },
         {
           "name": "永恩",
@@ -2784,7 +4659,8 @@
             521,
             595,
             618
-          ]
+          ],
+          "pos": 27
         }
       ],
       "hasSmeech": false,
@@ -2805,21 +4681,83 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzMxNTUwNjA5",
       "strategyId": 16348,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "古拉加斯",
+            "pos": 3,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "莉莉娅",
+            "pos": 14,
+            "isCarry": true,
+            "equipIds": [
+              555,
+              613,
+              529
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "艾克",
+            "pos": 15
+          },
+          {
+            "name": "蕾欧娜",
+            "pos": 16
+          },
+          {
+            "name": "伊芙琳",
+            "pos": 17
+          },
+          {
+            "name": "阿卡丽 (K/DA)",
+            "pos": 18
+          },
+          {
+            "name": "妮蔻",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              31008,
+              561,
+              525
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "卡莎",
+            "pos": 22
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "莉莉娅"
+            "name": "莉莉娅",
+            "pos": 2
           },
           {
-            "name": "凯南"
+            "name": "凯南",
+            "pos": 8
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 21
           },
           {
-            "name": "拉克丝"
+            "name": "拉克丝",
+            "pos": 22
           },
           {
-            "name": "韦鲁斯"
+            "name": "韦鲁斯",
+            "pos": 23
           }
         ],
         "open": "开局莉莉娅数量多，第一个海克斯拿到莉莉娅专属即可玩这套阵容。",
@@ -2837,7 +4775,8 @@
             31012,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 14
         },
         {
           "name": "妮蔻",
@@ -2847,7 +4786,8 @@
             525,
             617
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "古拉加斯",
@@ -2857,22 +4797,28 @@
             581,
             31012
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "pos": 15
         },
         {
-          "name": "伊芙琳"
+          "name": "伊芙琳",
+          "pos": 17
         },
         {
-          "name": "卡莎"
+          "name": "卡莎",
+          "pos": 22
         },
         {
-          "name": "蕾欧娜"
+          "name": "蕾欧娜",
+          "pos": 16
         },
         {
-          "name": "阿卡丽 (K/DA)"
+          "name": "阿卡丽 (K/DA)",
+          "pos": 18
         }
       ],
       "hasSmeech": false,
@@ -2896,18 +4842,75 @@
       "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2Mjk2ODYxNjMx",
       "strategyId": 16346,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "安妮",
+            "pos": 3,
+            "equipIds": [
+              31012,
+              597,
+              581
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "约里克",
+            "pos": 9
+          },
+          {
+            "name": "扎克",
+            "pos": 10
+          },
+          {
+            "name": "艾克",
+            "pos": 11
+          },
+          {
+            "name": "布隆",
+            "pos": 17
+          },
+          {
+            "name": "奥拉夫",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              31010,
+              539
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "纳尔",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              519,
+              551,
+              31010
+            ],
+            "isThreeStar": true,
+            "star": 3
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "塔里克"
+            "name": "塔里克",
+            "pos": 2
           },
           {
-            "name": "奥拉夫"
+            "name": "奥拉夫",
+            "pos": 8
           },
           {
-            "name": "纳尔"
+            "name": "纳尔",
+            "pos": 21
           },
           {
-            "name": "卡尔萨斯"
+            "name": "卡尔萨斯",
+            "pos": 22
           }
         ],
         "open": "野怪环节爆物理装多，奥拉夫数量多，拿到【狂斧渐强音】强化",
@@ -2925,13 +4928,15 @@
             519,
             539
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "纳尔",
           "equipIds": [
             539
-          ]
+          ],
+          "pos": 22
         },
         {
           "name": "安妮",
@@ -2941,13 +4946,16 @@
             581,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 3
         },
         {
-          "name": "艾克"
+          "name": "艾克",
+          "pos": 11
         },
         {
-          "name": "布隆"
+          "name": "布隆",
+          "pos": 17
         },
         {
           "name": "约里克",
@@ -2956,10 +4964,12 @@
             20017,
             609,
             31012
-          ]
+          ],
+          "pos": 9
         },
         {
-          "name": "扎克"
+          "name": "扎克",
+          "pos": 10
         }
       ],
       "hasSmeech": false,
@@ -2982,21 +4992,83 @@
       "jccCode": "【阵容码】#4安可伊泽瑞尔#MjIwMDIzMzU0MTU0ODE0MTIxNzk2MzI5NDg2MTU0",
       "strategyId": 16399,
       "strategy": {
+        "finalUnits": [
+          {
+            "name": "内瑟斯",
+            "pos": 2,
+            "equipIds": [
+              620,
+              613,
+              625
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "加里奥",
+            "pos": 3
+          },
+          {
+            "name": "瑟提",
+            "pos": 4
+          },
+          {
+            "name": "奎桑提",
+            "pos": 9
+          },
+          {
+            "name": "伊泽瑞尔",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              525,
+              617
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "卢锡安",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              535,
+              610,
+              617
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "烬",
+            "pos": 23
+          },
+          {
+            "name": "妮蔻",
+            "pos": 27
+          }
+        ],
         "earlyUnits": [
           {
-            "name": "瑟提"
+            "name": "瑟提",
+            "pos": 2
           },
           {
-            "name": "凯隐"
+            "name": "凯隐",
+            "pos": 8
           },
           {
-            "name": "伊莉丝"
+            "name": "伊莉丝",
+            "pos": 9
           },
           {
-            "name": "伊泽瑞尔"
+            "name": "伊泽瑞尔",
+            "pos": 21
           },
           {
-            "name": "妮蔻"
+            "name": "妮蔻",
+            "pos": 22
           }
         ],
         "open": "开局野怪爆出ez，物理装备多可以走这套阵容。",
@@ -3007,10 +5079,12 @@
       },
       "units": [
         {
-          "name": "瑟提"
+          "name": "瑟提",
+          "pos": 4
         },
         {
-          "name": "妮蔻"
+          "name": "妮蔻",
+          "pos": 27
         },
         {
           "name": "内瑟斯",
@@ -3020,7 +5094,8 @@
             581,
             597
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 2
         },
         {
           "name": "伊泽瑞尔",
@@ -3030,22 +5105,27 @@
             521,
             595
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "卢锡安",
           "equipIds": [
             553
-          ]
+          ],
+          "pos": 22
         },
         {
-          "name": "加里奥"
+          "name": "加里奥",
+          "pos": 3
         },
         {
-          "name": "奎桑提"
+          "name": "奎桑提",
+          "pos": 9
         },
         {
-          "name": "烬"
+          "name": "烬",
+          "pos": 23
         }
       ],
       "hasSmeech": false,
