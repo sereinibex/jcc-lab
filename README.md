@@ -1,6 +1,8 @@
 # 铲研所 · JCC Lab
 
-面向 **金铲铲之战 / 云顶之弈** 玩家的长期维护型跨平台全离线工具箱（支持 **Windows 桌面悬浮窗**、**iOS 无签 IPA** 与 **Web PWA**），当前完整适配 **S19 强音对决** 赛季。支持浅白 / 深黑双主题，核心资料与图标全部本地打包，热门强度榜单支持双端免重装热更新。
+面向 **金铲铲之战 / 云顶之弈** 玩家的长期维护型跨平台全离线工具箱（支持 **Web PWA 在线直开**、**Windows 桌面悬浮窗**、**iOS 无签 IPA**），当前完整适配 **S19 强音对决** 赛季。支持浅白 / 深黑双主题，核心资料与图标全部本地打包，热门强度榜单支持双端免重装热更新。
+
+- **在线网页版（PWA 全离线）**：**https://jcc.74759809.xyz**（已托管于 Cloudflare Pages，iPhone Safari 打开「分享 → 添加到主屏幕」即可免签永不掉签使用）
 
 ---
 
@@ -34,8 +36,8 @@
 - **安装版**：下载 `JccLab-Setup-<version>.exe`，按中文安装向导一步步安装并自动创建桌面快捷方式。
 
 ### iOS 端（无签 IPA / Web PWA）
+- **在线免安装 / Safari 添加到主屏幕（推荐，永不掉签）**：直接用 iPhone Safari 打开 **[https://jcc.74759809.xyz](https://jcc.74759809.xyz)**，点击底部「分享 → 添加到主屏幕」，即可作为全屏离线原生应用使用（每次推送 `main` 分支后由 Cloudflare Pages 自动更新）。
 - **无签 `.ipa` 安装**：下载 `JccLab-unsigned.ipa`，通过 **巨魔商店（TrollStore）** 永久免签安装，或使用 **AltStore / Sideloadly / 爱思助手** 自签安装到 iPhone。
-- **Safari 添加到主屏幕（PWA 全离线）**：将 `dist/` 部署至 Cloudflare Pages / Vercel / GitHub Pages，在 iPhone Safari 打开后点击「分享 → 添加到主屏幕」即可作为全屏离线应用使用。
 
 ---
 
