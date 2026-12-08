@@ -6,8 +6,8 @@ export const DEFAULT_RAW_URL =
 export const DEFAULT_CDN_URL =
   'https://cdn.jsdelivr.net/gh/sereinibex/jcc-lab@main/public/data/s19-meta.json';
 
-const META_CACHE_KEY = 'jcc_s19_meta_cache_v2';
-const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v2';
+const META_CACHE_KEY = 'jcc_s19_meta_cache_v3';
+const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v3';
 const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 
 export function countMetaEquips(meta: S19MetaData): number {

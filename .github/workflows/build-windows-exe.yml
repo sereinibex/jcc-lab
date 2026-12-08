@@ -3,12 +3,6 @@ name: Build Windows App
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-    paths-ignore:
-      - 'public/data/s19-meta.json'
-      - 'src/data/s19-meta.json'
-      - 'README.md'
     tags:
       - 'v*'
 

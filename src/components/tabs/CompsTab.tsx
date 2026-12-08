@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
-  BookmarkPlus,
   ChevronDown,
   ChevronUp,
   Copy,
@@ -13,7 +11,6 @@ import {
   Shield,
   Sparkles,
   Swords,
-  Trash2,
   X,
 } from 'lucide-react';
 import type {
@@ -26,18 +23,13 @@ import type {
 } from '../../types/s19';
 import type { SandboxEntry } from '../../store/useAppStore';
 import {
-  buildCompTransitions,
   classifyCompGear,
   computeCompActiveTraits,
+  computeUnitsActiveTraits,
+  hasOfficialStrategy,
   type GearRoleTag,
 } from '../../engine/compAnalyzer';
 import {
-  buildSolverModel,
-  decodeTeamCode,
-  encodeTeamCode,
-} from '../../engine/smeechSolver';
-import {
-  BottomSheet,
   matchesUnitSearch,
   TraitIcon,
   UnitAvatar,
@@ -47,13 +39,10 @@ import { EquipIcon } from '../ui/DetailModals';
 interface CompsTabProps {
   data: S19Data;
   metaData: S19MetaData;
-  customComps: MetaComp[];
   refreshing: boolean;
   isDesktop?: boolean;
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
-  onAddCustomComp: (comp: MetaComp) => void;
-  onRemoveCustomComp: (id: string) => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;
   onSendCompToSandbox: (entries: SandboxEntry[]) => void;
   onInspectUnit?: (name: string) => void;
@@ -62,7 +51,7 @@ interface CompsTabProps {
   onToast: (msg: string) => void;
 }
 
-type CompFilter = 'all' | 'strong' | 'smeech' | 'fast8' | 'reroll' | 'custom';
+type CompFilter = 'all' | 'strong' | 'smeech' | 'fast8' | 'reroll';
 
 function tierBadgeStyle(tier: string): string {
   switch (tier.toUpperCase()) {
@@ -94,13 +83,10 @@ export function gearRoleBadgeClass(roleTag: GearRoleTag): string {
 export const CompsTab: React.FC<CompsTabProps> = ({
   data,
   metaData,
-  customComps,
   refreshing,
   isDesktop = false,
   onPinComp,
   onRefreshMeta,
-  onAddCustomComp,
-  onRemoveCustomComp,
   onSendCompToPivot,
   onSendCompToSandbox,
   onInspectUnit,
@@ -113,13 +99,8 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [expandedUnlockKey, setExpandedUnlockKey] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
-  const [saveOpen, setSaveOpen] = useState(false);
-  const [saveName, setSaveName] = useState('');
-  const [saveCode, setSaveCode] = useState('');
-  const [saveErr, setSaveErr] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const model = useMemo(() => buildSolverModel(data), [data]);
   const unitsByName = useMemo(() => {
     const m: Record<string, S19Unit> = {};
     for (const u of data.units) m[u.name] = u;
@@ -136,9 +117,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     return m;
   }, [data.equips]);
 
-  const allComps = useMemo(() => {
-    return [...customComps, ...metaData.comps];
-  }, [customComps, metaData.comps]);
+  const allComps = metaData.comps;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -147,7 +126,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       if (filter === 'smeech' && !c.hasSmeech) return false;
       if (filter === 'fast8' && !(c.playstyle || '').includes('8')) return false;
       if (filter === 'reroll' && !(c.playstyle || '').includes('三')) return false;
-      if (filter === 'custom' && c.source !== 'custom') return false;
       if (!q) return true;
       if (c.name.toLowerCase().includes(q)) return true;
       return c.units.some((cu) => {
@@ -196,69 +174,29 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [filtered, activeComp]);
 
-  const handleCopyUnitsCode = async (unitList: { name: string; tftCode?: string }[], label: string) => {
-    const code = encodeTeamCode(unitList, false);
+  const handleCopyCode = async (comp: MetaComp) => {
+    const code = (comp.jccCode || '').trim();
     if (!code) {
-      onToast('生成阵容码失败');
+      onToast('该阵容暂无官方阵容码');
       return;
     }
     try {
       await navigator.clipboard.writeText(code);
-      onToast(`已复制「${label}」阵容码`);
+      onToast(`已复制「${comp.name}」金铲铲阵容码`);
     } catch {
       onToast(`阵容码：${code}`);
     }
-  };
-
-  const handleCopyCode = async (comp: MetaComp) => {
-    const codeUnits = comp.units
-      .map((cu) => {
-        const u = unitsByName[cu.name];
-        return u ? { name: u.name, tftCode: u.tftCode } : null;
-      })
-      .filter((x): x is { name: string; tftCode: string } => Boolean(x));
-    await handleCopyUnitsCode(codeUnits, comp.name);
-  };
-
-  const handleSaveCustom = (e: React.FormEvent) => {
-    e.preventDefault();
-    const decoded = decodeTeamCode(saveCode, model);
-    if (!decoded.length) {
-      setSaveErr('未识别到有效的 S19 阵容码（需 02...TFTSet19）');
-      return;
-    }
-    const name = saveName.trim() || `自存阵容 ${customComps.length + 1}`;
-    const unlockUnits = decoded.filter((u) => u.gated).map((u) => u.name);
-    const newComp: MetaComp = {
-      id: `custom_${Date.now()}`,
-      name,
-      source: 'custom',
-      tier: 'S',
-      tierRank: 0,
-      avgRank: null,
-      top4Rate: null,
-      top1Rate: null,
-      playRate: null,
-      playstyle: '我的收藏',
-      units: decoded.map((u) => ({ name: u.name })),
-      hasSmeech: decoded.some((u) => u.name === '史密奇'),
-      unlockUnits,
-    };
-    onAddCustomComp(newComp);
-    setSelectedId(newComp.id);
-    setSaveName('');
-    setSaveCode('');
-    setSaveErr('');
-    setSaveOpen(false);
-    setFilter('all');
-    onToast(`已收藏「${name}」`);
   };
 
   const renderCompDetail = (comp: MetaComp, isSplitDesktop: boolean) => {
     const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName);
     const gearedList = classifyCompGear(comp, unitsByName, equipsById);
     const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
-    const transitions = buildCompTransitions(comp, data, metaData);
+    const officialStrategy = hasOfficialStrategy(comp) ? comp.strategy! : null;
+    const earlyUnits = officialStrategy?.earlyUnits || [];
+    const earlyTraits = earlyUnits.length
+      ? computeUnitsActiveTraits(earlyUnits, unitsByName, traitsByName)
+      : [];
     const showTransitions = isSplitDesktop || mobileTransitionOpenId === comp.id;
     const unlockInfoOpenKey = expandedUnlockKey?.startsWith(`${comp.id}:`)
       ? expandedUnlockKey.slice(comp.id.length + 1)
@@ -317,10 +255,12 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             <button
               type="button"
               onClick={() => handleCopyCode(comp)}
-              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              disabled={!comp.jccCode}
+              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
+              title={comp.jccCode ? '复制金铲铲大数据官方阵容码' : '该阵容暂无官方阵容码'}
             >
               <Copy className="h-3.5 w-3.5" />
-              复制阵容码
+              {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
             </button>
             <button
               type="button"
@@ -347,16 +287,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             >
               <FlaskConical className="h-4 w-4" />
             </button>
-            {comp.source === 'custom' && (
-              <button
-                type="button"
-                onClick={() => onRemoveCustomComp(comp.id)}
-                className="rounded-xl p-1.5 text-[var(--text-muted)] hover:text-[var(--accent-rose)]"
-                aria-label="删除收藏"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            )}
           </div>
         </div>
 
@@ -536,156 +466,150 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           </div>
         )}
 
-        {/* Early / Mid Transitions & Tempo Guide */}
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
-          {!isSplitDesktop ? (
-            <button
-              type="button"
-              onClick={() =>
-                setMobileTransitionOpenId((cur) => (cur === comp.id ? null : comp.id))
-              }
-              className="flex w-full items-center justify-between text-left"
-            >
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-                <Shield className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                前期 / 中期强势过渡与运营节奏
-              </span>
-              {showTransitions ? (
-                <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
-              )}
-            </button>
-          ) : (
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-                <Shield className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                前期 / 中期强势过渡与运营节奏
-              </span>
-            </div>
-          )}
+        {/* Official Early Transition & Strategy Notes from jcc.datatft.com */}
+        {officialStrategy && (
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
+            {!isSplitDesktop ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileTransitionOpenId((cur) => (cur === comp.id ? null : comp.id))
+                }
+                className="flex w-full items-center justify-between text-left"
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                  <Shield className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                  前期过渡与运营思路
+                </span>
+                {showTransitions ? (
+                  <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
+                )}
+              </button>
+            ) : (
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                  <Shield className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                  前期过渡与运营思路
+                </span>
+              </div>
+            )}
 
-          {showTransitions && (
-            <div className="space-y-2.5">
-              {/* Item Holders */}
-              {(transitions.carryHolder || transitions.tankHolder) && (
-                <div className="flex flex-wrap gap-2 text-[11px]">
-                  {transitions.carryHolder && (
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1">
-                      <span className="font-semibold text-[var(--accent-amber)]">输出装打工：</span>
-                      <button
-                        type="button"
-                        onClick={() => onInspectUnit?.(transitions.carryHolder!.from.name)}
-                        className="font-semibold hover:text-[var(--accent-blue)]"
-                      >
-                        {transitions.carryHolder.from.name}
-                      </button>
-                      <ArrowRight className="h-3 w-3 text-[var(--text-muted)]" />
-                      <span>{transitions.carryHolder.to.name}</span>
-                    </div>
-                  )}
-                  {transitions.tankHolder && (
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1">
-                      <span className="font-semibold text-[var(--accent-blue)]">肉装打工：</span>
-                      <button
-                        type="button"
-                        onClick={() => onInspectUnit?.(transitions.tankHolder!.from.name)}
-                        className="font-semibold hover:text-[var(--accent-blue)]"
-                      >
-                        {transitions.tankHolder.from.name}
-                      </button>
-                      <ArrowRight className="h-3 w-3 text-[var(--text-muted)]" />
-                      <span>{transitions.tankHolder.to.name}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Early & Mid Boards */}
-              <div className="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
-                {[transitions.early, transitions.mid].map((stage) => (
-                  <div
-                    key={stage.levelLabel}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 space-y-2"
-                  >
+            {showTransitions && (
+              <div className="space-y-2.5">
+                {earlyUnits.length > 0 && (
+                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-xs font-semibold text-[var(--text-primary)]">
-                          {stage.levelLabel}
-                        </div>
-                        <div className="text-[10px] text-[var(--text-muted)]">{stage.stageHint}</div>
+                      <div className="text-xs font-semibold text-[var(--text-primary)]">
+                        前期过渡推荐（{earlyUnits.length} 弈子）
                       </div>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => handleCopyUnitsCode(stage.units, stage.levelLabel)}
-                          className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[10px] font-medium hover:bg-[var(--bg-hover)]"
-                          title="复制该过渡阵容码"
-                        >
-                          复制码
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onSendCompToSandbox(
-                              stage.units.map((u) => ({ name: u.name, star: 2 }))
-                            )
-                          }
-                          className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[10px] font-medium hover:bg-[var(--bg-hover)]"
-                          title="带入试算器"
-                        >
-                          试算
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSendCompToSandbox(
+                            earlyUnits.map((eu) => ({
+                              name: eu.name,
+                              star: eu.star || (eu.isThreeStar ? 3 : 2),
+                            }))
+                          )
+                        }
+                        className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[10px] font-medium hover:bg-[var(--bg-hover)]"
+                        title="带入试算器"
+                      >
+                        带入试算
+                      </button>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
-                      {stage.units.map((u) => (
-                        <button
-                          key={u.id}
-                          type="button"
-                          onClick={() => onInspectUnit?.(u.name)}
-                          className="flex flex-col items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1 hover:border-[var(--accent-blue)]"
-                        >
-                          <UnitAvatar unit={u} size="xs" />
-                          <span className="mt-0.5 max-w-[46px] truncate text-[10px] font-medium text-[var(--text-primary)]">
-                            {u.name}
-                          </span>
-                        </button>
-                      ))}
+                      {earlyUnits.map((eu) => {
+                        const u = unitsByName[eu.name];
+                        if (!u) return null;
+                        const eqList = (eu.equipIds || [])
+                          .map((id) => equipsById.get(id))
+                          .filter((x): x is S19Equip => Boolean(x));
+                        return (
+                          <div
+                            key={u.id}
+                            className="flex flex-col items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => onInspectUnit?.(u.name)}
+                              className="relative flex flex-col items-center hover:opacity-90"
+                            >
+                              {(eu.isThreeStar || (eu.star && eu.star >= 2)) && (
+                                <span className="absolute -top-1 right-0 z-10 rounded bg-[var(--accent-amber)] px-1 text-[8px] font-bold text-white">
+                                  {eu.isThreeStar ? '3★' : `${eu.star}★`}
+                                </span>
+                              )}
+                              <UnitAvatar unit={u} size="xs" />
+                              <span className="mt-0.5 max-w-[48px] truncate text-[10px] font-medium text-[var(--text-primary)]">
+                                {u.name}
+                              </span>
+                            </button>
+                            {eqList.length > 0 && (
+                              <div className="mt-0.5 flex items-center gap-0.5">
+                                {eqList.map((eq) => (
+                                  <button
+                                    key={eq.id}
+                                    type="button"
+                                    onClick={() => onInspectEquip?.(eq.id)}
+                                    title={eq.name}
+                                  >
+                                    <EquipIcon equip={eq} size="xs" />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
 
-                    {stage.activeTraits.length > 0 && (
+                    {earlyTraits.length > 0 && (
                       <div className="flex flex-wrap gap-1">
-                        {stage.activeTraits.map(({ trait, count }) => (
+                        {earlyTraits.map(({ trait, displayCount }) => (
                           <button
                             key={trait.id}
                             type="button"
                             onClick={() => onInspectTrait?.(trait.name)}
                             className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] hover:text-[var(--accent-blue)]"
                           >
-                            {count}
-                            {trait.isStarTrait ? '★' : ''} {trait.name}
+                            {displayCount} {trait.name}
                           </button>
                         ))}
                       </div>
                     )}
                   </div>
-                ))}
-              </div>
+                )}
 
-              {/* Tempo Bullet Steps */}
-              <div className="space-y-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 text-xs text-[var(--text-secondary)]">
-                {transitions.tempoSteps.map((step, i) => (
-                  <div key={i} className="leading-relaxed">
-                    <b className="text-[var(--text-primary)]">{i + 1}. </b>
-                    {step}
+                {(officialStrategy.open ||
+                  officialStrategy.core ||
+                  officialStrategy.earlyDesc ||
+                  officialStrategy.midDesc ||
+                  officialStrategy.finalDesc) && (
+                  <div className="space-y-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 text-xs text-[var(--text-secondary)]">
+                    {[
+                      ['开局思路', officialStrategy.open],
+                      ['核心要点', officialStrategy.core],
+                      ['前期过渡', officialStrategy.earlyDesc],
+                      ['中期过渡', officialStrategy.midDesc],
+                      ['后期成型', officialStrategy.finalDesc],
+                    ]
+                      .filter(([, text]) => Boolean(text))
+                      .map(([label, text]) => (
+                        <div key={label} className="leading-relaxed whitespace-pre-line">
+                          <b className="text-[var(--text-primary)]">{label}：</b>
+                          {text}
+                        </div>
+                      ))}
                   </div>
-                ))}
+                )}
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {/* Unlockable Units Inline Helper */}
         {comp.unlockUnits.length > 0 && (
@@ -754,16 +678,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
 
         <button
           type="button"
-          onClick={() => setSaveOpen(true)}
-          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-          title="导入并收藏阵容码"
-        >
-          <BookmarkPlus className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
-          {!compact && '收藏'}
-        </button>
-
-        <button
-          type="button"
           onClick={onRefreshMeta}
           disabled={refreshing}
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
@@ -782,7 +696,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             ['smeech', '含史密奇'],
             ['fast8', '速升8级'],
             ['reroll', '追三星'],
-            ['custom', `收藏 (${customComps.length})`],
           ] as [CompFilter, string][]
         ).map(([k, label]) => (
           <button
@@ -892,67 +805,6 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           )}
         </div>
       </div>
-
-      {/* Save Custom Comp Modal */}
-      <BottomSheet
-        open={saveOpen}
-        onClose={() => setSaveOpen(false)}
-        title="收藏阵容码"
-        subtitle="粘贴阵容码，永久保存到「收藏」。"
-      >
-        <form onSubmit={handleSaveCustom} className="space-y-3">
-          <div>
-            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-              阵容名称（选填）
-            </label>
-            <input
-              type="text"
-              value={saveName}
-              onChange={(e) => setSaveName(e.target.value)}
-              placeholder="例如：自用九五娑娜"
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-              阵容码（02...TFTSet19）
-            </label>
-            <textarea
-              rows={3}
-              value={saveCode}
-              onChange={(e) => {
-                setSaveCode(e.target.value);
-                if (saveErr) setSaveErr('');
-              }}
-              placeholder="粘贴阵容码"
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 font-mono text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none"
-            />
-          </div>
-          {saveErr && <p className="text-xs text-[var(--accent-rose)]">{saveErr}</p>}
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  const txt = await navigator.clipboard.readText();
-                  if (txt) setSaveCode(txt);
-                } catch {
-                  // ignore
-                }
-              }}
-              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
-            >
-              读取剪贴板
-            </button>
-            <button
-              type="submit"
-              className="rounded-xl bg-[var(--accent-solid)] px-5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
-            >
-              保存收藏
-            </button>
-          </div>
-        </form>
-      </BottomSheet>
     </div>
   );
 };

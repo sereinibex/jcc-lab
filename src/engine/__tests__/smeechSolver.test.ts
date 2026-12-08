@@ -16,9 +16,10 @@ import {
   solvePivot,
 } from '../smeechSolver';
 import {
-  buildCompTransitions,
   classifyCompGear,
   computeCompActiveTraits,
+  computeUnitsActiveTraits,
+  hasOfficialStrategy,
 } from '../compAnalyzer';
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
@@ -298,11 +299,33 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(geared.some((g) => g.roleTag === '主C')).toBe(true);
     expect(geared.some((g) => g.roleTag === '主坦' || g.roleTag === '主坦推荐')).toBe(true);
 
-    const transitions = buildCompTransitions(sonaComp, data, metaData);
-    expect(transitions.early.units.length).toBe(5);
-    expect(transitions.mid.units.length).toBe(7);
-    expect(transitions.early.units.every((u) => !u.needUnlock)).toBe(true);
-    expect(transitions.tempoSteps.length).toBeGreaterThanOrEqual(2);
+    const kdaEarly = computeUnitsActiveTraits(
+      [
+        { name: '蕾欧娜', star: 2 },
+        { name: '阿狸', star: 2 },
+      ],
+      unitsByName,
+      traitsByName
+    ).find((t) => t.trait.name === 'K/DA');
+    expect(kdaEarly?.displayCount).toBe('4★');
+
+    expect(hasOfficialStrategy(sonaComp)).toBe(
+      Boolean(
+        sonaComp.strategy &&
+          (sonaComp.strategy.earlyUnits?.length ||
+            sonaComp.strategy.open ||
+            sonaComp.strategy.core ||
+            sonaComp.strategy.earlyDesc ||
+            sonaComp.strategy.midDesc ||
+            sonaComp.strategy.finalDesc)
+      )
+    );
+    expect(
+      hasOfficialStrategy({
+        ...sonaComp,
+        strategy: { earlyDesc: '2-1 升4级，前期护卫过渡' },
+      })
+    ).toBe(true);
   });
 
   it('includes all 21 official JCC S19 trait/augment reward tables', () => {

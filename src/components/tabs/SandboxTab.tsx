@@ -3,26 +3,17 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Copy,
   Music,
   Send,
   Trash2,
-  Upload,
 } from 'lucide-react';
 import type { S19Data, S19Trait, S19Unit } from '../../types/s19';
 import type { PersistedState } from '../../store/useAppStore';
-import {
-  buildSolverModel,
-  decodeTeamCode,
-  deriveEnsemble,
-  encodeTeamCode,
-} from '../../engine/smeechSolver';
 import { evaluateBoardUnlocks } from '../../engine/unlockEvaluator';
 import { TraitIcon, UnitAvatar } from '../ui/Common';
 import { UnitPicker } from '../ui/UnitPicker';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
-import { ImportCodeSheet } from '../ui/ImportCodeSheet';
 
 interface SandboxTabProps {
   data: S19Data;
@@ -45,14 +36,11 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
   onSendToSmeech,
   onInspectUnit,
   onInspectTrait,
-  onToast,
 }) => {
   const [emblemOpen, setEmblemOpen] = useState(false);
   const [ensembleOpen, setEnsembleOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
   const [trackerOpen, setTrackerOpen] = useState(true);
 
-  const baseModel = useMemo(() => buildSolverModel(data), [data]);
   const unitsByName = useMemo(() => {
     const m: Record<string, S19Unit> = {};
     for (const u of data.units) m[u.name] = u;
@@ -197,37 +185,6 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
     }));
   };
 
-  const handleImportCode = (raw: string) => {
-    const model = deriveEnsemble(baseModel, activeEnsembleUnits);
-    const decoded = decodeTeamCode(raw, model);
-    if (!decoded.length) {
-      return { ok: false, message: '未识别到有效的 S19 阵容码' };
-    }
-    setState((s) => ({
-      ...s,
-      sandboxBoard: decoded.map((u) => ({ name: u.name, star: 1 })),
-    }));
-    onToast(`已导入 ${decoded.length} 个弈子到试算器`);
-    return { ok: true, message: 'ok' };
-  };
-
-  const handleCopyCode = async () => {
-    const code = encodeTeamCode(
-      boardAnalysis.entries.map((e) => ({ name: e.unit.name, tftCode: e.unit.tftCode })),
-      false
-    );
-    if (!code) {
-      onToast('请先添加棋子');
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(code);
-      onToast('已复制试算器阵容码');
-    } catch {
-      onToast(`阵容码：${code}`);
-    }
-  };
-
   const totalSandboxEmblems = Object.values(state.sandboxEmblems).reduce(
     (s, n) => s + n,
     0
@@ -311,24 +268,6 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
             }`}
           >
             纹章 {totalSandboxEmblems > 0 ? `(${totalSandboxEmblems})` : ''}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setImportOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)]"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            导入码
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyCode}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)]"
-          >
-            <Copy className="h-3.5 w-3.5" />
-            复制码
           </button>
 
           <button
@@ -586,12 +525,6 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({
         unitsByName={unitsByName}
         selectedUnits={activeEnsembleUnits}
         onSelect={onSelectEnsemble}
-      />
-
-      <ImportCodeSheet
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImport={handleImportCode}
       />
     </div>
   );

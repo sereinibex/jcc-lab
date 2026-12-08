@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import s19DataRaw from './data/s19-data.json';
 import s19MetaRaw from './data/s19-meta.json';
-import type { MetaComp, S19Data, S19MetaData } from './types/s19';
+import type { S19Data, S19MetaData } from './types/s19';
 import './types/desktop';
 import { useAppStore, type AppTab, type SandboxEntry } from './store/useAppStore';
 import {
@@ -254,26 +254,6 @@ export const App: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [setState, showToast]
-  );
-
-  const handleAddCustomComp = useCallback(
-    (comp: MetaComp) => {
-      setState((s) => ({
-        ...s,
-        customComps: [comp, ...s.customComps],
-      }));
-    },
-    [setState]
-  );
-
-  const handleRemoveCustomComp = useCallback(
-    (id: string) => {
-      setState((s) => ({
-        ...s,
-        customComps: s.customComps.filter((c) => c.id !== id),
-      }));
-    },
-    [setState]
   );
 
   const renderDetailModals = () => (
@@ -532,13 +512,10 @@ export const App: React.FC = () => {
               <CompsTab
                 data={s19Data}
                 metaData={metaData}
-                customComps={state.customComps}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
                 onPinComp={(compId) => void enterOverlay('comps', { compId })}
                 onRefreshMeta={() => void handleRefreshMeta(false)}
-                onAddCustomComp={handleAddCustomComp}
-                onRemoveCustomComp={handleRemoveCustomComp}
                 onSendCompToPivot={handleSendCompToPivot}
                 onSendCompToSandbox={handleSendCompToSandbox}
                 onInspectUnit={inspectUnit}

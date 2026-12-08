@@ -188,6 +188,16 @@ export interface MetaCompUnit {
   items?: string[];
   equipIds?: number[];
   isThreeStar?: boolean;
+  star?: number;
+}
+
+export interface MetaCompStrategy {
+  earlyUnits?: MetaCompUnit[];
+  open?: string;
+  core?: string;
+  earlyDesc?: string;
+  midDesc?: string;
+  finalDesc?: string;
 }
 
 export interface MetaComp {
@@ -202,6 +212,9 @@ export interface MetaComp {
   playRate: number | null;
   playstyle?: string;
   difficulty?: string;
+  jccCode?: string;
+  strategyId?: number;
+  strategy?: MetaCompStrategy;
   units: MetaCompUnit[];
   hasSmeech: boolean;
   unlockUnits: string[];

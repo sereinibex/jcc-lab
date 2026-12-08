@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Copy,
   Crown,
   Flame,
   FlaskConical,
@@ -12,9 +11,7 @@ import {
   Music,
   Pin,
   ShieldAlert,
-  Sparkles,
   Trash2,
-  Upload,
   Zap,
 } from 'lucide-react';
 import type { S19Data, S19MetaData, S19Trait, S19Unit } from '../../types/s19';
@@ -27,10 +24,7 @@ import type {
 import {
   buildSolverModel,
   countTraits,
-  decodeTeamCode,
   deriveEnsemble,
-  encodeTeamCode,
-  type BoardUnitResult,
   type PivotCard,
   type RecommendationCard,
 } from '../../engine/smeechSolver';
@@ -40,7 +34,6 @@ import { UnitPicker } from '../ui/UnitPicker';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
 import { UnlockedSheet } from '../ui/UnlockedSheet';
-import { ImportCodeSheet } from '../ui/ImportCodeSheet';
 
 interface SmeechTabProps {
   data: S19Data;
@@ -78,7 +71,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
   const [emblemOpen, setEmblemOpen] = useState(false);
   const [ensembleOpen, setEnsembleOpen] = useState(false);
   const [unlockedOpen, setUnlockedOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(true);
 
   const baseModel = useMemo(() => buildSolverModel(data), [data]);
@@ -232,40 +224,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
       const next = cur >= 3 ? 1 : cur + 1;
       return { ...s, stars: { ...s.stars, [name]: next } };
     });
-  };
-
-  const handleImportCode = (raw: string) => {
-    const decoded = decodeTeamCode(raw, baseModel);
-    if (!decoded.length) {
-      return { ok: false, message: '未识别到有效的 S19 阵容码（需 02...TFTSet19）' };
-    }
-    const filtered = decoded.filter((u) => u.name !== '史密奇');
-    const unlockedAdds = filtered.filter((u) => u.gated).map((u) => u.name);
-    setState((s) => ({
-      ...s,
-      owned: filtered.map((u) => u.name),
-      locked:
-        s.smeechMode === 'pivot'
-          ? s.locked.filter((n) => filtered.some((u) => u.name === n))
-          : s.locked,
-      unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
-    }));
-    onToast(`已导入 ${filtered.length} 个弈子`);
-    return { ok: true, message: 'ok' };
-  };
-
-  const copyTeamCode = async (board: BoardUnitResult[], withSmeech: boolean) => {
-    const code = encodeTeamCode(board, withSmeech, baseModel.self?.tftCode || '42a');
-    if (!code) {
-      onToast('生成阵容码失败');
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(code);
-      onToast(withSmeech ? '已复制阵容码（含史密奇）' : '已复制阵容码');
-    } catch {
-      onToast(`阵容码：${code}`);
-    }
   };
 
   const resultCount =
@@ -469,22 +427,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2.5">
           <button
             type="button"
-            onClick={() => copyTeamCode(card.board, false)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] active:scale-95"
-          >
-            <Copy className="h-3.5 w-3.5" />
-            复制阵容码
-          </button>
-          <button
-            type="button"
-            onClick={() => copyTeamCode(card.board, true)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] active:scale-95"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            含史密奇复制
-          </button>
-          <button
-            type="button"
             onClick={() => {
               const entries: SandboxEntry[] = card.board.map((b) => ({
                 name: b.name,
@@ -496,10 +438,11 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
               }
               onSendToSandbox(entries, embMap);
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] active:scale-95"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] active:scale-95"
             title="带入试算器"
           >
             <FlaskConical className="h-3.5 w-3.5" />
+            带入自由试算器
           </button>
         </div>
       </article>
@@ -675,15 +618,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
           >
             <Lock className="h-3.5 w-3.5" />
             已解锁 ({state.unlocked.length})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setImportOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] active:scale-95"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            导入码
           </button>
         </div>
 
@@ -863,14 +797,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
                     </span>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => copyTeamCode(pivotResult.current.board, true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-3 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
-                >
-                  <Copy className="h-3.5 w-3.5" />
-                  复制阵容码（含史密奇）
-                </button>
               </div>
             ) : !solving && (!pivotResult || pivotResult.picks.length === 0) ? (
               <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--accent-rose-soft)] p-4 text-xs text-[var(--accent-rose)]">
@@ -932,12 +858,6 @@ export const SmeechTab: React.FC<SmeechTabProps> = ({
         unlocked={state.unlocked}
         onToggleUnlocked={onToggleUnlocked}
         onResetUnlocked={onResetUnlocked}
-      />
-
-      <ImportCodeSheet
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImport={handleImportCode}
       />
     </div>
   );

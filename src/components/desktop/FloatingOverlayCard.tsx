@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -23,7 +22,6 @@ import {
   Sun,
   Swords,
   Trash2,
-  Upload,
   X,
   Zap,
 } from 'lucide-react';
@@ -45,14 +43,12 @@ import type {
   SmeechSortBy,
 } from '../../store/useAppStore';
 import {
-  buildCompTransitions,
   classifyCompGear,
   computeCompActiveTraits,
+  computeUnitsActiveTraits,
+  hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
 import {
-  buildSolverModel,
-  decodeTeamCode,
-  encodeTeamCode,
   type BoardUnitResult,
   type PivotCard,
   type RecommendationCard,
@@ -64,7 +60,6 @@ import { EquipIcon } from '../ui/DetailModals';
 import { RewardTableView } from '../ui/RewardTableView';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
-import { ImportCodeSheet } from '../ui/ImportCodeSheet';
 import { gearRoleBadgeClass } from '../tabs/CompsTab';
 
 interface FloatingOverlayCardProps {
@@ -87,7 +82,7 @@ interface FloatingOverlayCardProps {
   onToast: (msg: string) => void;
 }
 
-type OverlayCompFilter = 'all' | 'strong' | 'smeech' | 'custom';
+type OverlayCompFilter = 'all' | 'strong' | 'smeech';
 type OverlayUnlockFilter = 'locked' | 'cost7' | 'all';
 type OverlayWikiSection = 'units' | 'traits' | 'rewards' | 'equips' | 'augments' | 'rates';
 
@@ -162,7 +157,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
   const [pickerExpanded, setPickerExpanded] = useState(false);
   const [emblemOpen, setEmblemOpen] = useState(false);
   const [ensembleOpen, setEnsembleOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
 
   useEffect(() => {
     const onResize = () => setWindowWidth(window.innerWidth);
@@ -182,7 +176,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
     });
   };
 
-  const model = useMemo(() => buildSolverModel(data), [data]);
   const unitsByName = useMemo(() => {
     const m: Record<string, S19Unit> = {};
     for (const u of data.units) m[u.name] = u;
@@ -312,37 +305,13 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
     });
   };
 
-  const handleImportCode = (raw: string) => {
-    const decoded = decodeTeamCode(raw, model);
-    if (!decoded.length) {
-      return { ok: false, message: '未识别到有效 S19 阵容码' };
-    }
-    const filtered = decoded.filter((u) => u.name !== '史密奇');
-    const unlockedAdds = filtered.filter((u) => u.gated).map((u) => u.name);
-    setState((s) => ({
-      ...s,
-      owned: filtered.map((u) => u.name),
-      locked:
-        s.smeechMode === 'pivot'
-          ? s.locked.filter((n) => filtered.some((u) => u.name === n))
-          : s.locked,
-      unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
-    }));
-    onToast(`已导入 ${filtered.length} 个弈子`);
-    return { ok: true, message: 'ok' };
-  };
-
-  const allComps = useMemo(
-    () => [...state.customComps, ...metaData.comps],
-    [state.customComps, metaData.comps]
-  );
+  const allComps = metaData.comps;
 
   const filteredComps = useMemo(() => {
     const q = compSearch.trim().toLowerCase();
     return allComps.filter((c) => {
       if (compFilter === 'strong' && !['S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (compFilter === 'smeech' && !c.hasSmeech) return false;
-      if (compFilter === 'custom' && c.source !== 'custom') return false;
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
@@ -448,10 +417,15 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
     [selectedCompGeared]
   );
 
-  const selectedCompTransitions = useMemo(() => {
-    if (!selectedComp) return null;
-    return buildCompTransitions(selectedComp, data, metaData);
-  }, [selectedComp, data, metaData]);
+  const selectedCompStrategy = useMemo(() => {
+    if (!selectedComp || !hasOfficialStrategy(selectedComp)) return null;
+    return selectedComp.strategy!;
+  }, [selectedComp]);
+
+  const selectedCompEarlyTraits = useMemo(() => {
+    if (!selectedCompStrategy?.earlyUnits?.length) return [];
+    return computeUnitsActiveTraits(selectedCompStrategy.earlyUnits, unitsByName, traitsByName);
+  }, [selectedCompStrategy, unitsByName, traitsByName]);
 
   const unlockList = useMemo(() => getUnlockMetaList(data), [data]);
   const filteredUnlocks = useMemo(() => {
@@ -566,12 +540,15 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
     await window.desktopAPI?.setOpacity(next);
   };
 
-  const copyCode = async (units: { name: string; tftCode?: string }[], withSmeech: boolean) => {
-    const code = encodeTeamCode(units, withSmeech, model.self?.tftCode || '42a');
-    if (!code) return;
+  const copyCompJccCode = async (comp: MetaComp) => {
+    const code = (comp.jccCode || '').trim();
+    if (!code) {
+      onToast('该阵容暂无官方阵容码');
+      return;
+    }
     try {
       await navigator.clipboard.writeText(code);
-      onToast(withSmeech ? '已复制（含史密奇）' : '已复制阵容码');
+      onToast(`已复制「${comp.name}」金铲铲阵容码`);
     } catch {
       onToast(`阵容码：${code}`);
     }
@@ -825,15 +802,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                     }`}
                   >
                     纹章{totalEmblems > 0 ? `(${totalEmblems})` : ''}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setImportOpen(true)}
-                    className="inline-flex items-center gap-0.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-[var(--text-secondary)]"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    码
                   </button>
                 </div>
 
@@ -1094,25 +1062,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                           .join('；')}
                       </div>
                     )}
-
-                    <div className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => copyCode(activeSmeechCard.board, false)}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 text-xs font-medium"
-                      >
-                        <Copy className="h-3.5 w-3.5" />
-                        复制阵容码
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => copyCode(activeSmeechCard.board, true)}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[var(--accent-solid)] py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
-                      >
-                        <Sparkles className="h-3.5 w-3.5" />
-                        含史密奇复制
-                      </button>
-                    </div>
                   </div>
                 ) : (
                   <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-center text-xs text-[var(--text-muted)]">
@@ -1200,7 +1149,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                           ['all', `全部(${allComps.length})`],
                           ['strong', 'S/A'],
                           ['smeech', '史密奇'],
-                          ['custom', '收藏'],
                         ] as [OverlayCompFilter, string][]
                       ).map(([k, label]) => (
                         <button
@@ -1423,8 +1371,8 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                         </div>
                       )}
 
-                      {/* Early / Mid Transitions */}
-                      {selectedCompTransitions && (
+                      {/* Official Early Transition & Strategy Notes */}
+                      {selectedCompStrategy && (
                         <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">
                           <button
                             type="button"
@@ -1433,7 +1381,7 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                           >
                             <span className="inline-flex items-center gap-1">
                               <Shield className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                              前期 / 中期强势过渡推荐
+                              前期过渡与运营思路
                             </span>
                             {transitionOpen ? (
                               <ChevronUp className="h-3.5 w-3.5 text-[var(--text-muted)]" />
@@ -1444,81 +1392,84 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
 
                           {transitionOpen && (
                             <div className="space-y-1.5 pt-0.5">
-                              {(selectedCompTransitions.carryHolder ||
-                                selectedCompTransitions.tankHolder) && (
-                                <div className="flex flex-wrap gap-1.5 text-[10px]">
-                                  {selectedCompTransitions.carryHolder && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 border border-[var(--border-hairline)]">
-                                      <b className="text-[var(--accent-amber)]">输出打工：</b>
-                                      {selectedCompTransitions.carryHolder.from.name}
-                                      <ArrowRight className="h-2.5 w-2.5" />
-                                      {selectedCompTransitions.carryHolder.to.name}
-                                    </span>
-                                  )}
-                                  {selectedCompTransitions.tankHolder && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 border border-[var(--border-hairline)]">
-                                      <b className="text-[var(--accent-blue)]">肉装打工：</b>
-                                      {selectedCompTransitions.tankHolder.from.name}
-                                      <ArrowRight className="h-2.5 w-2.5" />
-                                      {selectedCompTransitions.tankHolder.to.name}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
-
-                              {[selectedCompTransitions.early, selectedCompTransitions.mid].map(
-                                (stage) => (
-                                  <div
-                                    key={stage.levelLabel}
-                                    className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 space-y-1"
-                                  >
-                                    <div className="flex items-center justify-between text-[11px]">
-                                      <span className="font-semibold text-[var(--text-primary)]">
-                                        {stage.levelLabel}
-                                      </span>
-                                      <button
-                                        type="button"
-                                        onClick={() => copyCode(stage.units, false)}
-                                        className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                                      >
-                                        复制码
-                                      </button>
+                              {selectedCompStrategy.earlyUnits &&
+                                selectedCompStrategy.earlyUnits.length > 0 && (
+                                  <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 space-y-1">
+                                    <div className="text-[11px] font-semibold text-[var(--text-primary)]">
+                                      前期过渡推荐（{selectedCompStrategy.earlyUnits.length} 弈子）
                                     </div>
                                     <div className="flex flex-wrap gap-1">
-                                      {stage.units.map((u) => (
-                                        <button
-                                          key={u.id}
-                                          type="button"
-                                          onClick={() => onInspectUnit(u.name)}
-                                          className="flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1 py-0.5 text-[10px] hover:border-[var(--accent-blue)]"
-                                        >
-                                          <UnitAvatar unit={u} size="xs" />
-                                          <span>{u.name}</span>
-                                        </button>
-                                      ))}
+                                      {selectedCompStrategy.earlyUnits.map((eu) => {
+                                        const u = unitsByName[eu.name];
+                                        if (!u) return null;
+                                        const eqList = (eu.equipIds || [])
+                                          .map((id) => equipsById.get(id))
+                                          .filter((x): x is S19Equip => Boolean(x));
+                                        return (
+                                          <div
+                                            key={u.id}
+                                            className="flex flex-col items-center rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1 py-0.5 text-[10px]"
+                                          >
+                                            <button
+                                              type="button"
+                                              onClick={() => onInspectUnit(u.name)}
+                                              className="flex items-center gap-1 hover:text-[var(--accent-blue)]"
+                                            >
+                                              <UnitAvatar unit={u} size="xs" />
+                                              <span>{u.name}</span>
+                                            </button>
+                                            {eqList.length > 0 && (
+                                              <div className="mt-0.5 flex items-center gap-0.5">
+                                                {eqList.map((eq) => (
+                                                  <button
+                                                    key={eq.id}
+                                                    type="button"
+                                                    onClick={() => onInspectEquip(eq.id)}
+                                                    title={eq.name}
+                                                  >
+                                                    <EquipIcon equip={eq} size="xs" />
+                                                  </button>
+                                                ))}
+                                              </div>
+                                            )}
+                                          </div>
+                                        );
+                                      })}
                                     </div>
-                                    {stage.activeTraits.length > 0 && (
+                                    {selectedCompEarlyTraits.length > 0 && (
                                       <div className="flex flex-wrap gap-1 text-[10px] text-[var(--text-muted)]">
-                                        {stage.activeTraits.map(({ trait, count }) => (
+                                        {selectedCompEarlyTraits.map(({ trait, displayCount }) => (
                                           <span key={trait.id}>
-                                            {count}
-                                            {trait.isStarTrait ? '★' : ''} {trait.name}
+                                            {displayCount} {trait.name}
                                           </span>
                                         ))}
                                       </div>
                                     )}
                                   </div>
-                                )
-                              )}
+                                )}
 
-                              <div className="space-y-0.5 text-[11px] text-[var(--text-secondary)]">
-                                {selectedCompTransitions.tempoSteps.map((step, idx) => (
-                                  <div key={idx}>
-                                    <b className="text-[var(--text-primary)]">{idx + 1}. </b>
-                                    {step}
-                                  </div>
-                                ))}
-                              </div>
+                              {(selectedCompStrategy.open ||
+                                selectedCompStrategy.core ||
+                                selectedCompStrategy.earlyDesc ||
+                                selectedCompStrategy.midDesc ||
+                                selectedCompStrategy.finalDesc) && (
+                                <div className="space-y-1 text-[11px] text-[var(--text-secondary)]">
+                                  {[
+                                    ['开局', selectedCompStrategy.open],
+                                    ['核心', selectedCompStrategy.core],
+                                    ['前期', selectedCompStrategy.earlyDesc],
+                                    ['中期', selectedCompStrategy.midDesc],
+                                    ['后期', selectedCompStrategy.finalDesc],
+                                  ]
+                                    .filter(([, text]) => Boolean(text))
+                                    .map(([label, text]) => (
+                                      <div key={label} className="whitespace-pre-line">
+                                        <b className="text-[var(--text-primary)]">{label}：</b>
+                                        {text}
+                                      </div>
+                                    ))}
+                                </div>
+                              )}
                             </div>
                           )}
                         </div>
@@ -1538,18 +1489,12 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                       <div className="flex gap-1.5">
                         <button
                           type="button"
-                          onClick={() =>
-                            copyCode(
-                              selectedComp.units
-                                .map((u) => unitsByName[u.name])
-                                .filter((x): x is S19Unit => Boolean(x)),
-                              false
-                            )
-                          }
-                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 text-xs font-medium text-[var(--text-primary)]"
+                          onClick={() => copyCompJccCode(selectedComp)}
+                          disabled={!selectedComp.jccCode}
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 text-xs font-medium text-[var(--text-primary)] disabled:opacity-45"
                         >
                           <Copy className="h-3.5 w-3.5" />
-                          复制阵容码
+                          {selectedComp.jccCode ? '复制阵容码' : '暂无阵容码'}
                         </button>
                         <button
                           type="button"
@@ -2099,12 +2044,6 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
         unitsByName={unitsByName}
         selectedUnits={activeEnsembleUnits}
         onSelect={onSelectEnsemble}
-      />
-
-      <ImportCodeSheet
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImport={handleImportCode}
       />
     </div>
   );

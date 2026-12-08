@@ -5,7 +5,10 @@ const ROOT = process.cwd();
 const S19_DATA_PATH = path.join(ROOT, 'src/data/s19-data.json');
 const OUT_SRC_PATH = path.join(ROOT, 'src/data/s19-meta.json');
 const OUT_PUBLIC_PATH = path.join(ROOT, 'public/data/s19-meta.json');
-const DATATFT_H5_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
+const DATATFT_H5_URLS = [
+  'https://jcc.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json',
+  'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json',
+];
 const JCC_COMPS_URL = 'https://jcc.datatft.com/comps';
 
 const SEED_JCC_COMPS = [
@@ -289,45 +292,192 @@ function resolveCanonicalName(rawName, chessId, unitByName, chessIdMap) {
   return null;
 }
 
-function buildEquipIdMap(datatft) {
+function buildEquipCodeMaps(datatft) {
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   const byTftOrEquipId = new Map();
-  for (const e of datatft.equips19 || []) {
+  const equipCodeMap = new Map();
+  const rawList = datatft.equips19 || [];
+  const excluded = new Set([612, 545, 573, 31004, 31005, 31006, 31007, 2252]);
+  const tail = new Set([31004, 31005, 31006, 31007]);
+  const ordered = [
+    ...rawList.filter((e) => !excluded.has(Number(e.equipId))),
+    ...rawList.filter((e) => tail.has(Number(e.equipId))),
+  ];
+
+  for (let i = 0; i < rawList.length; i++) {
+    const e = rawList[i];
     const id = Number(e.equipId);
     if (!Number.isFinite(id)) continue;
     byTftOrEquipId.set(String(id), id);
     if (e.tftId != null) byTftOrEquipId.set(String(e.tftId), id);
   }
-  return byTftOrEquipId;
+
+  for (let t = 0; t < ordered.length; t++) {
+    const e = ordered[t];
+    const id = Number(e.equipId);
+    if (!Number.isFinite(id)) continue;
+    const i = Math.trunc(t / alpha.length);
+    const code = e.code || `${alpha[i] || ''}${alpha[t - i * alpha.length] || ''}`;
+    if (code) equipCodeMap.set(String(code), id);
+  }
+
+  return { equipIdMap: byTftOrEquipId, equipCodeMap };
 }
 
 async function buildDatatftMaps() {
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   const chessIdMap = new Map();
+  const heroCodeMap = new Map();
   let equipIdMap = new Map();
-  try {
-    const res = await fetch(DATATFT_H5_URL);
-    if (!res.ok) return { chessIdMap, equipIdMap };
-    const data = await res.json();
-    for (const h of data.heros19 || []) {
-      const key = String(h.key || '');
-      let name = String(h.displayName || '').trim();
-      if (name === '阿卡丽') {
-        if (key.includes('KDA')) name = '阿卡丽 (K/DA)';
-        else if (key.includes('TrueDamage')) name = '阿卡丽 (真实伤害)';
+  let equipCodeMap = new Map();
+
+  for (const url of DATATFT_H5_URLS) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      let c = 0;
+      for (const h of data.heros19 || []) {
+        const key = String(h.key || '');
+        let name = String(h.displayName || '').trim();
+        if (name === '阿卡丽') {
+          if (key.includes('KDA')) name = '阿卡丽 (K/DA)';
+          else if (key.includes('TrueDamage')) name = '阿卡丽 (真实伤害)';
+        }
+        if (h.chessId) {
+          chessIdMap.set(String(h.chessId), name);
+          const code = h.code || `z${alpha[c++] || ''}`;
+          heroCodeMap.set(String(code), Number(h.chessId));
+        }
       }
-      if (h.chessId) chessIdMap.set(String(h.chessId), name);
+      const eqMaps = buildEquipCodeMaps(data);
+      equipIdMap = eqMaps.equipIdMap;
+      equipCodeMap = eqMaps.equipCodeMap;
+      return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap };
+    } catch {
+      // try next URL
     }
-    equipIdMap = buildEquipIdMap(data);
-  } catch {
-    // Fallback gracefully if h5 json cannot be fetched
   }
-  return { chessIdMap, equipIdMap };
+  return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap };
 }
 
-async function scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap) {
+const JCC_MAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!<>.';
+
+function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName) {
+  let e = String(rawUrl || '')
+    .trim()
+    .replace(/^https?:\/\/(?:www|jcc)\.datatft\.com\/(?:team-builder|simulator)\//i, '')
+    .replace('%7C', '|')
+    .replace(' ', '');
+  if (e.endsWith('.')) e = e.slice(0, -1);
+  const seasonMatch = e.match(/s(\d{1,2})$/);
+  if (seasonMatch) e = e.slice(0, -(seasonMatch[1].length + 1));
+  if (!e) return [];
+  try {
+    e = decodeURIComponent(e);
+  } catch {
+    // keep raw string
+  }
+
+  const units = [];
+  const seenNames = new Set();
+  let s = 0;
+
+  while (s < e.length) {
+    if (e[s] === '|') break;
+    const posChar = e[s++];
+    const posIdx = JCC_MAP_CHARS.indexOf(posChar);
+    if (posIdx < 0) break;
+
+    const hCode = e.slice(s, s + 2);
+    s += 2;
+    const chessId = heroCodeMap.get(hCode);
+    if (chessId == null) break;
+
+    const equipIds = [];
+    if (s < e.length && /^\d$/.test(e[s])) {
+      const eqCount = parseInt(e[s++], 10);
+      for (let u = 0; u < eqCount; u++) {
+        const eqCode = e.slice(s, s + 2);
+        s += 2;
+        const eqId = equipCodeMap.get(eqCode);
+        if (eqId != null) equipIds.push(eqId);
+      }
+    }
+
+    if (e[s] === '~') {
+      s++;
+      const pCount = parseInt(e[s++], 10) || 0;
+      s += pCount * 3;
+    }
+
+    let star;
+    if (e[s] === '*') {
+      s++;
+      const parsedStar = parseInt(e[s++], 10);
+      if (Number.isFinite(parsedStar) && parsedStar >= 1 && parsedStar <= 3) {
+        star = parsedStar;
+      }
+    }
+
+    if (e[s] === '_') {
+      s += 3;
+    }
+
+    while (e[s] === '^') {
+      s += 2;
+    }
+
+    let isMain = false;
+    if (e[s] === '-') {
+      s += 2;
+      isMain = true;
+    }
+
+    if (posIdx < 28) {
+      const canonical = resolveCanonicalName('', chessId, unitByName, chessIdMap);
+      if (canonical && !seenNames.has(canonical)) {
+        seenNames.add(canonical);
+        units.push({
+          name: canonical,
+          ...(isMain ? { isCarry: true } : {}),
+          ...(equipIds.length ? { equipIds: equipIds.slice(0, 3) } : {}),
+          ...(star === 3 ? { isThreeStar: true } : {}),
+          ...(star != null ? { star } : {}),
+        });
+      }
+    }
+  }
+
+  return units;
+}
+
+function cleanStrategyText(raw) {
+  return String(raw || '')
+    .replace(/\r/g, '')
+    .trim();
+}
+
+async function scrapeLiveJccComps(unitByName, maps) {
+  const { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap } = maps;
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    let apiTeamList = [];
+    page.on('response', async (res) => {
+      try {
+        if (res.url().includes('/team/list') && res.status() === 200) {
+          const json = await res.json();
+          if (json?.code === 1 && Array.isArray(json?.data?.list)) {
+            apiTeamList = json.data.list;
+          }
+        }
+      } catch {
+        // ignore non-json responses
+      }
+    });
+
     await page.goto(JCC_COMPS_URL, { waitUntil: 'networkidle', timeout: 45000 });
     await page.waitForSelector('.comp-component', { timeout: 30000 });
     await page.waitForTimeout(1500);
@@ -404,6 +554,16 @@ async function scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap) {
       throw new Error(`Scraped only ${rawComps.length} comps from jcc.datatft.com`);
     }
 
+    const apiByTitle = new Map();
+    const apiByNormTitle = new Map();
+    for (const item of apiTeamList) {
+      const t = String(item.title || '').trim();
+      if (t) {
+        apiByTitle.set(t, item);
+        apiByNormTitle.set(t.replace(/\s+/g, ''), item);
+      }
+    }
+
     const mapped = [];
     for (const rc of rawComps) {
       if (!rc.name || !rc.heroes.length) continue;
@@ -445,6 +605,14 @@ async function scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap) {
         carrySet.add(sortedByCost[0]);
       }
 
+      const apiMatch =
+        apiByTitle.get(rc.name) || apiByNormTitle.get(rc.name.replace(/\s+/g, ''));
+      const jccCode = apiMatch?.jccCode ? String(apiMatch.jccCode).trim() : '';
+      const strategyId =
+        apiMatch?.strategyId && Number(apiMatch.strategyId) > 0
+          ? Number(apiMatch.strategyId)
+          : undefined;
+
       mapped.push({
         name: rc.name,
         tier: ['S', 'A', 'B', 'C', 'D'].includes(rc.tier) ? rc.tier : 'B',
@@ -454,12 +622,67 @@ async function scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap) {
         top4Rate: parsePercent(rc.stats['前四率'], false),
         top1Rate: parsePercent(rc.stats['登顶率'], false),
         playRate: parsePercent(rc.stats['出场率'], true),
+        ...(jccCode ? { jccCode } : {}),
+        ...(strategyId ? { strategyId } : {}),
         units,
         carries: Array.from(carrySet),
         unitEquips,
         threeStarUnits,
       });
     }
+
+    // Fetch official transition boards & strategy notes for comps with strategyId
+    const uniqueStrategyIds = Array.from(
+      new Set(mapped.map((m) => m.strategyId).filter((id) => Number.isFinite(id)))
+    );
+    const strategyById = new Map();
+    for (const sid of uniqueStrategyIds) {
+      try {
+        const respPromise = page.waitForResponse(
+          (r) => r.url().includes('/team/strategy') && r.status() === 200,
+          { timeout: 12000 }
+        );
+        await page.goto(`https://jcc.datatft.com/comps/tier?id=${sid}&season=19`, {
+          waitUntil: 'domcontentloaded',
+          timeout: 15000,
+        });
+        const resp = await respPromise;
+        const json = await resp.json();
+        if (json?.code === 1 && json?.data) {
+          strategyById.set(sid, json.data);
+        }
+      } catch {
+        // skip slow or missing strategy without failing the entire scrape
+      }
+    }
+
+    for (const comp of mapped) {
+      if (!comp.strategyId) continue;
+      const st = strategyById.get(comp.strategyId);
+      if (!st) continue;
+      if (!comp.jccCode && st.jccCode) {
+        comp.jccCode = String(st.jccCode).trim();
+      }
+      const earlyUnits = st.earlyTeamUrl
+        ? decodeJccTeamUrl(st.earlyTeamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
+        : [];
+      const open = cleanStrategyText(st.open);
+      const core = cleanStrategyText(st.core);
+      const earlyDesc = cleanStrategyText(st.earlyDesc);
+      const midDesc = cleanStrategyText(st.midDesc);
+      const finalDesc = cleanStrategyText(st.finalDesc);
+      if (earlyUnits.length || open || core || earlyDesc || midDesc || finalDesc) {
+        comp.strategy = {
+          ...(earlyUnits.length ? { earlyUnits } : {}),
+          ...(open ? { open } : {}),
+          ...(core ? { core } : {}),
+          ...(earlyDesc ? { earlyDesc } : {}),
+          ...(midDesc ? { midDesc } : {}),
+          ...(finalDesc ? { finalDesc } : {}),
+        };
+      }
+    }
+
     return mapped;
   } finally {
     await browser.close();
@@ -496,6 +719,9 @@ function buildMetaPayload(rawList, unitByName) {
       playRate: c.playRate,
       playstyle: c.playstyle || '',
       difficulty: c.difficulty || '',
+      ...(c.jccCode ? { jccCode: c.jccCode } : {}),
+      ...(c.strategyId ? { strategyId: c.strategyId } : {}),
+      ...(c.strategy ? { strategy: c.strategy } : {}),
       units,
       hasSmeech: c.units.includes('史密奇'),
       unlockUnits,
@@ -567,8 +793,8 @@ async function main() {
     console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
   } else {
     console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
-    const { chessIdMap, equipIdMap } = await buildDatatftMaps();
-    rawList = await scrapeLiveJccComps(unitByName, chessIdMap, equipIdMap);
+    const maps = await buildDatatftMaps();
+    rawList = await scrapeLiveJccComps(unitByName, maps);
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 
