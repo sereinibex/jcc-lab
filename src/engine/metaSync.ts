@@ -1,6 +1,7 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type { S19MetaData } from '../types/s19';
 
+export const DEFAULT_EDGE_URL = 'https://jcc.74759809.xyz/api/meta';
 export const DEFAULT_RAW_URL =
   'https://raw.githubusercontent.com/sereinibex/jcc-lab/main/public/data/s19-meta.json';
 export const DEFAULT_CDN_URL =
@@ -110,8 +111,9 @@ export async function fetchLatestMeta(
   const bust = Math.floor(Date.now() / 60000);
   const candidates = [
     customUrl && customUrl.trim() ? customUrl.trim() : '',
-    `${DEFAULT_RAW_URL}?t=${bust}`,
+    `${DEFAULT_EDGE_URL}?t=${bust}`,
     `${DEFAULT_CDN_URL}?t=${bust}`,
+    `${DEFAULT_RAW_URL}?t=${bust}`,
   ].filter(Boolean);
 
   const currentTs = currentMeta ? Date.parse(currentMeta.meta.updatedAt) || 0 : 0;

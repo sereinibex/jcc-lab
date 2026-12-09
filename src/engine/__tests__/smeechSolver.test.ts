@@ -35,6 +35,9 @@ import {
   extractNameFromJccCode,
   resolveAiParsedUnits,
 } from '../curatedSync';
+import { sanitizeCardFilename } from '../compCardExporter';
+import { DEFAULT_EDGE_URL } from '../metaSync';
+import { DEFAULT_NOTICES_EDGE_URL } from '../noticesSync';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -663,5 +666,10 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(resolved[0].pos).toBe(3);
     expect(resolved[1].isCarry).toBe(true);
     expect(resolved[1].equipIds?.length).toBe(2);
+
+    // Share card filename sanitizer & Cloudflare edge sync endpoints
+    expect(sanitizeCardFilename('6护卫/烈娜塔: S级')).toBe('铲研所-6护卫-烈娜塔-S级.png');
+    expect(DEFAULT_EDGE_URL).toBe('https://jcc.74759809.xyz/api/meta');
+    expect(DEFAULT_NOTICES_EDGE_URL).toBe('https://jcc.74759809.xyz/api/notices');
   });
 });

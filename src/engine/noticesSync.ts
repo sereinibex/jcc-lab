@@ -1,6 +1,7 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type { JccNoticesData } from '../types/s19';
 
+export const DEFAULT_NOTICES_EDGE_URL = 'https://jcc.74759809.xyz/api/notices';
 export const DEFAULT_NOTICES_RAW_URL =
   'https://raw.githubusercontent.com/sereinibex/jcc-lab/main/public/data/jcc-notices.json';
 export const DEFAULT_NOTICES_CDN_URL =
@@ -95,8 +96,9 @@ export async function fetchLatestNotices(
 ): Promise<{ ok: true; data: JccNoticesData; sourceUrl: string } | { ok: false; error: string }> {
   const bust = Math.floor(Date.now() / 60000);
   const candidates = [
-    `${DEFAULT_NOTICES_RAW_URL}?t=${bust}`,
+    `${DEFAULT_NOTICES_EDGE_URL}?t=${bust}`,
     `${DEFAULT_NOTICES_CDN_URL}?t=${bust}`,
+    `${DEFAULT_NOTICES_RAW_URL}?t=${bust}`,
   ];
 
   const currentTs = currentNotices ? getLatestPublishTime(currentNotices) : 0;

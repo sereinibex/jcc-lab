@@ -12,6 +12,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Share2,
   Shield,
   Sparkles,
   Star,
@@ -42,6 +43,7 @@ import {
 } from '../ui/Common';
 import { EquipIcon } from '../ui/DetailModals';
 import { HexBoardView } from '../ui/HexBoardView';
+import { ShareCompCardModal } from '../ui/ShareCompCardModal';
 import { augmentRankBadgeClass } from './WikiTab';
 
 interface CompsTabProps {
@@ -109,6 +111,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
+  const [shareComp, setShareComp] = useState<MetaComp | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const unitsByName = useMemo(() => {
@@ -766,6 +769,15 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             <Copy className="h-3.5 w-3.5" />
             {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
           </button>
+          <button
+            type="button"
+            onClick={() => setShareComp(comp)}
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+            title="一键生成高清一图流分享卡片"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            分享图
+          </button>
           {comp.units.length > 0 && (
             <>
               <button
@@ -956,6 +968,15 @@ export const CompsTab: React.FC<CompsTabProps> = ({
               >
                 <Copy className="h-3.5 w-3.5" />
                 {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShareComp(comp)}
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                title="一键生成高清一图流分享卡片"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                分享图
               </button>
               {comp.units.length > 0 && (
                 <>
@@ -1225,6 +1246,13 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           )}
         </div>
       </div>
+
+      <ShareCompCardModal
+        comp={shareComp}
+        data={data}
+        onClose={() => setShareComp(null)}
+        onToast={onToast}
+      />
 
       {/* Fullscreen Lightbox for Curated Infographic Image */}
       {lightboxImage && (

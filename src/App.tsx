@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   Bell,
   BookOpen,
@@ -44,6 +45,7 @@ import {
   getSavedAdminToken,
 } from './engine/curatedSync';
 import { CuratedAdminModal } from './components/ui/CuratedAdminModal';
+import { ClientDownloadModal } from './components/ui/ClientDownloadModal';
 import { SmeechTab } from './components/tabs/SmeechTab';
 import { CompsTab } from './components/tabs/CompsTab';
 import { WikiTab } from './components/tabs/WikiTab';
@@ -74,7 +76,9 @@ export const App: React.FC = () => {
   } = useAppStore();
 
   const isDesktop = Boolean(window.desktopAPI?.isDesktop);
+  const isWebClient = !isDesktop && !Capacitor.isNativePlatform();
   const [overlayMode, setOverlayMode] = useState(false);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [metaData, setMetaData] = useState<S19MetaData>(() => getInitialMetaData(bundledMeta));
   const [noticesData, setNoticesData] = useState<JccNoticesData>(() =>
     getInitialNoticesData(bundledNotices)
@@ -482,6 +486,11 @@ export const App: React.FC = () => {
         onToast={showToast}
       />
 
+      <ClientDownloadModal
+        open={downloadModalOpen}
+        onClose={() => setDownloadModalOpen(false)}
+      />
+
       {renderDetailModals()}
         {toastMsg && (
           <div className="pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--accent-solid-fg)] shadow-lg">
@@ -532,6 +541,19 @@ export const App: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-1.5 no-drag">
+            {isWebClient && (
+              <button
+                type="button"
+                onClick={() => setDownloadModalOpen(true)}
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--accent-blue)]/35 bg-[var(--accent-blue-soft)] px-2 sm:px-2.5 text-xs font-semibold text-[var(--accent-blue)] hover:opacity-90 active:scale-95"
+                title="下载 iOS IPA 与 Windows 桌面端"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">下载客户端</span>
+                <span className="sm:hidden">客户端</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={openNotices}
@@ -794,6 +816,11 @@ export const App: React.FC = () => {
         onUpdated={(store) => setCuratedStore(store)}
         onAdminStateChange={(authed) => setIsAdminAuthed(authed)}
         onToast={showToast}
+      />
+
+      <ClientDownloadModal
+        open={downloadModalOpen}
+        onClose={() => setDownloadModalOpen(false)}
       />
 
       {renderDetailModals()}
