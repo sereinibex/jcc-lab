@@ -30,7 +30,11 @@ import {
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 import { calculateRollOdds } from '../rollOdds';
-import { curatedRecordsToMetaComps } from '../curatedSync';
+import {
+  curatedRecordsToMetaComps,
+  extractNameFromJccCode,
+  resolveAiParsedUnits,
+} from '../curatedSync';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -640,5 +644,24 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(mapped[0].hasSmeech).toBe(true);
     expect(mapped[0].units.map((u) => u.name)).toEqual(['史密奇', '萨勒芬妮']);
     expect(mapped[0].unlockUnits).toContain('史密奇');
+
+    // JCC code title extraction & AI slang/equip/pos resolution
+    expect(
+      extractNameFromJccCode('【阵容码】#爵士金克丝（一图铲铲）#MjE5OTkxMDM3NTQ5OTAzNzgxNzk2MjYxMDQ0Nzc1')
+    ).toBe('爵士金克丝（一图铲铲）');
+    const resolved = resolveAiParsedUnits(
+      [
+        { name: '狗头', isCarry: false, isThreeStar: true, equipNames: ['泰坦', '狂徒'], pos: 3 },
+        { name: '天使', isCarry: true, equipNames: ['羊刀', '青龙刀'], pos: 21 },
+        { name: '不存在的召唤物' },
+      ],
+      data
+    );
+    expect(resolved.map((u) => u.name)).toEqual(['内瑟斯', '凯尔']);
+    expect(resolved[0].isThreeStar).toBe(true);
+    expect(resolved[0].equipIds?.length).toBe(2);
+    expect(resolved[0].pos).toBe(3);
+    expect(resolved[1].isCarry).toBe(true);
+    expect(resolved[1].equipIds?.length).toBe(2);
   });
 });

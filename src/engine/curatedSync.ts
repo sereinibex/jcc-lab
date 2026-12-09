@@ -3,6 +3,7 @@ import type {
   CuratedCompRecord,
   CuratedCompsStore,
   MetaComp,
+  MetaCompUnit,
   S19Data,
 } from '../types/s19';
 
@@ -268,6 +269,8 @@ export function curatedRecordsToMetaComps(
       .filter((name) => Boolean(unitByName.get(name)?.needUnlock));
     const tier = (rec.tier || 'S').toUpperCase();
 
+    const hasPos = validUnits.some((u) => u.pos != null);
+
     return {
       id: rec.id,
       name: rec.name,
@@ -288,6 +291,7 @@ export function curatedRecordsToMetaComps(
       playstyle: rec.playstyle || '版主推荐',
       difficulty: '',
       ...(rec.jccCode ? { jccCode: rec.jccCode } : {}),
+      ...(hasPos ? { strategy: { finalUnits: validUnits } } : {}),
       units: validUnits,
       hasSmeech: validUnits.some((u) => u.name === '史密奇'),
       unlockUnits,
@@ -334,4 +338,247 @@ export async function compressImageToDataUrl(
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
+}
+
+export interface AiParsedCompDraft {
+  name: string;
+  tier: 'S' | 'A' | 'B' | 'C';
+  playstyle: string;
+  author: string;
+  jccCode: string;
+  notes: string;
+  units: MetaCompUnit[];
+  model?: string;
+}
+
+const EQUIP_SLANG: Record<string, string> = {
+  青龙刀: '朔极之矛',
+  羊刀: '鬼索的狂暴之刃',
+  大天使: '大天使之杖',
+  科技枪: '海克斯科技枪刃',
+  泰坦: '泰坦的坚决',
+  狂徒: '狂徒铠甲',
+  板甲: '石像鬼石板甲',
+  反甲: '棘刺背心',
+  龙牙: '巨龙之爪',
+  日炎: '日炎斗篷',
+  离子: '离子火花',
+  鬼书: '莫雷洛秘典',
+  红霸符: '红霸符',
+  蓝霸符: '蓝霸符',
+  无尽: '无尽之刃',
+  轻语: '最后的轻语',
+  巨杀: '巨人杀手',
+  法爆: '珠光护手',
+  帽子: '灭世者的死亡之帽',
+  饮血: '汲取剑',
+  饮血剑: '汲取剑',
+  血手: '斯特拉克的挑战护手',
+  夜刃: '夜之锋刃',
+  水银: '水银',
+  正义: '正义之手',
+  纳什: '纳什之牙',
+  头盔: '适应性头盔',
+  冕卫: '冕卫',
+  破防者: '破防者',
+  强袭者的链枷: '破防者',
+  振奋: '振奋盔甲',
+  冰甲: '薄暮法袍',
+  薄暮: '薄暮法袍',
+  救赎: '振奋盔甲',
+  杀人剑: '死亡之刃',
+  电刀: '斯塔缇克电刃',
+  虚空之杖: '虚空之杖',
+  海妖: '海妖之怒',
+};
+
+const UNIT_SLANG: Record<string, string> = {
+  狗头: '内瑟斯',
+  男枪: '格雷福斯',
+  天使: '凯尔',
+  琴女: '娑娜',
+  蚂蚱: '玛尔扎哈',
+  月男: '厄斐琉斯',
+  武器: '贾克斯',
+  蜘蛛: '伊莉丝',
+  伊利丝: '伊莉丝',
+  鳄鱼: '雷克顿',
+  猫咪: '悠米',
+  寒冰: '艾希',
+  龙女: '希瓦娜',
+  铁男: '莫德凯撒',
+  塞纳: '赛娜',
+  vn: '薇恩',
+  ez: '伊泽瑞尔',
+  阿罗拉: '阿萝拉',
+  烈娜塔: '烈娜塔',
+  女枪: '厄运小姐',
+  卡牌: '崔斯特',
+  露露: '璐璐',
+  猴子: '孙悟空',
+  牛头: '阿利斯塔',
+  蒙多: '蒙多医生',
+  瞎子: '李青',
+  盲僧: '李青',
+  死歌: '卡尔萨斯',
+  掘墓: '约里克',
+  船长: '普朗克',
+  大头: '黑默丁格',
+  炸弹人: '吉格斯',
+  发条: '奥莉安娜',
+  努努: '努努和威朗普',
+};
+
+export function extractNameFromJccCode(code: string): string {
+  const m = String(code || '').match(/【阵容码】#([^#]{1,40})#/);
+  if (!m) return '';
+  return m[1].trim();
+}
+
+export function resolveAiParsedUnits(
+  rawUnits: Array<{
+    name?: string;
+    isCarry?: boolean;
+    isThreeStar?: boolean;
+    equipNames?: string[];
+    pos?: number;
+  }>,
+  data: S19Data
+): MetaCompUnit[] {
+  const unitLookup = new Map<string, string>();
+  for (const u of data.units) {
+    unitLookup.set(u.name.toLowerCase(), u.name);
+    const base = u.name.split('·')[0].split(' (')[0].trim().toLowerCase();
+    if (base && !unitLookup.has(base)) unitLookup.set(base, u.name);
+    for (const a of u.aliases || []) {
+      const k = String(a || '').trim().toLowerCase();
+      if (k && !unitLookup.has(k)) unitLookup.set(k, u.name);
+    }
+  }
+  for (const [slang, canonical] of Object.entries(UNIT_SLANG)) {
+    const resolved = unitLookup.get(canonical.toLowerCase());
+    if (resolved) unitLookup.set(slang.toLowerCase(), resolved);
+  }
+
+  const equipLookup = new Map<string, number>();
+  for (const eq of data.equips || []) {
+    const add = (k?: string) => {
+      const key = String(k || '').trim().toLowerCase();
+      if (key && !equipLookup.has(key)) equipLookup.set(key, eq.id);
+    };
+    add(eq.name);
+    add(eq.tftName);
+    add(eq.nickname);
+    for (const a of eq.aliases || []) add(a);
+  }
+  for (const [slang, canonical] of Object.entries(EQUIP_SLANG)) {
+    const hit = equipLookup.get(canonical.toLowerCase());
+    if (hit) equipLookup.set(slang.toLowerCase(), hit);
+  }
+
+  const resolveEquipId = (rawName: string): number | null => {
+    const key = rawName.trim().toLowerCase();
+    if (!key) return null;
+    if (equipLookup.has(key)) return equipLookup.get(key)!;
+    // Substring match against canonical equip names (min length 2)
+    if (key.length >= 2) {
+      for (const eq of data.equips || []) {
+        if (eq.name.toLowerCase().includes(key) || key.includes(eq.name.toLowerCase())) {
+          return eq.id;
+        }
+      }
+    }
+    return null;
+  };
+
+  const out: MetaCompUnit[] = [];
+  const seen = new Set<string>();
+  for (const ru of rawUnits || []) {
+    const rawKey = String(ru?.name || '').trim().toLowerCase();
+    if (!rawKey) continue;
+    const canonicalName =
+      unitLookup.get(rawKey) ||
+      unitLookup.get(rawKey.split('·')[0].split('(')[0].trim());
+    if (!canonicalName || seen.has(canonicalName)) continue;
+    seen.add(canonicalName);
+
+    const equipIds: number[] = [];
+    for (const en of ru.equipNames || []) {
+      const eid = resolveEquipId(en);
+      if (eid && equipIds.length < 3) equipIds.push(eid);
+    }
+
+    const pos =
+      ru.pos != null && Number.isInteger(ru.pos) && ru.pos >= 0 && ru.pos < 28
+        ? ru.pos
+        : undefined;
+
+    out.push({
+      name: canonicalName,
+      ...(ru.isCarry ? { isCarry: true } : {}),
+      ...(ru.isThreeStar ? { isThreeStar: true } : {}),
+      ...(equipIds.length ? { equipIds } : {}),
+      ...(pos != null ? { pos } : {}),
+    });
+  }
+  return out;
+}
+
+export async function parseCuratedImageWithAI(
+  token: string,
+  input: { imageId?: string; dataUrl?: string },
+  data: S19Data
+): Promise<{ ok: true; draft: AiParsedCompDraft } | { ok: false; error: string }> {
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    model?: string;
+    error?: string;
+    result?: {
+      name?: string;
+      tier?: string;
+      playstyle?: string;
+      author?: string;
+      jccCode?: string;
+      notes?: string;
+      units?: Array<{
+        name?: string;
+        isCarry?: boolean;
+        isThreeStar?: boolean;
+        equipNames?: string[];
+        pos?: number;
+      }>;
+    };
+  }>(`${getApiBase()}/parse-image`, {
+    method: 'POST',
+    token: token.trim(),
+    body: {
+      ...(input.imageId ? { imageId: input.imageId } : {}),
+      ...(input.dataUrl ? { dataUrl: input.dataUrl } : {}),
+      validUnits: data.units.map((u) => u.name),
+    },
+    timeoutMs: 45000,
+  });
+
+  if (!res.ok || !res.data?.result) {
+    return { ok: false, error: res.error || 'AI 识图失败，请重试' };
+  }
+
+  const r = res.data.result;
+  const rawTier = String(r.tier || 'S').toUpperCase();
+  const tier = (['S', 'A', 'B', 'C'].includes(rawTier) ? rawTier : 'S') as 'S' | 'A' | 'B' | 'C';
+  const units = resolveAiParsedUnits(r.units || [], data);
+
+  return {
+    ok: true,
+    draft: {
+      name: String(r.name || '').trim(),
+      tier,
+      playstyle: String(r.playstyle || '').trim(),
+      author: String(r.author || '').trim() || '版主推荐',
+      jccCode: String(r.jccCode || '').trim(),
+      notes: String(r.notes || '').trim(),
+      units,
+      model: res.data.model,
+    },
+  };
 }
