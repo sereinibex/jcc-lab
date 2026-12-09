@@ -673,10 +673,13 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(DEFAULT_NOTICES_EDGE_URL).toBe('https://jcc.74759809.xyz/api/notices');
   });
 
-  it('provides categorized big-data unitEquips (required/common/artifacts/radiants) across all 94 units', async () => {
-    const unitEquips = (s19MetaRaw as unknown as S19MetaData).unitEquips || {};
-    expect(Object.keys(unitEquips).length).toBe(data.units.length);
+  it('provides pure jcc.datatft.com unitEquips (S+/S/A, required, artifacts, radiants) without Tactician Crowns', async () => {
+    const metaObj = s19MetaRaw as unknown as S19MetaData;
+    const unitEquips = metaObj.unitEquips || {};
+    expect(metaObj.meta.unitEquipsSource).toBe('jcc.datatft.com');
+    expect(Object.keys(unitEquips).length).toBeGreaterThanOrEqual(45);
     const equipById = new Map(data.equips.map((e) => [e.id, e]));
+    const crownIds = new Set([608, 31002, 31003]);
 
     let withArtifacts = 0;
     let withRadiants = 0;
@@ -684,6 +687,8 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       for (const rec of profile.common) {
         const eq = equipById.get(rec.equipId);
         expect(eq?.category).toBe('common');
+        expect(crownIds.has(rec.equipId)).toBe(false);
+        expect(['S+', 'S', 'A'].includes(rec.tier) || rec.required).toBe(true);
         if (eq?.name === '秘法手套' || eq?.name === '窃贼手套') {
           expect(rec.required).toBeFalsy();
         }
@@ -691,23 +696,33 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       if (profile.artifacts.length > 0) withArtifacts++;
       for (const rec of profile.artifacts) {
         expect(equipById.get(rec.equipId)?.category).toBe('aoen');
+        expect(['S+', 'S', 'A']).toContain(rec.tier);
       }
       if (profile.radiants.length > 0) withRadiants++;
       for (const rec of profile.radiants) {
         expect(equipById.get(rec.equipId)?.category).toBe('guangming');
+        expect(['S+', 'S', 'A']).toContain(rec.tier);
       }
     }
     expect(withArtifacts).toBeGreaterThanOrEqual(20);
     expect(withRadiants).toBeGreaterThanOrEqual(15);
 
-    // Verify mergeUnitEquipProfiles prioritizes datatft required & filters D-tier artifact traps
+    // Verify parseDatatftSuitEquips & buildDatatftUnitEquipProfiles exclude Crowns & low ratings
     const modPath = new URL('../../../scripts/sync-unit-equips.mjs', import.meta.url).href;
-    const { mergeUnitEquipProfiles, ratingScoreToTier } = (await import(modPath)) as {
+    const { buildDatatftUnitEquipProfiles, parseDatatftSuitEquips, ratingScoreToTier } = (await import(
+      modPath
+    )) as {
       ratingScoreToTier: (s: number) => string;
-      mergeUnitEquipProfiles: (
+      parseDatatftSuitEquips: (
+        list: unknown[],
         d: S19Data,
-        dt: Map<string, Map<number, unknown>>,
-        dj: Map<string, unknown>
+        chessIdMap: Map<string, string>,
+        equipIdMap: Map<string, number>,
+        equipKeyToIdMap: Map<string, number>
+      ) => Map<string, Map<number, unknown>>;
+      buildDatatftUnitEquipProfiles: (
+        d: S19Data,
+        dt: Map<string, Map<number, unknown>>
       ) => Record<string, { common: { equipId: number; required?: boolean; tier: string }[]; artifacts: { equipId: number; tier: string }[] }>;
     };
     expect(ratingScoreToTier(9.5)).toBe('S+');
@@ -717,45 +732,31 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     const jinx = data.units.find((u) => u.name === '金克丝')!;
     const guinsoo = data.equips.find((e) => e.name === '鬼索的狂暴之刃')!;
     const collector = data.equips.find((e) => e.name === '金币收集者')!;
-    const fishbones = data.equips.find((e) => e.name === '鱼骨头')!;
-    const dtMap = new Map([
+    const parsed = parseDatatftSuitEquips(
       [
-        jinx.name,
-        new Map([
-          [
-            guinsoo.id,
+        {
+          mainHeroSuitEquips: [
             {
-              equipId: guinsoo.id,
-              category: 'common',
-              tier: 'S',
-              required: true,
-              delta: -0.4,
-              avgRank: 3.9,
-              playRate: null,
-              sampleCount: 500,
-              ratingScore: 8.1,
-              source: 'datatft',
+              heroId: '4557',
+              heroName: jinx.name,
+              equips: [
+                { key: String(guinsoo.id), required: true, delta: -0.4, place: 3.9, count: 500, ratingScore: 8.1 },
+                { key: '608', required: false, delta: -1.1, place: 3.1, count: 90, ratingScore: 9.2 },
+                { key: String(collector.id), required: false, delta: -0.7, place: 3.7, count: 80, ratingScore: 7.5 },
+                { key: String(collector.id), required: false, delta: 0.2, place: 4.8, count: 20, ratingScore: 2.5 },
+              ],
             },
           ],
-        ]),
-      ],
-    ]);
-    const djMap = new Map([
-      [
-        jinx.name,
-        {
-          heroSamples: 2000,
-          items: [
-            { equipId: collector.id, category: 'aoen', rawTier: 'S', playRate: 1.0, avgRank: 3.7, delta: -0.7, sampleCount: 80 },
-            { equipId: fishbones.id, category: 'aoen', rawTier: 'D', playRate: 0.2, avgRank: 4.9, delta: 0.35, sampleCount: 20 },
-          ],
-          combos: [],
         },
       ],
-    ]);
-    const merged = mergeUnitEquipProfiles(data, dtMap, djMap);
-    expect(merged[jinx.name].common[0].equipId).toBe(guinsoo.id);
-    expect(merged[jinx.name].common[0].required).toBe(true);
-    expect(merged[jinx.name].artifacts.map((a) => a.equipId)).toEqual([collector.id]);
+      data,
+      new Map([['4557', jinx.name]]),
+      new Map([[String(guinsoo.id), guinsoo.id], ['608', 608], [String(collector.id), collector.id]]),
+      new Map()
+    );
+    const profiles = buildDatatftUnitEquipProfiles(data, parsed);
+    expect(profiles[jinx.name].common.map((c) => c.equipId)).toEqual([guinsoo.id]);
+    expect(profiles[jinx.name].common[0].required).toBe(true);
+    expect(profiles[jinx.name].artifacts.map((a) => a.equipId)).toEqual([collector.id]);
   });
 });

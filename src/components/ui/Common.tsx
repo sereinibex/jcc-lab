@@ -135,20 +135,29 @@ export const BottomSheet: React.FC<{
   onClose: () => void;
   title: string;
   subtitle?: string;
+  size?: 'md' | 'lg' | 'xl';
   children: React.ReactNode;
-}> = ({ open, onClose, title, subtitle, children }) => {
+}> = ({ open, onClose, title, subtitle, size = 'xl', children }) => {
   if (!open) return null;
+  const widthClass =
+    size === 'md'
+      ? 'sm:max-w-xl'
+      : size === 'lg'
+        ? 'sm:w-[90vw] sm:max-w-2xl md:max-w-3xl'
+        : 'sm:w-[92vw] sm:max-w-3xl lg:max-w-4xl';
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       <div
         className="fixed inset-0 bg-black/45 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-2xl">
-        <div className="flex items-start justify-between border-b border-[var(--border-hairline)] px-4 py-3.5">
+      <div
+        className={`relative z-10 flex max-h-[88vh] sm:max-h-[90vh] w-full ${widthClass} flex-col rounded-t-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-2xl`}
+      >
+        <div className="flex items-start justify-between border-b border-[var(--border-hairline)] px-4 sm:px-6 py-3.5 sm:py-4">
           <div>
-            <h3 className="text-base font-semibold text-[var(--text-primary)]">{title}</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-[var(--text-primary)]">{title}</h3>
             {subtitle && <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{subtitle}</p>}
           </div>
           <button
@@ -160,7 +169,7 @@ export const BottomSheet: React.FC<{
             ✕
           </button>
         </div>
-        <div className="overflow-y-auto px-4 py-3 safe-bottom">{children}</div>
+        <div className="overflow-y-auto px-4 sm:px-6 py-3.5 sm:py-4 safe-bottom">{children}</div>
       </div>
     </div>
   );

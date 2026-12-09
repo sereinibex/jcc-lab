@@ -350,8 +350,8 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                 </span>
               )}
             </div>
-            <p className="whitespace-pre-line text-[11px] leading-relaxed text-[var(--text-secondary)]">
-              {unit.abilityDesc}
+            <p className="whitespace-pre-line text-xs leading-relaxed text-[var(--text-secondary)]">
+              {(unit.abilityDesc || '').replace(/&nbsp;/gi, ' ')}
             </p>
           </div>
         )}
@@ -385,7 +385,7 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                 </div>
                 <span className="text-[10px] text-[var(--text-muted)]">点击查合成</span>
               </div>
-              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                 {commonRecs.map(({ rec, eq }) => {
                   const parts = eq.formula
                     .map((pid) => equipsById.get(pid))
@@ -457,7 +457,7 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                   <Sparkles className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
                   <span>奥恩神器推荐（{artifactRecs.length}）</span>
                 </div>
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                   {artifactRecs.map(({ rec, eq }) => {
                     const deltaText = formatEquipDelta(rec.delta);
                     return (
@@ -504,7 +504,7 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                   <Sparkles className="h-3.5 w-3.5 text-[var(--accent-purple)]" />
                   <span>光明装备推荐（{radiantRecs.length}）</span>
                 </div>
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                   {radiantRecs.map(({ rec, eq }) => {
                     const deltaText = formatEquipDelta(rec.delta);
                     return (

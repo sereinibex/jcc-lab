@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  fetchDatajUnitEquips,
-  mergeUnitEquipProfiles,
+  buildDatatftUnitEquipProfiles,
   parseDatatftSuitEquips,
 } from './sync-unit-equips.mjs';
 
@@ -1032,7 +1031,7 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}, unitEquip
       ...(unitEquipsBundle.unitEquips
         ? {
             unitEquipsUpdatedAt: new Date().toISOString(),
-            unitEquipsSource: unitEquipsBundle.unitEquipsSource || 'jcc.datatft.com + dataj.cc',
+            unitEquipsSource: unitEquipsBundle.unitEquipsSource || 'jcc.datatft.com',
           }
         : {}),
     },
@@ -1047,76 +1046,38 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}, unitEquip
   };
 }
 
-async function buildUnitEquipsBundle(s19Data, maps, suitTeamList = []) {
-  const datatftMap = suitTeamList.length
-    ? parseDatatftSuitEquips(
-        suitTeamList,
-        s19Data,
-        maps.chessIdMap,
-        maps.equipIdMap,
-        maps.equipKeyToIdMap
-      )
-    : new Map();
-
-  let datajMap = new Map();
-  try {
-    const dj = await fetchDatajUnitEquips(s19Data, { concurrency: 8 });
-    datajMap = dj.datajMap;
-    console.log(
-      `Fetched dataj.cc high-elo equips: ${dj.fetchedCount}/${dj.totalHeroes} units (datatft suit heroes: ${datatftMap.size})`
-    );
-  } catch (err) {
-    console.warn('Warning: failed to fetch dataj.cc unit equips:', err?.message || err);
-  }
-
-  if (datatftMap.size === 0 && datajMap.size === 0) {
+function buildUnitEquipsBundle(s19Data, maps, suitTeamList = []) {
+  if (!suitTeamList.length) {
     return { unitEquips: undefined, unitEquipsSource: undefined };
   }
-
-  const unitEquips = mergeUnitEquipProfiles(s19Data, datatftMap, datajMap);
-  const unitEquipsSource =
-    datatftMap.size > 0 && datajMap.size > 0
-      ? 'jcc.datatft.com + dataj.cc'
-      : datatftMap.size > 0
-        ? 'jcc.datatft.com'
-        : 'dataj.cc';
-  return { unitEquips, unitEquipsSource };
+  const datatftMap = parseDatatftSuitEquips(
+    suitTeamList,
+    s19Data,
+    maps.chessIdMap,
+    maps.equipIdMap,
+    maps.equipKeyToIdMap
+  );
+  if (datatftMap.size === 0) {
+    return { unitEquips: undefined, unitEquipsSource: undefined };
+  }
+  const unitEquips = buildDatatftUnitEquipProfiles(s19Data, datatftMap);
+  console.log(
+    `Built pure jcc.datatft.com unitEquips: ${Object.keys(unitEquips).length} heroes (${
+      Object.values(unitEquips).filter((p) => p.artifacts.length > 0).length
+    } with artifacts, ${
+      Object.values(unitEquips).filter((p) => p.radiants.length > 0).length
+    } with radiants)`
+  );
+  return { unitEquips, unitEquipsSource: 'jcc.datatft.com' };
 }
 
 async function main() {
   const useSeed = process.argv.includes('--seed');
   const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
-  const unitEquipsOnly = process.argv.includes('--unit-equips-only');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
 
   const maps = await buildDatatftMaps();
-
-  if (unitEquipsOnly && fs.existsSync(OUT_SRC_PATH)) {
-    const existing = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
-    const unitEquipsBundle = await buildUnitEquipsBundle(s19Data, maps, []);
-    if (!unitEquipsBundle.unitEquips) {
-      throw new Error('Failed to fetch unit equips from remote big-data sources');
-    }
-    existing.meta = {
-      ...existing.meta,
-      updatedAt: new Date().toISOString(),
-      unitEquipsUpdatedAt: new Date().toISOString(),
-      unitEquipsSource: unitEquipsBundle.unitEquipsSource,
-    };
-    existing.unitEquips = unitEquipsBundle.unitEquips;
-    const jsonText = JSON.stringify(existing, null, 2) + '\n';
-    fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
-    fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
-    fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
-    const unitCount = Object.keys(existing.unitEquips).length;
-    const artCount = Object.values(existing.unitEquips).filter((p) => p.artifacts.length > 0).length;
-    const radCount = Object.values(existing.unitEquips).filter((p) => p.radiants.length > 0).length;
-    console.log(
-      `Updated unitEquips on existing s19-meta.json (${unitCount} units, ${artCount} with artifacts, ${radCount} with radiants).`
-    );
-    return;
-  }
 
   const augmentTierBundle = await fetchAugmentTiers(maps.hexCodeMap);
   const tierCount = augmentTierBundle.augmentTiers
@@ -1162,7 +1123,7 @@ async function main() {
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 
-  const unitEquipsBundle = await buildUnitEquipsBundle(s19Data, maps, suitTeamList);
+  const unitEquipsBundle = buildUnitEquipsBundle(s19Data, maps, suitTeamList);
   const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle, unitEquipsBundle);
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 

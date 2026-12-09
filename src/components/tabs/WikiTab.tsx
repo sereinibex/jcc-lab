@@ -577,7 +577,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
 
                   <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     <b className="text-[var(--text-primary)]">{u.abilityName}：</b>
-                    {u.abilityDesc}
+                    {(u.abilityDesc || '').replace(/&nbsp;/gi, ' ')}
                   </p>
 
                   {/* Multi-category Big-Data Equipment Recommendations */}
