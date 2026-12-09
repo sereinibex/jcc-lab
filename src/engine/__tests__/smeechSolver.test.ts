@@ -673,24 +673,36 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(DEFAULT_NOTICES_EDGE_URL).toBe('https://jcc.74759809.xyz/api/notices');
   });
 
-  it('provides pure jcc.datatft.com unitEquips (S+/S/A, required, artifacts, radiants) without Tactician Crowns', async () => {
+  it('provides pure jcc.datatft.com unitEquips (core BIS + S+/S/A flex/artifacts/radiants) without Thiefs Gloves, Crowns, or role mismatches', async () => {
     const metaObj = s19MetaRaw as unknown as S19MetaData;
     const unitEquips = metaObj.unitEquips || {};
     expect(metaObj.meta.unitEquipsSource).toBe('jcc.datatft.com');
-    expect(Object.keys(unitEquips).length).toBeGreaterThanOrEqual(45);
+    expect(Object.keys(unitEquips).length).toBe(data.units.length);
     const equipById = new Map(data.equips.map((e) => [e.id, e]));
-    const crownIds = new Set([608, 31002, 31003]);
+    const bannedIds = new Set([607, 1607, 608, 31002, 31003]);
+    const apOnly = new Set(['大天使之杖', '班克斯的魔法帽', '虚空之杖', '莫雷洛秘典', '纳什之牙', '珠光护手']);
+    const adOnly = new Set(['无尽之刃', '锐利之刃', '最后的轻语', '海妖之怒']);
 
     let withArtifacts = 0;
     let withRadiants = 0;
-    for (const profile of Object.values(unitEquips)) {
+    for (const unit of data.units) {
+      const profile = unitEquips[unit.name];
+      expect(profile).toBeTruthy();
+      expect(profile.common.length).toBeGreaterThanOrEqual(2);
       for (const rec of profile.common) {
         const eq = equipById.get(rec.equipId);
         expect(eq?.category).toBe('common');
-        expect(crownIds.has(rec.equipId)).toBe(false);
-        expect(['S+', 'S', 'A'].includes(rec.tier) || rec.required).toBe(true);
-        if (eq?.name === '秘法手套' || eq?.name === '窃贼手套') {
-          expect(rec.required).toBeFalsy();
+        expect(bannedIds.has(rec.equipId)).toBe(false);
+        if (rec.tier) {
+          expect(['S+', 'S', 'A']).toContain(rec.tier);
+        } else {
+          expect(rec.isCore || rec.source === 'datatft').toBe(true);
+        }
+        if (unit.role?.includes('物理') && !unit.role.includes('混')) {
+          expect(apOnly.has(eq!.name)).toBe(false);
+        }
+        if (unit.role?.includes('魔法')) {
+          expect(adOnly.has(eq!.name)).toBe(false);
         }
       }
       if (profile.artifacts.length > 0) withArtifacts++;
@@ -701,13 +713,24 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       if (profile.radiants.length > 0) withRadiants++;
       for (const rec of profile.radiants) {
         expect(equipById.get(rec.equipId)?.category).toBe('guangming');
+        expect(bannedIds.has(rec.equipId)).toBe(false);
         expect(['S+', 'S', 'A']).toContain(rec.tier);
       }
     }
     expect(withArtifacts).toBeGreaterThanOrEqual(20);
     expect(withRadiants).toBeGreaterThanOrEqual(15);
 
-    // Verify parseDatatftSuitEquips & buildDatatftUnitEquipProfiles exclude Crowns & low ratings
+    // Explicitly assert canonical core BIS items are preserved on key carries
+    const namesOf = (uName: string) => unitEquips[uName].common.map((r) => equipById.get(r.equipId)?.name);
+    expect(namesOf('吉格斯')).toEqual(expect.arrayContaining(['鬼索的狂暴之刃', '珠光护手', '朔极之矛']));
+    expect(namesOf('佐伊')).toEqual(expect.arrayContaining(['珠光护手', '纳什之牙', '朔极之矛']));
+    expect(namesOf('佛耶戈')).toEqual(expect.arrayContaining(['夜之锋刃', '正义之手', '无尽之刃']));
+    expect(namesOf('贝蕾亚')).toEqual(expect.arrayContaining(['汲取剑', '斯特拉克的挑战护手', '泰坦的坚决']));
+    expect(namesOf('伊泽瑞尔')).toEqual(expect.arrayContaining(['无尽之刃', '朔极之矛']));
+    expect(namesOf('泽丽')).toEqual(expect.arrayContaining(['无尽之刃', '朔极之矛', '最后的轻语']));
+    expect(namesOf('金克丝')).toEqual(expect.arrayContaining(['鬼索的狂暴之刃', '无尽之刃', '最后的轻语']));
+
+    // Verify parseDatatftSuitEquips & buildDatatftUnitEquipProfiles exclude Thief's Gloves, Crowns & low ratings
     const modPath = new URL('../../../scripts/sync-unit-equips.mjs', import.meta.url).href;
     const { buildDatatftUnitEquipProfiles, parseDatatftSuitEquips, ratingScoreToTier } = (await import(
       modPath
@@ -722,8 +745,9 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       ) => Map<string, Map<number, unknown>>;
       buildDatatftUnitEquipProfiles: (
         d: S19Data,
-        dt: Map<string, Map<number, unknown>>
-      ) => Record<string, { common: { equipId: number; required?: boolean; tier: string }[]; artifacts: { equipId: number; tier: string }[] }>;
+        dt: Map<string, Map<number, unknown>>,
+        comps?: unknown[]
+      ) => Record<string, { common: { equipId: number; required?: boolean; isCore?: boolean; tier?: string }[]; artifacts: { equipId: number; tier?: string }[] }>;
     };
     expect(ratingScoreToTier(9.5)).toBe('S+');
     expect(ratingScoreToTier(7.2)).toBe('S');
@@ -741,6 +765,7 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
               heroName: jinx.name,
               equips: [
                 { key: String(guinsoo.id), required: true, delta: -0.4, place: 3.9, count: 500, ratingScore: 8.1 },
+                { key: '607', required: false, delta: -0.5, place: 3.4, count: 200, ratingScore: 8.5 },
                 { key: '608', required: false, delta: -1.1, place: 3.1, count: 90, ratingScore: 9.2 },
                 { key: String(collector.id), required: false, delta: -0.7, place: 3.7, count: 80, ratingScore: 7.5 },
                 { key: String(collector.id), required: false, delta: 0.2, place: 4.8, count: 20, ratingScore: 2.5 },
@@ -751,11 +776,17 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       ],
       data,
       new Map([['4557', jinx.name]]),
-      new Map([[String(guinsoo.id), guinsoo.id], ['608', 608], [String(collector.id), collector.id]]),
+      new Map([
+        [String(guinsoo.id), guinsoo.id],
+        ['607', 607],
+        ['608', 608],
+        [String(collector.id), collector.id],
+      ]),
       new Map()
     );
-    const profiles = buildDatatftUnitEquipProfiles(data, parsed);
-    expect(profiles[jinx.name].common.map((c) => c.equipId)).toEqual([guinsoo.id]);
+    const profiles = buildDatatftUnitEquipProfiles(data, parsed, []);
+    expect(profiles[jinx.name].common.some((c) => c.equipId === 607 || c.equipId === 608)).toBe(false);
+    expect(profiles[jinx.name].common[0].equipId).toBe(guinsoo.id);
     expect(profiles[jinx.name].common[0].required).toBe(true);
     expect(profiles[jinx.name].artifacts.map((a) => a.equipId)).toEqual([collector.id]);
   });

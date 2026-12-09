@@ -1,8 +1,10 @@
 const TIER_ORDER = { 'S+': 0, S: 1, A: 2, B: 3, C: 4 };
 const VALID_CATS = new Set(['common', 'aoen', 'guangming', 'emblem']);
-// Mirror jcc.datatft.com EquipSuitOverviewView blacklist: never recommend Tactician's Crown/Pan/Cape
-export const EXCLUDED_EQUIP_IDS = new Set([608, 31002, 31003]);
+// Exclude Thief's Gloves (607), Radiant Thief's Gloves (1607), and Tactician's Crown/Pan/Cape (608, 31002, 31003)
+export const EXCLUDED_EQUIP_IDS = new Set([607, 1607, 608, 31002, 31003]);
 const ALLOWED_TIERS = new Set(['S+', 'S', 'A']);
+const COMP_TIER_WEIGHT = { S: 5, A: 3.5, B: 2, C: 1, D: 0.8 };
+const HERO_AUG_COMP_RE = /强化|专属|爆梗|狂斧/;
 
 function roundNum(v, digits = 2) {
   const n = Number(v);
@@ -59,9 +61,7 @@ export function ratingScoreToTier(score) {
 
 /**
  * Parse pure jcc.datatft.com `/team/list` (`includeMainHeroSuitEquips: true`)
- * using the exact rating & exclusion rules of jcc.datatft.com/comps/equip-suit:
- * - Blacklist Tactician's Crown/Pan/Cape (608, 31002, 31003)
- * - Keep only `required` OR (`delta < 0` and tier in `S+ / S / A`)
+ * into per-hero map of `S+/S/A` & `required` items, excluding Thief's Gloves and Crowns.
  */
 export function parseDatatftSuitEquips(apiTeamList, s19Data, chessIdMap, equipIdMap, equipKeyToIdMap) {
   const unitByName = new Map((s19Data.units || []).map((u) => [u.name, u]));
@@ -92,8 +92,7 @@ export function parseDatatftSuitEquips(apiTeamList, s19Data, chessIdMap, equipId
         if (!eqMeta || !VALID_CATS.has(eqMeta.category)) continue;
         if (EXCLUDED_EQUIP_IDS.has(eqMeta.id)) continue;
 
-        const isThiefGloves = eqMeta.name === '秘法手套' || eqMeta.name === '窃贼手套';
-        const required = !isThiefGloves && eq?.required === true;
+        const required = eq?.required === true;
         const delta = roundNum(eq?.delta, 2);
         const avgRank = roundNum(eq?.place, 2);
         const sampleCount = Number(eq?.count) || 0;
@@ -130,26 +129,89 @@ export function parseDatatftSuitEquips(apiTeamList, s19Data, chessIdMap, equipId
 }
 
 /**
- * Build pure jcc.datatft.com per-unit equip profiles (only units with real
- * jcc.datatft.com/comps/equip-suit S+/S/A big-data entries).
+ * Build pure jcc.datatft.com per-unit equip profiles:
+ * 1. Anchor each unit's core 3 BIS items directly from jcc.datatft.com/comps carry/tank builds
+ *    (falling back to official jcc.datatft.com recEquips), so baseline must-build items like
+ *    Ziggs's 羊刀 + 法爆 + 青龙刀 are NEVER dropped due to neutral delta.
+ * 2. Append strong S+/S/A flex alternatives, Ornn Artifacts, Radiant items, and Emblems
+ *    from jcc.datatft.com/comps/equip-suit.
  */
-export function buildDatatftUnitEquipProfiles(s19Data, datatftMap = new Map()) {
+export function buildDatatftUnitEquipProfiles(s19Data, datatftMap = new Map(), comps = []) {
   const { byId } = buildEquipLookups(s19Data);
-  const profiles = {};
 
-  const sortRecs = (a, b) => {
-    if (Boolean(b.required) !== Boolean(a.required)) return b.required ? 1 : -1;
+  // Aggregate core common items ONLY from curated jcc.datatft.com strategies (strategy.finalUnits)
+  // — never from un-curated raw sample matches that can hold random leftover off-role items.
+  // Also skip hero-augment-specific carry overrides on standard units (e.g. 莉莉娅强化, 安妮专属强化).
+  const compEquipScores = new Map();
+  for (const c of comps || []) {
+    const curatedUnits = c.strategy?.finalUnits;
+    if (!Array.isArray(curatedUnits) || !curatedUnits.length) continue;
+    const isHeroAug = HERO_AUG_COMP_RE.test(String(c.name || ''));
+    const tw = COMP_TIER_WEIGHT[String(c.tier || '').toUpperCase()] || 1;
+    for (const u of curatedUnits) {
+      if (!Array.isArray(u.equipIds) || !u.equipIds.length) continue;
+      if (isHeroAug && u.isCarry && String(c.name || '').includes(u.name.replace(/\s*\(.*\)/, ''))) {
+        continue;
+      }
+      let m = compEquipScores.get(u.name);
+      if (!m) {
+        m = new Map();
+        compEquipScores.set(u.name, m);
+      }
+      const w = u.isCarry ? tw * 2 : tw;
+      for (const eid of u.equipIds) {
+        const eq = byId.get(eid);
+        if (!eq || eq.category !== 'common' || EXCLUDED_EQUIP_IDS.has(eid)) continue;
+        m.set(eid, (m.get(eid) || 0) + w);
+      }
+    }
+    // Also give a mild secondary weight to matching carry items on curated strategy-backed comps
+    // (e.g. 高能流行萨勒芬妮 吉格斯 朔极之矛) only when the unit already appears in curatedUnits
+    const curatedNames = new Set(curatedUnits.map((x) => x.name));
+    for (const u of c.units || []) {
+      if (!curatedNames.has(u.name) || !u.isCarry || !Array.isArray(u.equipIds) || !u.equipIds.length) {
+        continue;
+      }
+      if (isHeroAug && String(c.name || '').includes(u.name.replace(/\s*\(.*\)/, ''))) continue;
+      const unitMeta = (s19Data.units || []).find((x) => x.name === u.name);
+      let m = compEquipScores.get(u.name);
+      if (!m) {
+        m = new Map();
+        compEquipScores.set(u.name, m);
+      }
+      for (const eid of u.equipIds) {
+        const eq = byId.get(eid);
+        if (!eq || eq.category !== 'common' || EXCLUDED_EQUIP_IDS.has(eid)) continue;
+        // Guard against off-role stray items
+        if (unitMeta?.role?.includes('魔法') && ['无尽之刃', '锐利之刃', '最后的轻语', '海妖之怒'].includes(eq.name)) {
+          continue;
+        }
+        if (
+          unitMeta?.role?.includes('物理') &&
+          !unitMeta?.role?.includes('混') &&
+          ['大天使之杖', '班克斯的魔法帽', '虚空之杖', '莫雷洛秘典', '纳什之牙', '珠光护手'].includes(eq.name)
+        ) {
+          continue;
+        }
+        m.set(eid, (m.get(eid) || 0) + tw * 0.6);
+      }
+    }
+  }
+
+  const sortSpecial = (a, b) => {
     const tDiff = (TIER_ORDER[a.tier] ?? 4) - (TIER_ORDER[b.tier] ?? 4);
     if (tDiff !== 0) return tDiff;
     if ((a.delta ?? 9) !== (b.delta ?? 9)) return (a.delta ?? 9) - (b.delta ?? 9);
     return (b.sampleCount || 0) - (a.sampleCount || 0);
   };
 
-  for (const unit of s19Data.units || []) {
-    const dtHero = datatftMap.get(unit.name);
-    if (!dtHero || dtHero.size === 0) continue;
+  const profiles = {};
 
-    const common = [];
+  for (const unit of s19Data.units || []) {
+    const dtHero = datatftMap.get(unit.name) || new Map();
+    const compScoreMap = compEquipScores.get(unit.name) || new Map();
+
+    const suitCommon = new Map();
     const artifacts = [];
     const radiants = [];
     const emblems = [];
@@ -167,33 +229,86 @@ export function buildDatatftUnitEquipProfiles(s19Data, datatftMap = new Map()) {
         sampleCount: dt.sampleCount || 0,
         source: 'datatft',
       };
-      if (dt.category === 'common') common.push(entry);
+      if (dt.category === 'common') suitCommon.set(dt.equipId, entry);
       else if (dt.category === 'aoen') artifacts.push(entry);
       else if (dt.category === 'guangming') radiants.push(entry);
       else if (dt.category === 'emblem') emblems.push(entry);
     }
 
-    // If jcc.datatft.com didn't explicitly flag `required`, highlight top S+/S core
-    // buildable items with dominant sample share (excluding Thief's Gloves)
-    if (common.length > 0 && !common.some((x) => x.required)) {
-      const maxCount = Math.max(...common.map((x) => x.sampleCount || 0), 0);
-      if (maxCount >= 100) {
-        const candidates = common
-          .filter((x) => {
-            const eq = byId.get(x.equipId);
-            const isTG = eq?.name === '秘法手套' || eq?.name === '窃贼手套';
-            return !isTG && (x.tier === 'S+' || x.tier === 'S') && (x.sampleCount || 0) >= maxCount * 0.45;
-          })
-          .sort((a, b) => (b.sampleCount || 0) - (a.sampleCount || 0))
-          .slice(0, 2);
-        for (const c of candidates) c.required = true;
+    // 1. Core 3 BIS items (jcc.datatft.com/comps real builds -> official recEquips)
+    const compRankedIds = [...compScoreMap.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([id]) => id);
+    const coreIds = [];
+    for (const id of compRankedIds) {
+      if (coreIds.length < 3 && !coreIds.includes(id)) coreIds.push(id);
+    }
+    for (const id of unit.recEquips || []) {
+      const eq = byId.get(id);
+      if (
+        coreIds.length < 3 &&
+        !coreIds.includes(id) &&
+        eq &&
+        eq.category === 'common' &&
+        !EXCLUDED_EQUIP_IDS.has(id)
+      ) {
+        coreIds.push(id);
       }
     }
 
-    common.sort(sortRecs);
-    artifacts.sort(sortRecs);
-    radiants.sort(sortRecs);
-    emblems.sort(sortRecs);
+    const common = [];
+    const seenCommon = new Set();
+
+    // Put explicit datatft `required` items or core 3 BIS items first
+    for (const id of coreIds) {
+      seenCommon.add(id);
+      const dt = suitCommon.get(id);
+      common.push({
+        equipId: id,
+        category: 'common',
+        isCore: true,
+        ...(dt?.required ? { required: true } : {}),
+        ...(dt?.tier ? { tier: dt.tier } : {}),
+        delta: dt?.delta ?? null,
+        avgRank: dt?.avgRank ?? null,
+        sampleCount: dt?.sampleCount || 0,
+        source: 'datatft',
+      });
+    }
+
+    // Append secondary curated comp items (e.g. 4th meta build option like 吉格斯 朔极之矛, 梅尔 蓝霸符)
+    for (const id of compRankedIds.slice(3, 5)) {
+      if (common.length >= 4 || seenCommon.has(id)) continue;
+      seenCommon.add(id);
+      const dt = suitCommon.get(id);
+      common.push({
+        equipId: id,
+        category: 'common',
+        ...(dt?.required ? { required: true } : {}),
+        ...(dt?.tier ? { tier: dt.tier } : {}),
+        delta: dt?.delta ?? null,
+        avgRank: dt?.avgRank ?? null,
+        sampleCount: dt?.sampleCount || 0,
+        source: 'datatft',
+      });
+    }
+
+    // Append strong S+/S/A flex alternatives from jcc.datatft.com/comps/equip-suit
+    const flexList = [...suitCommon.values()]
+      .filter((r) => !seenCommon.has(r.equipId))
+      .sort((a, b) => {
+        if (Boolean(b.required) !== Boolean(a.required)) return b.required ? 1 : -1;
+        return sortSpecial(a, b);
+      });
+
+    for (const flex of flexList) {
+      if (common.length >= 6) break;
+      common.push(flex);
+    }
+
+    artifacts.sort(sortSpecial);
+    radiants.sort(sortSpecial);
+    emblems.sort(sortSpecial);
 
     if (common.length || artifacts.length || radiants.length || emblems.length) {
       profiles[unit.name] = {

@@ -1046,21 +1046,17 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}, unitEquip
   };
 }
 
-function buildUnitEquipsBundle(s19Data, maps, suitTeamList = []) {
-  if (!suitTeamList.length) {
-    return { unitEquips: undefined, unitEquipsSource: undefined };
-  }
-  const datatftMap = parseDatatftSuitEquips(
-    suitTeamList,
-    s19Data,
-    maps.chessIdMap,
-    maps.equipIdMap,
-    maps.equipKeyToIdMap
-  );
-  if (datatftMap.size === 0) {
-    return { unitEquips: undefined, unitEquipsSource: undefined };
-  }
-  const unitEquips = buildDatatftUnitEquipProfiles(s19Data, datatftMap);
+function buildUnitEquipsBundle(s19Data, maps, suitTeamList = [], comps = []) {
+  const datatftMap = suitTeamList.length
+    ? parseDatatftSuitEquips(
+        suitTeamList,
+        s19Data,
+        maps.chessIdMap,
+        maps.equipIdMap,
+        maps.equipKeyToIdMap
+      )
+    : new Map();
+  const unitEquips = buildDatatftUnitEquipProfiles(s19Data, datatftMap, comps);
   console.log(
     `Built pure jcc.datatft.com unitEquips: ${Object.keys(unitEquips).length} heroes (${
       Object.values(unitEquips).filter((p) => p.artifacts.length > 0).length
@@ -1123,8 +1119,21 @@ async function main() {
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 
-  const unitEquipsBundle = buildUnitEquipsBundle(s19Data, maps, suitTeamList);
-  const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle, unitEquipsBundle);
+  const basePayload = buildMetaPayload(rawList, unitByName, augmentTierBundle);
+  const unitEquipsBundle = buildUnitEquipsBundle(s19Data, maps, suitTeamList, basePayload.comps);
+  const payload = {
+    ...basePayload,
+    meta: {
+      ...basePayload.meta,
+      ...(unitEquipsBundle.unitEquips
+        ? {
+            unitEquipsUpdatedAt: new Date().toISOString(),
+            unitEquipsSource: unitEquipsBundle.unitEquipsSource || 'jcc.datatft.com',
+          }
+        : {}),
+    },
+    ...(unitEquipsBundle.unitEquips ? { unitEquips: unitEquipsBundle.unitEquips } : {}),
+  };
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });

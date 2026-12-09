@@ -270,7 +270,8 @@ export type EquipFitTier = 'S+' | 'S' | 'A' | 'B' | 'C';
 export interface UnitEquipRec {
   equipId: number;
   category: 'common' | 'aoen' | 'guangming' | 'emblem';
-  tier: EquipFitTier;
+  tier?: EquipFitTier;
+  isCore?: boolean;
   required?: boolean;
   delta?: number | null;
   avgRank?: number | null;

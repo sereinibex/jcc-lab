@@ -235,8 +235,8 @@ export const WikiTab: React.FC<WikiTabProps> = ({
       return [...list].sort((a, b) => {
         const ba = pickBest(a.name);
         const bb = pickBest(b.name);
-        const ta = ba ? (EQUIP_FIT_ORDER[ba.tier] ?? 4) : 9;
-        const tb = bb ? (EQUIP_FIT_ORDER[bb.tier] ?? 4) : 9;
+        const ta = ba?.tier ? (EQUIP_FIT_ORDER[ba.tier] ?? 4) : 9;
+        const tb = bb?.tier ? (EQUIP_FIT_ORDER[bb.tier] ?? 4) : 9;
         if (ta !== tb) return ta - tb;
         const da = ba?.delta ?? 9;
         const db = bb?.delta ?? 9;

@@ -64,7 +64,7 @@ export const EquipIcon: React.FC<{
   return content;
 };
 
-export function equipFitTierClass(tier: EquipFitTier): string {
+export function equipFitTierClass(tier?: EquipFitTier): string {
   switch (tier) {
     case 'S+':
       return 'bg-[var(--accent-rose)] text-white';
@@ -95,8 +95,8 @@ export const RatedEquipBadge: React.FC<{
   const deltaText = formatEquipDelta(rec.delta);
   const tooltipParts = [
     equip.name,
-    rec.required ? '必备核心' : null,
-    `${rec.tier}级`,
+    rec.required ? '必备核心' : rec.isCore ? '核心出装' : null,
+    rec.tier ? `${rec.tier}级` : null,
     deltaText ? `排名变化 ${deltaText}` : null,
     rec.avgRank != null ? `均名 ${rec.avgRank.toFixed(2)}` : null,
     rec.playRate != null && rec.playRate >= 1 ? `出场 ${rec.playRate.toFixed(1)}%` : null,
@@ -118,14 +118,16 @@ export const RatedEquipBadge: React.FC<{
         className={
           rec.required
             ? 'ring-1.5 ring-[var(--accent-blue)] border-[var(--accent-blue)]'
-            : rec.category === 'aoen'
-              ? 'border-[var(--accent-amber)]/60'
-              : rec.category === 'guangming'
-                ? 'border-[var(--accent-purple)]/60'
-                : ''
+            : rec.isCore
+              ? 'border-[var(--accent-blue)]/65'
+              : rec.category === 'aoen'
+                ? 'border-[var(--accent-amber)]/60'
+                : rec.category === 'guangming'
+                  ? 'border-[var(--accent-purple)]/60'
+                  : ''
         }
       />
-      {showTier && (
+      {showTier && rec.tier && (
         <span
           className={`pointer-events-none absolute -right-1 -top-1 rounded px-1 text-[8px] font-bold leading-[12px] shadow-xs ${equipFitTierClass(
             rec.tier
@@ -381,7 +383,7 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
                   <Swords className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
-                  <span>常规出装推荐（必备 & 备选）</span>
+                  <span>常规出装推荐（核心 & 备选）</span>
                 </div>
                 <span className="text-[10px] text-[var(--text-muted)]">点击查合成</span>
               </div>
@@ -397,8 +399,8 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                       type="button"
                       onClick={() => onOpenEquip(eq.id)}
                       className={`flex items-center gap-2 rounded-xl border p-2 text-left transition hover:border-[var(--accent-blue)] ${
-                        rec.required
-                          ? 'border-[var(--accent-blue)]/45 bg-[var(--accent-blue-soft)]/35'
+                        rec.required || rec.isCore
+                          ? 'border-[var(--accent-blue)]/45 bg-[var(--accent-blue-soft)]/30'
                           : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
                       }`}
                     >
@@ -408,18 +410,24 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
                           <span className="truncate font-semibold text-[var(--text-primary)]">
                             {eq.name}
                           </span>
-                          {rec.required && (
+                          {rec.required ? (
                             <span className="shrink-0 rounded bg-[var(--accent-solid)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-solid-fg)]">
                               必备
                             </span>
+                          ) : rec.isCore ? (
+                            <span className="shrink-0 rounded bg-[var(--accent-blue-soft)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-blue)]">
+                              核心
+                            </span>
+                          ) : null}
+                          {rec.tier && (
+                            <span
+                              className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                                rec.tier
+                              )}`}
+                            >
+                              {rec.tier}
+                            </span>
                           )}
-                          <span
-                            className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
-                              rec.tier
-                            )}`}
-                          >
-                            {rec.tier}
-                          </span>
                         </div>
                         <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
                           <span className="truncate">
@@ -926,8 +934,9 @@ export const EquipDetailModal: React.FC<EquipDetailModalProps> = ({
         const ra = a.rec!;
         const rb = b.rec!;
         if (Boolean(rb.required) !== Boolean(ra.required)) return rb.required ? 1 : -1;
-        const tDiff = (FIT_TIER_ORDER[ra.tier] ?? 4) - (FIT_TIER_ORDER[rb.tier] ?? 4);
-        if (tDiff !== 0) return tDiff;
+        const ta = ra.tier ? (FIT_TIER_ORDER[ra.tier] ?? 4) : ra.isCore ? 2.5 : 5;
+        const tb = rb.tier ? (FIT_TIER_ORDER[rb.tier] ?? 4) : rb.isCore ? 2.5 : 5;
+        if (ta !== tb) return ta - tb;
         if ((ra.delta ?? 9) !== (rb.delta ?? 9)) return (ra.delta ?? 9) - (rb.delta ?? 9);
         return (rb.sampleCount || 0) - (ra.sampleCount || 0);
       });
@@ -1052,12 +1061,16 @@ export const EquipDetailModal: React.FC<EquipDetailModalProps> = ({
                   >
                     <UnitAvatar unit={u} size="xs" />
                     <span className="font-medium text-[var(--text-primary)]">{u.name}</span>
-                    {rec?.required && (
+                    {rec?.required ? (
                       <span className="rounded bg-[var(--accent-solid)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-solid-fg)]">
                         必备
                       </span>
-                    )}
-                    {rec && (
+                    ) : rec?.isCore && !rec.tier ? (
+                      <span className="rounded bg-[var(--accent-blue-soft)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-blue)]">
+                        核心
+                      </span>
+                    ) : null}
+                    {rec?.tier && (
                       <span
                         className={`rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
                           rec.tier
