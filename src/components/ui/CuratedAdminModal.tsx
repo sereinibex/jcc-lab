@@ -107,6 +107,11 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     return m;
   }, [data.equips]);
 
+  const availableCosts = useMemo(
+    () => [0, ...Array.from(new Set(data.units.map((u) => u.cost))).sort((a, b) => a - b)],
+    [data.units]
+  );
+
   const filteredUnits = useMemo(() => {
     const q = unitSearch.trim().toLowerCase();
     const list = data.units.filter((u) => {
@@ -1017,8 +1022,8 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                               className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
                             />
                           </div>
-                          <div className="flex items-center gap-1">
-                            {[0, 1, 2, 3, 4, 5].map((cost) => (
+                          <div className="flex flex-wrap items-center gap-1">
+                            {availableCosts.map((cost) => (
                               <button
                                 key={cost}
                                 type="button"
