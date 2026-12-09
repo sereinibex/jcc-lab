@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   Bell,
   ChevronDown,
@@ -113,6 +114,12 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const [shareComp, setShareComp] = useState<MetaComp | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  // Hide share-card button on older iOS IPA shells that lack Info.plist photo-library permission (Media plugin)
+  const canShareCard = !(
+    Capacitor.isNativePlatform() &&
+    Capacitor.getPlatform() === 'ios' &&
+    !Capacitor.isPluginAvailable('Media')
+  );
 
   const unitsByName = useMemo(() => {
     const m: Record<string, S19Unit> = {};
@@ -769,15 +776,17 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             <Copy className="h-3.5 w-3.5" />
             {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
           </button>
-          <button
-            type="button"
-            onClick={() => setShareComp(comp)}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
-            title="一键生成高清一图流分享卡片"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            分享图
-          </button>
+          {canShareCard && (
+            <button
+              type="button"
+              onClick={() => setShareComp(comp)}
+              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+              title="一键生成高清一图流分享卡片"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              分享图
+            </button>
+          )}
           {comp.units.length > 0 && (
             <>
               <button
@@ -969,15 +978,17 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 <Copy className="h-3.5 w-3.5" />
                 {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
               </button>
-              <button
-                type="button"
-                onClick={() => setShareComp(comp)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
-                title="一键生成高清一图流分享卡片"
-              >
-                <Share2 className="h-3.5 w-3.5" />
-                分享图
-              </button>
+              {canShareCard && (
+                <button
+                  type="button"
+                  onClick={() => setShareComp(comp)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                  title="一键生成高清一图流分享卡片"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  分享图
+                </button>
+              )}
               {comp.units.length > 0 && (
                 <>
                   <button
