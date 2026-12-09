@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-09T09:18:28.529Z",
+    "updatedAt": "2026-12-09T09:19:31.451Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 44,
@@ -9023,16 +9023,6 @@
     "伊泽瑞尔": {
       "common": [
         {
-          "equipId": 567,
-          "category": "common",
-          "tier": "S",
-          "delta": -1.5,
-          "avgRank": 4.77,
-          "playRate": 9.3,
-          "sampleCount": 69,
-          "source": "both"
-        },
-        {
           "equipId": 535,
           "category": "common",
           "tier": "S",
@@ -9040,6 +9030,17 @@
           "avgRank": 5.67,
           "playRate": 25.6,
           "sampleCount": 168,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 567,
+          "category": "common",
+          "tier": "S",
+          "delta": -1.5,
+          "avgRank": 4.77,
+          "playRate": 9.3,
+          "sampleCount": 69,
           "source": "both"
         },
         {
@@ -9568,7 +9569,8 @@
           "avgRank": 4.3,
           "playRate": 25.2,
           "sampleCount": 701,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 31012,
@@ -10209,6 +10211,28 @@
     "艾希": {
       "common": [
         {
+          "equipId": 535,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.52,
+          "avgRank": 4.36,
+          "playRate": 17.6,
+          "sampleCount": 193,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 519,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.38,
+          "avgRank": 3.76,
+          "playRate": 16.3,
+          "sampleCount": 171,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 31010,
           "category": "common",
           "tier": "S",
@@ -10219,16 +10243,6 @@
           "source": "both"
         },
         {
-          "equipId": 535,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.52,
-          "avgRank": 4.36,
-          "playRate": 17.6,
-          "sampleCount": 193,
-          "source": "both"
-        },
-        {
           "equipId": 551,
           "category": "common",
           "tier": "S",
@@ -10236,16 +10250,6 @@
           "avgRank": 3.68,
           "playRate": 11,
           "sampleCount": 116,
-          "source": "both"
-        },
-        {
-          "equipId": 519,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.38,
-          "avgRank": 3.76,
-          "playRate": 16.3,
-          "sampleCount": 171,
           "source": "both"
         },
         {
@@ -10405,16 +10409,6 @@
     "萨勒芬妮": {
       "common": [
         {
-          "equipId": 555,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.93,
-          "avgRank": 3.67,
-          "playRate": 4.2,
-          "sampleCount": 1090,
-          "source": "both"
-        },
-        {
           "equipId": 31008,
           "category": "common",
           "tier": "S",
@@ -10422,6 +10416,28 @@
           "avgRank": 4.02,
           "playRate": 15.5,
           "sampleCount": 4504,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 525,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.35,
+          "avgRank": 4.3,
+          "playRate": 15,
+          "sampleCount": 7368,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 555,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.93,
+          "avgRank": 3.67,
+          "playRate": 4.2,
+          "sampleCount": 1090,
           "source": "both"
         },
         {
@@ -10452,16 +10468,6 @@
           "avgRank": 3.55,
           "playRate": 6.7,
           "sampleCount": 2588,
-          "source": "both"
-        },
-        {
-          "equipId": 525,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.35,
-          "avgRank": 4.3,
-          "playRate": 15,
-          "sampleCount": 7368,
           "source": "both"
         }
       ],
@@ -10713,7 +10719,8 @@
           "avgRank": 3.3,
           "playRate": 19.4,
           "sampleCount": 148,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 618,
@@ -10934,7 +10941,8 @@
           "avgRank": 4.48,
           "playRate": 20.7,
           "sampleCount": 987,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 31010,
@@ -11433,7 +11441,19 @@
           "avgRank": 4.82,
           "playRate": 18.8,
           "sampleCount": 1358,
-          "source": "both"
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 551,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.7,
+          "avgRank": 4.72,
+          "playRate": 18.6,
+          "sampleCount": 1033,
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 577,
@@ -11444,16 +11464,6 @@
           "playRate": 0.8,
           "sampleCount": 43,
           "source": "dataj"
-        },
-        {
-          "equipId": 551,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.7,
-          "avgRank": 4.72,
-          "playRate": 18.6,
-          "sampleCount": 1033,
-          "source": "both"
         },
         {
           "equipId": 31010,
@@ -11812,7 +11822,8 @@
           "avgRank": 3.94,
           "playRate": 22.4,
           "sampleCount": 1504,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 521,
@@ -12193,16 +12204,6 @@
           "source": "dataj"
         },
         {
-          "equipId": 519,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.39,
-          "avgRank": 4.99,
-          "playRate": 6.8,
-          "sampleCount": 825,
-          "source": "both"
-        },
-        {
           "equipId": 551,
           "category": "common",
           "tier": "S",
@@ -12210,6 +12211,17 @@
           "avgRank": 5.12,
           "playRate": 15.1,
           "sampleCount": 1451,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 519,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.39,
+          "avgRank": 4.99,
+          "playRate": 6.8,
+          "sampleCount": 825,
           "source": "both"
         },
         {
@@ -12429,7 +12441,8 @@
           "avgRank": 3.84,
           "playRate": 30.7,
           "sampleCount": 1420,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 31012,
@@ -12561,7 +12574,8 @@
           "avgRank": 3.93,
           "playRate": 28,
           "sampleCount": 5696,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 597,
@@ -13042,16 +13056,6 @@
     "梅尔": {
       "common": [
         {
-          "equipId": 561,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.74,
-          "avgRank": 3.85,
-          "playRate": 11.3,
-          "sampleCount": 1913,
-          "source": "both"
-        },
-        {
           "equipId": 31008,
           "category": "common",
           "tier": "S",
@@ -13059,6 +13063,17 @@
           "avgRank": 4.02,
           "playRate": 18,
           "sampleCount": 3046,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 561,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.74,
+          "avgRank": 3.85,
+          "playRate": 11.3,
+          "sampleCount": 1913,
           "source": "both"
         },
         {
@@ -13430,6 +13445,28 @@
     "烬": {
       "common": [
         {
+          "equipId": 535,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.06,
+          "avgRank": 4.74,
+          "playRate": 28.7,
+          "sampleCount": 754,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 551,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.08,
+          "avgRank": 4.72,
+          "playRate": 15.5,
+          "sampleCount": 534,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 539,
           "category": "common",
           "tier": "S",
@@ -13447,26 +13484,6 @@
           "avgRank": 4.56,
           "playRate": 13,
           "sampleCount": 457,
-          "source": "both"
-        },
-        {
-          "equipId": 551,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.08,
-          "avgRank": 4.72,
-          "playRate": 15.5,
-          "sampleCount": 534,
-          "source": "both"
-        },
-        {
-          "equipId": 535,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.06,
-          "avgRank": 4.74,
-          "playRate": 28.7,
-          "sampleCount": 754,
           "source": "both"
         },
         {
@@ -13516,17 +13533,8 @@
           "avgRank": 4.21,
           "playRate": 24,
           "sampleCount": 3726,
-          "source": "both"
-        },
-        {
-          "equipId": 620,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.69,
-          "avgRank": 4.15,
-          "playRate": 12.4,
-          "sampleCount": 1919,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 581,
@@ -13536,6 +13544,17 @@
           "avgRank": 4.25,
           "playRate": 20.6,
           "sampleCount": 3192,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 620,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.69,
+          "avgRank": 4.15,
+          "playRate": 12.4,
+          "sampleCount": 1919,
           "source": "both"
         },
         {
@@ -13718,7 +13737,8 @@
           "avgRank": 3.97,
           "playRate": 22.9,
           "sampleCount": 6208,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 609,
@@ -14141,6 +14161,17 @@
     "阿狸": {
       "common": [
         {
+          "equipId": 565,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.66,
+          "avgRank": 4.02,
+          "playRate": 19.1,
+          "sampleCount": 985,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 617,
           "category": "common",
           "tier": "S",
@@ -14168,16 +14199,6 @@
           "avgRank": 3.8,
           "playRate": 4.1,
           "sampleCount": 238,
-          "source": "both"
-        },
-        {
-          "equipId": 565,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.66,
-          "avgRank": 4.02,
-          "playRate": 19.1,
-          "sampleCount": 985,
           "source": "both"
         },
         {
@@ -15554,17 +15575,8 @@
           "avgRank": 3.74,
           "playRate": 38.3,
           "sampleCount": 11950,
-          "source": "both"
-        },
-        {
-          "equipId": 31012,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.16,
-          "avgRank": 3.74,
-          "playRate": 12.1,
-          "sampleCount": 5260,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 597,
@@ -15574,6 +15586,17 @@
           "avgRank": 3.78,
           "playRate": 17.2,
           "sampleCount": 7659,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 31012,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.16,
+          "avgRank": 3.74,
+          "playRate": 12.1,
+          "sampleCount": 5260,
           "source": "both"
         },
         {
@@ -15879,16 +15902,6 @@
     "亚索": {
       "common": [
         {
-          "equipId": 618,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.36,
-          "avgRank": 5.01,
-          "playRate": 6.4,
-          "sampleCount": 819,
-          "source": "both"
-        },
-        {
           "equipId": 535,
           "category": "common",
           "tier": "S",
@@ -15896,6 +15909,17 @@
           "avgRank": 5.27,
           "playRate": 23.9,
           "sampleCount": 3522,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 618,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.36,
+          "avgRank": 5.01,
+          "playRate": 6.4,
+          "sampleCount": 819,
           "source": "both"
         },
         {
@@ -16091,16 +16115,6 @@
     "凯尔": {
       "common": [
         {
-          "equipId": 565,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.27,
-          "avgRank": 4.13,
-          "playRate": 23.3,
-          "sampleCount": 6528,
-          "source": "both"
-        },
-        {
           "equipId": 539,
           "category": "common",
           "tier": "S",
@@ -16108,7 +16122,19 @@
           "avgRank": 4.19,
           "playRate": 30,
           "sampleCount": 8226,
-          "source": "both"
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 565,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.27,
+          "avgRank": 4.13,
+          "playRate": 23.3,
+          "sampleCount": 6528,
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 607,
@@ -16323,16 +16349,6 @@
     "孙悟空": {
       "common": [
         {
-          "equipId": 31012,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.41,
-          "avgRank": 4.62,
-          "playRate": 9.5,
-          "sampleCount": 361,
-          "source": "both"
-        },
-        {
           "equipId": 581,
           "category": "common",
           "tier": "S",
@@ -16340,6 +16356,17 @@
           "avgRank": 4.76,
           "playRate": 22.1,
           "sampleCount": 659,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 31012,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.41,
+          "avgRank": 4.62,
+          "playRate": 9.5,
+          "sampleCount": 361,
           "source": "both"
         },
         {
@@ -16412,6 +16439,28 @@
     "扎克": {
       "common": [
         {
+          "equipId": 581,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.22,
+          "avgRank": 3.94,
+          "playRate": 24.1,
+          "sampleCount": 4322,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 31012,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.14,
+          "avgRank": 3.95,
+          "playRate": 15.2,
+          "sampleCount": 3016,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 597,
           "category": "common",
           "tier": "S",
@@ -16429,26 +16478,6 @@
           "avgRank": 3.83,
           "playRate": 9.6,
           "sampleCount": 1308,
-          "source": "both"
-        },
-        {
-          "equipId": 581,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.22,
-          "avgRank": 3.94,
-          "playRate": 24.1,
-          "sampleCount": 4322,
-          "source": "both"
-        },
-        {
-          "equipId": 31012,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.14,
-          "avgRank": 3.95,
-          "playRate": 15.2,
-          "sampleCount": 3016,
           "source": "both"
         },
         {
@@ -16581,7 +16610,8 @@
           "avgRank": 4.28,
           "playRate": 30.4,
           "sampleCount": 6524,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 535,
@@ -16591,7 +16621,8 @@
           "avgRank": 4.11,
           "playRate": 21.7,
           "sampleCount": 4683,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 519,
@@ -16803,7 +16834,8 @@
           "avgRank": 4.07,
           "playRate": 30.4,
           "sampleCount": 7043,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 535,
@@ -16813,7 +16845,8 @@
           "avgRank": 4.05,
           "playRate": 27.2,
           "sampleCount": 6432,
-          "source": "both"
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 551,
@@ -16998,6 +17031,17 @@
     "锤石": {
       "common": [
         {
+          "equipId": 581,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.18,
+          "avgRank": 4.69,
+          "playRate": 26.3,
+          "sampleCount": 600,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 620,
           "category": "common",
           "tier": "S",
@@ -17015,16 +17059,6 @@
           "avgRank": 4.62,
           "playRate": 11.3,
           "sampleCount": 378,
-          "source": "both"
-        },
-        {
-          "equipId": 581,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.18,
-          "avgRank": 4.69,
-          "playRate": 26.3,
-          "sampleCount": 600,
           "source": "both"
         },
         {
@@ -17072,7 +17106,19 @@
           "avgRank": 4.63,
           "playRate": 32.4,
           "sampleCount": 1182,
-          "source": "both"
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 535,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.15,
+          "avgRank": 4.63,
+          "playRate": 22,
+          "sampleCount": 991,
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 519,
@@ -17092,16 +17138,6 @@
           "avgRank": 4.5,
           "playRate": 8,
           "sampleCount": 333,
-          "source": "both"
-        },
-        {
-          "equipId": 535,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.15,
-          "avgRank": 4.63,
-          "playRate": 22,
-          "sampleCount": 991,
           "source": "both"
         },
         {
@@ -17596,16 +17632,6 @@
     "莫德凯撒": {
       "common": [
         {
-          "equipId": 615,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.38,
-          "avgRank": 3.84,
-          "playRate": 7.7,
-          "sampleCount": 569,
-          "source": "both"
-        },
-        {
           "equipId": 539,
           "category": "common",
           "tier": "S",
@@ -17613,6 +17639,17 @@
           "avgRank": 4.03,
           "playRate": 23.7,
           "sampleCount": 3663,
+          "source": "both",
+          "required": true
+        },
+        {
+          "equipId": 615,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.38,
+          "avgRank": 3.84,
+          "playRate": 7.7,
+          "sampleCount": 569,
           "source": "both"
         },
         {
@@ -18243,6 +18280,17 @@
     "娑娜": {
       "common": [
         {
+          "equipId": 567,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.47,
+          "avgRank": 2.12,
+          "playRate": 19.7,
+          "sampleCount": 1613,
+          "source": "both",
+          "required": true
+        },
+        {
           "equipId": 621,
           "category": "common",
           "tier": "S",
@@ -18254,14 +18302,15 @@
           "source": "dataj"
         },
         {
-          "equipId": 567,
+          "equipId": 539,
           "category": "common",
           "tier": "S",
-          "delta": -0.47,
-          "avgRank": 2.12,
-          "playRate": 19.7,
-          "sampleCount": 1613,
-          "source": "both"
+          "delta": -0.13,
+          "avgRank": 2.23,
+          "playRate": 17.8,
+          "sampleCount": 1328,
+          "source": "both",
+          "required": true
         },
         {
           "equipId": 565,
@@ -18271,16 +18320,6 @@
           "avgRank": 2.15,
           "playRate": 10.8,
           "sampleCount": 922,
-          "source": "both"
-        },
-        {
-          "equipId": 539,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.13,
-          "avgRank": 2.23,
-          "playRate": 17.8,
-          "sampleCount": 1328,
           "source": "both"
         },
         {

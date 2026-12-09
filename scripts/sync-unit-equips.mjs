@@ -380,20 +380,27 @@ export function mergeUnitEquipProfiles(s19Data, datatftMap = new Map(), datajMap
       const highSampleUnit = (djHero.heroSamples || 0) >= 300;
 
       for (const row of commonRows) {
-        if (commonMap.has(row.equipId)) continue;
+        const eqMeta = byId.get(row.equipId);
+        const isThiefGloves = eqMeta?.name === '秘法手套' || eqMeta?.name === '窃贼手套';
+        const inferredRequired =
+          !isThiefGloves &&
+          (((row.playRate ?? 0) >= 15 && row.sampleCount >= 100 && (row.delta == null || row.delta <= 0.2)) ||
+            ((row.playRate ?? 0) >= 24 && row.sampleCount >= 60));
+
+        const existing = commonMap.get(row.equipId);
+        if (existing) {
+          if (inferredRequired && !existing.required) {
+            existing.required = true;
+          }
+          continue;
+        }
         const minN = highSampleUnit ? 15 : 5;
         if (row.sampleCount < minN) continue;
         // Skip clearly bad items unless very high pickrate core
         if (row.rawTier === 'D' && (row.playRate ?? 0) < 12) continue;
         if (row.delta != null && row.delta > 0.45 && (row.playRate ?? 0) < 15) continue;
 
-        const eqMeta = byId.get(row.equipId);
-        const isThiefGloves = eqMeta?.name === '秘法手套' || eqMeta?.name === '窃贼手套';
         const tier = classifyDatajTier(row, 'common');
-        const inferredRequired =
-          !isThiefGloves &&
-          (((row.playRate ?? 0) >= 15 && row.sampleCount >= 100 && (row.delta == null || row.delta <= 0.2)) ||
-            ((row.playRate ?? 0) >= 24 && row.sampleCount >= 60));
 
         commonMap.set(row.equipId, {
           equipId: row.equipId,
