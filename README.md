@@ -1,6 +1,6 @@
 # 铲研所 · JCC Lab
 
-面向 **金铲铲之战** 玩家的跨平台全离线对局工具箱（支持 **Web PWA 在线直开**、**iOS 无签 IPA** 与 **Windows 桌面悬浮窗**），当前完整适配 **S19 强音对决** 赛季。应用采用浅白 / 深黑双主题，全部静态数据与图标均随包离线缓存，支持 **实时榜单数据** 与 **iOS / Windows 双端离线 UI 热更新（OTA）**，安装一次即可免重装持续同步新功能与新页面。
+面向 **金铲铲之战** 玩家的跨平台全离线对局工具箱（支持 **Web PWA 在线直开**、**Android APK**、**iOS 无签 IPA** 与 **Windows 桌面悬浮窗**），当前完整适配 **S19 强音对决** 赛季。应用采用浅白 / 深黑双主题，全部静态数据与图标均随包离线缓存，支持 **实时榜单数据** 与 **Android / iOS / Windows 全端离线 UI 热更新（OTA）**，安装一次即可免重装持续同步新功能与新页面。
 
 - **在线网页版（PWA 全离线）**：**[https://jcc.74759809.xyz](https://jcc.74759809.xyz)**（托管于 Cloudflare Pages，推送更新自动上线；iPhone Safari 点「分享 → 添加到主屏幕」即可免签永不掉签使用）
 - **安装包下载**：**[GitHub Releases (`v1.6.0`)](https://github.com/sereinibex/jcc-lab/releases/latest)**
@@ -55,7 +55,8 @@
 | 平台 | 推荐方式 | 说明 |
 | --- | --- | --- |
 | **Web / 手机 PWA** | 访问 **[https://jcc.74759809.xyz](https://jcc.74759809.xyz)** | 托管于 Cloudflare Pages，支持全离线 PWA；iPhone Safari「分享 → 添加到主屏幕」即可免签永不掉签使用 |
-| **iOS 无签包** | 下载 **[JccLab-unsigned.ipa](https://github.com/sereinibex/jcc-lab/releases/latest)** | 首次通过巨魔商店（TrollStore）永久安装或 AltStore / Sideloadly / 爱思助手自签安装后，后续页面与功能更新支持**离线 OTA 免重装热更** |
+| **Android APK** | 下载 **[JccLab-Android.apk](https://github.com/sereinibex/jcc-lab/releases/latest)** | 兼容安卓与鸿蒙 4.x 手机，下载直接安装；内置**离线 OTA 免重装热更**与一键保存分享图至系统相册 |
+| **iOS 无签包** | 下载 **[JccLab-unsigned.ipa](https://github.com/sereinibex/jcc-lab/releases/latest)** | 首次通过巨魔商店（TrollStore）永久安装或 AltStore / Sideloadly / 爱思助手自签安装后，后续页面与功能更新支持**离线 OTA 免重装热更**与一键保存分享图至相册 |
 | **Windows 桌面端** | 下载 **`JccLab-Win64.zip`** 或 **`JccLab-Setup-1.6.0.exe`** | 便携版解压即运行 `JccLab.exe`，安装版提供中文向导与快捷方式；内置**离线 OTA 热更新与异常自动回退**，无需频繁重下安装包 |
 
 ---
@@ -72,6 +73,7 @@
 - **静态赛季资料同步**：赛季更新或平衡调整时运行 `npm run sync-data`（`scripts/fetch-s19-data.mjs`），一键刷新英雄、羁绊、装备、符文、21 张奖励表与离线图标资源。
 - **Web 与 OTA 包自动部署**：`main` 分支的非 `[skip ci]` 提交由 Cloudflare Pages 自动构建并同时更新线上网站与 `https://jcc.74759809.xyz/ota/` 热更源。
 - **原生壳按需打包**：
+  - Android 签名端（`.apk`）：[`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml)（手动触发或发布 `v*` Tag 时打包 `JccLab-Android.apk`）。
   - iOS 无签端（`.ipa`）：[`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml)（手动触发或发布 `v*` Tag 时打包 `JccLab-unsigned.ipa`）。
   - Windows 桌面端（`.zip` + `.exe`）：[`.github/workflows/build-windows-exe.yml`](.github/workflows/build-windows-exe.yml)（手动触发或发布 `v*` Tag 时打包）。
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { Media } from '@capacitor-community/media';
 import { Copy, Download, Loader2, Moon, Share2, Sun, X } from 'lucide-react';
 import type { MetaComp, S19Data } from '../../types/s19';
 import {
@@ -41,7 +42,11 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
     typeof navigator !== 'undefined' &&
     (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-  const isNativeIOS = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
+  const isNativePlatform = Capacitor.isNativePlatform();
+  const isNativeIOS = isNativePlatform && Capacitor.getPlatform() === 'ios';
+  const isNativeAndroid = isNativePlatform && Capacitor.getPlatform() === 'android';
+  const hasNativeMediaSave = isNativePlatform && Capacitor.isPluginAvailable('Media');
+  const [savingPhoto, setSavingPhoto] = useState(false);
 
   useEffect(() => {
     if (!comp) {
@@ -70,35 +75,53 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
   if (!comp) return null;
 
   const handleSave = async () => {
-    if (!card) return;
+    if (!card || savingPhoto) return;
 
-    // If a future native iOS shell exposes a PhotoSaver plugin, save directly to Photos
-    const photoSaver = (
-      window as unknown as {
-        Capacitor?: {
-          Plugins?: {
-            PhotoSaver?: { saveImage: (opts: { dataUrl: string }) => Promise<void> };
-          };
-        };
-      }
-    ).Capacitor?.Plugins?.PhotoSaver;
-
-    if (isNativeIOS && photoSaver?.saveImage) {
+    // 1. Native iOS IPA & Android APK with @capacitor-community/media -> direct silent save to Photos/Gallery!
+    if (hasNativeMediaSave) {
+      setSavingPhoto(true);
       try {
-        await photoSaver.saveImage({ dataUrl: card.dataUrl });
+        if (isNativeAndroid) {
+          const albumName = '铲研所';
+          const { albums } = await Media.getAlbums();
+          let target = albums.find((a) => a.name === albumName);
+          if (!target) {
+            await Media.createAlbum({ name: albumName });
+            const refreshed = await Media.getAlbums();
+            target = refreshed.albums.find((a) => a.name === albumName) || refreshed.albums[0];
+          }
+          await Media.savePhoto({
+            path: card.dataUrl,
+            ...(target ? { albumIdentifier: target.identifier } : {}),
+            fileName: card.filename.replace(/\.png$/i, ''),
+          });
+        } else {
+          // iOS 14+: omitting albumIdentifier uses add-only permission and writes straight to Photos
+          await Media.savePhoto({ path: card.dataUrl });
+        }
         onToast('已直接保存到系统相册');
-        return;
       } catch (err) {
-        onToast(err instanceof Error ? err.message : '保存相册失败，请长按图片保存');
-        return;
+        const msg = err instanceof Error ? err.message : String(err);
+        onToast(msg.includes('denied') ? '请在系统设置中允许访问相册权限' : '保存相册失败，请重试');
+      } finally {
+        setSavingPhoto(false);
       }
-    }
-
-    if (isIOS) {
-      onToast('请直接长按上方图片，选择「存储到“照片”」即可存入相册');
       return;
     }
 
+    // 2. Older iOS IPA shell without Info.plist photo permission (prevent TCC crash)
+    if (isNativeIOS) {
+      onToast('请安装最新 IPA 以启用一键直接保存到相册');
+      return;
+    }
+
+    // 3. iOS Safari / Web PWA (iOS sandbox prohibits silent gallery write from JS)
+    if (isIOS) {
+      onToast('请长按上方图片，选择「存储到“照片”」即可存入相册');
+      return;
+    }
+
+    // 4. Desktop & Android Web -> direct PNG download
     const a = document.createElement('a');
     a.href = card.dataUrl;
     a.download = card.filename;
@@ -142,9 +165,13 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
                 阵容分享图 · {comp.name}
               </h2>
               <p className="text-[11px] text-[var(--text-muted)]">
-                {isIOS
-                  ? '长按下方图片 → 存储到“照片”，即可直接存入相册'
-                  : '2× 高清 PNG，可一键保存或复制粘贴到微信 / 小红书'}
+                {hasNativeMediaSave
+                  ? '点击下方按钮直接存入系统相册'
+                  : isNativeIOS
+                    ? '请更新至最新 IPA 后即可一键存入相册'
+                    : isIOS
+                      ? '长按下方图片 → 存储到“照片”，即可直接存入相册'
+                      : '2× 高清 PNG，可一键保存或复制粘贴到微信 / 小红书'}
               </p>
             </div>
           </div>
@@ -200,7 +227,11 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
             <img
               src={card.dataUrl}
               alt={`${comp.name} 分享图`}
-              style={{ WebkitTouchCallout: 'default', WebkitUserSelect: 'auto' }}
+              style={
+                isNativeIOS && !hasNativeMediaSave
+                  ? { WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }
+                  : { WebkitTouchCallout: 'default', WebkitUserSelect: 'auto' }
+              }
               className="w-full max-w-[560px] rounded-xl shadow-lg select-auto"
             />
           ) : null}
@@ -208,9 +239,9 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
 
         {/* Action Footer */}
         <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-4 py-3">
-          {isIOS ? (
+          {!hasNativeMediaSave && isIOS ? (
             <span className="text-xs font-medium text-[var(--text-secondary)]">
-              长按上方图片 → 存储到“照片”
+              {isNativeIOS ? '更新最新 IPA 后支持一键存相册' : '长按上方图片 → 存储到“照片”'}
             </span>
           ) : (
             <span className="text-[11px] text-[var(--text-muted)]">
@@ -218,7 +249,7 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
             </span>
           )}
           <div className="flex items-center gap-2 shrink-0">
-            {!isIOS && (
+            {!isIOS && !isNativePlatform && (
               <button
                 type="button"
                 onClick={() => void handleCopyImage()}
@@ -229,15 +260,19 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
                 复制图片
               </button>
             )}
-            {!isIOS ? (
+            {hasNativeMediaSave || !isIOS ? (
               <button
                 type="button"
                 onClick={() => void handleSave()}
-                disabled={!card || loading}
+                disabled={!card || loading || savingPhoto}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] disabled:opacity-45"
               >
-                <Download className="h-3.5 w-3.5" />
-                保存分享图
+                {savingPhoto ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                {hasNativeMediaSave ? '保存到相册' : '保存分享图'}
               </button>
             ) : (
               <button

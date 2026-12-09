@@ -8,6 +8,9 @@ const config: CapacitorConfig = {
     contentInset: 'never',
     backgroundColor: '#f6f7f9',
   },
+  android: {
+    backgroundColor: '#f6f7f9',
+  },
   plugins: {
     CapacitorUpdater: {
       autoUpdate: false,

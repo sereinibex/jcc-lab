@@ -14,6 +14,7 @@
     "sync-notices": "node scripts/sync-jcc-notices.mjs"
   },
   "dependencies": {
+    "@capacitor-community/media": "^8.0.1",
     "@capacitor/core": "^7.0.0",
     "@capgo/capacitor-updater": "^7.53.0",
     "lucide-react": "^0.487.0",
@@ -21,6 +22,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^7.6.11",
     "@capacitor/cli": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
     "@tailwindcss/vite": "^4.0.0",

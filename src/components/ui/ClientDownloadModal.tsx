@@ -7,6 +7,8 @@ interface ClientDownloadModalProps {
 }
 
 const RELEASE_LATEST_URL = 'https://github.com/sereinibex/jcc-lab/releases/latest';
+const APK_DOWNLOAD_URL =
+  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Android.apk';
 const IPA_DOWNLOAD_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-unsigned.ipa';
 const WIN_ZIP_URL =
@@ -53,6 +55,32 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
 
         {/* Body */}
         <div className="p-4 space-y-3">
+          {/* Android APK */}
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-emerald-600 dark:text-emerald-400">
+                <Smartphone className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[var(--text-primary)]">
+                  Android 客户端（安卓 / 鸿蒙 4.x APK）
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  下载直接安装，支持免重装热更与一键存分享图到相册
+                </div>
+              </div>
+            </div>
+            <a
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+            >
+              <Download className="h-3.5 w-3.5" />
+              下载 JccLab-Android.apk
+            </a>
+          </div>
+
           {/* iOS IPA */}
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2.5">
             <div className="flex items-center gap-2">
