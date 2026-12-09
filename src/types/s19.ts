@@ -203,16 +203,10 @@ export interface MetaCompStrategy {
   finalDesc?: string;
 }
 
-export type MetaCompOrigin = 'datatft' | 'dataj' | 'jinchanchan';
-
 export interface MetaComp {
   id: string;
   name: string;
   source: 'jcc' | 'custom';
-  sources?: MetaCompOrigin[];
-  statsSource?: 'dataj' | 'datatft';
-  author?: string;
-  sampleCount?: number;
   tier: string;
   tierRank: number;
   avgRank: number | null;
