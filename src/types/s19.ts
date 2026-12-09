@@ -203,10 +203,38 @@ export interface MetaCompStrategy {
   finalDesc?: string;
 }
 
+export interface CuratedCompRecord {
+  id: string;
+  name: string;
+  tier: 'S' | 'A' | 'B' | 'C' | 'D';
+  playstyle?: string;
+  jccCode?: string;
+  notes?: string;
+  author?: string;
+  imageId?: string;
+  imageUrl?: string;
+  pinned?: boolean;
+  units: MetaCompUnit[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface CuratedCompsStore {
+  updatedAt: string;
+  comps: CuratedCompRecord[];
+}
+
 export interface MetaComp {
   id: string;
   name: string;
-  source: 'jcc' | 'custom';
+  source: 'jcc' | 'curated' | 'custom';
+  curated?: boolean;
+  pinned?: boolean;
+  imageId?: string;
+  imageUrl?: string;
+  notes?: string;
+  author?: string;
+  updatedAt?: string;
   tier: string;
   tierRank: number;
   avgRank: number | null;

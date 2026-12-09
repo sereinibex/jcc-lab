@@ -6,13 +6,17 @@ import {
   ChevronUp,
   Copy,
   FlaskConical,
+  Image as ImageIcon,
   Lock,
   Pin,
+  Plus,
   RefreshCw,
   Search,
   Shield,
   Sparkles,
+  Star,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import type {
   JccNotice,
@@ -43,6 +47,9 @@ import { augmentRankBadgeClass } from './WikiTab';
 interface CompsTabProps {
   data: S19Data;
   metaData: S19MetaData;
+  curatedComps?: MetaComp[];
+  isAdminAuthed?: boolean;
+  onOpenAdmin?: () => void;
   refreshing: boolean;
   isDesktop?: boolean;
   latestNotice?: JccNotice | null;
@@ -58,7 +65,7 @@ interface CompsTabProps {
   onToast: (msg: string) => void;
 }
 
-type CompFilter = 'all' | 'strong' | 'smeech' | 'fast8' | 'reroll';
+type CompFilter = 'all' | 'curated' | 'strong' | 'smeech' | 'fast8' | 'reroll';
 
 function tierBadgeStyle(tier: string): string {
   switch (tier.toUpperCase()) {
@@ -76,6 +83,9 @@ function tierBadgeStyle(tier: string): string {
 export const CompsTab: React.FC<CompsTabProps> = ({
   data,
   metaData,
+  curatedComps = [],
+  isAdminAuthed = false,
+  onOpenAdmin,
   refreshing,
   isDesktop = false,
   latestNotice,
@@ -98,6 +108,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [expandedMobileCompId, setExpandedMobileCompId] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
+  const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const unitsByName = useMemo(() => {
@@ -121,17 +132,24 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     return m;
   }, [data.augments]);
 
-  const allComps = metaData.comps;
+  const allComps = useMemo(() => {
+    const pinnedCurated = curatedComps.filter((c) => c.pinned !== false);
+    const normalCurated = curatedComps.filter((c) => c.pinned === false);
+    return [...pinnedCurated, ...normalCurated, ...metaData.comps];
+  }, [curatedComps, metaData.comps]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allComps.filter((c) => {
+      if (filter === 'curated' && !c.curated) return false;
       if (filter === 'strong' && !['S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (filter === 'smeech' && !c.hasSmeech) return false;
       if (filter === 'fast8' && !(c.playstyle || '').includes('8')) return false;
-      if (filter === 'reroll' && !(c.playstyle || '').includes('三')) return false;
+      if (filter === 'reroll' && !(c.playstyle || '').includes('三') && !(c.playstyle || '').includes('慢D')) return false;
       if (!q) return true;
       if (c.name.toLowerCase().includes(q)) return true;
+      if ((c.notes || '').toLowerCase().includes(q)) return true;
+      if ((c.author || '').toLowerCase().includes(q)) return true;
       return c.units.some((cu) => {
         const u = unitsByName[cu.name];
         return u ? matchesUnitSearch(u, q) : cu.name.toLowerCase().includes(q);
@@ -289,7 +307,49 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           </div>
         )}
 
+        {/* Curated Infographic Image (一图流) */}
+        {comp.imageUrl && (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[var(--text-secondary)]">一图流攻略</span>
+              <button
+                type="button"
+                onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent-blue)] hover:underline"
+              >
+                <ZoomIn className="h-3.5 w-3.5" />
+                点击放大全屏查看
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
+              className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]"
+            >
+              <img
+                src={comp.imageUrl}
+                alt={`${comp.name} 一图流`}
+                loading="lazy"
+                className="max-h-[460px] w-full object-contain transition group-hover:opacity-95"
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Curated Notes */}
+        {comp.notes && (
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-1">
+            <div className="text-xs font-semibold text-[var(--text-primary)]">
+              {comp.author && comp.author !== '版主推荐' ? `${comp.author} · 攻略说明` : '版主攻略说明'}
+            </div>
+            <p className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
+              {comp.notes}
+            </p>
+          </div>
+        )}
+
         {/* Final Board Grid */}
+        {comp.units.length > 0 && (
         <div>
           <div className="mb-1.5 text-xs font-semibold text-[var(--text-secondary)]">
             成型阵容（{comp.units.length} 弈子 · 点击头像/装备看详情）
@@ -360,6 +420,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             })}
           </div>
         </div>
+        )}
 
         {/* Official 4x7 Hex Board Positioning */}
         {hasBoardPos && (
@@ -658,7 +719,13 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           <div className="min-w-0">
             <h3 className="truncate text-base font-bold text-[var(--text-primary)]">{comp.name}</h3>
             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-              {comp.playstyle && (
+              {comp.curated && (
+                <span className="inline-flex items-center gap-0.5 rounded bg-indigo-500/15 px-1.5 py-0.5 font-semibold text-indigo-600 dark:text-indigo-400">
+                  <Star className="h-3 w-3" />
+                  版主推荐
+                </span>
+              )}
+              {comp.playstyle && comp.playstyle !== '版主推荐' && (
                 <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                   {comp.playstyle}
                 </span>
@@ -699,31 +766,35 @@ export const CompsTab: React.FC<CompsTabProps> = ({
             <Copy className="h-3.5 w-3.5" />
             {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
           </button>
-          <button
-            type="button"
-            onClick={() =>
-              onSendCompToPivot(
-                comp.units.map((u) => u.name),
-                comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
-              )
-            }
-            className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            改阵解锁史密奇
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              onSendCompToSandbox(
-                comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
-              )
-            }
-            className="inline-flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-            title="带入羁绊试算器"
-          >
-            <FlaskConical className="h-4 w-4" />
-          </button>
+          {comp.units.length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  onSendCompToPivot(
+                    comp.units.map((u) => u.name),
+                    comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
+                  )
+                }
+                className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                改阵解锁史密奇
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSendCompToSandbox(
+                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
+                  )
+                }
+                className="inline-flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                title="带入羁绊试算器"
+              >
+                <FlaskConical className="h-4 w-4" />
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -767,7 +838,13 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 </h3>
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px]">
-                {comp.playstyle && (
+                {comp.curated && (
+                  <span className="inline-flex items-center gap-0.5 rounded bg-indigo-500/15 px-1.5 py-0.5 font-semibold text-indigo-600 dark:text-indigo-400">
+                    <Star className="h-2.5 w-2.5" />
+                    版主推荐
+                  </span>
+                )}
+                {comp.playstyle && comp.playstyle !== '版主推荐' && (
                   <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                     {comp.playstyle}
                   </span>
@@ -788,16 +865,24 @@ export const CompsTab: React.FC<CompsTabProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="text-right tabular-nums leading-tight">
-              {comp.avgRank != null && (
+              {comp.avgRank != null ? (
                 <div className="text-xs font-bold text-[var(--text-primary)]">
                   均{comp.avgRank.toFixed(2)}
                 </div>
-              )}
-              {comp.top4Rate != null && (
+              ) : comp.curated ? (
+                <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                  版主推荐
+                </div>
+              ) : null}
+              {comp.top4Rate != null ? (
                 <div className="text-[10px] font-medium text-[var(--accent-emerald)]">
                   前四 {(comp.top4Rate * 100).toFixed(0)}%
                 </div>
-              )}
+              ) : comp.curated && comp.updatedAt ? (
+                <div className="text-[10px] text-[var(--text-muted)]">
+                  {comp.updatedAt.slice(5, 10)}
+                </div>
+              ) : null}
             </div>
             {isExpanded ? (
               <ChevronUp className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
@@ -808,7 +893,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
         </button>
 
         {/* Collapsed Lineup Preview Strip + Quick Copy (sibling buttons, no nesting) */}
-        {!isExpanded && (
+        {!isExpanded && (comp.units.length > 0 || comp.imageUrl || comp.jccCode) && (
           <div className="flex items-center justify-between gap-2 px-3.5 pb-2.5 pt-0.5">
             <button
               type="button"
@@ -816,22 +901,33 @@ export const CompsTab: React.FC<CompsTabProps> = ({
               className="flex flex-1 min-w-0 flex-wrap items-center gap-1 text-left"
               aria-label={`展开「${comp.name}」详情`}
             >
-              {comp.units.map((cu) => {
-                const u = unitsByName[cu.name];
-                if (!u) return null;
-                return (
-                  <div
-                    key={cu.name}
-                    className={
-                      cu.isCarry
-                        ? 'rounded-md ring-1 ring-[var(--accent-amber)]'
-                        : undefined
-                    }
-                  >
-                    <UnitAvatar unit={u} size="xs" />
-                  </div>
-                );
-              })}
+              {comp.units.length > 0 ? (
+                comp.units.map((cu) => {
+                  const u = unitsByName[cu.name];
+                  if (!u) return null;
+                  return (
+                    <div
+                      key={cu.name}
+                      className={
+                        cu.isCarry
+                          ? 'rounded-md ring-1 ring-[var(--accent-amber)]'
+                          : undefined
+                      }
+                    >
+                      <UnitAvatar unit={u} size="xs" />
+                    </div>
+                  );
+                })
+              ) : comp.imageUrl ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                  <ImageIcon className="h-3.5 w-3.5 text-indigo-500" />
+                  <span>含高清一图流 · 点击展开查看</span>
+                </span>
+              ) : (
+                <span className="truncate text-[11px] text-[var(--text-secondary)]">
+                  点击展开查看攻略说明
+                </span>
+              )}
             </button>
             {comp.jccCode && (
               <button
@@ -861,32 +957,36 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 <Copy className="h-3.5 w-3.5" />
                 {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
               </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onSendCompToPivot(
-                    comp.units.map((u) => u.name),
-                    comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                改阵解锁史密奇
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onSendCompToSandbox(
-                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-                title="带入羁绊试算器"
-              >
-                <FlaskConical className="h-3.5 w-3.5" />
-                试算
-              </button>
+              {comp.units.length > 0 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSendCompToPivot(
+                        comp.units.map((u) => u.name),
+                        comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
+                      )
+                    }
+                    className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    改阵解锁史密奇
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSendCompToSandbox(
+                        comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
+                      )
+                    }
+                    className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                    title="带入羁绊试算器"
+                  >
+                    <FlaskConical className="h-3.5 w-3.5" />
+                    试算
+                  </button>
+                </>
+              )}
             </div>
 
             {renderCompDetailSections(comp, false)}
@@ -940,12 +1040,27 @@ export const CompsTab: React.FC<CompsTabProps> = ({
         >
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
         </button>
+
+        {isAdminAuthed && onOpenAdmin && (
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-indigo-500/35 bg-indigo-500/12 px-2.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20"
+            title="发布或管理版主推荐阵容"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            发布
+          </button>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-1.5">
         {(
           [
             ['all', `全部 (${allComps.length})`],
+            ...(curatedComps.length > 0 || isAdminAuthed
+              ? ([['curated', `版主推荐 (${curatedComps.length})`]] as [CompFilter, string][])
+              : []),
             ['strong', 'S/A 强势'],
             ['smeech', '含史密奇'],
             ['fast8', '速升8级'],
@@ -1047,22 +1162,32 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                         {c.name}
                       </span>
                     </div>
-                    {c.avgRank != null && (
+                    {c.avgRank != null ? (
                       <span className="shrink-0 text-[11px] font-bold tabular-nums text-[var(--text-primary)]">
                         均{c.avgRank.toFixed(2)}
                       </span>
-                    )}
+                    ) : c.curated ? (
+                      <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
+                        <Star className="h-2.5 w-2.5" />
+                        版主推荐
+                      </span>
+                    ) : null}
                   </div>
                   <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
                     <span className="truncate">
                       {c.playstyle || '推荐阵容'}
                       {c.hasSmeech ? ' · 史密奇' : ''}
+                      {c.curated && c.imageUrl ? ' · 一图流' : ''}
                     </span>
-                    {c.top4Rate != null && (
+                    {c.top4Rate != null ? (
                       <span className="shrink-0 tabular-nums text-[var(--accent-emerald)]">
                         前四 {(c.top4Rate * 100).toFixed(0)}%
                       </span>
-                    )}
+                    ) : c.curated && c.updatedAt ? (
+                      <span className="shrink-0 tabular-nums">
+                        {c.updatedAt.slice(5, 10)}
+                      </span>
+                    ) : null}
                   </div>
                 </button>
               );
@@ -1100,6 +1225,37 @@ export const CompsTab: React.FC<CompsTabProps> = ({
           )}
         </div>
       </div>
+
+      {/* Fullscreen Lightbox for Curated Infographic Image */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-black/90 p-3 sm:p-6 backdrop-blur-xs"
+          onClick={() => setLightboxImage(null)}
+        >
+          <div className="flex items-center justify-between gap-2 pb-2 text-white">
+            <span className="truncate text-sm font-semibold">{lightboxImage.title}</span>
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+              aria-label="关闭大图"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div
+            className="flex flex-1 min-h-0 items-center justify-center overflow-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightboxImage.url}
+              alt={lightboxImage.title}
+              className="max-h-full max-w-full rounded-lg object-contain"
+              onClick={() => setLightboxImage(null)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

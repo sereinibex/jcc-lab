@@ -1352,6 +1352,22 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
                         })}
                       </div>
 
+                      {/* Curated Infographic & Notes */}
+                      {selectedComp.imageUrl && (
+                        <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+                          <img
+                            src={selectedComp.imageUrl}
+                            alt={`${selectedComp.name} 一图流`}
+                            className="w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      {selectedComp.notes && (
+                        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 text-[11px] leading-relaxed whitespace-pre-wrap text-[var(--text-secondary)]">
+                          {selectedComp.notes}
+                        </div>
+                      )}
+
                       {/* Official 4x7 Hex Board Positioning */}
                       {selectedCompBoardData && (
                         <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2 space-y-1.5">

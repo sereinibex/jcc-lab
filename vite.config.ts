@@ -39,7 +39,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,json}'],
         globIgnores: ['ota/**'],
-        navigateFallbackDenylist: [/^\/ota\//],
+        navigateFallbackDenylist: [/^\/ota\//, /^\/api\//],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

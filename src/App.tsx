@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
   BookOpen,
@@ -18,7 +18,7 @@ import {
 import s19DataRaw from './data/s19-data.json';
 import s19MetaRaw from './data/s19-meta.json';
 import jccNoticesRaw from './data/jcc-notices.json';
-import type { JccNoticesData, S19Data, S19MetaData } from './types/s19';
+import type { CuratedCompsStore, JccNoticesData, S19Data, S19MetaData } from './types/s19';
 import './types/desktop';
 import { useAppStore, type AppTab, type SandboxEntry } from './store/useAppStore';
 import {
@@ -37,6 +37,13 @@ import {
   notifyOtaAppReady,
   type OtaUpdateReady,
 } from './engine/otaUpdater';
+import {
+  curatedRecordsToMetaComps,
+  fetchLatestCuratedComps,
+  getInitialCuratedStore,
+  getSavedAdminToken,
+} from './engine/curatedSync';
+import { CuratedAdminModal } from './components/ui/CuratedAdminModal';
 import { SmeechTab } from './components/tabs/SmeechTab';
 import { CompsTab } from './components/tabs/CompsTab';
 import { WikiTab } from './components/tabs/WikiTab';
@@ -76,6 +83,12 @@ export const App: React.FC = () => {
     getLastSeenNoticeId()
   );
   const [noticesOpen, setNoticesOpen] = useState(false);
+  const [curatedStore, setCuratedStore] = useState<CuratedCompsStore>(() =>
+    getInitialCuratedStore()
+  );
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
+  const logoTapRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [otaUpdate, setOtaUpdate] = useState<OtaUpdateReady | null>(null);
   const [otaDismissed, setOtaDismissed] = useState(false);
@@ -184,13 +197,38 @@ export const App: React.FC = () => {
     await window.desktopAPI?.setOverlayMode(false);
   }, []);
 
+  const curatedMetaComps = useMemo(
+    () => curatedRecordsToMetaComps(curatedStore.comps, s19Data),
+    [curatedStore.comps]
+  );
+
+  const overlayMetaData = useMemo<S19MetaData>(() => {
+    if (!curatedMetaComps.length) return metaData;
+    return {
+      ...metaData,
+      comps: [...curatedMetaComps, ...metaData.comps],
+    };
+  }, [curatedMetaComps, metaData]);
+
+  const handleLogoTap = useCallback(() => {
+    const now = Date.now();
+    const prev = logoTapRef.current;
+    const count = now - prev.lastTs < 1500 ? prev.count + 1 : 1;
+    logoTapRef.current = { count, lastTs: now };
+    if (count >= 5) {
+      logoTapRef.current = { count: 0, lastTs: 0 };
+      setAdminModalOpen(true);
+    }
+  }, []);
+
   const handleRefreshMeta = useCallback(
     async (silent = false) => {
       if (refreshingMeta) return;
       setRefreshingMeta(true);
-      const [metaRes, noticeRes] = await Promise.all([
+      const [metaRes, noticeRes, curatedRes] = await Promise.all([
         fetchLatestMeta(state.customMetaUrl, metaData),
         fetchLatestNotices(noticesData),
+        fetchLatestCuratedComps(),
       ]);
       void checkForOtaUpdate().then((otaRes) => {
         if (otaRes.hasUpdate) {
@@ -202,15 +240,22 @@ export const App: React.FC = () => {
       if (noticeRes.ok) {
         setNoticesData(noticeRes.data);
       }
+      if (curatedRes.ok) {
+        setCuratedStore(curatedRes.store);
+      }
       if (metaRes.ok) {
         setMetaData(metaRes.data);
         if (!silent) {
+          const curatedCount = curatedRes.ok ? curatedRes.store.comps.length : curatedStore.comps.length;
+          const totalCount = metaRes.data.comps.length + curatedCount;
           showToast(
             noticeRes.ok
-              ? `已同步最新阵容（${metaRes.data.comps.length} 套）与更新公告`
-              : `已同步最新阵容（${metaRes.data.comps.length} 套）`
+              ? `已同步最新阵容（${totalCount} 套）与更新公告`
+              : `已同步最新阵容（${totalCount} 套）`
           );
         }
+      } else if (curatedRes.ok && !silent) {
+        showToast(`已同步版主推荐（${curatedRes.store.comps.length} 套）`);
       } else if (noticeRes.ok) {
         if (!silent) {
           showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
@@ -219,10 +264,21 @@ export const App: React.FC = () => {
         showToast(metaRes.error || '同步失败，当前显示本地最新数据');
       }
     },
-    [refreshingMeta, state.customMetaUrl, metaData, noticesData, showToast]
+    [refreshingMeta, state.customMetaUrl, metaData, noticesData, curatedStore.comps.length, showToast]
   );
 
   useEffect(() => {
+    void fetchLatestCuratedComps().then((res) => {
+      if (res.ok) setCuratedStore(res.store);
+    });
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        setAdminModalOpen(true);
+      }
+    } catch {
+      // ignore
+    }
     if (shouldAutoRefresh()) {
       void handleRefreshMeta(true);
     }
@@ -370,7 +426,7 @@ export const App: React.FC = () => {
       <>
         <FloatingOverlayCard
           data={s19Data}
-          metaData={metaData}
+          metaData={overlayMetaData}
           state={state}
           setState={setState}
           refreshing={refreshingMeta}
@@ -416,6 +472,16 @@ export const App: React.FC = () => {
         onInspectTrait={inspectTrait}
       />
 
+      <CuratedAdminModal
+        open={adminModalOpen}
+        onClose={() => setAdminModalOpen(false)}
+        data={s19Data}
+        curatedComps={curatedStore.comps}
+        onUpdated={(store) => setCuratedStore(store)}
+        onAdminStateChange={(authed) => setIsAdminAuthed(authed)}
+        onToast={showToast}
+      />
+
       {renderDetailModals()}
         {toastMsg && (
           <div className="pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--border-hairline)] bg-[var(--accent-solid)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--accent-solid-fg)] shadow-lg">
@@ -450,7 +516,11 @@ export const App: React.FC = () => {
         }`}
       >
         <div className="flex h-11 items-center justify-between px-4">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleLogoTap}
+            className="no-drag flex items-center gap-2.5 text-left select-none"
+          >
             <img
               src="./icons/icon-192.png"
               alt="铲研所 · JCC Lab"
@@ -459,7 +529,7 @@ export const App: React.FC = () => {
             <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
               铲研所 · JCC Lab
             </span>
-          </div>
+          </button>
 
           <div className="flex items-center gap-1.5 no-drag">
             <button
@@ -619,6 +689,9 @@ export const App: React.FC = () => {
               <CompsTab
                 data={s19Data}
                 metaData={metaData}
+                curatedComps={curatedMetaComps}
+                isAdminAuthed={isAdminAuthed}
+                onOpenAdmin={() => setAdminModalOpen(true)}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
                 latestNotice={latestNotice}
@@ -711,6 +784,16 @@ export const App: React.FC = () => {
         onRefresh={() => void handleRefreshMeta(false)}
         onInspectUnit={inspectUnit}
         onInspectTrait={inspectTrait}
+      />
+
+      <CuratedAdminModal
+        open={adminModalOpen}
+        onClose={() => setAdminModalOpen(false)}
+        data={s19Data}
+        curatedComps={curatedStore.comps}
+        onUpdated={(store) => setCuratedStore(store)}
+        onAdminStateChange={(authed) => setIsAdminAuthed(authed)}
+        onToast={showToast}
       />
 
       {renderDetailModals()}

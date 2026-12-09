@@ -30,6 +30,7 @@ import {
 import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 import { calculateRollOdds } from '../rollOdds';
+import { curatedRecordsToMetaComps } from '../curatedSync';
 
 const data = s19DataRaw as S19Data;
 const metaData = s19MetaRaw as S19MetaData;
@@ -580,5 +581,64 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('converts and validates curated moderator-recommended comps cleanly', async () => {
+    const sharedPath = '../../../functions/api/curated/_shared.js';
+    const { sanitizeCompInput } = (await import(/* @vite-ignore */ sharedPath)) as {
+      sanitizeCompInput: (raw: unknown) => {
+        error?: string;
+        value?: {
+          id: string;
+          name: string;
+          tier: string;
+          imageUrl?: string;
+          jccCode?: string;
+          pinned: boolean;
+          units: { name: string; isCarry?: boolean }[];
+        };
+      };
+    };
+
+    expect(sanitizeCompInput({ name: '' }).error).toBeTruthy();
+    expect(sanitizeCompInput({ name: '空阵容' }).error).toBeTruthy();
+
+    const ok = sanitizeCompInput({
+      name: '6护卫烈娜塔',
+      tier: 's',
+      imageId: 'img_demo_1',
+      jccCode: '【阵容码】#6护卫烈娜塔#DEMO',
+      notes: '3-2 升 6 慢 D',
+      units: [{ name: '史密奇' }, { name: '萨勒芬妮', isCarry: true }],
+    });
+    expect(ok.error).toBeUndefined();
+    expect(ok.value?.tier).toBe('S');
+    expect(ok.value?.imageUrl).toBe('https://jcc.74759809.xyz/api/curated/image/img_demo_1');
+    expect(ok.value?.pinned).toBe(true);
+
+    const mapped = curatedRecordsToMetaComps(
+      [
+        {
+          id: ok.value!.id,
+          name: ok.value!.name,
+          tier: 'S',
+          imageUrl: ok.value!.imageUrl,
+          jccCode: ok.value!.jccCode,
+          notes: '3-2 升 6 慢 D',
+          pinned: true,
+          units: [
+            { name: '史密奇' },
+            { name: '萨勒芬妮', isCarry: true },
+            { name: '不存在的测试卡' },
+          ],
+        },
+      ],
+      data
+    );
+    expect(mapped.length).toBe(1);
+    expect(mapped[0].curated).toBe(true);
+    expect(mapped[0].hasSmeech).toBe(true);
+    expect(mapped[0].units.map((u) => u.name)).toEqual(['史密奇', '萨勒芬妮']);
+    expect(mapped[0].unlockUnits).toContain('史密奇');
   });
 });
