@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { Copy, Download, Loader2, Moon, Share2, Sun, X } from 'lucide-react';
 import type { MetaComp, S19Data } from '../../types/s19';
 import {
@@ -36,6 +37,12 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
   const [card, setCard] = useState<GeneratedShareCard | null>(null);
   const [error, setError] = useState('');
 
+  const isIOS =
+    typeof navigator !== 'undefined' &&
+    (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const isNativeIOS = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
+
   useEffect(() => {
     if (!comp) {
       setCard(null);
@@ -64,24 +71,32 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
 
   const handleSave = async () => {
     if (!card) return;
-    try {
-      const blob = dataUrlToBlob(card.dataUrl);
-      const file = new File([blob], card.filename, { type: 'image/png' });
-      const nav = navigator as Navigator & {
-        canShare?: (d: { files?: File[] }) => boolean;
-      };
-      // On mobile browsers / iOS Safari, Web Share sheet lets users save to Photos or send to WeChat directly
-      const isTouchMobile = window.matchMedia?.('(max-width: 768px)').matches;
-      if (isTouchMobile && nav.share && nav.canShare?.({ files: [file] })) {
-        await nav.share({
-          files: [file],
-          title: `${comp.name} · 铲研所 JCC Lab`,
-        });
+
+    // If a future native iOS shell exposes a PhotoSaver plugin, save directly to Photos
+    const photoSaver = (
+      window as unknown as {
+        Capacitor?: {
+          Plugins?: {
+            PhotoSaver?: { saveImage: (opts: { dataUrl: string }) => Promise<void> };
+          };
+        };
+      }
+    ).Capacitor?.Plugins?.PhotoSaver;
+
+    if (isNativeIOS && photoSaver?.saveImage) {
+      try {
+        await photoSaver.saveImage({ dataUrl: card.dataUrl });
+        onToast('已直接保存到系统相册');
+        return;
+      } catch (err) {
+        onToast(err instanceof Error ? err.message : '保存相册失败，请长按图片保存');
         return;
       }
-    } catch (err) {
-      // User cancelled share sheet -> don't show error
-      if (err instanceof Error && err.name === 'AbortError') return;
+    }
+
+    if (isIOS) {
+      onToast('请直接长按上方图片，选择「存储到“照片”」即可存入相册');
+      return;
     }
 
     const a = document.createElement('a');
@@ -127,7 +142,9 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
                 阵容分享图 · {comp.name}
               </h2>
               <p className="text-[11px] text-[var(--text-muted)]">
-                2× 高清 PNG，手机端也可长按图片直接保存到相册
+                {isIOS
+                  ? '长按下方图片 → 存储到“照片”，即可直接存入相册'
+                  : '2× 高清 PNG，可一键保存或复制粘贴到微信 / 小红书'}
               </p>
             </div>
           </div>
@@ -183,31 +200,55 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
             <img
               src={card.dataUrl}
               alt={`${comp.name} 分享图`}
+              style={{ WebkitTouchCallout: 'default', WebkitUserSelect: 'auto' }}
               className="w-full max-w-[560px] rounded-xl shadow-lg select-auto"
             />
           ) : null}
         </div>
 
         {/* Action Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-[var(--border-hairline)] px-4 py-3">
-          <button
-            type="button"
-            onClick={() => void handleCopyImage()}
-            disabled={!card || loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
-          >
-            <Copy className="h-3.5 w-3.5" />
-            复制图片
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleSave()}
-            disabled={!card || loading}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] disabled:opacity-45"
-          >
-            <Download className="h-3.5 w-3.5" />
-            保存分享图
-          </button>
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-4 py-3">
+          {isIOS ? (
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
+              长按上方图片 → 存储到“照片”
+            </span>
+          ) : (
+            <span className="text-[11px] text-[var(--text-muted)]">
+              {card ? `${card.width * 2} × ${card.height * 2} px` : ''}
+            </span>
+          )}
+          <div className="flex items-center gap-2 shrink-0">
+            {!isIOS && (
+              <button
+                type="button"
+                onClick={() => void handleCopyImage()}
+                disabled={!card || loading}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                复制图片
+              </button>
+            )}
+            {!isIOS ? (
+              <button
+                type="button"
+                onClick={() => void handleSave()}
+                disabled={!card || loading}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-solid-fg)] disabled:opacity-45"
+              >
+                <Download className="h-3.5 w-3.5" />
+                保存分享图
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
+              >
+                完成
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
