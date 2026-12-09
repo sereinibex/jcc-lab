@@ -14,15 +14,17 @@ import {
 import type {
   AugmentTierRank,
   EquipCategory,
+  EquipFitTier,
   S19Augment,
   S19Data,
   S19Equip,
   S19MetaData,
   S19RewardTable,
   S19Trait,
+  UnitEquipRec,
 } from '../../types/s19';
 import { costBadgeClass, matchesUnitSearch, TraitIcon, UnitAvatar } from '../ui/Common';
-import { EquipIcon, equipCategoryLabel } from '../ui/DetailModals';
+import { EquipIcon, equipCategoryLabel, RatedEquipBadge } from '../ui/DetailModals';
 import { RewardTableView } from '../ui/RewardTableView';
 import { RollOddsCalculator } from '../ui/RollOddsCalculator';
 
@@ -38,6 +40,10 @@ interface WikiTabProps {
 export type WikiSubTab = 'units' | 'traits' | 'rewards' | 'equips' | 'augments' | 'rules';
 
 const COST_OPTIONS = ['all', 1, 2, 3, 4, 5, 7] as const;
+
+type UnitEquipView = 'all' | 'aoen' | 'guangming' | 'emblem';
+
+const EQUIP_FIT_ORDER: Record<EquipFitTier, number> = { 'S+': 0, S: 1, A: 2, B: 3, C: 4 };
 
 const EQUIP_CATS: { id: 'all' | EquipCategory; label: string }[] = [
   { id: 'all', label: '全部' },
@@ -123,6 +129,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
   // Units filter
   const [unitCost, setUnitCost] = useState<(typeof COST_OPTIONS)[number]>('all');
   const [unitTrait, setUnitTrait] = useState<string>('all');
+  const [unitEquipView, setUnitEquipView] = useState<UnitEquipView>('all');
 
   // Traits filter
   const [traitType, setTraitType] = useState<'all' | '种族' | '职业' | '独占'>('all');
@@ -158,15 +165,88 @@ export const WikiTab: React.FC<WikiTabProps> = ({
     [data.equips]
   );
 
+  const unitEquipsMap = metaData.unitEquips || {};
+
+  const unitEquipViewCounts = useMemo(() => {
+    let aoen = 0;
+    let guangming = 0;
+    let emblem = 0;
+    for (const u of data.units) {
+      if (unitCost !== 'all' && u.cost !== unitCost) continue;
+      if (unitTrait !== 'all' && !u.traits.includes(unitTrait)) continue;
+      const p = unitEquipsMap[u.name];
+      if (!p) continue;
+      if (p.artifacts.length > 0) aoen++;
+      if (p.radiants.length > 0) guangming++;
+      if (p.emblems.length > 0) emblem++;
+    }
+    return { aoen, guangming, emblem };
+  }, [data.units, unitCost, unitTrait, unitEquipsMap]);
+
   const filteredUnits = useMemo(() => {
-    return data.units
-      .filter((u) => {
-        if (unitCost !== 'all' && u.cost !== unitCost) return false;
-        if (unitTrait !== 'all' && !u.traits.includes(unitTrait)) return false;
-        return matchesUnitSearch(u, search);
-      })
-      .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'zh-CN'));
-  }, [data.units, unitCost, unitTrait, search]);
+    const q = search.trim().toLowerCase();
+    const list = data.units.filter((u) => {
+      if (unitCost !== 'all' && u.cost !== unitCost) return false;
+      if (unitTrait !== 'all' && !u.traits.includes(unitTrait)) return false;
+      const profile = unitEquipsMap[u.name];
+      if (unitEquipView === 'aoen' && !(profile?.artifacts.length > 0)) return false;
+      if (unitEquipView === 'guangming' && !(profile?.radiants.length > 0)) return false;
+      if (unitEquipView === 'emblem' && !(profile?.emblems.length > 0)) return false;
+      if (!q) return true;
+      if (matchesUnitSearch(u, q)) return true;
+      const eqIds = new Set<number>(u.recEquips || []);
+      if (profile) {
+        for (const r of [
+          ...profile.common,
+          ...profile.artifacts,
+          ...profile.radiants,
+          ...profile.emblems,
+        ]) {
+          eqIds.add(r.equipId);
+        }
+      }
+      for (const eid of eqIds) {
+        const eq = equipsById.get(eid);
+        if (!eq) continue;
+        if (
+          eq.name.toLowerCase().includes(q) ||
+          eq.tftName.toLowerCase().includes(q) ||
+          eq.nickname.toLowerCase().includes(q) ||
+          eq.aliases.some((a) => a.toLowerCase().includes(q))
+        ) {
+          return true;
+        }
+      }
+      return false;
+    });
+
+    if (unitEquipView !== 'all') {
+      const pickBest = (uName: string): UnitEquipRec | undefined => {
+        const p = unitEquipsMap[uName];
+        if (!p) return undefined;
+        const arr =
+          unitEquipView === 'aoen'
+            ? p.artifacts
+            : unitEquipView === 'guangming'
+              ? p.radiants
+              : p.emblems;
+        return arr[0];
+      };
+      return [...list].sort((a, b) => {
+        const ba = pickBest(a.name);
+        const bb = pickBest(b.name);
+        const ta = ba ? (EQUIP_FIT_ORDER[ba.tier] ?? 4) : 9;
+        const tb = bb ? (EQUIP_FIT_ORDER[bb.tier] ?? 4) : 9;
+        if (ta !== tb) return ta - tb;
+        const da = ba?.delta ?? 9;
+        const db = bb?.delta ?? 9;
+        if (da !== db) return da - db;
+        return b.cost - a.cost || a.name.localeCompare(b.name, 'zh-CN');
+      });
+    }
+
+    return list.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'zh-CN'));
+  }, [data.units, unitCost, unitTrait, unitEquipView, unitEquipsMap, equipsById, search]);
 
   const filteredTraits = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -335,7 +415,7 @@ export const WikiTab: React.FC<WikiTabProps> = ({
               onChange={(e) => setSearch(e.target.value)}
               placeholder={
                   subTab === 'units'
-                  ? '搜棋子名 / 拼音 / 别称 / 羁绊'
+                  ? '搜棋子 / 羁绊 / 装备 (如 收集者、羊刀)'
                   : subTab === 'traits'
                     ? '搜羁绊名 / 效果 / 棋子'
                     : subTab === 'rewards'
@@ -393,14 +473,52 @@ export const WikiTab: React.FC<WikiTabProps> = ({
                 </option>
               ))}
             </select>
+
+            <div className="flex flex-wrap items-center gap-1">
+              {(
+                [
+                  { id: 'all', label: '全部出装' },
+                  { id: 'aoen', label: `奥恩神器 (${unitEquipViewCounts.aoen})` },
+                  { id: 'guangming', label: `光明装备 (${unitEquipViewCounts.guangming})` },
+                  { id: 'emblem', label: `转职纹章 (${unitEquipViewCounts.emblem})` },
+                ] as { id: UnitEquipView; label: string }[]
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setUnitEquipView(opt.id)}
+                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                    unitEquipView === opt.id
+                      ? 'bg-[var(--accent-blue)] text-white shadow-xs'
+                      : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {filteredUnits.map((u) => {
               const strength = metaData.unitStrength[u.name];
-              const recList = (u.recEquips || [])
+              const profile = unitEquipsMap[u.name];
+              const fallbackList = (u.recEquips || [])
                 .map((id) => equipsById.get(id))
                 .filter((x): x is S19Equip => Boolean(x));
+              const commonItems = (profile?.common || [])
+                .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+                .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+              const artifactItems = (profile?.artifacts || [])
+                .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+                .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+              const radiantItems = (profile?.radiants || [])
+                .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+                .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+              const emblemItems = (profile?.emblems || [])
+                .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+                .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+              const requiredOnly = commonItems.filter((x) => x.rec.required);
 
               return (
                 <article
@@ -462,21 +580,139 @@ export const WikiTab: React.FC<WikiTabProps> = ({
                     {u.abilityDesc}
                   </p>
 
-                  {recList.length > 0 && (
-                    <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2">
-                      <span className="text-[11px] text-[var(--text-muted)]">推荐神装</span>
-                      <div className="flex items-center gap-1.5">
-                        {recList.map((eq) => (
-                          <EquipIcon
-                            key={eq.id}
-                            equip={eq}
-                            size="sm"
-                            onClick={() => onInspectEquip(eq.id)}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  {/* Multi-category Big-Data Equipment Recommendations */}
+                  <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2">
+                    {unitEquipView === 'all' ? (
+                      <>
+                        {commonItems.length > 0 ? (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="shrink-0 text-[11px] text-[var(--text-muted)]">
+                              常规出装
+                            </span>
+                            <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              {commonItems.slice(0, 5).map(({ rec, eq }) => (
+                                <RatedEquipBadge
+                                  key={eq.id}
+                                  equip={eq}
+                                  rec={rec}
+                                  size="sm"
+                                  onClick={() => onInspectEquip(eq.id)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ) : fallbackList.length > 0 ? (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="shrink-0 text-[11px] text-[var(--text-muted)]">
+                              推荐神装
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {fallbackList.map((eq) => (
+                                <EquipIcon
+                                  key={eq.id}
+                                  equip={eq}
+                                  size="sm"
+                                  onClick={() => onInspectEquip(eq.id)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
+
+                        {artifactItems.length > 0 && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="shrink-0 text-[11px] font-medium text-[var(--accent-amber)]">
+                              奥恩神器
+                            </span>
+                            <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              {artifactItems.slice(0, 4).map(({ rec, eq }) => (
+                                <RatedEquipBadge
+                                  key={eq.id}
+                                  equip={eq}
+                                  rec={rec}
+                                  size="sm"
+                                  onClick={() => onInspectEquip(eq.id)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {radiantItems.length > 0 && (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="shrink-0 text-[11px] font-medium text-[var(--accent-purple)]">
+                              光明装备
+                            </span>
+                            <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              {radiantItems.slice(0, 4).map(({ rec, eq }) => (
+                                <RatedEquipBadge
+                                  key={eq.id}
+                                  equip={eq}
+                                  rec={rec}
+                                  size="sm"
+                                  onClick={() => onInspectEquip(eq.id)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`shrink-0 text-[11px] font-semibold ${
+                              unitEquipView === 'aoen'
+                                ? 'text-[var(--accent-amber)]'
+                                : unitEquipView === 'guangming'
+                                  ? 'text-[var(--accent-purple)]'
+                                  : 'text-[var(--accent-blue)]'
+                            }`}
+                          >
+                            {unitEquipView === 'aoen'
+                              ? '奥恩神器'
+                              : unitEquipView === 'guangming'
+                                ? '光明装备'
+                                : '转职纹章'}
+                          </span>
+                          <div className="flex flex-wrap items-center justify-end gap-1.5">
+                            {(unitEquipView === 'aoen'
+                              ? artifactItems
+                              : unitEquipView === 'guangming'
+                                ? radiantItems
+                                : emblemItems
+                            ).map(({ rec, eq }) => (
+                              <RatedEquipBadge
+                                key={eq.id}
+                                equip={eq}
+                                rec={rec}
+                                size="md"
+                                onClick={() => onInspectEquip(eq.id)}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        {requiredOnly.length > 0 && (
+                          <div className="flex items-center justify-between gap-2 pt-0.5">
+                            <span className="shrink-0 text-[10px] text-[var(--text-muted)]">
+                              常规必备
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {requiredOnly.map(({ rec, eq }) => (
+                                <RatedEquipBadge
+                                  key={eq.id}
+                                  equip={eq}
+                                  rec={rec}
+                                  size="sm"
+                                  onClick={() => onInspectEquip(eq.id)}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </article>
               );
             })}

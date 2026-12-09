@@ -7,8 +7,8 @@ export const DEFAULT_RAW_URL =
 export const DEFAULT_CDN_URL =
   'https://cdn.jsdelivr.net/gh/sereinibex/jcc-lab@main/public/data/s19-meta.json';
 
-const META_CACHE_KEY = 'jcc_s19_meta_cache_v5';
-const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v5';
+const META_CACHE_KEY = 'jcc_s19_meta_cache_v6';
+const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v6';
 const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 
 export function countMetaEquips(meta: S19MetaData): number {
@@ -19,6 +19,10 @@ export function countMetaEquips(meta: S19MetaData): number {
     }
   }
   return total;
+}
+
+export function countUnitEquipProfiles(meta: S19MetaData): number {
+  return meta.unitEquips ? Object.keys(meta.unitEquips).length : 0;
 }
 
 function isValidMetaData(obj: unknown): obj is S19MetaData {
@@ -45,6 +49,9 @@ export function getInitialMetaData(bundled: S19MetaData): S19MetaData {
     const bundledEquips = countMetaEquips(bundled);
     const cachedEquips = countMetaEquips(parsed);
     if (bundledEquips > 0 && cachedEquips === 0) return bundled;
+    const bundledUnitEquips = countUnitEquipProfiles(bundled);
+    const cachedUnitEquips = countUnitEquipProfiles(parsed);
+    if (bundledUnitEquips > 0 && cachedUnitEquips === 0) return bundled;
     return cachedTs > bundledTs ? parsed : bundled;
   } catch {
     return bundled;
@@ -118,6 +125,7 @@ export async function fetchLatestMeta(
 
   const currentTs = currentMeta ? Date.parse(currentMeta.meta.updatedAt) || 0 : 0;
   const currentHasEquips = currentMeta ? countMetaEquips(currentMeta) > 0 : false;
+  const currentHasUnitEquips = currentMeta ? countUnitEquipProfiles(currentMeta) > 0 : false;
 
   let lastError = '网络请求失败';
   for (const url of candidates) {
@@ -129,7 +137,12 @@ export async function fetchLatestMeta(
       }
       const remoteTs = Date.parse(payload.meta.updatedAt) || 0;
       const remoteHasEquips = countMetaEquips(payload) > 0;
-      if ((currentTs > 0 && remoteTs < currentTs) || (currentHasEquips && !remoteHasEquips)) {
+      const remoteHasUnitEquips = countUnitEquipProfiles(payload) > 0;
+      if (
+        (currentTs > 0 && remoteTs < currentTs) ||
+        (currentHasEquips && !remoteHasEquips) ||
+        (currentHasUnitEquips && !remoteHasUnitEquips)
+      ) {
         lastError = '远端镜像数据较旧，已保留当前最新装备数据';
         continue;
       }

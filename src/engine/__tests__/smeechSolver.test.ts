@@ -672,4 +672,90 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(DEFAULT_EDGE_URL).toBe('https://jcc.74759809.xyz/api/meta');
     expect(DEFAULT_NOTICES_EDGE_URL).toBe('https://jcc.74759809.xyz/api/notices');
   });
+
+  it('provides categorized big-data unitEquips (required/common/artifacts/radiants) across all 94 units', async () => {
+    const unitEquips = (s19MetaRaw as unknown as S19MetaData).unitEquips || {};
+    expect(Object.keys(unitEquips).length).toBe(data.units.length);
+    const equipById = new Map(data.equips.map((e) => [e.id, e]));
+
+    let withArtifacts = 0;
+    let withRadiants = 0;
+    for (const profile of Object.values(unitEquips)) {
+      for (const rec of profile.common) {
+        const eq = equipById.get(rec.equipId);
+        expect(eq?.category).toBe('common');
+        if (eq?.name === '秘法手套' || eq?.name === '窃贼手套') {
+          expect(rec.required).toBeFalsy();
+        }
+      }
+      if (profile.artifacts.length > 0) withArtifacts++;
+      for (const rec of profile.artifacts) {
+        expect(equipById.get(rec.equipId)?.category).toBe('aoen');
+      }
+      if (profile.radiants.length > 0) withRadiants++;
+      for (const rec of profile.radiants) {
+        expect(equipById.get(rec.equipId)?.category).toBe('guangming');
+      }
+    }
+    expect(withArtifacts).toBeGreaterThanOrEqual(20);
+    expect(withRadiants).toBeGreaterThanOrEqual(15);
+
+    // Verify mergeUnitEquipProfiles prioritizes datatft required & filters D-tier artifact traps
+    const modPath = new URL('../../../scripts/sync-unit-equips.mjs', import.meta.url).href;
+    const { mergeUnitEquipProfiles, ratingScoreToTier } = (await import(modPath)) as {
+      ratingScoreToTier: (s: number) => string;
+      mergeUnitEquipProfiles: (
+        d: S19Data,
+        dt: Map<string, Map<number, unknown>>,
+        dj: Map<string, unknown>
+      ) => Record<string, { common: { equipId: number; required?: boolean; tier: string }[]; artifacts: { equipId: number; tier: string }[] }>;
+    };
+    expect(ratingScoreToTier(9.5)).toBe('S+');
+    expect(ratingScoreToTier(7.2)).toBe('S');
+    expect(ratingScoreToTier(5.0)).toBe('A');
+
+    const jinx = data.units.find((u) => u.name === '金克丝')!;
+    const guinsoo = data.equips.find((e) => e.name === '鬼索的狂暴之刃')!;
+    const collector = data.equips.find((e) => e.name === '金币收集者')!;
+    const fishbones = data.equips.find((e) => e.name === '鱼骨头')!;
+    const dtMap = new Map([
+      [
+        jinx.name,
+        new Map([
+          [
+            guinsoo.id,
+            {
+              equipId: guinsoo.id,
+              category: 'common',
+              tier: 'S',
+              required: true,
+              delta: -0.4,
+              avgRank: 3.9,
+              playRate: null,
+              sampleCount: 500,
+              ratingScore: 8.1,
+              source: 'datatft',
+            },
+          ],
+        ]),
+      ],
+    ]);
+    const djMap = new Map([
+      [
+        jinx.name,
+        {
+          heroSamples: 2000,
+          items: [
+            { equipId: collector.id, category: 'aoen', rawTier: 'S', playRate: 1.0, avgRank: 3.7, delta: -0.7, sampleCount: 80 },
+            { equipId: fishbones.id, category: 'aoen', rawTier: 'D', playRate: 0.2, avgRank: 4.9, delta: 0.35, sampleCount: 20 },
+          ],
+          combos: [],
+        },
+      ],
+    ]);
+    const merged = mergeUnitEquipProfiles(data, dtMap, djMap);
+    expect(merged[jinx.name].common[0].equipId).toBe(guinsoo.id);
+    expect(merged[jinx.name].common[0].required).toBe(true);
+    expect(merged[jinx.name].artifacts.map((a) => a.equipId)).toEqual([collector.id]);
+  });
 });

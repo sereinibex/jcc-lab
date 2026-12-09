@@ -1,15 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  fetchDatajUnitEquips,
+  mergeUnitEquipProfiles,
+  parseDatatftSuitEquips,
+} from './sync-unit-equips.mjs';
 
 const ROOT = process.cwd();
 const S19_DATA_PATH = path.join(ROOT, 'src/data/s19-data.json');
 const OUT_SRC_PATH = path.join(ROOT, 'src/data/s19-meta.json');
 const OUT_PUBLIC_PATH = path.join(ROOT, 'public/data/s19-meta.json');
 const DATATFT_H5_URLS = [
+  'https://jcc.datatft.com/assets/h5-data-cn-19-rH9ewLLv.json',
   'https://jcc.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json',
-  'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json',
+  'https://www.datatft.com/assets/h5-data-cn-19-rH9ewLLv.json',
 ];
 const JCC_COMPS_URL = 'https://jcc.datatft.com/comps';
+const JCC_EQUIP_SUIT_URL = 'https://jcc.datatft.com/comps/equip-suit';
 
 const SEED_JCC_COMPS = [
   {
@@ -295,6 +302,7 @@ function resolveCanonicalName(rawName, chessId, unitByName, chessIdMap) {
 function buildEquipCodeMaps(datatft) {
   const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   const byTftOrEquipId = new Map();
+  const equipKeyToIdMap = new Map();
   const equipCodeMap = new Map();
   const rawList = datatft.equips19 || [];
   const excluded = new Set([612, 545, 573, 31004, 31005, 31006, 31007, 2252]);
@@ -310,6 +318,8 @@ function buildEquipCodeMaps(datatft) {
     if (!Number.isFinite(id)) continue;
     byTftOrEquipId.set(String(id), id);
     if (e.tftId != null) byTftOrEquipId.set(String(e.tftId), id);
+    if (e.key) equipKeyToIdMap.set(String(e.key), id);
+    if (e.enName) equipKeyToIdMap.set(String(e.enName), id);
   }
 
   for (let t = 0; t < ordered.length; t++) {
@@ -321,7 +331,19 @@ function buildEquipCodeMaps(datatft) {
     if (code) equipCodeMap.set(String(code), id);
   }
 
-  return { equipIdMap: byTftOrEquipId, equipCodeMap };
+  return { equipIdMap: byTftOrEquipId, equipCodeMap, equipKeyToIdMap };
+}
+
+async function discoverH5DataUrls() {
+  const urls = [...DATATFT_H5_URLS];
+  try {
+    const html = await (await fetch('https://jcc.datatft.com/')).text();
+    const m = html.match(/assets\/h5-data-cn-19-[A-Za-z0-9_-]+\.json/);
+    if (m) urls.unshift(`https://jcc.datatft.com/${m[0]}`);
+  } catch {
+    // ignore discovery error
+  }
+  return [...new Set(urls)];
 }
 
 async function buildDatatftMaps() {
@@ -331,8 +353,9 @@ async function buildDatatftMaps() {
   const hexCodeMap = new Map();
   let equipIdMap = new Map();
   let equipCodeMap = new Map();
+  let equipKeyToIdMap = new Map();
 
-  for (const url of DATATFT_H5_URLS) {
+  for (const url of await discoverH5DataUrls()) {
     try {
       const res = await fetch(url);
       if (!res.ok) continue;
@@ -362,12 +385,13 @@ async function buildDatatftMaps() {
       const eqMaps = buildEquipCodeMaps(data);
       equipIdMap = eqMaps.equipIdMap;
       equipCodeMap = eqMaps.equipCodeMap;
-      return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, hexCodeMap };
+      equipKeyToIdMap = eqMaps.equipKeyToIdMap;
+      return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, equipKeyToIdMap, hexCodeMap };
     } catch {
       // try next URL
     }
   }
-  return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, hexCodeMap };
+  return { chessIdMap, heroCodeMap, equipIdMap, equipCodeMap, equipKeyToIdMap, hexCodeMap };
 }
 
 const JCC_MAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!<>.';
@@ -609,12 +633,19 @@ async function scrapeLiveJccComps(unitByName, maps) {
       }
     });
     let apiTeamList = [];
+    let suitTeamList = [];
     page.on('response', async (res) => {
       try {
         if (res.url().includes('/team/list') && res.status() === 200) {
           const json = await res.json();
           if (json?.code === 1 && Array.isArray(json?.data?.list)) {
-            apiTeamList = json.data.list;
+            const list = json.data.list;
+            if (list.some((t) => Array.isArray(t?.mainHeroSuitEquips) && t.mainHeroSuitEquips.length > 0)) {
+              suitTeamList = list;
+            }
+            if (!apiTeamList.length) {
+              apiTeamList = list;
+            }
           }
         }
       } catch {
@@ -881,13 +912,24 @@ async function scrapeLiveJccComps(unitByName, maps) {
       `Matched jccCode: ${withCodeCnt}/${mapped.length}, strategies: ${withStratCnt}/${uniqueStrategyIds.length}, finalPos: ${withFinalPosCnt}, earlyPos: ${withEarlyPosCnt}`
     );
 
-    return mapped;
+    // Also visit /comps/equip-suit in the same Playwright session to capture official 完美装备 (mainHeroSuitEquips)
+    if (!suitTeamList.length) {
+      try {
+        await page.goto(JCC_EQUIP_SUIT_URL, { waitUntil: 'networkidle', timeout: 30000 });
+        await page.waitForTimeout(2000);
+        console.log(`Captured jcc.datatft.com/comps/equip-suit teams: ${suitTeamList.length}`);
+      } catch (err) {
+        console.warn('Warning: failed to capture /comps/equip-suit:', err?.message || err);
+      }
+    }
+
+    return { comps: mapped, suitTeamList };
   } finally {
     await browser.close();
   }
 }
 
-function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
+function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}, unitEquipsBundle = {}) {
   const comps = rawList.map((c, idx) => {
     const carrySet = new Set(c.carries || []);
     const equipMap = c.unitEquips || {};
@@ -987,22 +1029,95 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
       ...(augmentTierBundle.augmentTierVersion
         ? { augmentTierVersion: augmentTierBundle.augmentTierVersion }
         : {}),
+      ...(unitEquipsBundle.unitEquips
+        ? {
+            unitEquipsUpdatedAt: new Date().toISOString(),
+            unitEquipsSource: unitEquipsBundle.unitEquipsSource || 'jcc.datatft.com + dataj.cc',
+          }
+        : {}),
     },
     comps,
     unitStrength,
     ...(augmentTierBundle.augmentTiers
       ? { augmentTiers: augmentTierBundle.augmentTiers }
       : {}),
+    ...(unitEquipsBundle.unitEquips
+      ? { unitEquips: unitEquipsBundle.unitEquips }
+      : {}),
   };
+}
+
+async function buildUnitEquipsBundle(s19Data, maps, suitTeamList = []) {
+  const datatftMap = suitTeamList.length
+    ? parseDatatftSuitEquips(
+        suitTeamList,
+        s19Data,
+        maps.chessIdMap,
+        maps.equipIdMap,
+        maps.equipKeyToIdMap
+      )
+    : new Map();
+
+  let datajMap = new Map();
+  try {
+    const dj = await fetchDatajUnitEquips(s19Data, { concurrency: 8 });
+    datajMap = dj.datajMap;
+    console.log(
+      `Fetched dataj.cc high-elo equips: ${dj.fetchedCount}/${dj.totalHeroes} units (datatft suit heroes: ${datatftMap.size})`
+    );
+  } catch (err) {
+    console.warn('Warning: failed to fetch dataj.cc unit equips:', err?.message || err);
+  }
+
+  if (datatftMap.size === 0 && datajMap.size === 0) {
+    return { unitEquips: undefined, unitEquipsSource: undefined };
+  }
+
+  const unitEquips = mergeUnitEquipProfiles(s19Data, datatftMap, datajMap);
+  const unitEquipsSource =
+    datatftMap.size > 0 && datajMap.size > 0
+      ? 'jcc.datatft.com + dataj.cc'
+      : datatftMap.size > 0
+        ? 'jcc.datatft.com'
+        : 'dataj.cc';
+  return { unitEquips, unitEquipsSource };
 }
 
 async function main() {
   const useSeed = process.argv.includes('--seed');
   const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
+  const unitEquipsOnly = process.argv.includes('--unit-equips-only');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
 
   const maps = await buildDatatftMaps();
+
+  if (unitEquipsOnly && fs.existsSync(OUT_SRC_PATH)) {
+    const existing = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
+    const unitEquipsBundle = await buildUnitEquipsBundle(s19Data, maps, []);
+    if (!unitEquipsBundle.unitEquips) {
+      throw new Error('Failed to fetch unit equips from remote big-data sources');
+    }
+    existing.meta = {
+      ...existing.meta,
+      updatedAt: new Date().toISOString(),
+      unitEquipsUpdatedAt: new Date().toISOString(),
+      unitEquipsSource: unitEquipsBundle.unitEquipsSource,
+    };
+    existing.unitEquips = unitEquipsBundle.unitEquips;
+    const jsonText = JSON.stringify(existing, null, 2) + '\n';
+    fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
+    fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
+    fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
+    const unitCount = Object.keys(existing.unitEquips).length;
+    const artCount = Object.values(existing.unitEquips).filter((p) => p.artifacts.length > 0).length;
+    const radCount = Object.values(existing.unitEquips).filter((p) => p.radiants.length > 0).length;
+    console.log(
+      `Updated unitEquips on existing s19-meta.json (${unitCount} units, ${artCount} with artifacts, ${radCount} with radiants).`
+    );
+    return;
+  }
+
   const augmentTierBundle = await fetchAugmentTiers(maps.hexCodeMap);
   const tierCount = augmentTierBundle.augmentTiers
     ? Object.keys(augmentTierBundle.augmentTiers).length
@@ -1035,23 +1150,28 @@ async function main() {
   }
 
   let rawList;
+  let suitTeamList = [];
   if (useSeed) {
     rawList = SEED_JCC_COMPS;
     console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
   } else {
     console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
-    rawList = await scrapeLiveJccComps(unitByName, maps);
+    const scraped = await scrapeLiveJccComps(unitByName, maps);
+    rawList = scraped.comps;
+    suitTeamList = scraped.suitTeamList || [];
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
   }
 
-  const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle);
+  const unitEquipsBundle = await buildUnitEquipsBundle(s19Data, maps, suitTeamList);
+  const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle, unitEquipsBundle);
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
   fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
   fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
+  const eqUnitCount = payload.unitEquips ? Object.keys(payload.unitEquips).length : 0;
   console.log(
-    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers) to src/data and public/data.`
+    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers, ${eqUnitCount} unit equip profiles) to src/data and public/data.`
   );
 }
 

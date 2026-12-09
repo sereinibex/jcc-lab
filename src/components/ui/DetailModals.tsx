@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Gift, Lock, Shield, Sparkles, Swords, Zap } from 'lucide-react';
 import type {
+  EquipFitTier,
   S19Data,
   S19Equip,
   S19MetaData,
   S19Trait,
   S19Unit,
+  UnitEquipRec,
 } from '../../types/s19';
 import { BottomSheet, TraitIcon, UnitAvatar } from './Common';
 import { RewardTableView } from './RewardTableView';
@@ -60,6 +62,85 @@ export const EquipIcon: React.FC<{
     );
   }
   return content;
+};
+
+export function equipFitTierClass(tier: EquipFitTier): string {
+  switch (tier) {
+    case 'S+':
+      return 'bg-[var(--accent-rose)] text-white';
+    case 'S':
+      return 'bg-[var(--accent-amber)] text-white';
+    case 'A':
+      return 'bg-[var(--accent-blue)] text-white';
+    case 'B':
+      return 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-strong)]';
+    default:
+      return 'bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-hairline)]';
+  }
+}
+
+export function formatEquipDelta(delta?: number | null): string | null {
+  if (delta == null || !Number.isFinite(delta)) return null;
+  if (delta === 0) return 'Δ0.00';
+  return `${delta > 0 ? '+' : ''}${delta.toFixed(2)}`;
+}
+
+export const RatedEquipBadge: React.FC<{
+  equip: S19Equip;
+  rec: UnitEquipRec;
+  size?: 'sm' | 'md';
+  onClick?: () => void;
+}> = ({ equip, rec, size = 'sm', onClick }) => {
+  const showTier = rec.tier === 'S+' || rec.tier === 'S' || rec.tier === 'A';
+  const deltaText = formatEquipDelta(rec.delta);
+  const tooltipParts = [
+    equip.name,
+    rec.required ? '必备核心' : null,
+    `${rec.tier}级`,
+    deltaText ? `排名变化 ${deltaText}` : null,
+    rec.avgRank != null ? `均名 ${rec.avgRank.toFixed(2)}` : null,
+    rec.playRate != null && rec.playRate >= 1 ? `出场 ${rec.playRate.toFixed(1)}%` : null,
+  ].filter(Boolean);
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick?.();
+      }}
+      title={tooltipParts.join(' · ')}
+      className="group relative inline-flex shrink-0 transition hover:scale-105 active:scale-95"
+    >
+      <EquipIcon
+        equip={equip}
+        size={size}
+        className={
+          rec.required
+            ? 'ring-1.5 ring-[var(--accent-blue)] border-[var(--accent-blue)]'
+            : rec.category === 'aoen'
+              ? 'border-[var(--accent-amber)]/60'
+              : rec.category === 'guangming'
+                ? 'border-[var(--accent-purple)]/60'
+                : ''
+        }
+      />
+      {showTier && (
+        <span
+          className={`pointer-events-none absolute -right-1 -top-1 rounded px-1 text-[8px] font-bold leading-[12px] shadow-xs ${equipFitTierClass(
+            rec.tier
+          )}`}
+        >
+          {rec.tier}
+        </span>
+      )}
+      {rec.required && (
+        <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[var(--accent-solid)] px-1 text-[8px] font-bold leading-[11px] text-[var(--accent-solid-fg)] shadow-xs">
+          必备
+        </span>
+      )}
+    </button>
+  );
 };
 
 export function equipCategoryLabel(cat: S19Equip['category']): string {
@@ -150,9 +231,28 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
 
   if (!unit) return null;
   const strength = metaData.unitStrength[unit.name];
-  const recEquips = (unit.recEquips || [])
+  const equipProfile = metaData.unitEquips?.[unit.name];
+  const fallbackRecEquips = (unit.recEquips || [])
     .map((id) => equipsById.get(id))
     .filter((x): x is S19Equip => Boolean(x));
+  const commonRecs = (equipProfile?.common || [])
+    .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+    .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+  const artifactRecs = (equipProfile?.artifacts || [])
+    .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+    .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+  const radiantRecs = (equipProfile?.radiants || [])
+    .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+    .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+  const emblemRecs = (equipProfile?.emblems || [])
+    .map((rec) => ({ rec, eq: equipsById.get(rec.equipId) }))
+    .filter((x): x is { rec: UnitEquipRec; eq: S19Equip } => Boolean(x.eq));
+  const comboList = (equipProfile?.combos || [])
+    .map((c) => ({
+      ...c,
+      equips: c.equipIds.map((id) => equipsById.get(id)).filter((x): x is S19Equip => Boolean(x)),
+    }))
+    .filter((c) => c.equips.length === 3);
 
   return (
     <BottomSheet
@@ -273,15 +373,256 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
           </div>
         )}
 
-        {/* Recommended Items */}
-        {recEquips.length > 0 && (
+        {/* Recommended Items (Big-Data Categorized) */}
+        {commonRecs.length > 0 ? (
+          <div className="space-y-3">
+            {/* Common / Required */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                  <Swords className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
+                  <span>常规出装推荐（必备 & 备选）</span>
+                </div>
+                <span className="text-[10px] text-[var(--text-muted)]">点击查合成</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {commonRecs.map(({ rec, eq }) => {
+                  const parts = eq.formula
+                    .map((pid) => equipsById.get(pid))
+                    .filter((x): x is S19Equip => Boolean(x));
+                  const deltaText = formatEquipDelta(rec.delta);
+                  return (
+                    <button
+                      key={eq.id}
+                      type="button"
+                      onClick={() => onOpenEquip(eq.id)}
+                      className={`flex items-center gap-2 rounded-xl border p-2 text-left transition hover:border-[var(--accent-blue)] ${
+                        rec.required
+                          ? 'border-[var(--accent-blue)]/45 bg-[var(--accent-blue-soft)]/35'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
+                      }`}
+                    >
+                      <EquipIcon equip={eq} size="md" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate font-semibold text-[var(--text-primary)]">
+                            {eq.name}
+                          </span>
+                          {rec.required && (
+                            <span className="shrink-0 rounded bg-[var(--accent-solid)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-solid-fg)]">
+                              必备
+                            </span>
+                          )}
+                          <span
+                            className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                              rec.tier
+                            )}`}
+                          >
+                            {rec.tier}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
+                          <span className="truncate">
+                            {parts.length ? parts.map((p) => p.name).join(' + ') : equipCategoryLabel(eq.category)}
+                          </span>
+                          {(deltaText || rec.playRate != null) && (
+                            <span className="shrink-0 tabular-nums">
+                              {rec.playRate != null && rec.playRate >= 1 ? `${rec.playRate.toFixed(0)}%` : ''}
+                              {rec.playRate != null && rec.playRate >= 1 && deltaText ? ' · ' : ''}
+                              {deltaText ? (
+                                <span
+                                  className={
+                                    rec.delta != null && rec.delta < 0
+                                      ? 'font-semibold text-[var(--accent-emerald)]'
+                                      : ''
+                                  }
+                                >
+                                  {deltaText}
+                                </span>
+                              ) : null}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Ornn Artifacts */}
+            {artifactRecs.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+                  <span>奥恩神器推荐（{artifactRecs.length}）</span>
+                </div>
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  {artifactRecs.map(({ rec, eq }) => {
+                    const deltaText = formatEquipDelta(rec.delta);
+                    return (
+                      <button
+                        key={eq.id}
+                        type="button"
+                        onClick={() => onOpenEquip(eq.id)}
+                        className="flex items-center gap-2 rounded-xl border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)]/35 p-2 text-left transition hover:border-[var(--accent-amber)]"
+                      >
+                        <EquipIcon equip={eq} size="md" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate font-semibold text-[var(--text-primary)]">
+                              {eq.name}
+                            </span>
+                            <span
+                              className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                                rec.tier
+                              )}`}
+                            >
+                              {rec.tier}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 flex items-center gap-2 text-[10px] tabular-nums text-[var(--text-muted)]">
+                            {deltaText && (
+                              <span className="font-semibold text-[var(--accent-emerald)]">
+                                排名 {deltaText}
+                              </span>
+                            )}
+                            {rec.avgRank != null && <span>均名 {rec.avgRank.toFixed(2)}</span>}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Radiant Items */}
+            {radiantRecs.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent-purple)]" />
+                  <span>光明装备推荐（{radiantRecs.length}）</span>
+                </div>
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  {radiantRecs.map(({ rec, eq }) => {
+                    const deltaText = formatEquipDelta(rec.delta);
+                    return (
+                      <button
+                        key={eq.id}
+                        type="button"
+                        onClick={() => onOpenEquip(eq.id)}
+                        className="flex items-center gap-2 rounded-xl border border-[var(--accent-purple)]/35 bg-[var(--accent-purple-soft)]/35 p-2 text-left transition hover:border-[var(--accent-purple)]"
+                      >
+                        <EquipIcon equip={eq} size="md" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate font-semibold text-[var(--text-primary)]">
+                              {eq.name}
+                            </span>
+                            <span
+                              className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                                rec.tier
+                              )}`}
+                            >
+                              {rec.tier}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 flex items-center gap-2 text-[10px] tabular-nums text-[var(--text-muted)]">
+                            {deltaText && (
+                              <span className="font-semibold text-[var(--accent-emerald)]">
+                                排名 {deltaText}
+                              </span>
+                            )}
+                            {rec.avgRank != null && <span>均名 {rec.avgRank.toFixed(2)}</span>}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Recommended Emblems */}
+            {emblemRecs.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="font-semibold text-[var(--text-primary)]">适配转职纹章</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {emblemRecs.map(({ rec, eq }) => {
+                    const deltaText = formatEquipDelta(rec.delta);
+                    return (
+                      <button
+                        key={eq.id}
+                        type="button"
+                        onClick={() => onOpenEquip(eq.id)}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 hover:border-[var(--accent-blue)]"
+                      >
+                        <EquipIcon equip={eq} size="xs" />
+                        <span className="font-medium text-[var(--text-primary)]">{eq.name}</span>
+                        <span
+                          className={`rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                            rec.tier
+                          )}`}
+                        >
+                          {rec.tier}
+                        </span>
+                        {deltaText && (
+                          <span className="text-[10px] font-semibold tabular-nums text-[var(--accent-emerald)]">
+                            {deltaText}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Popular 3-item Combos */}
+            {comboList.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="font-semibold text-[var(--text-primary)]">高分实战三件套</div>
+                <div className="space-y-1">
+                  {comboList.map((combo, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        {combo.equips.map((eq, i) => (
+                          <EquipIcon
+                            key={`${eq.id}-${i}`}
+                            equip={eq}
+                            size="sm"
+                            onClick={() => onOpenEquip(eq.id)}
+                          />
+                        ))}
+                      </div>
+                      <div className="flex items-center gap-2 text-[10px] tabular-nums text-[var(--text-muted)]">
+                        {combo.avgRank != null && (
+                          <span className="font-semibold text-[var(--text-primary)]">
+                            均名 {combo.avgRank.toFixed(2)}
+                          </span>
+                        )}
+                        {combo.top4Rate != null && (
+                          <span>前四 {(combo.top4Rate * 100).toFixed(0)}%</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : fallbackRecEquips.length > 0 ? (
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
               <Swords className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
               <span>推荐三件套（点击查合成）</span>
             </div>
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
-              {recEquips.map((eq) => {
+              {fallbackRecEquips.map((eq) => {
                 const parts = eq.formula
                   .map((pid) => equipsById.get(pid))
                   .filter((x): x is S19Equip => Boolean(x));
@@ -306,7 +647,7 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
               })}
             </div>
           </div>
-        )}
+        ) : null}
 
         {/* Meta Comps using this Unit */}
         {matchingComps.length > 0 && (
@@ -530,14 +871,18 @@ export const TraitDetailModal: React.FC<TraitDetailModalProps> = ({
 interface EquipDetailModalProps {
   equip: S19Equip | null;
   data: S19Data;
+  metaData?: S19MetaData;
   onClose: () => void;
   onOpenEquip: (equipId: number) => void;
   onOpenUnit: (unitName: string) => void;
 }
 
+const FIT_TIER_ORDER: Record<EquipFitTier, number> = { 'S+': 0, S: 1, A: 2, B: 3, C: 4 };
+
 export const EquipDetailModal: React.FC<EquipDetailModalProps> = ({
   equip,
   data,
+  metaData,
   onClose,
   onOpenEquip,
   onOpenUnit,
@@ -548,10 +893,54 @@ export const EquipDetailModal: React.FC<EquipDetailModalProps> = ({
     return m;
   }, [data.equips]);
 
-  const users = useMemo(() => {
+  const unitsByName = useMemo(() => {
+    const m = new Map<string, S19Unit>();
+    for (const u of data.units) m.set(u.name, u);
+    return m;
+  }, [data.units]);
+
+  const bestCarriers = useMemo(() => {
     if (!equip) return [];
-    return data.units.filter((u) => u.recEquips?.includes(equip.id));
-  }, [data.units, equip]);
+    const ue = metaData?.unitEquips;
+    const found: { unit: S19Unit; rec?: UnitEquipRec }[] = [];
+    const seen = new Set<string>();
+    if (ue) {
+      for (const [uName, profile] of Object.entries(ue)) {
+        const unit = unitsByName.get(uName);
+        if (!unit) continue;
+        const list =
+          equip.category === 'aoen'
+            ? profile.artifacts
+            : equip.category === 'guangming'
+              ? profile.radiants
+              : equip.category === 'emblem'
+                ? profile.emblems
+                : profile.common;
+        const hit = list?.find((r) => r.equipId === equip.id);
+        if (hit) {
+          seen.add(uName);
+          found.push({ unit, rec: hit });
+        }
+      }
+      found.sort((a, b) => {
+        const ra = a.rec!;
+        const rb = b.rec!;
+        if (Boolean(rb.required) !== Boolean(ra.required)) return rb.required ? 1 : -1;
+        const tDiff = (FIT_TIER_ORDER[ra.tier] ?? 4) - (FIT_TIER_ORDER[rb.tier] ?? 4);
+        if (tDiff !== 0) return tDiff;
+        if ((ra.delta ?? 9) !== (rb.delta ?? 9)) return (ra.delta ?? 9) - (rb.delta ?? 9);
+        return (rb.sampleCount || 0) - (ra.sampleCount || 0);
+      });
+    }
+    if (!found.length) {
+      for (const u of data.units) {
+        if (u.recEquips?.includes(equip.id) && !seen.has(u.name)) {
+          found.push({ unit: u });
+        }
+      }
+    }
+    return found;
+  }, [data.units, equip, metaData?.unitEquips, unitsByName]);
 
   const buildsInto = useMemo(() => {
     if (!equip || equip.category !== 'part') return [];
@@ -646,23 +1035,45 @@ export const EquipDetailModal: React.FC<EquipDetailModalProps> = ({
           </div>
         )}
 
-        {users.length > 0 && (
+        {bestCarriers.length > 0 && (
           <div className="space-y-1.5">
             <div className="font-semibold text-[var(--text-primary)]">
-              推荐佩戴英雄（{users.length}）
+              {bestCarriers[0].rec ? '大数据最适配弈子' : '推荐佩戴英雄'}（{bestCarriers.length}）
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {users.slice(0, 18).map((u) => (
-                <button
-                  key={u.id}
-                  type="button"
-                  onClick={() => onOpenUnit(u.name)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 hover:border-[var(--accent-blue)]"
-                >
-                  <UnitAvatar unit={u} size="xs" />
-                  <span className="font-medium text-[var(--text-primary)]">{u.name}</span>
-                </button>
-              ))}
+              {bestCarriers.slice(0, 18).map(({ unit: u, rec }) => {
+                const deltaText = rec ? formatEquipDelta(rec.delta) : null;
+                return (
+                  <button
+                    key={u.id}
+                    type="button"
+                    onClick={() => onOpenUnit(u.name)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 hover:border-[var(--accent-blue)]"
+                  >
+                    <UnitAvatar unit={u} size="xs" />
+                    <span className="font-medium text-[var(--text-primary)]">{u.name}</span>
+                    {rec?.required && (
+                      <span className="rounded bg-[var(--accent-solid)] px-1 py-0.5 text-[9px] font-bold leading-none text-[var(--accent-solid-fg)]">
+                        必备
+                      </span>
+                    )}
+                    {rec && (
+                      <span
+                        className={`rounded px-1 py-0.5 text-[9px] font-bold leading-none ${equipFitTierClass(
+                          rec.tier
+                        )}`}
+                      >
+                        {rec.tier}
+                      </span>
+                    )}
+                    {deltaText && rec?.delta != null && rec.delta < 0 && (
+                      <span className="text-[10px] font-semibold tabular-nums text-[var(--accent-emerald)]">
+                        {deltaText}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}

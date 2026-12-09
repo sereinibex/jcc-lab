@@ -265,6 +265,35 @@ export interface AugmentTierInfo {
   score: number;
 }
 
+export type EquipFitTier = 'S+' | 'S' | 'A' | 'B' | 'C';
+
+export interface UnitEquipRec {
+  equipId: number;
+  category: 'common' | 'aoen' | 'guangming' | 'emblem';
+  tier: EquipFitTier;
+  required?: boolean;
+  delta?: number | null;
+  avgRank?: number | null;
+  playRate?: number | null;
+  sampleCount?: number;
+  source?: 'datatft' | 'dataj' | 'both';
+}
+
+export interface UnitEquipCombo {
+  equipIds: number[];
+  avgRank?: number | null;
+  top4Rate?: number | null;
+  sampleCount?: number;
+}
+
+export interface UnitEquipProfile {
+  common: UnitEquipRec[];
+  artifacts: UnitEquipRec[];
+  radiants: UnitEquipRec[];
+  emblems: UnitEquipRec[];
+  combos?: UnitEquipCombo[];
+}
+
 export interface S19MetaData {
   meta: {
     updatedAt: string;
@@ -273,10 +302,13 @@ export interface S19MetaData {
     compCount: number;
     augmentTierPlatform?: string;
     augmentTierVersion?: string;
+    unitEquipsUpdatedAt?: string;
+    unitEquipsSource?: string;
   };
   comps: MetaComp[];
   unitStrength: Record<string, UnitStrengthInfo>;
   augmentTiers?: Record<string, AugmentTierInfo>;
+  unitEquips?: Record<string, UnitEquipProfile>;
 }
 
 export type NoticeKind = 'hotfix' | 'patch' | 'maintenance' | 'other';
