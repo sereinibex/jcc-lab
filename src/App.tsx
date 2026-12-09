@@ -9,8 +9,6 @@ import {
   Maximize2,
   Minus,
   Moon,
-  PanelLeftClose,
-  PanelLeftOpen,
   Pin,
   RefreshCw,
   Sparkles,
@@ -79,24 +77,6 @@ export const App: React.FC = () => {
 
   const isDesktop = Boolean(window.desktopAPI?.isDesktop);
   const isWebClient = !isDesktop && !Capacitor.isNativePlatform();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('jcc_sidebar_collapsed_v1') === '1';
-    } catch {
-      return false;
-    }
-  });
-  const toggleSidebar = useCallback(() => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('jcc_sidebar_collapsed_v1', next ? '1' : '0');
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  }, []);
   const [overlayMode, setOverlayMode] = useState(false);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [metaData, setMetaData] = useState<S19MetaData>(() => getInitialMetaData(bundledMeta));
@@ -546,45 +526,20 @@ export const App: React.FC = () => {
         }`}
       >
         <div className="flex h-11 items-center justify-between gap-2 px-4">
-          <div className="flex items-center gap-2 no-drag min-w-0">
-            <button
-              type="button"
-              onClick={handleLogoTap}
-              className="flex items-center gap-2.5 text-left select-none shrink-0"
-            >
-              <img
-                src="./icons/icon-192.png"
-                alt="铲研所 · JCC Lab"
-                className="h-6 w-6 rounded-md border border-[var(--border-hairline)]"
-              />
-              <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                铲研所 · JCC Lab
-              </span>
-            </button>
-
-            {sidebarCollapsed && (
-              <nav className="hidden lg:flex items-center gap-1 ml-2 pl-2 border-l border-[var(--border-hairline)]">
-                {tabs.map((t) => {
-                  const active = state.tab === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setTab(t.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
-                        active
-                          ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)] font-semibold'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {t.icon}
-                      <span>{t.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={handleLogoTap}
+            className="no-drag flex items-center gap-2.5 text-left select-none shrink-0"
+          >
+            <img
+              src="./icons/icon-192.png"
+              alt="铲研所 · JCC Lab"
+              className="h-6 w-6 rounded-md border border-[var(--border-hairline)]"
+            />
+            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+              铲研所 · JCC Lab
+            </span>
+          </button>
 
           <div className="flex items-center gap-1.5 no-drag">
             {isWebClient && (
@@ -683,10 +638,9 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Body: Left Sidebar (Desktop lg+, collapsible) + Full-Width Workspace */}
+      {/* Body: Left Sidebar (Desktop lg+) + Full-Width Workspace */}
       <div className="flex flex-1 min-h-0">
-        {!sidebarCollapsed && (
-          <aside className="hidden lg:flex w-48 shrink-0 flex-col justify-between border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+        <aside className="hidden lg:flex w-48 shrink-0 flex-col justify-between border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
           <div className="space-y-1">
             {tabs.map((t) => {
               const active = state.tab === t.id;
@@ -708,8 +662,8 @@ export const App: React.FC = () => {
             })}
           </div>
 
-          <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2.5">
-            {isDesktop && (
+          {isDesktop && (
+            <div className="border-t border-[var(--border-hairline)] pt-2.5">
               <button
                 type="button"
                 onClick={() => void enterOverlay(resolveOverlayTab())}
@@ -718,36 +672,12 @@ export const App: React.FC = () => {
                 <Pin className="h-3.5 w-3.5" />
                 缩成悬浮置顶卡
               </button>
-            )}
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={toggleSidebar}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:scale-95"
-                title="收起左侧边栏"
-                aria-label="收起左侧边栏"
-              >
-                <PanelLeftClose className="h-4 w-4" />
-              </button>
             </div>
-          </div>
+          )}
         </aside>
-        )}
-
-        {sidebarCollapsed && (
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            className="hidden lg:inline-flex fixed bottom-3.5 left-3.5 z-30 h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
-            title="展开左侧边栏"
-            aria-label="展开左侧边栏"
-          >
-            <PanelLeftOpen className="h-4 w-4" />
-          </button>
-        )}
 
         <main className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
-          <div className={`mx-auto w-full ${sidebarCollapsed ? 'max-w-[1680px]' : 'max-w-[1440px]'}`}>
+          <div className="mx-auto w-full max-w-[1440px]">
             {state.tab === 'smeech' && (
               <SmeechTab
                 data={s19Data}
