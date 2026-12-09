@@ -296,14 +296,19 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     const traitsByName = Object.fromEntries(data.traits.map((t) => [t.name, t]));
     const equipsById = new Map(data.equips.map((e) => [e.id, e]));
 
-    const sonaComp = metaData.comps[0]; // 合奏十七 娑娜 (includes 蕾欧娜 + 阿狸 + geared 蒙多医生/史密奇/娑娜)
-    const activeTraits = computeCompActiveTraits(sonaComp, unitsByName, traitsByName);
+    const kdaComp = metaData.comps.find(
+      (c) =>
+        c.units.filter((u) => unitsByName[u.name]?.traits.includes('K/DA')).length >= 2 &&
+        c.units.some((u) => (u.equipIds?.length || 0) >= 2)
+    )!;
+    expect(kdaComp).toBeDefined();
+    const activeTraits = computeCompActiveTraits(kdaComp, unitsByName, traitsByName);
     const kda = activeTraits.find((t) => t.trait.name === 'K/DA');
     expect(kda).toBeDefined();
-    expect(kda?.count).toBe(4);
-    expect(kda?.displayCount).toBe('4★');
+    expect(kda!.count).toBeGreaterThanOrEqual(4);
+    expect(kda?.displayCount).toBe(`${kda!.count}★`);
 
-    const geared = classifyCompGear(sonaComp, unitsByName, equipsById);
+    const geared = classifyCompGear(kdaComp, unitsByName, equipsById);
     expect(geared.some((g) => g.roleTag === '主C')).toBe(true);
     expect(geared.some((g) => g.roleTag === '主坦' || g.roleTag === '主坦推荐')).toBe(true);
 
@@ -317,27 +322,27 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     ).find((t) => t.trait.name === 'K/DA');
     expect(kdaEarly?.displayCount).toBe('4★');
 
-    expect(hasOfficialStrategy(sonaComp)).toBe(
+    expect(hasOfficialStrategy(kdaComp)).toBe(
       Boolean(
-        sonaComp.strategy &&
-          (sonaComp.strategy.finalUnits?.length ||
-            sonaComp.strategy.earlyUnits?.length ||
-            sonaComp.strategy.open ||
-            sonaComp.strategy.core ||
-            sonaComp.strategy.earlyDesc ||
-            sonaComp.strategy.midDesc ||
-            sonaComp.strategy.finalDesc)
+        kdaComp.strategy &&
+          (kdaComp.strategy.finalUnits?.length ||
+            kdaComp.strategy.earlyUnits?.length ||
+            kdaComp.strategy.open ||
+            kdaComp.strategy.core ||
+            kdaComp.strategy.earlyDesc ||
+            kdaComp.strategy.midDesc ||
+            kdaComp.strategy.finalDesc)
       )
     );
     expect(
       hasOfficialStrategy({
-        ...sonaComp,
+        ...kdaComp,
         strategy: { finalUnits: [{ name: '娑娜', pos: 24 }] },
       })
     ).toBe(true);
     expect(
       hasOfficialStrategy({
-        ...sonaComp,
+        ...kdaComp,
         strategy: { earlyDesc: '2-1 升4级，前期护卫过渡' },
       })
     ).toBe(true);
@@ -580,5 +585,101 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('fuses multi-source comps (dataj + datatft + jinchanchan) without duplicate overlap or hero-augment collisions', async () => {
+    const fusionModulePath = '../../../scripts/comp-fusion.mjs';
+    const fusion = (await import(/* @vite-ignore */ fusionModulePath)) as {
+      getHeroAugmentKey: (name: string) => string | null;
+      fuseMultiSourceComps: (input: {
+        datatftComps: unknown[];
+        datajComps: unknown[];
+        jinchanchanComps: unknown[];
+        s19Data: S19Data;
+      }) => Array<{
+        name: string;
+        tier: string;
+        jccCode?: string;
+        sources?: string[];
+        author?: string;
+        sampleCount?: number;
+        strategy?: { recommendedAugments?: string[] };
+      }>;
+    };
+
+    // 1. Live s19-meta.json has multi-source fused entries, zero duplicate hero-augment comps, and valid augment IDs
+    const augIds = new Set(data.augments.map((a) => a.id));
+    const seenHeroAugs = new Set<string>();
+    let fusedMultiCount = 0;
+    let recAugCompCount = 0;
+    for (const c of metaData.comps) {
+      if ((c.sources?.length || 0) >= 2) fusedMultiCount++;
+      const augKey = fusion.getHeroAugmentKey(c.name);
+      if (augKey) {
+        expect(seenHeroAugs.has(augKey)).toBe(false);
+        seenHeroAugs.add(augKey);
+      }
+      if (c.strategy?.recommendedAugments?.length) {
+        recAugCompCount++;
+        for (const id of c.strategy.recommendedAugments) {
+          expect(augIds.has(id)).toBe(true);
+        }
+      }
+    }
+    expect(fusedMultiCount).toBeGreaterThanOrEqual(20);
+    expect(recAugCompCount).toBeGreaterThanOrEqual(25);
+
+    // 2. Unit test: same board with different names fuses into 1 comp preserving dataj stats + datatft jccCode + jinchanchan author
+    // while a hero-augment comp sharing the same units stays strictly separate
+    const baseUnits = ['凯尔', '约里克', '加里奥', '斯维因', '梅尔', '奥拉夫', '巴德', '洛克'].map(
+      (name) => ({ name })
+    );
+    const fused = fusion.fuseMultiSourceComps({
+      datatftComps: [
+        {
+          name: '爵士乐凯尔',
+          tier: 'S',
+          avgRank: 4.28,
+          top4Rate: 0.55,
+          jccCode: '【阵容码】#爵士乐凯尔#TESTCODE',
+          units: baseUnits,
+        },
+      ],
+      datajComps: [
+        {
+          name: '爵士天使',
+          tier: 'B',
+          avgRank: 4.46,
+          top4Rate: 0.51,
+          sampleCount: 3604,
+          units: baseUnits,
+        },
+      ],
+      jinchanchanComps: [
+        {
+          name: '爵士拼多多-天使凯尔',
+          tier: 'S',
+          author: '兔铲铲之战',
+          units: baseUnits,
+          strategy: { recommendedAugments: [data.augments[0].id] },
+        },
+        {
+          name: '狂斧渐强音-奥拉夫专属',
+          tier: 'A',
+          author: '公众号北派解说',
+          units: baseUnits,
+        },
+      ],
+      s19Data: data,
+    });
+    expect(fused.length).toBe(2);
+    const kayle = fused.find((c) => c.name === '爵士天使')!;
+    expect(kayle).toBeDefined();
+    expect(kayle.tier).toBe('B');
+    expect(kayle.sampleCount).toBe(3604);
+    expect(kayle.jccCode).toBe('【阵容码】#爵士乐凯尔#TESTCODE');
+    expect(kayle.author).toBe('兔铲铲之战');
+    expect(kayle.sources).toEqual(['dataj', 'datatft', 'jinchanchan']);
+    expect(fused.some((c) => c.name.includes('狂斧渐强音'))).toBe(true);
   });
 });

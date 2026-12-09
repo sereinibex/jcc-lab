@@ -10,7 +10,7 @@
 ## 核心功能
 
 ### 1. 热门上分阵容（每日自动同步 + 热更新）
-- **实时榜单数据**：自动同步金铲铲大数据当日梯度评级（`S / A / B / C`）、平均排名、前四率、登顶率、出场率、玩法流派与成型阵容。
+- **多源实时榜单智能去重融合**：自动同步并按棋盘弈子相似度、主 C 与专属强化隔离规则去重融合三大数据源——**金铲铲大数据 (`dataj.cc`)** 高分段实时梯度与胜率、**金铲铲大数据 (`jcc.datatft.com`)** 官方 `【阵容码】` 与符文评级、以及 **金铲铲之战助手 (`jinchanchan.fun`)** 掌盟与头部攻略作者（林小北、北派解说、兔小铲等）最新阵容与运营攻略。
 - **官方金铲铲阵容码**：直接抓取官方 `【阵容码】#...#...`，点击即可复制导入金铲铲游戏客户端。
 - **官方 4×7 六边形推荐站位棋盘**：每套阵容均内置官方 4×7 棋格站位坐标，支持 **「成型站位 / 前期过渡」** 一键切换，按费用着色边框并展示弈子星级与携带装备，点击头像或装备即可直接弹出详情与合成公式。
 - **官方前期过渡与中文运营思路**：直接同步金铲铲大数据官方前期过渡弈子（含推荐装备、激活羁绊与「带入试算」快捷入口）以及中文开局思路、核心要点和前 / 中 / 后期运营攻略。
@@ -67,7 +67,7 @@
 - **双端离线优先 OTA 热更新（方案 B）**：
   - 每次 `npm run build` 自动生成全量资源哈希清单（`dist/ota/manifest.json`）与更新包（`dist/ota/bundle.zip`），由 Cloudflare Pages 托管于 `https://jcc.74759809.xyz/ota/`。
   - **iOS IPA**（基于 `@capgo/capacitor-updater`）与 **Windows 桌面端**（Electron 主进程校验 SHA-256 并原子解压到用户目录）平时从本地离线包秒开，后台检测到新版本并静默下载完毕后提示「**发现新版资源 · 点击热更新**」（点按即原地刷新，或下次启动自动生效），异常启动自动回退至上一可用版本。
-- **每日自动同步上分榜单与符文评级**：[`.github/workflows/sync-jcc-meta.yml`](.github/workflows/sync-jcc-meta.yml) 每日北京时间 `06:00` 与 `18:00` 自动运行 `scripts/sync-jcc-meta.mjs`，抓取最新阵容梯度、官方金铲铲阵容码、4×7 棋盘站位坐标、前期过渡阵容、中文运营思路、阵容推荐符文及 S19 符文强度评级，更新至 `public/data/s19-meta.json` 和 `src/data/s19-meta.json`（提交带 `[skip ci]`）。
+- **每日自动同步多源上分榜单与符文评级**：[`.github/workflows/sync-jcc-meta.yml`](.github/workflows/sync-jcc-meta.yml) 每日北京时间 `06:00` 与 `18:00` 自动运行 `scripts/sync-jcc-meta.mjs` 与 `scripts/comp-fusion.mjs`，聚合 `dataj.cc`、`jcc.datatft.com` 与 `jinchanchan.fun` 三源数据并智能去重融合，更新至 `public/data/s19-meta.json` 和 `src/data/s19-meta.json`（提交带 `[skip ci]`）。
 - **每 4 小时自动同步官网公告**：[`.github/workflows/sync-jcc-notices.yml`](.github/workflows/sync-jcc-notices.yml) 按 `10 */4 * * *` 每 4 小时自动运行 `scripts/sync-jcc-notices.mjs`，检查《金铲铲之战》官网最新热修、问题修复与版本更新公告，仅在存在新公告时提交至 `public/data/jcc-notices.json` 与 `src/data/jcc-notices.json`（提交带 `[skip ci]`）。
 - **静态赛季资料同步**：赛季更新或平衡调整时运行 `npm run sync-data`（`scripts/fetch-s19-data.mjs`），一键刷新英雄、羁绊、装备、符文、21 张奖励表与离线图标资源。
 - **Web 与 OTA 包自动部署**：`main` 分支的非 `[skip ci]` 提交由 Cloudflare Pages 自动构建并同时更新线上网站与 `https://jcc.74759809.xyz/ota/` 热更源。
@@ -141,5 +141,5 @@ npm start
 
 ## 致谢与免责声明
 
-- 特别感谢 **[金铲铲大数据（jcc.datatft.com）](https://jcc.datatft.com/)** 长期提供权威、及时且结构完整的金铲铲 S19 单卡属性、羁绊详情、装备合成、强化符文及强度评级、21 张官方层数奖励表、实时阵容梯度、官方阵容码、4×7 推荐站位与过渡攻略支持；版本更新与热修公告同步自《金铲铲之战》官方网站（`jcc.qq.com`）。
+- 特别感谢 **[金铲铲大数据（jcc.datatft.com）](https://jcc.datatft.com/)**、**[金铲铲大数据（dataj.cc）](https://dataj.cc/)** 与 **[金铲铲之战助手（jinchanchan.fun）](https://jinchanchan.fun/)** 长期提供金铲铲 S19 静态资料、21 张官方层数奖励表、国服高分段实时统计、官方阵容码、4×7 推荐站位、海克斯符文评级与大神攻略支持；版本更新与热修公告同步自《金铲铲之战》官方网站（`jcc.qq.com`）。
 - 本项目为玩家开源非营利辅助工具，与拳头游戏（Riot Games）、腾讯游戏及金铲铲大数据官方无任何从属或商业合作关系，所有游戏相关名称、图标与数据版权均归原权利方所有。

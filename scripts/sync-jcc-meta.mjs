@@ -1,5 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  fetchDatajComps,
+  fetchJinchanchanComps,
+  fuseMultiSourceComps,
+} from './comp-fusion.mjs';
 
 const ROOT = process.cwd();
 const S19_DATA_PATH = path.join(ROOT, 'src/data/s19-data.json');
@@ -887,61 +892,7 @@ async function scrapeLiveJccComps(unitByName, maps) {
   }
 }
 
-function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
-  const comps = rawList.map((c, idx) => {
-    const carrySet = new Set(c.carries || []);
-    const equipMap = c.unitEquips || {};
-    const threeStarSet = new Set(c.threeStarUnits || []);
-    const finalPosByName = new Map(
-      (c.strategy?.finalUnits || [])
-        .filter((fu) => fu.pos != null)
-        .map((fu) => [fu.name, fu.pos])
-    );
-    const units = c.units.map((uName) => {
-      if (!unitByName.has(uName)) {
-        throw new Error(`Invalid unit "${uName}" in comp "${c.name}"`);
-      }
-      const equipIds = Array.isArray(equipMap[uName]) ? equipMap[uName] : [];
-      const pos = finalPosByName.get(uName);
-      return {
-        name: uName,
-        ...(carrySet.has(uName) ? { isCarry: true } : {}),
-        ...(equipIds.length ? { equipIds } : {}),
-        ...(threeStarSet.has(uName) ? { isThreeStar: true } : {}),
-        ...(pos != null ? { pos } : {}),
-      };
-    });
-    const unlockUnits = c.units.filter((uName) => Boolean(unitByName.get(uName)?.needUnlock));
-    return {
-      id: `jcc_${idx + 1}`,
-      name: c.name,
-      source: 'jcc',
-      tier: c.tier,
-      tierRank: TIER_RANK_MAP[c.tier] || 4,
-      avgRank: c.avgRank,
-      top4Rate: c.top4Rate,
-      top1Rate: c.top1Rate,
-      playRate: c.playRate,
-      playstyle: c.playstyle || '',
-      difficulty: c.difficulty || '',
-      ...(c.jccCode ? { jccCode: c.jccCode } : {}),
-      ...(c.strategyId ? { strategyId: c.strategyId } : {}),
-      ...(c.strategy ? { strategy: c.strategy } : {}),
-      units,
-      hasSmeech: c.units.includes('史密奇'),
-      unlockUnits,
-    };
-  });
-
-  // Sort by tierRank asc, then avgRank asc (null last)
-  comps.sort(
-    (a, b) =>
-      a.tierRank - b.tierRank ||
-      (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
-      (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
-  );
-
-  // Compute unitStrength across all 94 units
+function computeUnitStrength(comps, unitByName) {
   const unitStrength = {};
   for (const [uName, u] of unitByName.entries()) {
     const base = COST_BASE_POWER[u.cost] ?? 50;
@@ -974,11 +925,64 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
       ...(bestCompName ? { bestCompName } : {}),
     };
   }
+  return unitStrength;
+}
+
+function normalizeRawDatatftComps(rawList, unitByName) {
+  return rawList.map((c, idx) => {
+    const carrySet = new Set(c.carries || []);
+    const equipMap = c.unitEquips || {};
+    const threeStarSet = new Set(c.threeStarUnits || []);
+    const finalPosByName = new Map(
+      (c.strategy?.finalUnits || [])
+        .filter((fu) => fu.pos != null)
+        .map((fu) => [fu.name, fu.pos])
+    );
+    const units = c.units.map((uName) => {
+      if (!unitByName.has(uName)) {
+        throw new Error(`Invalid unit "${uName}" in comp "${c.name}"`);
+      }
+      const equipIds = Array.isArray(equipMap[uName]) ? equipMap[uName] : [];
+      const pos = finalPosByName.get(uName);
+      return {
+        name: uName,
+        ...(carrySet.has(uName) ? { isCarry: true } : {}),
+        ...(equipIds.length ? { equipIds } : {}),
+        ...(threeStarSet.has(uName) ? { isThreeStar: true } : {}),
+        ...(pos != null ? { pos } : {}),
+      };
+    });
+    const unlockUnits = c.units.filter((uName) => Boolean(unitByName.get(uName)?.needUnlock));
+    return {
+      id: `jcc_${idx + 1}`,
+      origin: 'datatft',
+      name: c.name,
+      source: 'jcc',
+      tier: c.tier,
+      tierRank: TIER_RANK_MAP[c.tier] || 4,
+      avgRank: c.avgRank,
+      top4Rate: c.top4Rate,
+      top1Rate: c.top1Rate,
+      playRate: c.playRate,
+      playstyle: c.playstyle || '',
+      difficulty: c.difficulty || '',
+      ...(c.jccCode ? { jccCode: c.jccCode } : {}),
+      ...(c.strategyId ? { strategyId: c.strategyId } : {}),
+      ...(c.strategy ? { strategy: c.strategy } : {}),
+      units,
+      hasSmeech: c.units.includes('史密奇'),
+      unlockUnits,
+    };
+  });
+}
+
+function buildMetaPayload(comps, unitByName, augmentTierBundle = {}, sourceLabel = 'jcc.datatft.com') {
+  const unitStrength = computeUnitStrength(comps, unitByName);
 
   return {
     meta: {
       updatedAt: new Date().toISOString(),
-      source: 'jcc.datatft.com',
+      source: sourceLabel,
       version: augmentTierBundle.augmentTierVersion || '19.1',
       compCount: comps.length,
       ...(augmentTierBundle.augmentTierPlatform
@@ -996,9 +1000,43 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}) {
   };
 }
 
+async function fetchAdditionalSources(s19Data) {
+  let jinchanchanComps = [];
+  let tencentEquipToS19Id = new Map();
+  let datajComps = [];
+  let datajVersion = '';
+
+  try {
+    console.log('Fetching official & top-author S19 lineups from https://jinchanchan.fun/lineup ...');
+    const jf = await fetchJinchanchanComps(s19Data);
+    jinchanchanComps = jf.comps;
+    tencentEquipToS19Id = jf.tencentEquipToS19Id;
+    console.log(
+      `Fetched ${jinchanchanComps.length} jinchanchan.fun comps (version=${jf.versionId}, equipMap=${tencentEquipToS19Id.size}).`
+    );
+  } catch (err) {
+    console.warn(`Warning: jinchanchan.fun fetch failed (${err.message}), continuing without it.`);
+  }
+
+  try {
+    console.log('Fetching live high-elo S19 stats from https://dataj.cc/comp ...');
+    const dj = await fetchDatajComps(s19Data, tencentEquipToS19Id);
+    datajComps = dj.comps;
+    datajVersion = dj.dataVersion;
+    console.log(
+      `Fetched ${datajComps.length} dataj.cc high-elo comps (version=${datajVersion || '-'}).`
+    );
+  } catch (err) {
+    console.warn(`Warning: dataj.cc fetch failed (${err.message}), continuing without it.`);
+  }
+
+  return { jinchanchanComps, datajComps, datajVersion };
+}
+
 async function main() {
   const useSeed = process.argv.includes('--seed');
   const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
+  const mergeOnly = process.argv.includes('--merge-only');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
 
@@ -1034,24 +1072,60 @@ async function main() {
     return;
   }
 
-  let rawList;
-  if (useSeed) {
-    rawList = SEED_JCC_COMPS;
-    console.log(`Using verified JCC seed list (${rawList.length} comps)...`);
+  let datatftComps = [];
+  if (mergeOnly && fs.existsSync(OUT_SRC_PATH)) {
+    const existing = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
+    datatftComps = (existing.comps || [])
+      .filter((c) => !c.sources || c.sources.includes('datatft'))
+      .map((c) => ({ ...c, origin: 'datatft' }));
+    console.log(`Reusing ${datatftComps.length} existing jcc.datatft.com comps for multi-source fusion.`);
+  } else if (useSeed) {
+    datatftComps = normalizeRawDatatftComps(SEED_JCC_COMPS, unitByName);
+    console.log(`Using verified JCC seed list (${datatftComps.length} comps)...`);
   } else {
     console.log('Fetching live JCC S19 comps from https://jcc.datatft.com/comps ...');
-    rawList = await scrapeLiveJccComps(unitByName, maps);
+    const rawList = await scrapeLiveJccComps(unitByName, maps);
     console.log(`Scraped ${rawList.length} live JCC S19 comps.`);
+    datatftComps = normalizeRawDatatftComps(rawList, unitByName);
   }
 
-  const payload = buildMetaPayload(rawList, unitByName, augmentTierBundle);
+  const { jinchanchanComps, datajComps } = useSeed
+    ? { jinchanchanComps: [], datajComps: [] }
+    : await fetchAdditionalSources(s19Data);
+
+  const activeSources = [];
+  if (datajComps.length) activeSources.push('dataj.cc');
+  if (datatftComps.length) activeSources.push('jcc.datatft.com');
+  if (jinchanchanComps.length) activeSources.push('jinchanchan.fun');
+
+  const fusedComps =
+    datajComps.length || jinchanchanComps.length
+      ? fuseMultiSourceComps({
+          datatftComps,
+          datajComps,
+          jinchanchanComps,
+          s19Data,
+        })
+      : datatftComps.sort(
+          (a, b) =>
+            a.tierRank - b.tierRank ||
+            (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+            (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+        );
+
+  const payload = buildMetaPayload(
+    fusedComps,
+    unitByName,
+    augmentTierBundle,
+    activeSources.join(' + ') || 'jcc.datatft.com'
+  );
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
   fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
   fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
   console.log(
-    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers) to src/data and public/data.`
+    `Wrote s19-meta.json (${payload.comps.length} fused comps from [${activeSources.join(', ')}], ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers) to src/data and public/data.`
   );
 }
 

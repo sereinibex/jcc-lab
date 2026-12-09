@@ -117,7 +117,10 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   }, [data.equips]);
   const augmentsById = useMemo(() => {
     const m = new Map<string, S19Augment>();
-    for (const a of data.augments || []) m.set(a.id, a);
+    for (const a of data.augments || []) {
+      m.set(a.id, a);
+      if (!m.has(a.name)) m.set(a.name, a);
+    }
     return m;
   }, [data.augments]);
 
@@ -132,6 +135,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
       if (filter === 'reroll' && !(c.playstyle || '').includes('三')) return false;
       if (!q) return true;
       if (c.name.toLowerCase().includes(q)) return true;
+      if ((c.author || '').toLowerCase().includes(q)) return true;
       return c.units.some((cu) => {
         const u = unitsByName[cu.name];
         return u ? matchesUnitSearch(u, q) : cu.name.toLowerCase().includes(q);
@@ -673,6 +677,16 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                   带史密奇
                 </span>
               )}
+              {comp.sampleCount != null && comp.sampleCount > 0 && (
+                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 tabular-nums text-[var(--text-muted)]">
+                  高分 {comp.sampleCount.toLocaleString()} 局
+                </span>
+              )}
+              {comp.author && (
+                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
+                  攻略 · {comp.author}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -782,22 +796,40 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                     带史密奇
                   </span>
                 )}
+                {isExpanded && comp.sampleCount != null && comp.sampleCount > 0 && (
+                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 tabular-nums text-[var(--text-muted)]">
+                    高分 {comp.sampleCount.toLocaleString()} 局
+                  </span>
+                )}
+                {isExpanded && comp.author && (
+                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[var(--text-muted)]">
+                    {comp.author}
+                  </span>
+                )}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="text-right tabular-nums leading-tight">
-              {comp.avgRank != null && (
+              {comp.avgRank != null ? (
                 <div className="text-xs font-bold text-[var(--text-primary)]">
                   均{comp.avgRank.toFixed(2)}
                 </div>
+              ) : (
+                <div className="text-[11px] font-semibold text-[var(--accent-blue)]">
+                  攻略推荐
+                </div>
               )}
-              {comp.top4Rate != null && (
+              {comp.top4Rate != null ? (
                 <div className="text-[10px] font-medium text-[var(--accent-emerald)]">
                   前四 {(comp.top4Rate * 100).toFixed(0)}%
                 </div>
-              )}
+              ) : comp.author ? (
+                <div className="max-w-[84px] truncate text-[10px] text-[var(--text-muted)]">
+                  {comp.author}
+                </div>
+              ) : null}
             </div>
             {isExpanded ? (
               <ChevronUp className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
@@ -1047,9 +1079,13 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                         {c.name}
                       </span>
                     </div>
-                    {c.avgRank != null && (
+                    {c.avgRank != null ? (
                       <span className="shrink-0 text-[11px] font-bold tabular-nums text-[var(--text-primary)]">
                         均{c.avgRank.toFixed(2)}
+                      </span>
+                    ) : (
+                      <span className="shrink-0 text-[10px] font-semibold text-[var(--accent-blue)]">
+                        攻略推荐
                       </span>
                     )}
                   </div>
@@ -1057,6 +1093,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                     <span className="truncate">
                       {c.playstyle || '推荐阵容'}
                       {c.hasSmeech ? ' · 史密奇' : ''}
+                      {!c.top4Rate && c.author ? ` · ${c.author}` : ''}
                     </span>
                     {c.top4Rate != null && (
                       <span className="shrink-0 tabular-nums text-[var(--accent-emerald)]">
