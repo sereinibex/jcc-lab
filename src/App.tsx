@@ -549,20 +549,6 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2 no-drag min-w-0">
             <button
               type="button"
-              onClick={toggleSidebar}
-              className="hidden lg:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
-              title={sidebarCollapsed ? '展开左侧边栏' : '收起左侧边栏'}
-              aria-label={sidebarCollapsed ? '展开左侧边栏' : '收起左侧边栏'}
-            >
-              {sidebarCollapsed ? (
-                <PanelLeftOpen className="h-4 w-4" />
-              ) : (
-                <PanelLeftClose className="h-4 w-4" />
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={handleLogoTap}
               className="flex items-center gap-2.5 text-left select-none shrink-0"
             >
@@ -723,18 +709,6 @@ export const App: React.FC = () => {
           </div>
 
           <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2.5">
-            <div className="flex items-center justify-between px-1 text-[11px] text-[var(--text-muted)]">
-              <span>阵容库 · {metaData.comps.length} 套</span>
-              <button
-                type="button"
-                onClick={() => void handleRefreshMeta(false)}
-                disabled={refreshingMeta}
-                className="rounded p-1 hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                title="立即同步"
-              >
-                <RefreshCw className={`h-3 w-3 ${refreshingMeta ? 'animate-spin' : ''}`} />
-              </button>
-            </div>
             {isDesktop && (
               <button
                 type="button"
@@ -745,8 +719,31 @@ export const App: React.FC = () => {
                 缩成悬浮置顶卡
               </button>
             )}
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:scale-95"
+                title="收起左侧边栏"
+                aria-label="收起左侧边栏"
+              >
+                <PanelLeftClose className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </aside>
+        )}
+
+        {sidebarCollapsed && (
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="hidden lg:inline-flex fixed bottom-3.5 left-3.5 z-30 h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
+            title="展开左侧边栏"
+            aria-label="展开左侧边栏"
+          >
+            <PanelLeftOpen className="h-4 w-4" />
+          </button>
         )}
 
         <main className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
