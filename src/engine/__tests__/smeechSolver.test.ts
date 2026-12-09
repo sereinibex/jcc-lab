@@ -411,6 +411,13 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       '黄金扩展包',
       '棱彩扩展包',
     ]);
+
+    const callToChaos = byId.get('calltochaos')!;
+    const radiantChest = callToChaos.tiers
+      .flatMap((t) => t.options.flatMap((o) => o.rewards))
+      .find((r) => r.equipId === 32312);
+    expect(radiantChest).toBeDefined();
+    expect(radiantChest?.count).toBe(1);
   });
 
   it('formats card/hero star & quantity and non-card rewards unambiguously', () => {

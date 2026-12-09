@@ -503,9 +503,14 @@ async function fetchJccRewardTables(unitsByChessId) {
             rw.icon === 'hp' && /^\+\d+$/.test(rawTitle)
               ? `弈子们获得${rawTitle.slice(1)}生命值`
               : rawTitle;
+          // Fix upstream jcc.datatft.com typo: Call to Chaos gives 1 Radiant Lucky Item Chest (+8g + remover), not 3.
+          let count = rw.count;
+          if (spec.id === 'calltochaos' && Number(rw.equipId) === 32312 && Number(count) === 3) {
+            count = 1;
+          }
           return {
             title,
-            ...(rw.count != null ? { count: rw.count } : {}),
+            ...(count != null ? { count } : {}),
             ...(rw.equipId != null ? { equipId: Number(rw.equipId) } : {}),
             ...(heroName ? { heroName } : {}),
             ...(rw.tier != null ? { star: Number(rw.tier) } : {}),
