@@ -30,6 +30,7 @@ import {
   verifyAdminPasscode,
 } from '../../engine/curatedSync';
 import { matchesUnitSearch, UnitAvatar } from './Common';
+import { EquipIcon } from './DetailModals';
 
 interface CuratedAdminModalProps {
   open: boolean;
@@ -76,11 +77,16 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const [autoAiParse, setAutoAiParse] = useState(true);
   const [aiParsing, setAiParsing] = useState(false);
   const [selectedUnits, setSelectedUnits] = useState<MetaCompUnit[]>([]);
-  const [unitPickerOpen, setUnitPickerOpen] = useState(false);
+  const [unitPickerOpen, setUnitPickerOpen] = useState(true);
+  const [unitCostFilter, setUnitCostFilter] = useState<number>(0);
   const [unitSearch, setUnitSearch] = useState('');
+  const [activeEditUnitName, setActiveEditUnitName] = useState<string | null>(null);
+  const [equipSearch, setEquipSearch] = useState('');
+  const [boardEditorOpen, setBoardEditorOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const unitPickerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -96,13 +102,42 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     return m;
   }, [data.units]);
 
+  const equipsById = useMemo(() => {
+    const m = new Map((data.equips || []).map((e) => [e.id, e]));
+    return m;
+  }, [data.equips]);
+
   const filteredUnits = useMemo(() => {
     const q = unitSearch.trim().toLowerCase();
-    const list = q
-      ? data.units.filter((u) => matchesUnitSearch(u, q))
-      : data.units;
+    const list = data.units.filter((u) => {
+      if (unitCostFilter > 0 && u.cost !== unitCostFilter) return false;
+      if (!q) return true;
+      return matchesUnitSearch(u, q);
+    });
     return [...list].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'zh-CN'));
-  }, [data.units, unitSearch]);
+  }, [data.units, unitSearch, unitCostFilter]);
+
+  const filteredEquips = useMemo(() => {
+    const q = equipSearch.trim().toLowerCase();
+    const pool = (data.equips || []).filter(
+      (e) => e.category !== 'part' && e.category !== 'consumable'
+    );
+    if (!q) {
+      return pool.filter((e) => e.category === 'common').slice(0, 36);
+    }
+    return pool
+      .filter((e) => {
+        if (e.name.toLowerCase().includes(q)) return true;
+        if ((e.nickname || '').toLowerCase().includes(q)) return true;
+        return (e.aliases || []).some((a) => a.toLowerCase().includes(q));
+      })
+      .slice(0, 36);
+  }, [data.equips, equipSearch]);
+
+  const activeEditUnit = useMemo(
+    () => selectedUnits.find((u) => u.name === activeEditUnitName) || null,
+    [selectedUnits, activeEditUnitName]
+  );
 
   const resetForm = () => {
     setEditingId(null);
@@ -116,8 +151,12 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     setImageId('');
     setImageUrl('');
     setSelectedUnits([]);
-    setUnitPickerOpen(false);
+    setUnitPickerOpen(true);
+    setUnitCostFilter(0);
     setUnitSearch('');
+    setActiveEditUnitName(null);
+    setEquipSearch('');
+    setBoardEditorOpen(false);
   };
 
   const loadForEdit = (rec: CuratedCompRecord) => {
@@ -132,7 +171,9 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     setImageId(rec.imageId || '');
     setImageUrl(rec.imageUrl || '');
     setSelectedUnits(rec.units || []);
-    setUnitPickerOpen((rec.units || []).length > 0);
+    setUnitPickerOpen(true);
+    setActiveEditUnitName(null);
+    setBoardEditorOpen((rec.units || []).some((u) => u.pos != null));
     setMode('form');
   };
 
@@ -256,7 +297,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const toggleUnitSelection = (unitName: string) => {
     setSelectedUnits((prev) => {
       const exists = prev.some((u) => u.name === unitName);
-      if (exists) return prev.filter((u) => u.name !== unitName);
+      if (exists) {
+        if (activeEditUnitName === unitName) setActiveEditUnitName(null);
+        return prev.filter((u) => u.name !== unitName);
+      }
       if (prev.length >= 12) {
         onToast('最多选择 12 个弈子');
         return prev;
@@ -265,14 +309,54 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     });
   };
 
-  const cycleUnitRole = (unitName: string) => {
+  const toggleUnitFlag = (unitName: string, field: 'isCarry' | 'isThreeStar') => {
     setSelectedUnits((prev) =>
       prev.map((u) => {
         if (u.name !== unitName) return u;
-        if (!u.isCarry && !u.isThreeStar) return { ...u, isCarry: true };
-        if (u.isCarry && !u.isThreeStar) return { ...u, isCarry: true, isThreeStar: true };
-        const { isCarry: _c, isThreeStar: _s, ...rest } = u;
-        return rest;
+        const nextVal = !u[field];
+        const copy: MetaCompUnit = { ...u };
+        if (nextVal) copy[field] = true;
+        else delete copy[field];
+        return copy;
+      })
+    );
+  };
+
+  const toggleUnitEquip = (unitName: string, equipId: number) => {
+    setSelectedUnits((prev) =>
+      prev.map((u) => {
+        if (u.name !== unitName) return u;
+        const cur = u.equipIds || [];
+        if (cur.includes(equipId)) {
+          const next = cur.filter((id) => id !== equipId);
+          const { equipIds: _e, ...rest } = u;
+          return next.length ? { ...rest, equipIds: next } : rest;
+        }
+        if (cur.length >= 3) {
+          onToast('单个弈子最多配 3 件装备');
+          return u;
+        }
+        return { ...u, equipIds: [...cur, equipId] };
+      })
+    );
+  };
+
+  const assignUnitPos = (unitName: string, pos: number) => {
+    setSelectedUnits((prev) =>
+      prev.map((u) => {
+        if (u.name === unitName) {
+          if (u.pos === pos) {
+            const { pos: _p, ...rest } = u;
+            return rest;
+          }
+          return { ...u, pos };
+        }
+        // If another unit occupied this hex, clear its pos
+        if (u.pos === pos) {
+          const { pos: _p, ...rest } = u;
+          return rest;
+        }
+        return u;
       })
     );
   };
@@ -693,15 +777,31 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Optional Unit Picker */}
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 overflow-hidden">
+                  {/* Unit, Equip & 4x7 Board Editor (Default Open, No Screenshot Needed!) */}
+                  <div
+                    ref={unitPickerRef}
+                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 overflow-hidden"
+                  >
                     <button
                       type="button"
-                      onClick={() => setUnitPickerOpen((v) => !v)}
-                      className="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold text-[var(--text-primary)]"
+                      onClick={() => {
+                        setUnitPickerOpen((v) => {
+                          const next = !v;
+                          if (next) {
+                            window.setTimeout(() => {
+                              unitPickerRef.current?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'nearest',
+                              });
+                            }, 50);
+                          }
+                          return next;
+                        });
+                      }}
+                      className="flex w-full items-center justify-between px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                     >
                       <span>
-                        可选：点选成型弈子（已选 {selectedUnits.length}，选后自动算羁绊与解锁卡）
+                        成型弈子 / 装备 / 站位（已选 {selectedUnits.length}，不传图也可直接手动选）
                       </span>
                       {unitPickerOpen ? (
                         <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
@@ -710,54 +810,231 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                       )}
                     </button>
 
+                    {/* Selected Units Strip */}
                     {selectedUnits.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] px-3 py-2">
-                        {selectedUnits.map((su) => {
-                          const u = unitsByName.get(su.name);
-                          return (
-                            <div
-                              key={su.name}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-1 text-[11px]"
-                            >
-                              {u && <UnitAvatar unit={u} size="xs" />}
-                              <button
-                                type="button"
-                                onClick={() => cycleUnitRole(su.name)}
-                                className="font-medium text-[var(--text-primary)]"
-                                title="点击切换：普通 → 主C → 3★主C"
+                      <div className="border-t border-[var(--border-hairline)] px-3 py-2 space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {selectedUnits.map((su) => {
+                            const u = unitsByName.get(su.name);
+                            const isEditingThis = activeEditUnitName === su.name;
+                            return (
+                              <div
+                                key={su.name}
+                                className={`inline-flex items-center gap-1 rounded-lg border px-1.5 py-1 text-[11px] transition ${
+                                  isEditingThis
+                                    ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)]'
+                                    : su.isCarry
+                                      ? 'border-[var(--accent-amber)] bg-[var(--accent-amber-soft)]'
+                                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'
+                                }`}
                               >
-                                {su.name}
-                                {su.isThreeStar ? ' ★★★' : su.isCarry ? ' (C)' : ''}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => toggleUnitSelection(su.name)}
-                                className="text-[var(--text-muted)] hover:text-rose-500"
-                              >
-                                <X className="h-3 w-3" />
-                              </button>
+                                {u && <UnitAvatar unit={u} size="xs" />}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveEditUnitName((cur) =>
+                                      cur === su.name ? null : su.name
+                                    )
+                                  }
+                                  className="font-medium text-[var(--text-primary)]"
+                                  title="点击配置主C / 三星 / 装备 / 站位"
+                                >
+                                  {su.name}
+                                  {su.isThreeStar ? ' ★★★' : su.isCarry ? ' (C)' : ''}
+                                </button>
+                                {(su.equipIds?.length || 0) > 0 && (
+                                  <span className="flex items-center gap-0.5">
+                                    {su.equipIds!.map((eid) => {
+                                      const eq = equipsById.get(eid);
+                                      return eq ? (
+                                        <EquipIcon key={eid} equip={eq} size="xs" />
+                                      ) : null;
+                                    })}
+                                  </span>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => toggleUnitSelection(su.name)}
+                                  className="text-[var(--text-muted)] hover:text-rose-500"
+                                  aria-label={`移除 ${su.name}`}
+                                >
+                                  <X className="h-3 w-3" />
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
+                          <span>点击已选弈子可设置「主C / ★★★ / 装备 / 站位」</span>
+                          <button
+                            type="button"
+                            onClick={() => setBoardEditorOpen((v) => !v)}
+                            className="font-semibold text-[var(--accent-blue)] hover:underline"
+                          >
+                            {boardEditorOpen ? '收起 4×7 站位棋盘' : '展开 4×7 站位摆盘'}
+                          </button>
+                        </div>
+
+                        {/* Active Unit Quick Inspector (Carry / 3★ / Equips) */}
+                        {activeEditUnit && (
+                          <div className="rounded-xl border border-[var(--accent-blue)]/40 bg-[var(--bg-surface)] p-2.5 space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-[var(--text-primary)]">
+                                配置：{activeEditUnit.name}
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleUnitFlag(activeEditUnit.name, 'isCarry')}
+                                  className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
+                                    activeEditUnit.isCarry
+                                      ? 'border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white'
+                                      : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                                  }`}
+                                >
+                                  主C
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleUnitFlag(activeEditUnit.name, 'isThreeStar')}
+                                  className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
+                                    activeEditUnit.isThreeStar
+                                      ? 'border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white'
+                                      : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                                  }`}
+                                >
+                                  追三星 ★★★
+                                </button>
+                              </div>
                             </div>
-                          );
-                        })}
-                        <span className="self-center text-[10px] text-[var(--text-muted)]">
-                          点名字可切 主C / ★★★
-                        </span>
+
+                            <div className="space-y-1.5">
+                              <div className="relative">
+                                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--text-muted)]" />
+                                <input
+                                  type="text"
+                                  value={equipSearch}
+                                  onChange={(e) => setEquipSearch(e.target.value)}
+                                  placeholder="搜装备（如：青龙刀、羊刀、泰坦、狂徒...最多选3件）"
+                                  className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1 pl-7 pr-2 text-[11px] text-[var(--text-primary)] outline-none"
+                                />
+                              </div>
+                              <div className="flex max-h-24 flex-wrap gap-1 overflow-y-auto">
+                                {filteredEquips.map((eq) => {
+                                  const equipped = (activeEditUnit.equipIds || []).includes(eq.id);
+                                  return (
+                                    <button
+                                      key={eq.id}
+                                      type="button"
+                                      onClick={() => toggleUnitEquip(activeEditUnit.name, eq.id)}
+                                      className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] transition ${
+                                        equipped
+                                          ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] font-semibold text-[var(--accent-blue)]'
+                                          : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                                      }`}
+                                    >
+                                      <EquipIcon equip={eq} size="xs" />
+                                      <span>{eq.name}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Interactive 4x7 Board Position Editor */}
+                        {boardEditorOpen && (
+                          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 space-y-2">
+                            <div className="text-[11px] text-[var(--text-secondary)]">
+                              {activeEditUnit
+                                ? `点击下方格子放置「${activeEditUnit.name}」（第 1 排前排，第 4 排后排）`
+                                : '先点上方某个已选弈子，再点下方格子摆站位'}
+                            </div>
+                            <div className="space-y-1">
+                              {[0, 1, 2, 3].map((row) => (
+                                <div
+                                  key={row}
+                                  className={`grid grid-cols-7 gap-1 ${row % 2 === 1 ? 'pl-3' : 'pr-3'}`}
+                                >
+                                  {[0, 1, 2, 3, 4, 5, 6].map((col) => {
+                                    const pos = row * 7 + col;
+                                    const occupant = selectedUnits.find((u) => u.pos === pos);
+                                    const occUnit = occupant
+                                      ? unitsByName.get(occupant.name)
+                                      : undefined;
+                                    return (
+                                      <button
+                                        key={pos}
+                                        type="button"
+                                        onClick={() => {
+                                          if (activeEditUnit) {
+                                            assignUnitPos(activeEditUnit.name, pos);
+                                          } else if (occupant) {
+                                            setActiveEditUnitName(occupant.name);
+                                          } else {
+                                            onToast('请先点击上方某个已选弈子再点格子');
+                                          }
+                                        }}
+                                        className={`flex h-9 items-center justify-center rounded-lg border text-[10px] transition ${
+                                          occupant
+                                            ? occupant.name === activeEditUnitName
+                                              ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)]'
+                                              : 'border-[var(--border-strong)] bg-[var(--bg-subtle)]'
+                                            : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 hover:border-[var(--accent-blue)]'
+                                        }`}
+                                        title={occupant ? occupant.name : `第${row + 1}排第${col + 1}列`}
+                                      >
+                                        {occUnit ? (
+                                          <UnitAvatar unit={occUnit} size="xs" />
+                                        ) : (
+                                          <span className="text-[9px] text-[var(--text-muted)]/60">
+                                            {row + 1}-{col + 1}
+                                          </span>
+                                        )}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 
+                    {/* Champion Picker Grid (Search + Cost Filter) */}
                     {unitPickerOpen && (
                       <div className="border-t border-[var(--border-hairline)] p-2.5 space-y-2">
-                        <div className="relative">
-                          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
-                          <input
-                            type="text"
-                            value={unitSearch}
-                            onChange={(e) => setUnitSearch(e.target.value)}
-                            placeholder="搜弈子名/简称..."
-                            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] outline-none"
-                          />
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <div className="relative flex-1 min-w-[140px]">
+                            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                            <input
+                              type="text"
+                              value={unitSearch}
+                              onChange={(e) => setUnitSearch(e.target.value)}
+                              placeholder="搜弈子名/简称/羁绊..."
+                              className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
+                            />
+                          </div>
+                          <div className="flex items-center gap-1">
+                            {[0, 1, 2, 3, 4, 5].map((cost) => (
+                              <button
+                                key={cost}
+                                type="button"
+                                onClick={() => setUnitCostFilter(cost)}
+                                className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                                  unitCostFilter === cost
+                                    ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white'
+                                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                                }`}
+                              >
+                                {cost === 0 ? '全部' : `${cost}费`}
+                              </button>
+                            ))}
+                          </div>
                         </div>
-                        <div className="grid max-h-40 grid-cols-5 sm:grid-cols-8 gap-1.5 overflow-y-auto pr-1">
+                        <div className="grid max-h-52 grid-cols-5 sm:grid-cols-8 gap-1.5 overflow-y-auto pr-1">
                           {filteredUnits.map((u) => {
                             const picked = selectedUnits.some((x) => x.name === u.name);
                             return (
