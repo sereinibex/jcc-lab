@@ -50,11 +50,59 @@ function extractBalancedJson(text, startIdx, openChar, closeChar) {
   return null;
 }
 
-async function fetchDatajEquipNameMap() {
-  const res = await fetch('https://dataj.cc/equip', { headers: DATAJ_HEADERS });
+const EQUIP_CACHE_TTL = 21600; // 6 hours
+const COMP_CACHE_TTL = 900; // 15 minutes
+
+async function fetchCachedText(targetUrl, ttlSeconds, forceRefresh = false) {
+  const cacheKey = new Request(`https://jcc-dataj-edge-cache.internal/${encodeURIComponent(targetUrl)}`, {
+    method: 'GET',
+  });
+  let cache = null;
+  try {
+    cache = caches?.default || null;
+  } catch {
+    cache = null;
+  }
+
+  if (cache && !forceRefresh) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        return { ok: true, status: 200, text: await hit.text(), fromCache: true };
+      }
+    } catch {
+      // ignore cache read errors
+    }
+  }
+
+  const res = await fetch(targetUrl, { headers: DATAJ_HEADERS });
+  if (!res.ok) {
+    return { ok: false, status: res.status, text: '', fromCache: false };
+  }
+  const text = await res.text();
+  if (cache && text) {
+    try {
+      await cache.put(
+        cacheKey,
+        new Response(text, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': `public, max-age=${ttlSeconds}`,
+          },
+        })
+      );
+    } catch {
+      // ignore cache write errors
+    }
+  }
+  return { ok: true, status: 200, text, fromCache: false };
+}
+
+async function fetchDatajEquipNameMap(forceRefresh = false) {
+  const res = await fetchCachedText('https://dataj.cc/equip', EQUIP_CACHE_TTL, forceRefresh);
   if (!res.ok) return new Map();
-  const html = await res.text();
-  const rsc = extractNextRscText(html);
+  const rsc = extractNextRscText(res.text);
   const start = rsc.indexOf('[{"equipId":');
   const list = extractBalancedJson(rsc, start, '[', ']');
   const map = new Map();
@@ -66,6 +114,28 @@ async function fetchDatajEquipNameMap() {
     }
   }
   return map;
+}
+
+function mapCompEquipsByHero(equips, equipMap) {
+  const eqByCompHero = new Map();
+  const eqByHeroId = new Map();
+  for (const eq of equips || []) {
+    const name = equipMap.get(String(eq?.equipId));
+    if (!name) continue;
+    if (eq?.compHeroId != null) {
+      const k = String(eq.compHeroId);
+      const arr = eqByCompHero.get(k) || [];
+      arr.push(name);
+      eqByCompHero.set(k, arr);
+    }
+    if (eq?.heroId != null) {
+      const k = String(eq.heroId);
+      const arr = eqByHeroId.get(k) || [];
+      arr.push(name);
+      eqByHeroId.set(k, arr);
+    }
+  }
+  return { eqByCompHero, eqByHeroId };
 }
 
 function parseDatajPosition(posStr) {
@@ -103,15 +173,18 @@ export async function onRequestGet({ request, env }) {
 
   const url = new URL(request.url);
   const compId = (url.searchParams.get('compId') || '').trim().replace(/[^0-9]/g, '');
+  const forceRefresh = url.searchParams.get('force') === '1';
 
   try {
     if (!compId) {
-      const res = await fetch('https://dataj.cc/comp', { headers: DATAJ_HEADERS });
-      if (!res.ok) {
-        return jsonResponse({ ok: false, error: `拉取 dataj.cc 失败 (HTTP ${res.status})` }, 502);
+      const [compRes, equipMap] = await Promise.all([
+        fetchCachedText('https://dataj.cc/comp', COMP_CACHE_TTL, forceRefresh),
+        fetchDatajEquipNameMap(false),
+      ]);
+      if (!compRes.ok) {
+        return jsonResponse({ ok: false, error: `拉取 dataj.cc 失败 (HTTP ${compRes.status})` }, 502);
       }
-      const html = await res.text();
-      const rsc = extractNextRscText(html);
+      const rsc = extractNextRscText(compRes.text);
       const markerIdx = rsc.indexOf('"compId":');
       const start = markerIdx >= 0 ? rsc.lastIndexOf('[', markerIdx) : -1;
       const rawComps = extractBalancedJson(rsc, start, '[', ']');
@@ -120,31 +193,50 @@ export async function onRequestGet({ request, env }) {
       }
       const comps = rawComps
         .filter((c) => c && c.compId && c.name)
-        .map((c) => ({
-          compId: String(c.compId),
-          name: String(c.name).trim(),
-          tier: String(c.tier || '').toUpperCase() || 'A',
-          avgRank: Number.isFinite(Number(c.avgPlacement)) ? Number(c.avgPlacement) : null,
-          top4Rate: Number.isFinite(Number(c.top4Rate)) ? Number((Number(c.top4Rate) / 100).toFixed(4)) : null,
-          top1Rate: Number.isFinite(Number(c.topRate)) ? Number((Number(c.topRate) / 100).toFixed(4)) : null,
-          sampleCount: Number(c.sampleCount) || 0,
-          heroes: Array.isArray(c.heroes)
-            ? c.heroes
-                .map((h) => ({
-                  name: normalizeDatajHeroName(h.heroName, h.heroId),
-                  isCarry: Boolean(h.isCarry),
-                  isThreeStar: Number(h.heroStarNum) === 3,
-                }))
-                .filter((h) => h.name && !/偶像|乐器|假人/.test(h.name))
-            : [],
-        }));
-      return jsonResponse({ ok: true, comps });
+        .map((c) => {
+          const { eqByCompHero, eqByHeroId } = mapCompEquipsByHero(c.equips, equipMap);
+          return {
+            compId: String(c.compId),
+            name: String(c.name).trim(),
+            tier: String(c.tier || '').toUpperCase() || 'A',
+            avgRank: Number.isFinite(Number(c.avgPlacement)) ? Number(c.avgPlacement) : null,
+            top4Rate: Number.isFinite(Number(c.top4Rate))
+              ? Number((Number(c.top4Rate) / 100).toFixed(4))
+              : null,
+            top1Rate: Number.isFinite(Number(c.topRate))
+              ? Number((Number(c.topRate) / 100).toFixed(4))
+              : null,
+            sampleCount: Number(c.sampleCount) || 0,
+            traits: Array.isArray(c.traits)
+              ? c.traits.map((t) => String(t?.name || '').trim()).filter(Boolean)
+              : [],
+            heroes: Array.isArray(c.heroes)
+              ? c.heroes
+                  .map((h) => {
+                    const equipNames = (
+                      eqByCompHero.get(String(h.id)) ||
+                      eqByHeroId.get(String(h.heroId)) ||
+                      []
+                    ).slice(0, 3);
+                    return {
+                      name: normalizeDatajHeroName(h.heroName, h.heroId),
+                      ...(h.heroId != null ? { heroId: String(h.heroId) } : {}),
+                      isCarry: Boolean(h.isCarry || h.isSubCarry),
+                      isThreeStar: Number(h.heroStarNum) === 3,
+                      ...(equipNames.length ? { equipNames } : {}),
+                    };
+                  })
+                  .filter((h) => h.name && !/偶像|乐器|假人/.test(h.name))
+              : [],
+          };
+        });
+      return jsonResponse({ ok: true, fromCache: compRes.fromCache, comps });
     }
 
-    // Fetch specific comp detail + equip ID-to-name map in parallel
+    // Fetch specific comp detail + cached equip ID-to-name map in parallel
     const [detailRes, equipMap] = await Promise.all([
-      fetch(`https://dataj.cc/comp/${compId}`, { headers: DATAJ_HEADERS }),
-      fetchDatajEquipNameMap(),
+      fetchCachedText(`https://dataj.cc/comp/${compId}`, COMP_CACHE_TTL, forceRefresh),
+      fetchDatajEquipNameMap(false),
     ]);
     if (!detailRes.ok) {
       return jsonResponse(
@@ -152,8 +244,7 @@ export async function onRequestGet({ request, env }) {
         502
       );
     }
-    const html = await detailRes.text();
-    const rsc = extractNextRscText(html);
+    const rsc = extractNextRscText(detailRes.text);
     const idx = rsc.indexOf('"initialComp":');
     const start = idx >= 0 ? rsc.indexOf('{', idx) : -1;
     const comp = extractBalancedJson(rsc, start, '{', '}');
@@ -161,24 +252,7 @@ export async function onRequestGet({ request, env }) {
       return jsonResponse({ ok: false, error: '解析 dataj.cc 阵容详情失败' }, 502);
     }
 
-    const eqByCompHero = new Map();
-    const eqByHeroId = new Map();
-    for (const eq of comp.equips || []) {
-      const name = equipMap.get(String(eq?.equipId));
-      if (!name) continue;
-      if (eq?.compHeroId != null) {
-        const k = String(eq.compHeroId);
-        const arr = eqByCompHero.get(k) || [];
-        arr.push(name);
-        eqByCompHero.set(k, arr);
-      }
-      if (eq?.heroId != null) {
-        const k = String(eq.heroId);
-        const arr = eqByHeroId.get(k) || [];
-        arr.push(name);
-        eqByHeroId.set(k, arr);
-      }
-    }
+    const { eqByCompHero, eqByHeroId } = mapCompEquipsByHero(comp.equips, equipMap);
 
     const units = comp.heroes
       .filter((h) => h && h.heroName)
@@ -201,6 +275,7 @@ export async function onRequestGet({ request, env }) {
 
     return jsonResponse({
       ok: true,
+      fromCache: detailRes.fromCache,
       comp: {
         compId: String(comp.compId || compId),
         name: String(comp.name || '').trim(),

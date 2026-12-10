@@ -810,10 +810,13 @@ export interface DatajCompSummary {
   top4Rate: number | null;
   top1Rate: number | null;
   sampleCount: number;
+  traits?: string[];
   heroes: Array<{
     name: string;
+    heroId?: string;
     isCarry?: boolean;
     isThreeStar?: boolean;
+    equipNames?: string[];
   }>;
 }
 
@@ -838,13 +841,15 @@ export interface DatajCompDetail {
 }
 
 export async function fetchDatajCompList(
-  token: string
-): Promise<{ ok: true; comps: DatajCompSummary[] } | { ok: false; error: string }> {
+  token: string,
+  force = false
+): Promise<{ ok: true; comps: DatajCompSummary[]; fromCache?: boolean } | { ok: false; error: string }> {
   const res = await apiRequestJson<{
     ok?: boolean;
     comps?: DatajCompSummary[];
+    fromCache?: boolean;
     error?: string;
-  }>(`${getApiBase()}/dataj?t=${Date.now()}`, {
+  }>(`${getApiBase()}/dataj?t=${Date.now()}${force ? '&force=1' : ''}`, {
     method: 'GET',
     token: token.trim(),
     timeoutMs: 20000,
@@ -852,18 +857,20 @@ export async function fetchDatajCompList(
   if (!res.ok || !Array.isArray(res.data?.comps)) {
     return { ok: false, error: res.error || '拉取 DataJ 阵容列表失败' };
   }
-  return { ok: true, comps: res.data.comps };
+  return { ok: true, comps: res.data.comps, fromCache: res.data.fromCache };
 }
 
 export async function fetchDatajCompDetail(
   token: string,
-  compId: string
-): Promise<{ ok: true; comp: DatajCompDetail } | { ok: false; error: string }> {
+  compId: string,
+  force = false
+): Promise<{ ok: true; comp: DatajCompDetail; fromCache?: boolean } | { ok: false; error: string }> {
   const res = await apiRequestJson<{
     ok?: boolean;
     comp?: DatajCompDetail;
+    fromCache?: boolean;
     error?: string;
-  }>(`${getApiBase()}/dataj?compId=${encodeURIComponent(compId)}&t=${Date.now()}`, {
+  }>(`${getApiBase()}/dataj?compId=${encodeURIComponent(compId)}&t=${Date.now()}${force ? '&force=1' : ''}`, {
     method: 'GET',
     token: token.trim(),
     timeoutMs: 20000,
@@ -871,7 +878,7 @@ export async function fetchDatajCompDetail(
   if (!res.ok || !res.data?.comp) {
     return { ok: false, error: res.error || '拉取 DataJ 阵容详情与站位失败' };
   }
-  return { ok: true, comp: res.data.comp };
+  return { ok: true, comp: res.data.comp, fromCache: res.data.fromCache };
 }
 
 export function resolveDatajUnitsToS19(
