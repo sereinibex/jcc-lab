@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-10T01:22:51.163Z",
+    "updatedAt": "2026-12-10T01:24:04.773Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 37,
@@ -11405,15 +11405,6 @@
           "delta": -0.61,
           "avgRank": 3.77,
           "sampleCount": 201,
-          "source": "datatft"
-        },
-        {
-          "equipId": 619,
-          "category": "common",
-          "tier": "A",
-          "delta": -1.06,
-          "avgRank": 3.27,
-          "sampleCount": 22,
           "source": "datatft"
         },
         {

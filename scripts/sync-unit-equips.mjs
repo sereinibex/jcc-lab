@@ -6,6 +6,25 @@ const ALLOWED_TIERS = new Set(['S+', 'S', 'A']);
 const COMP_TIER_WEIGHT = { S: 5, A: 3.5, B: 2, C: 1, D: 0.8 };
 const HERO_AUG_COMP_RE = /强化|专属|爆梗|狂斧/;
 
+const AP_ONLY_EQUIPS = new Set([
+  '大天使之杖',
+  '班克斯的魔法帽',
+  '虚空之杖',
+  '莫雷洛秘典',
+  '纳什之牙',
+  '珠光护手',
+]);
+const AD_ONLY_EQUIPS = new Set(['无尽之刃', '锐利之刃', '最后的轻语', '海妖之怒']);
+
+function isRoleMismatchEquip(unitMeta, eqMeta) {
+  if (!unitMeta?.role || !eqMeta?.name) return false;
+  if (unitMeta.role.includes('魔法') && AD_ONLY_EQUIPS.has(eqMeta.name)) return true;
+  if (unitMeta.role.includes('物理') && !unitMeta.role.includes('混') && AP_ONLY_EQUIPS.has(eqMeta.name)) {
+    return true;
+  }
+  return false;
+}
+
 function roundNum(v, digits = 2) {
   const n = Number(v);
   if (!Number.isFinite(n)) return null;
@@ -219,6 +238,7 @@ export function buildDatatftUnitEquipProfiles(s19Data, datatftMap = new Map(), c
     for (const dt of dtHero.values()) {
       if (EXCLUDED_EQUIP_IDS.has(dt.equipId)) continue;
       if (!dt.required && !ALLOWED_TIERS.has(dt.tier)) continue;
+      if (dt.category === 'common' && isRoleMismatchEquip(unit, byId.get(dt.equipId))) continue;
       const entry = {
         equipId: dt.equipId,
         category: dt.category,
