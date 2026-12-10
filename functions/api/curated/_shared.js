@@ -96,8 +96,10 @@ export async function writeTierOverrides(env, overrides) {
 
 export function sanitizeTierOverrideEntry(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const tier = String(raw.tier || '').trim().toUpperCase();
-  if (!VALID_TIERS.has(tier)) return null;
+  const rawTier = String(raw.tier || '').trim().toUpperCase();
+  const tier = VALID_TIERS.has(rawTier) ? rawTier : undefined;
+  const hidden = raw.hidden === true;
+  if (!tier && !hidden) return null;
   const rosterSig = String(raw.rosterSig || '').trim().slice(0, 400);
   if (!rosterSig) return null;
   const compName = String(raw.compName || '').trim().slice(0, 60);
@@ -106,7 +108,8 @@ export function sanitizeTierOverrideEntry(raw) {
       ? raw.updatedAt.trim().slice(0, 40)
       : new Date().toISOString();
   return {
-    tier,
+    ...(tier ? { tier } : {}),
+    ...(hidden ? { hidden: true } : {}),
     rosterSig,
     ...(compName ? { compName } : {}),
     updatedAt,
@@ -181,6 +184,15 @@ export function sanitizeCompInput(raw) {
   }
 
   const rawId = String(raw.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  const parseOptNum = (v) => {
+    if (v === null || v === undefined || v === '') return undefined;
+    const n = Number(v);
+    return Number.isFinite(n) ? Number(n.toFixed(4)) : undefined;
+  };
+  const avgRank = parseOptNum(raw.avgRank);
+  const top4Rate = parseOptNum(raw.top4Rate);
+  const top1Rate = parseOptNum(raw.top1Rate);
+  const sourceRef = String(raw.sourceRef || '').trim().replace(/[^a-zA-Z0-9_:-]/g, '').slice(0, 60);
 
   return {
     value: {
@@ -194,6 +206,10 @@ export function sanitizeCompInput(raw) {
       ...(imageId ? { imageId } : {}),
       ...(imageUrl ? { imageUrl } : {}),
       pinned,
+      ...(avgRank !== undefined ? { avgRank } : {}),
+      ...(top4Rate !== undefined ? { top4Rate } : {}),
+      ...(top1Rate !== undefined ? { top1Rate } : {}),
+      ...(sourceRef ? { sourceRef } : {}),
       units,
     },
   };

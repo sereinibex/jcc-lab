@@ -206,7 +206,8 @@ export interface MetaCompStrategy {
 export type CompTier = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
 export interface CompTierOverride {
-  tier: CompTier;
+  tier?: CompTier;
+  hidden?: boolean;
   rosterSig: string;
   compName?: string;
   updatedAt?: string;
@@ -223,6 +224,10 @@ export interface CuratedCompRecord {
   imageId?: string;
   imageUrl?: string;
   pinned?: boolean;
+  avgRank?: number | null;
+  top4Rate?: number | null;
+  top1Rate?: number | null;
+  sourceRef?: string;
   units: MetaCompUnit[];
   createdAt?: string;
   updatedAt?: string;

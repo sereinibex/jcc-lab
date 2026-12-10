@@ -49,8 +49,10 @@ import {
   applyCompTierOverrides,
   curatedRecordsToMetaComps,
   fetchLatestCuratedComps,
+  getHiddenOfficialComps,
   getInitialCuratedStore,
   getSavedAdminToken,
+  saveCompHiddenState,
   saveCompTierOverride,
 } from './engine/curatedSync';
 import { CuratedAdminModal } from './components/ui/CuratedAdminModal';
@@ -218,6 +220,11 @@ export const App: React.FC = () => {
     [metaData, curatedStore.tierOverrides]
   );
 
+  const hiddenOfficialComps = useMemo(
+    () => getHiddenOfficialComps(metaData.comps, curatedStore.tierOverrides),
+    [metaData.comps, curatedStore.tierOverrides]
+  );
+
   const curatedMetaComps = useMemo(
     () => curatedRecordsToMetaComps(curatedStore.comps, s19Data),
     [curatedStore.comps]
@@ -225,9 +232,17 @@ export const App: React.FC = () => {
 
   const overlayMetaData = useMemo<S19MetaData>(() => {
     if (!curatedMetaComps.length) return effectiveMetaData;
+    const pinnedCurated = curatedMetaComps.filter((c) => c.pinned !== false);
+    const normalCurated = curatedMetaComps.filter((c) => c.pinned === false);
+    const blended = [...normalCurated, ...effectiveMetaData.comps].sort(
+      (a, b) =>
+        a.tierRank - b.tierRank ||
+        (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+        (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+    );
     return {
       ...effectiveMetaData,
-      comps: [...curatedMetaComps, ...effectiveMetaData.comps],
+      comps: [...pinnedCurated, ...blended],
     };
   }, [curatedMetaComps, effectiveMetaData]);
 
@@ -250,6 +265,27 @@ export const App: React.FC = () => {
       showToast(
         tier ? `已将「${comp.name}」定级为 ${tier}，全端生效` : `已恢复「${comp.name}」默认评级`
       );
+    },
+    [showToast]
+  );
+
+  const handleQuickHideComp = useCallback(
+    async (comp: MetaComp) => {
+      const token = getSavedAdminToken();
+      if (!token) {
+        setIsAdminAuthed(false);
+        setAdminModalOpen(true);
+        showToast('请先验证版主口令');
+        return;
+      }
+      const res = await saveCompHiddenState(token, comp, true);
+      if (!res.ok) {
+        if (res.error.includes('口令')) setIsAdminAuthed(false);
+        showToast(res.error);
+        return;
+      }
+      setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
+      showToast(`已下架「${comp.name}」（弈子不变不再抓取回来，可在后台恢复）`);
     },
     [showToast]
   );
@@ -523,6 +559,7 @@ export const App: React.FC = () => {
         data={s19Data}
         curatedComps={curatedStore.comps}
         officialComps={effectiveMetaData.comps}
+        hiddenOfficialComps={hiddenOfficialComps}
         tierOverrides={curatedStore.tierOverrides || {}}
         onUpdated={(store) => setCuratedStore(store)}
         onTierOverridesUpdated={(tierOverrides) =>
@@ -749,6 +786,7 @@ export const App: React.FC = () => {
                 isAdminAuthed={isAdminAuthed}
                 onOpenAdmin={() => setAdminModalOpen(true)}
                 onQuickTierChange={isAdminAuthed ? handleQuickTierOverride : undefined}
+                onToggleHideComp={isAdminAuthed ? handleQuickHideComp : undefined}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
                 latestNotice={latestNotice}
@@ -849,6 +887,7 @@ export const App: React.FC = () => {
         data={s19Data}
         curatedComps={curatedStore.comps}
         officialComps={effectiveMetaData.comps}
+        hiddenOfficialComps={hiddenOfficialComps}
         tierOverrides={curatedStore.tierOverrides || {}}
         onUpdated={(store) => setCuratedStore(store)}
         onTierOverridesUpdated={(tierOverrides) =>

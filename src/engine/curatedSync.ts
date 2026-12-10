@@ -37,33 +37,55 @@ export function getCompRosterSignature(comp: Pick<MetaComp, 'units'>): string {
   return names.join('|');
 }
 
+export function isCompHiddenByOverride(
+  comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
+  tierOverrides?: Record<string, CompTierOverride>
+): boolean {
+  if (!tierOverrides || typeof tierOverrides !== 'object') return false;
+  const ov = tierOverrides[getCompOverrideKey(comp)];
+  if (!ov || ov.hidden !== true) return false;
+  return ov.rosterSig === getCompRosterSignature(comp);
+}
+
+export function getHiddenOfficialComps(
+  comps: MetaComp[],
+  tierOverrides?: Record<string, CompTierOverride>
+): MetaComp[] {
+  return comps.filter((c) => isCompHiddenByOverride(c, tierOverrides));
+}
+
 export function applyCompTierOverrides(
   comps: MetaComp[],
   tierOverrides?: Record<string, CompTierOverride>
 ): MetaComp[] {
   const map = tierOverrides && typeof tierOverrides === 'object' ? tierOverrides : {};
-  const mapped = comps.map((c) => {
+  const mapped: MetaComp[] = [];
+  for (const c of comps) {
     const key = getCompOverrideKey(c);
     const ov = map[key];
     const sig = getCompRosterSignature(c);
+    if (ov && ov.hidden === true && ov.rosterSig === sig) {
+      continue;
+    }
     const origTier = c.originalTier || c.tier;
     if (ov && ov.rosterSig === sig && ov.tier && TIER_RANK_MAP[ov.tier] !== undefined) {
-      return {
+      mapped.push({
         ...c,
         originalTier: origTier,
         tier: ov.tier,
         tierRank: TIER_RANK_MAP[ov.tier],
         tierOverridden: ov.tier.toUpperCase() !== origTier.toUpperCase(),
-      };
+      });
+    } else {
+      mapped.push({
+        ...c,
+        originalTier: origTier,
+        tier: origTier,
+        tierRank: TIER_RANK_MAP[origTier.toUpperCase()] ?? c.tierRank ?? 4,
+        tierOverridden: false,
+      });
     }
-    return {
-      ...c,
-      originalTier: origTier,
-      tier: origTier,
-      tierRank: TIER_RANK_MAP[origTier.toUpperCase()] ?? c.tierRank ?? 4,
-      tierOverridden: false,
-    };
-  });
+  }
 
   return mapped.sort(
     (a, b) =>
@@ -166,7 +188,7 @@ async function apiRequestJson<T = unknown>(
   if (options.token) headers['X-Admin-Token'] = options.token;
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
 
-  if (method === 'GET' && window.desktopAPI?.fetchJson) {
+  if (method === 'GET' && !options.token && window.desktopAPI?.fetchJson) {
     const res = await window.desktopAPI.fetchJson(url);
     if (!res.ok) {
       return { ok: false, status: res.status || 0, error: `HTTP ${res.status || 0}` };
@@ -393,6 +415,40 @@ export async function saveCompTierOverride(
   return { ok: true, tierOverrides: res.data.tierOverrides };
 }
 
+export async function saveCompHiddenState(
+  token: string,
+  comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
+  hidden: boolean
+): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
+  const key = getCompOverrideKey(comp);
+  const body = hidden
+    ? {
+        action: 'hide',
+        key,
+        rosterSig: getCompRosterSignature(comp),
+        compName: comp.name,
+      }
+    : {
+        action: 'unhide',
+        key,
+      };
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    tierOverrides?: Record<string, CompTierOverride>;
+    error?: string;
+  }>(`${getApiBase()}/tiers`, {
+    method: 'POST',
+    token: token.trim(),
+    body,
+  });
+  if (!res.ok || !res.data?.tierOverrides) {
+    return { ok: false, error: res.error || (hidden ? '下架阵容失败' : '恢复阵容失败') };
+  }
+  const prev = getInitialCuratedStore();
+  cacheCuratedStore({ ...prev, tierOverrides: res.data.tierOverrides });
+  return { ok: true, tierOverrides: res.data.tierOverrides };
+}
+
 export async function replaceCompTierOverrides(
   token: string,
   overrides: Record<string, CompTierOverride>
@@ -440,10 +496,10 @@ export function curatedRecordsToMetaComps(
       author: rec.author || '版主推荐',
       ...(rec.updatedAt ? { updatedAt: rec.updatedAt } : {}),
       tier,
-      tierRank: TIER_RANK_MAP[tier] || 1,
-      avgRank: null,
-      top4Rate: null,
-      top1Rate: null,
+      tierRank: TIER_RANK_MAP[tier] ?? 1,
+      avgRank: rec.avgRank ?? null,
+      top4Rate: rec.top4Rate ?? null,
+      top1Rate: rec.top1Rate ?? null,
       playRate: null,
       playstyle: rec.playstyle || '版主推荐',
       difficulty: '',
@@ -547,6 +603,8 @@ const EQUIP_SLANG: Record<string, string> = {
   电刀: '斯塔缇克电刃',
   虚空之杖: '虚空之杖',
   海妖: '海妖之怒',
+  光明版冕卫: '棱彩版冕卫',
+  纳沃利烁刃: '烁刃',
 };
 
 const UNIT_SLANG: Record<string, string> = {
@@ -568,7 +626,11 @@ const UNIT_SLANG: Record<string, string> = {
   vn: '薇恩',
   ez: '伊泽瑞尔',
   阿罗拉: '阿萝拉',
-  烈娜塔: '烈娜塔',
+  烈娜塔: '烈娜塔·戈拉斯克',
+  烈娜塔戈拉斯克: '烈娜塔·戈拉斯克',
+  塔莉娅: '塔莉垭',
+  '阿卡丽(K/DA)': '阿卡丽 (K/DA)',
+  '阿卡丽(真实伤害)': '阿卡丽 (真实伤害)',
   女枪: '厄运小姐',
   卡牌: '崔斯特',
   露露: '璐璐',
@@ -738,4 +800,98 @@ export async function parseCuratedImageWithAI(
       model: res.data.model,
     },
   };
+}
+
+export interface DatajCompSummary {
+  compId: string;
+  name: string;
+  tier: string;
+  avgRank: number | null;
+  top4Rate: number | null;
+  top1Rate: number | null;
+  sampleCount: number;
+  heroes: Array<{
+    name: string;
+    isCarry?: boolean;
+    isThreeStar?: boolean;
+  }>;
+}
+
+export interface DatajCompDetail {
+  compId: string;
+  name: string;
+  tier: CompTier;
+  jccCode: string;
+  notes: string;
+  avgRank: number | null;
+  top4Rate: number | null;
+  top1Rate: number | null;
+  sampleCount: number;
+  units: Array<{
+    name: string;
+    heroId?: string;
+    isCarry?: boolean;
+    isThreeStar?: boolean;
+    pos?: number;
+    equipNames?: string[];
+  }>;
+}
+
+export async function fetchDatajCompList(
+  token: string
+): Promise<{ ok: true; comps: DatajCompSummary[] } | { ok: false; error: string }> {
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    comps?: DatajCompSummary[];
+    error?: string;
+  }>(`${getApiBase()}/dataj?t=${Date.now()}`, {
+    method: 'GET',
+    token: token.trim(),
+    timeoutMs: 20000,
+  });
+  if (!res.ok || !Array.isArray(res.data?.comps)) {
+    return { ok: false, error: res.error || '拉取 DataJ 阵容列表失败' };
+  }
+  return { ok: true, comps: res.data.comps };
+}
+
+export async function fetchDatajCompDetail(
+  token: string,
+  compId: string
+): Promise<{ ok: true; comp: DatajCompDetail } | { ok: false; error: string }> {
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    comp?: DatajCompDetail;
+    error?: string;
+  }>(`${getApiBase()}/dataj?compId=${encodeURIComponent(compId)}&t=${Date.now()}`, {
+    method: 'GET',
+    token: token.trim(),
+    timeoutMs: 20000,
+  });
+  if (!res.ok || !res.data?.comp) {
+    return { ok: false, error: res.error || '拉取 DataJ 阵容详情与站位失败' };
+  }
+  return { ok: true, comp: res.data.comp };
+}
+
+export function resolveDatajUnitsToS19(
+  rawUnits: Array<{
+    name?: string;
+    heroId?: string;
+    isCarry?: boolean;
+    isThreeStar?: boolean;
+    equipNames?: string[];
+    pos?: number;
+  }>,
+  data: S19Data
+): MetaCompUnit[] {
+  const normalized = (rawUnits || []).map((u) => {
+    let name = String(u?.name || '').trim();
+    if (name === '阿卡丽') {
+      if (String(u?.heroId || '') === '5551') name = '阿卡丽 (真实伤害)';
+      else if (String(u?.heroId || '') === '5550') name = '阿卡丽 (K/DA)';
+    }
+    return { ...u, name };
+  });
+  return resolveAiParsedUnits(normalized, data);
 }

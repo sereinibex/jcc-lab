@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ChevronUp,
   Copy,
+  EyeOff,
   FlaskConical,
   Image as ImageIcon,
   Lock,
@@ -56,6 +57,7 @@ interface CompsTabProps {
   isAdminAuthed?: boolean;
   onOpenAdmin?: () => void;
   onQuickTierChange?: (comp: MetaComp, tier: CompTier | null) => Promise<void> | void;
+  onToggleHideComp?: (comp: MetaComp) => Promise<void> | void;
   refreshing: boolean;
   isDesktop?: boolean;
   latestNotice?: JccNotice | null;
@@ -95,6 +97,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   isAdminAuthed = false,
   onOpenAdmin,
   onQuickTierChange,
+  onToggleHideComp,
   refreshing,
   isDesktop = false,
   latestNotice,
@@ -150,9 +153,17 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   }, [data.augments]);
 
   const allComps = useMemo(() => {
-    const pinnedCurated = curatedComps.filter((c) => c.pinned !== false);
+    const pinnedCurated = [...curatedComps.filter((c) => c.pinned !== false)].sort(
+      (a, b) => a.tierRank - b.tierRank || (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
+    );
     const normalCurated = curatedComps.filter((c) => c.pinned === false);
-    return [...pinnedCurated, ...normalCurated, ...metaData.comps];
+    const blended = [...normalCurated, ...metaData.comps].sort(
+      (a, b) =>
+        a.tierRank - b.tierRank ||
+        (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+        (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+    );
+    return [...pinnedCurated, ...blended];
   }, [curatedComps, metaData.comps]);
 
   const filtered = useMemo(() => {
@@ -416,11 +427,11 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                   <UnitAvatar unit={u} size="sm" />
                   {unitEquipIds.length > 0 && (
                     <div className="-mt-1.5 z-10 flex items-center justify-center gap-0.5">
-                      {unitEquipIds.map((eid) => {
+                      {unitEquipIds.map((eid, eIdx) => {
                         const eq = equipsById.get(eid);
                         return eq ? (
                           <EquipIcon
-                            key={eid}
+                            key={`${eid}-${eIdx}`}
                             equip={eq}
                             size="xs"
                             onClick={() => onInspectEquip?.(eq.id)}
@@ -880,6 +891,32 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 恢复默认
               </button>
             )}
+            {onToggleHideComp && (
+              <button
+                type="button"
+                disabled={savingTierCompId === comp.id}
+                onClick={async () => {
+                  if (
+                    !window.confirm(
+                      `确定下架原平台阵容「${comp.name}」吗？\n后续自动抓取只要弈子未更换，这套阵容不会再出现；随时可在后台恢复。`
+                    )
+                  ) {
+                    return;
+                  }
+                  setSavingTierCompId(comp.id);
+                  try {
+                    await onToggleHideComp(comp);
+                  } finally {
+                    setSavingTierCompId(null);
+                  }
+                }}
+                className="ml-1 inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 disabled:opacity-50"
+                title="下架此源站阵容（弈子不变不再抓回）"
+              >
+                <EyeOff className="h-3 w-3" />
+                下架
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -1136,6 +1173,31 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                       className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]"
                     >
                       恢复
+                    </button>
+                  )}
+                  {onToggleHideComp && (
+                    <button
+                      type="button"
+                      disabled={savingTierCompId === comp.id}
+                      onClick={async () => {
+                        if (
+                          !window.confirm(
+                            `确定下架原平台阵容「${comp.name}」吗？\n后续自动抓取只要弈子未更换，这套阵容不会再出现；随时可在后台恢复。`
+                          )
+                        ) {
+                          return;
+                        }
+                        setSavingTierCompId(comp.id);
+                        try {
+                          await onToggleHideComp(comp);
+                        } finally {
+                          setSavingTierCompId(null);
+                        }
+                      }}
+                      className="inline-flex items-center gap-0.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400 disabled:opacity-50"
+                    >
+                      <EyeOff className="h-3 w-3" />
+                      下架
                     </button>
                   )}
                 </div>

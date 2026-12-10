@@ -3,7 +3,10 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Download,
   Edit3,
+  Eye,
+  EyeOff,
   ImagePlus,
   KeyRound,
   ListOrdered,
@@ -11,6 +14,7 @@ import {
   LogOut,
   Pin,
   Plus,
+  RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
@@ -33,17 +37,22 @@ import {
   compressImageToDataUrl,
   deleteCuratedComp,
   extractNameFromJccCode,
+  fetchDatajCompDetail,
+  fetchDatajCompList,
   getCompOverrideKey,
   getCompRosterSignature,
   getSavedAdminToken,
   parseCuratedImageWithAI,
   pruneStaleTierOverrides,
   replaceCompTierOverrides,
+  resolveDatajUnitsToS19,
   saveAdminToken,
+  saveCompHiddenState,
   saveCompTierOverride,
   saveCuratedComp,
   uploadCuratedImage,
   verifyAdminPasscode,
+  type DatajCompSummary,
 } from '../../engine/curatedSync';
 import { matchesUnitSearch, UnitAvatar } from './Common';
 import { EquipIcon } from './DetailModals';
@@ -54,6 +63,7 @@ interface CuratedAdminModalProps {
   data: S19Data;
   curatedComps: CuratedCompRecord[];
   officialComps?: MetaComp[];
+  hiddenOfficialComps?: MetaComp[];
   tierOverrides?: Record<string, CompTierOverride>;
   onUpdated: (store: CuratedCompsStore) => void;
   onTierOverridesUpdated?: (tierOverrides: Record<string, CompTierOverride>) => void;
@@ -88,6 +98,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   data,
   curatedComps,
   officialComps = [],
+  hiddenOfficialComps = [],
   tierOverrides = {},
   onUpdated,
   onTierOverridesUpdated,
@@ -100,11 +111,18 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const [verifying, setVerifying] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  const [mode, setMode] = useState<'form' | 'list' | 'tiers'>('form');
+  const [mode, setMode] = useState<'form' | 'list' | 'tiers' | 'dataj'>('form');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [tierSearch, setTierSearch] = useState('');
   const [savingTierKey, setSavingTierKey] = useState<string | null>(null);
   const [pruningTiers, setPruningTiers] = useState(false);
+
+  // DataJ importer state
+  const [datajComps, setDatajComps] = useState<DatajCompSummary[]>([]);
+  const [datajLoading, setDatajLoading] = useState(false);
+  const [datajError, setDatajError] = useState('');
+  const [datajSearch, setDatajSearch] = useState('');
+  const [importingDatajId, setImportingDatajId] = useState<string | null>(null);
 
   // Form fields
   const [name, setName] = useState('');
@@ -114,6 +132,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const [notes, setNotes] = useState('');
   const [author, setAuthor] = useState('版主推荐');
   const [pinned, setPinned] = useState(true);
+  const [avgRank, setAvgRank] = useState<number | null>(null);
+  const [top4Rate, setTop4Rate] = useState<number | null>(null);
+  const [top1Rate, setTop1Rate] = useState<number | null>(null);
+  const [sourceRef, setSourceRef] = useState('');
   const [imageId, setImageId] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -196,6 +218,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     setNotes('');
     setAuthor('版主推荐');
     setPinned(true);
+    setAvgRank(null);
+    setTop4Rate(null);
+    setTop1Rate(null);
+    setSourceRef('');
     setImageId('');
     setImageUrl('');
     setSelectedUnits([]);
@@ -210,12 +236,16 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const loadForEdit = (rec: CuratedCompRecord) => {
     setEditingId(rec.id);
     setName(rec.name);
-    setTier((['S', 'A', 'B', 'C'].includes(rec.tier) ? rec.tier : 'S') as 'S' | 'A' | 'B' | 'C');
+    setTier((COMP_TIERS.includes(rec.tier) ? rec.tier : 'S') as CompTier);
     setPlaystyle(rec.playstyle || '');
     setJccCode(rec.jccCode || '');
     setNotes(rec.notes || '');
     setAuthor(rec.author || '版主推荐');
     setPinned(rec.pinned !== false);
+    setAvgRank(rec.avgRank ?? null);
+    setTop4Rate(rec.top4Rate ?? null);
+    setTop1Rate(rec.top1Rate ?? null);
+    setSourceRef(rec.sourceRef || '');
     setImageId(rec.imageId || '');
     setImageUrl(rec.imageUrl || '');
     setSelectedUnits(rec.units || []);
@@ -370,17 +400,32 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     );
   };
 
+  const removeUnitEquipAt = (unitName: string, index: number) => {
+    setSelectedUnits((prev) =>
+      prev.map((u) => {
+        if (u.name !== unitName) return u;
+        const cur = [...(u.equipIds || [])];
+        if (index < 0 || index >= cur.length) return u;
+        cur.splice(index, 1);
+        const { equipIds: _e, ...rest } = u;
+        return cur.length ? { ...rest, equipIds: cur } : rest;
+      })
+    );
+  };
+
   const toggleUnitEquip = (unitName: string, equipId: number) => {
     setSelectedUnits((prev) =>
       prev.map((u) => {
         if (u.name !== unitName) return u;
         const cur = u.equipIds || [];
-        if (cur.includes(equipId)) {
-          const next = cur.filter((id) => id !== equipId);
-          const { equipIds: _e, ...rest } = u;
-          return next.length ? { ...rest, equipIds: next } : rest;
-        }
         if (cur.length >= 3) {
+          if (cur.includes(equipId)) {
+            const idx = cur.lastIndexOf(equipId);
+            const next = [...cur];
+            next.splice(idx, 1);
+            const { equipIds: _e, ...rest } = u;
+            return next.length ? { ...rest, equipIds: next } : rest;
+          }
           onToast('单个弈子最多配 3 件装备');
           return u;
         }
@@ -431,6 +476,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       imageId: imageId || undefined,
       imageUrl: imageUrl || undefined,
       pinned,
+      ...(avgRank != null ? { avgRank } : {}),
+      ...(top4Rate != null ? { top4Rate } : {}),
+      ...(top1Rate != null ? { top1Rate } : {}),
+      ...(sourceRef ? { sourceRef } : {}),
       units: selectedUnits,
     });
     setSaving(false);
@@ -464,15 +513,20 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     onToast('已删除');
   };
 
+  const allRawOfficialComps = useMemo(
+    () => [...officialComps, ...hiddenOfficialComps],
+    [officialComps, hiddenOfficialComps]
+  );
+
   const overriddenCount = useMemo(
     () => officialComps.filter((c) => c.tierOverridden).length,
     [officialComps]
   );
 
   const staleOverrideCount = useMemo(() => {
-    const clean = pruneStaleTierOverrides(officialComps, tierOverrides);
+    const clean = pruneStaleTierOverrides(allRawOfficialComps, tierOverrides);
     return Math.max(0, Object.keys(tierOverrides).length - Object.keys(clean).length);
-  }, [officialComps, tierOverrides]);
+  }, [allRawOfficialComps, tierOverrides]);
 
   const filteredOfficialComps = useMemo(() => {
     const q = tierSearch.trim().toLowerCase();
@@ -484,6 +538,92 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
         c.units.some((u) => u.name.toLowerCase().includes(q))
     );
   }, [officialComps, tierSearch]);
+
+  const filteredHiddenComps = useMemo(() => {
+    const q = tierSearch.trim().toLowerCase();
+    if (!q) return hiddenOfficialComps;
+    return hiddenOfficialComps.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.units.some((u) => u.name.toLowerCase().includes(q))
+    );
+  }, [hiddenOfficialComps, tierSearch]);
+
+  const importedSourceRefs = useMemo(
+    () => new Set(curatedComps.map((c) => c.sourceRef).filter(Boolean)),
+    [curatedComps]
+  );
+
+  const filteredDatajComps = useMemo(() => {
+    const q = datajSearch.trim().toLowerCase();
+    if (!q) return datajComps;
+    return datajComps.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.tier.toLowerCase().includes(q) ||
+        c.heroes.some((h) => h.name.toLowerCase().includes(q))
+    );
+  }, [datajComps, datajSearch]);
+
+  const loadDatajList = async (force = false) => {
+    if (!token) return;
+    if (!force && datajComps.length > 0) return;
+    setDatajLoading(true);
+    setDatajError('');
+    const res = await fetchDatajCompList(token);
+    setDatajLoading(false);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      setDatajError(res.error);
+      return;
+    }
+    setDatajComps(res.comps);
+  };
+
+  useEffect(() => {
+    if (open && authed && mode === 'dataj' && datajComps.length === 0 && !datajLoading) {
+      void loadDatajList(false);
+    }
+  }, [open, authed, mode]);
+
+  const handleImportDatajComp = async (summary: DatajCompSummary) => {
+    if (!token) return;
+    setImportingDatajId(summary.compId);
+    const res = await fetchDatajCompDetail(token, summary.compId);
+    setImportingDatajId(null);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      onToast(res.error);
+      return;
+    }
+    const detail = res.comp;
+    const resolvedUnits = resolveDatajUnitsToS19(detail.units, data);
+    const existing = curatedComps.find((c) => c.sourceRef === `dataj:${detail.compId}`);
+    resetForm();
+    if (existing) {
+      setEditingId(existing.id);
+    }
+    setName(detail.name || summary.name);
+    setTier((COMP_TIERS.includes(detail.tier) ? detail.tier : 'A') as CompTier);
+    setPlaystyle('DataJ 精选');
+    setJccCode(detail.jccCode || '');
+    setNotes(detail.notes || '');
+    setAuthor('DataJ 精选');
+    // Default unpinned so imported comps sort seamlessly by S+/S/A/B/C/D tier alongside official comps
+    setPinned(false);
+    setAvgRank(detail.avgRank ?? summary.avgRank ?? null);
+    setTop4Rate(detail.top4Rate ?? summary.top4Rate ?? null);
+    setTop1Rate(detail.top1Rate ?? summary.top1Rate ?? null);
+    setSourceRef(`dataj:${detail.compId}`);
+    setSelectedUnits(resolvedUnits);
+    setUnitPickerOpen(false);
+    setBoardEditorOpen(true);
+    setMode('form');
+    const posCount = resolvedUnits.filter((u) => u.pos != null).length;
+    onToast(
+      `已导入「${detail.name}」（${resolvedUnits.length} 弈子 · ${posCount} 站位已精确还原），请核对评级与站位后发布`
+    );
+  };
 
   const handleSetOfficialTier = async (comp: MetaComp, nextTier: CompTier | null) => {
     const key = getCompOverrideKey(comp);
@@ -499,9 +639,27 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     onToast(nextTier ? `已将「${comp.name}」定级为 ${nextTier}，全端生效` : `已恢复「${comp.name}」默认评级`);
   };
 
+  const handleToggleHideOfficial = async (comp: MetaComp, hidden: boolean) => {
+    const key = getCompOverrideKey(comp);
+    setSavingTierKey(key);
+    const res = await saveCompHiddenState(token, comp, hidden);
+    setSavingTierKey(null);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      onToast(res.error);
+      return;
+    }
+    onTierOverridesUpdated?.(res.tierOverrides);
+    onToast(
+      hidden
+        ? `已下架「${comp.name}」（弈子不变不再抓取回来）`
+        : `已恢复显示「${comp.name}」`
+    );
+  };
+
   const handlePruneStaleOverrides = async () => {
     setPruningTiers(true);
-    const clean = pruneStaleTierOverrides(officialComps, tierOverrides);
+    const clean = pruneStaleTierOverrides(allRawOfficialComps, tierOverrides);
     const res = await replaceCompTierOverrides(token, clean);
     setPruningTiers(false);
     if (!res.ok) {
@@ -510,11 +668,11 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       return;
     }
     onTierOverridesUpdated?.(res.tierOverrides);
-    onToast('已清理失效定级记录');
+    onToast('已清理失效记录');
   };
 
   const handleResetAllOverrides = async () => {
-    if (!window.confirm('确定将所有官方阵容恢复为数据源默认评级吗？')) return;
+    if (!window.confirm('确定清空所有官方阵容的自定义定级与下架记录，全部恢复数据源默认吗？')) return;
     setPruningTiers(true);
     const res = await replaceCompTierOverrides(token, {});
     setPruningTiers(false);
@@ -524,7 +682,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       return;
     }
     onTierOverridesUpdated?.(res.tierOverrides);
-    onToast('已全部恢复默认评级');
+    onToast('已全部恢复数据源默认');
   };
 
   if (!open) return null;
@@ -535,7 +693,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -612,8 +770,8 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
         ) : (
           <>
             {/* Mode Switcher */}
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 px-4 py-2">
-              <div className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 px-4 py-2">
+              <div className="inline-flex flex-wrap rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -622,7 +780,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                       setMode('form');
                     }
                   }}
-                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium transition ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium transition ${
                     mode === 'form'
                       ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
                       : 'text-[var(--text-secondary)]'
@@ -634,7 +792,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setMode('list')}
-                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium transition ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium transition ${
                     mode === 'list'
                       ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
                       : 'text-[var(--text-secondary)]'
@@ -645,14 +803,29 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setMode('tiers')}
-                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium transition ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium transition ${
                     mode === 'tiers'
                       ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   <ListOrdered className="h-3.5 w-3.5" />
-                  榜单定级{overriddenCount > 0 ? `（${overriddenCount}）` : ''}
+                  官方榜管理
+                  {overriddenCount + hiddenOfficialComps.length > 0
+                    ? `（${overriddenCount + hiddenOfficialComps.length}）`
+                    : ''}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('dataj')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-medium transition ${
+                    mode === 'dataj'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  从 DataJ 导入
                 </button>
               </div>
               {editingId && mode === 'form' && (
@@ -669,6 +842,24 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
             <div className="flex-1 overflow-y-auto p-4">
               {mode === 'form' ? (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {(sourceRef || avgRank != null) && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/8 px-3 py-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                        <span className="font-semibold">
+                          {sourceRef.startsWith('dataj:')
+                            ? `已从 DataJ 精确导入（#${sourceRef.slice(6)}）`
+                            : '附带大数据战绩'}
+                        </span>
+                        {avgRank != null && <span>均名 {avgRank.toFixed(2)}</span>}
+                        {top4Rate != null && <span>前四 {(top4Rate * 100).toFixed(1)}%</span>}
+                        {top1Rate != null && <span>登顶 {(top1Rate * 100).toFixed(1)}%</span>}
+                      </div>
+                      <span className="text-[10px] text-[var(--text-muted)]">
+                        {pinned ? '当前：置顶版主推荐' : '当前：按评级自然融入主榜'}
+                      </span>
+                    </div>
+                  )}
+
                   {/* Name & Tier */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2 space-y-1">
@@ -966,10 +1157,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                                 </button>
                                 {(su.equipIds?.length || 0) > 0 && (
                                   <span className="flex items-center gap-0.5">
-                                    {su.equipIds!.map((eid) => {
+                                    {su.equipIds!.map((eid, eIdx) => {
                                       const eq = equipsById.get(eid);
                                       return eq ? (
-                                        <EquipIcon key={eid} equip={eq} size="xs" />
+                                        <EquipIcon key={`${eid}-${eIdx}`} equip={eq} size="xs" />
                                       ) : null;
                                     })}
                                   </span>
@@ -1031,6 +1222,28 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                             </div>
 
                             <div className="space-y-1.5">
+                              {(activeEditUnit.equipIds?.length || 0) > 0 && (
+                                <div className="flex flex-wrap items-center gap-1">
+                                  <span className="text-[10px] text-[var(--text-muted)]">已配装（点击移除）：</span>
+                                  {activeEditUnit.equipIds!.map((eid, eIdx) => {
+                                    const eq = equipsById.get(eid);
+                                    if (!eq) return null;
+                                    return (
+                                      <button
+                                        key={`${eid}-${eIdx}`}
+                                        type="button"
+                                        onClick={() => removeUnitEquipAt(activeEditUnit.name, eIdx)}
+                                        className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-blue)]"
+                                        title="点击卸下该装备"
+                                      >
+                                        <EquipIcon equip={eq} size="xs" />
+                                        <span>{eq.name}</span>
+                                        <X className="h-2.5 w-2.5" />
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
                               <div className="relative">
                                 <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--text-muted)]" />
                                 <input
@@ -1269,10 +1482,10 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                     ))
                   )}
                 </div>
-              ) : (
+              ) : mode === 'tiers' ? (
                 <div className="space-y-3">
                   <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                    在此给抓取到的官方阵容自定义 <b className="text-[var(--text-primary)]">S+ / S / A / B / C / D</b> 评级，全端秒级生效。后续自动同步时若阵容弈子不变则始终保留你的定级；若弈子变动则自动恢复默认评级，抓取方下架则同步移除。
+                    在此给 <b className="text-[var(--text-primary)]">datatft</b> 官方阵容自定义 <b className="text-[var(--text-primary)]">S+ / S / A / B / C / D</b> 评级或直接 <b className="text-rose-500">下架</b>，全端秒级生效。后续自动抓取只要该阵容弈子未更换，始终保留你的定级或保持下架；若弈子调整则自动重置/重新放出，源站删除则同步移除。
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1297,7 +1510,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                           清理 {staleOverrideCount} 条失效记录
                         </button>
                       )}
-                      {overriddenCount > 0 && (
+                      {(overriddenCount > 0 || hiddenOfficialComps.length > 0) && (
                         <button
                           type="button"
                           disabled={pruningTiers}
@@ -1348,7 +1561,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                               )}
                               {expired && (
                                 <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
-                                  弈子已变·已自动重置
+                                  {ov?.hidden ? '弈子已变·已重新放出' : '弈子已变·已自动重置'}
                                 </span>
                               )}
                             </div>
@@ -1388,11 +1601,195 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                                 <RotateCcw className="h-3 w-3" />
                               </button>
                             )}
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={() => void handleToggleHideOfficial(comp, true)}
+                              title="下架此源站阵容（弈子不变后续不再抓回）"
+                              className="ml-0.5 inline-flex items-center gap-0.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 disabled:opacity-50"
+                            >
+                              <EyeOff className="h-3 w-3" />
+                              下架
+                            </button>
                           </div>
                         </div>
                       );
                     })}
                   </div>
+
+                  {/* Hidden Official Comps Section */}
+                  {filteredHiddenComps.length > 0 && (
+                    <div className="space-y-1.5 pt-2 border-t border-[var(--border-hairline)]">
+                      <div className="flex items-center justify-between text-xs font-semibold text-rose-600 dark:text-rose-400">
+                        <span className="inline-flex items-center gap-1">
+                          <EyeOff className="h-3.5 w-3.5" />
+                          已手动下架的源站阵容（{filteredHiddenComps.length}）
+                        </span>
+                        <span className="text-[10px] font-normal text-[var(--text-muted)]">
+                          弈子不变不会再出现 · 随时可一键恢复
+                        </span>
+                      </div>
+                      {filteredHiddenComps.map((comp) => {
+                        const key = getCompOverrideKey(comp);
+                        const busy = savingTierKey === key;
+                        return (
+                          <div
+                            key={comp.id}
+                            className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/25 bg-rose-500/5 px-3 py-2"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5">
+                                <span className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--text-muted)]">
+                                  原 {comp.originalTier || comp.tier}
+                                </span>
+                                <span className="truncate text-xs font-semibold text-[var(--text-secondary)] line-through">
+                                  {comp.name}
+                                </span>
+                              </div>
+                              <div className="mt-0.5 truncate text-[10px] text-[var(--text-muted)]">
+                                {comp.units.map((u) => u.name).slice(0, 7).join('、')}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={() => void handleToggleHideOfficial(comp, false)}
+                              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-50"
+                            >
+                              <Eye className="h-3 w-3" />
+                              恢复显示
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    实时拉取 <b className="text-[var(--text-primary)]">dataj.cc/comp</b> 最新高分段阵容。点「导入并校验站位」会自动还原全部弈子、三星、成装与 <b className="text-[var(--text-primary)]">100% 精确 4×7 棋盘站位</b>（以及附带的官方阵容码与胜率），核对并选定 <b className="text-[var(--text-primary)]">S+ / S / A / B / C / D</b> 后即可一键发布融入主榜。
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                      <input
+                        type="search"
+                        value={datajSearch}
+                        onChange={(e) => setDatajSearch(e.target.value)}
+                        placeholder="搜 DataJ 阵容名 / 核心棋子..."
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      disabled={datajLoading}
+                      onClick={() => void loadDatajList(true)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-50"
+                    >
+                      <RefreshCw className={`h-3.5 w-3.5 ${datajLoading ? 'animate-spin' : ''}`} />
+                      刷新列表
+                    </button>
+                  </div>
+
+                  {datajError && (
+                    <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-500">
+                      {datajError}
+                    </div>
+                  )}
+
+                  {datajLoading && datajComps.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center gap-2 py-12 text-xs text-[var(--text-muted)]">
+                      <Loader2 className="h-5 w-5 animate-spin text-[var(--accent-blue)]" />
+                      <span>正在从 dataj.cc 拉取最新阵容列表...</span>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {filteredDatajComps.map((dc) => {
+                        const alreadyImported = importedSourceRefs.has(`dataj:${dc.compId}`);
+                        const importing = importingDatajId === dc.compId;
+                        return (
+                          <div
+                            key={dc.compId}
+                            className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                              alreadyImported
+                                ? 'border-emerald-500/35 bg-emerald-500/5'
+                                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
+                            }`}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5">
+                                <span
+                                  className={`inline-flex h-5 min-w-6 items-center justify-center rounded px-1 text-[10px] font-bold ${adminTierBtnClass(
+                                    (COMP_TIERS.includes(dc.tier as CompTier)
+                                      ? dc.tier
+                                      : 'A') as CompTier,
+                                    true
+                                  )}`}
+                                >
+                                  {dc.tier}
+                                </span>
+                                <span className="truncate text-xs font-bold text-[var(--text-primary)]">
+                                  {dc.name}
+                                </span>
+                                {alreadyImported && (
+                                  <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                                    已导入
+                                  </span>
+                                )}
+                              </div>
+                              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--text-muted)] tabular-nums">
+                                {dc.avgRank != null && <span>均名 {dc.avgRank.toFixed(2)}</span>}
+                                {dc.top4Rate != null && (
+                                  <span className="text-[var(--accent-emerald)]">
+                                    前四 {(dc.top4Rate * 100).toFixed(1)}%
+                                  </span>
+                                )}
+                                {dc.top1Rate != null && (
+                                  <span className="text-[var(--accent-amber)]">
+                                    登顶 {(dc.top1Rate * 100).toFixed(1)}%
+                                  </span>
+                                )}
+                                {dc.sampleCount > 0 && <span>· {dc.sampleCount} 场</span>}
+                              </div>
+                              {dc.heroes.length > 0 && (
+                                <div className="mt-0.5 truncate text-[10px] text-[var(--text-secondary)]">
+                                  {dc.heroes
+                                    .map((h) => `${h.name}${h.isThreeStar ? '★3' : ''}`)
+                                    .join('、')}
+                                </div>
+                              )}
+                            </div>
+
+                            <button
+                              type="button"
+                              disabled={Boolean(importingDatajId)}
+                              onClick={() => void handleImportDatajComp(dc)}
+                              className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] hover:opacity-90 disabled:opacity-50"
+                            >
+                              {importing ? (
+                                <>
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                  拉取站位...
+                                </>
+                              ) : (
+                                <>
+                                  <Download className="h-3.5 w-3.5" />
+                                  {alreadyImported ? '重新导入更新' : '导入并校验站位'}
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        );
+                      })}
+                      {!datajLoading && filteredDatajComps.length === 0 && !datajError && (
+                        <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+                          没有匹配的 DataJ 阵容
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

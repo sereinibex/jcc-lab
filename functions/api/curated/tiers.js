@@ -50,6 +50,27 @@ export async function onRequestPost({ request, env }) {
   const next = { ...current };
   if (action === 'reset' || action === 'delete') {
     delete next[key];
+  } else if (action === 'hide') {
+    const entry = sanitizeTierOverrideEntry({
+      ...(current[key]?.tier ? { tier: current[key].tier } : {}),
+      hidden: true,
+      rosterSig: body?.rosterSig,
+      compName: body?.compName,
+      updatedAt: new Date().toISOString(),
+    });
+    if (!entry) {
+      return jsonResponse({ ok: false, error: '缺少阵容弈子指纹' }, 400);
+    }
+    next[key] = entry;
+  } else if (action === 'unhide') {
+    if (next[key]?.tier) {
+      const rest = { ...next[key] };
+      delete rest.hidden;
+      rest.updatedAt = new Date().toISOString();
+      next[key] = rest;
+    } else {
+      delete next[key];
+    }
   } else {
     const entry = sanitizeTierOverrideEntry({
       tier: body?.tier,

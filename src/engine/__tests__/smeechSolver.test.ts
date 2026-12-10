@@ -36,8 +36,10 @@ import {
   extractNameFromJccCode,
   getCompOverrideKey,
   getCompRosterSignature,
+  getHiddenOfficialComps,
   pruneStaleTierOverrides,
   resolveAiParsedUnits,
+  resolveDatajUnitsToS19,
 } from '../curatedSync';
 import { sanitizeCardFilename } from '../compCardExporter';
 import { DEFAULT_EDGE_URL } from '../metaSync';
@@ -708,6 +710,71 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     // 3. Prune deletes removed & roster-changed overrides
     const pruned = pruneStaleTierOverrides(sampleMetaComps, overrides);
     expect(Object.keys(pruned)).toEqual([targetKey]);
+
+    // 4. Hidden official comp stays hidden across stat updates, auto-reappears when roster changes
+    const hideOverrides = {
+      [targetKey]: { hidden: true, rosterSig: targetSig, compName: targetComp.name },
+    };
+    const afterHide = applyCompTierOverrides(statsChangedComps, hideOverrides);
+    expect(afterHide.some((c) => c.name === targetComp.name)).toBe(false);
+    expect(getHiddenOfficialComps(statsChangedComps, hideOverrides).map((c) => c.name)).toEqual([
+      targetComp.name,
+    ]);
+    expect(Object.keys(pruneStaleTierOverrides(statsChangedComps, hideOverrides))).toEqual([
+      targetKey,
+    ]);
+    const afterRosterChangeUnhide = applyCompTierOverrides(rosterChangedComps, hideOverrides);
+    expect(afterRosterChangeUnhide.some((c) => c.name === targetComp.name)).toBe(true);
+
+    // 5. Curated S+ rank & DataJ stats passthrough (regression for 0 || 1 bug)
+    const curatedSPlus = curatedRecordsToMetaComps(
+      [
+        {
+          id: 'cur_dataj_126',
+          name: '6护卫烈娜塔',
+          tier: 'S+',
+          pinned: false,
+          avgRank: 3.45,
+          top4Rate: 0.682,
+          top1Rate: 0.241,
+          sourceRef: 'dataj:126',
+          units: [{ name: '烈娜塔·戈拉斯克', isCarry: true, isThreeStar: true, pos: 27 }],
+        },
+      ],
+      data
+    );
+    expect(curatedSPlus[0].tier).toBe('S+');
+    expect(curatedSPlus[0].tierRank).toBe(0);
+    expect(curatedSPlus[0].pinned).toBe(false);
+    expect(curatedSPlus[0].avgRank).toBe(3.45);
+    expect(curatedSPlus[0].top4Rate).toBe(0.682);
+    expect(curatedSPlus[0].strategy?.finalUnits?.[0].pos).toBe(27);
+
+    // 6. DataJ unit/equip/Akali-form/duplicate-equip/4x7-pos resolution
+    const datajUnits = resolveDatajUnitsToS19(
+      [
+        {
+          name: '烈娜塔戈拉斯克',
+          isCarry: true,
+          isThreeStar: true,
+          pos: 27,
+          equipNames: ['大天使之杖', '海克斯科技枪刃', '大天使之杖'],
+        },
+        { name: '阿卡丽', heroId: '5550', pos: 6, equipNames: ['光明版冕卫', '纳沃利烁刃'] },
+        { name: '阿卡丽', heroId: '5551', pos: 0 },
+        { name: '地狱偶像', pos: 3 },
+      ],
+      data
+    );
+    expect(datajUnits.map((u) => u.name)).toEqual([
+      '烈娜塔·戈拉斯克',
+      '阿卡丽 (K/DA)',
+      '阿卡丽 (真实伤害)',
+    ]);
+    expect(datajUnits[0].pos).toBe(27);
+    expect(datajUnits[0].equipIds?.length).toBe(3);
+    expect(datajUnits[0].equipIds?.[0]).toBe(datajUnits[0].equipIds?.[2]);
+    expect(datajUnits[1].equipIds).toEqual([1620, 31004]);
   });
 
   it('provides pure jcc.datatft.com unitEquips (core BIS + S+/S/A flex/artifacts/radiants) without Thiefs Gloves, Crowns, or role mismatches', async () => {
