@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import type { MetaComp } from '../types/s19';
 
 export type AppTab = 'smeech' | 'comps' | 'wiki' | 'unlocks' | 'sandbox';
@@ -135,6 +137,16 @@ export function useAppStore() {
     const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (statusMeta) {
       statusMeta.setAttribute('content', state.theme === 'dark' ? 'black-translucent' : 'default');
+    }
+    if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('StatusBar')) {
+      void StatusBar.setStyle({
+        style: state.theme === 'dark' ? Style.Dark : Style.Light,
+      }).catch(() => {});
+      if (Capacitor.getPlatform() === 'android') {
+        void StatusBar.setBackgroundColor({
+          color: state.theme === 'dark' ? '#17191f' : '#ffffff',
+        }).catch(() => {});
+      }
     }
   }, [state.theme]);
 

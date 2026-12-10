@@ -50,8 +50,10 @@ jobs:
           if [ -f "$PLIST" ]; then
             /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 铲研所" "$PLIST" || \
             /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 铲研所" "$PLIST"
-            /usr/libexec/PlistBuddy -c "Set :UIStatusBarStyle UIStatusBarStyleLightContent" "$PLIST" || \
-            /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string UIStatusBarStyleLightContent" "$PLIST"
+            /usr/libexec/PlistBuddy -c "Set :UIStatusBarStyle UIStatusBarStyleDarkContent" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string UIStatusBarStyleDarkContent" "$PLIST"
+            /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance true" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool true" "$PLIST"
             /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryAddUsageDescription 用于将阵容分享图直接保存到系统相册" "$PLIST" || \
             /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 用于将阵容分享图直接保存到系统相册" "$PLIST"
             /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 用于上传一图流图片及保存阵容分享图到相册" "$PLIST" || \
