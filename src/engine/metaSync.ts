@@ -7,8 +7,8 @@ export const DEFAULT_RAW_URL =
 export const DEFAULT_CDN_URL =
   'https://cdn.jsdelivr.net/gh/sereinibex/jcc-lab@main/public/data/s19-meta.json';
 
-const META_CACHE_KEY = 'jcc_s19_meta_cache_v8';
-const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v8';
+const META_CACHE_KEY = 'jcc_s19_meta_cache_v9';
+const LAST_FETCH_TS_KEY = 'jcc_s19_meta_last_fetch_v9';
 const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 
 export function countMetaEquips(meta: S19MetaData): number {
@@ -23,6 +23,19 @@ export function countMetaEquips(meta: S19MetaData): number {
 
 export function countUnitEquipProfiles(meta: S19MetaData): number {
   return meta.unitEquips ? Object.keys(meta.unitEquips).length : 0;
+}
+
+export function countMetaBoardPositions(meta: S19MetaData): number {
+  let count = 0;
+  for (const c of meta.comps) {
+    if (c.strategy?.finalUnits?.some((u) => u.pos != null)) count++;
+  }
+  return count;
+}
+
+export function countUnitArtifacts(meta: S19MetaData): number {
+  if (!meta.unitEquips) return 0;
+  return Object.values(meta.unitEquips).filter((p) => (p.artifacts?.length || 0) > 0).length;
 }
 
 function isValidMetaData(obj: unknown): obj is S19MetaData {
@@ -52,6 +65,12 @@ export function getInitialMetaData(bundled: S19MetaData): S19MetaData {
     const bundledUnitEquips = countUnitEquipProfiles(bundled);
     const cachedUnitEquips = countUnitEquipProfiles(parsed);
     if (bundledUnitEquips > 0 && cachedUnitEquips === 0) return bundled;
+    const bundledPos = countMetaBoardPositions(bundled);
+    const cachedPos = countMetaBoardPositions(parsed);
+    if (bundledPos >= 10 && cachedPos < 5) return bundled;
+    const bundledArt = countUnitArtifacts(bundled);
+    const cachedArt = countUnitArtifacts(parsed);
+    if (bundledArt >= 10 && cachedArt === 0) return bundled;
     return cachedTs > bundledTs ? parsed : bundled;
   } catch {
     return bundled;
@@ -126,6 +145,8 @@ export async function fetchLatestMeta(
   const currentTs = currentMeta ? Date.parse(currentMeta.meta.updatedAt) || 0 : 0;
   const currentHasEquips = currentMeta ? countMetaEquips(currentMeta) > 0 : false;
   const currentHasUnitEquips = currentMeta ? countUnitEquipProfiles(currentMeta) > 0 : false;
+  const currentPos = currentMeta ? countMetaBoardPositions(currentMeta) : 0;
+  const currentArt = currentMeta ? countUnitArtifacts(currentMeta) : 0;
 
   let lastError = '网络请求失败';
   for (const url of candidates) {
@@ -138,12 +159,16 @@ export async function fetchLatestMeta(
       const remoteTs = Date.parse(payload.meta.updatedAt) || 0;
       const remoteHasEquips = countMetaEquips(payload) > 0;
       const remoteHasUnitEquips = countUnitEquipProfiles(payload) > 0;
+      const remotePos = countMetaBoardPositions(payload);
+      const remoteArt = countUnitArtifacts(payload);
       if (
         (currentTs > 0 && remoteTs < currentTs) ||
         (currentHasEquips && !remoteHasEquips) ||
-        (currentHasUnitEquips && !remoteHasUnitEquips)
+        (currentHasUnitEquips && !remoteHasUnitEquips) ||
+        (currentPos >= 10 && remotePos < 5) ||
+        (currentArt >= 10 && remoteArt === 0)
       ) {
-        lastError = '远端镜像数据较旧，已保留当前最新装备数据';
+        lastError = '远端镜像数据不完整，已保留当前完整阵容与站位数据';
         continue;
       }
       try {
