@@ -139,14 +139,15 @@ export function useAppStore() {
       statusMeta.setAttribute('content', state.theme === 'dark' ? 'black-translucent' : 'default');
     }
     if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('StatusBar')) {
-      void StatusBar.setStyle({
-        style: state.theme === 'dark' ? Style.Dark : Style.Light,
-      }).catch(() => {});
       if (Capacitor.getPlatform() === 'android') {
+        void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
         void StatusBar.setBackgroundColor({
           color: state.theme === 'dark' ? '#17191f' : '#ffffff',
         }).catch(() => {});
       }
+      void StatusBar.setStyle({
+        style: state.theme === 'dark' ? Style.Dark : Style.Light,
+      }).catch(() => {});
     }
   }, [state.theme]);
 

@@ -104,6 +104,36 @@ jobs:
                   '</resources>\n'
               )
 
+          # Configure clean light status bar (dark icons on white) on cold launch + Android 15 opt-out for clean StatusBar plugin control
+          styles_path = os.path.join(res_root, "values", "styles.xml")
+          if os.path.exists(styles_path):
+              st = open(styles_path, encoding="utf-8").read()
+              if "android:statusBarColor" not in st:
+                  st = st.replace(
+                      '<style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">',
+                      '<style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">\n'
+                      '        <item name="android:statusBarColor">#ffffff</item>\n'
+                      '        <item name="android:windowLightStatusBar">true</item>',
+                      1,
+                  )
+                  open(styles_path, "w", encoding="utf-8").write(st)
+
+          v35_dir = os.path.join(res_root, "values-v35")
+          os.makedirs(v35_dir, exist_ok=True)
+          open(os.path.join(v35_dir, "styles.xml"), "w", encoding="utf-8").write(
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<resources>\n'
+              '    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">\n'
+              '        <item name="windowActionBar">false</item>\n'
+              '        <item name="windowNoTitle">true</item>\n'
+              '        <item name="android:background">@null</item>\n'
+              '        <item name="android:statusBarColor">#ffffff</item>\n'
+              '        <item name="android:windowLightStatusBar">true</item>\n'
+              '        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n'
+              '    </style>\n'
+              '</resources>\n'
+          )
+
           manifest_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(manifest_path):
               mf = open(manifest_path, encoding="utf-8").read()

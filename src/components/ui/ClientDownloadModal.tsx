@@ -14,7 +14,7 @@ const IPA_DOWNLOAD_URL =
 const WIN_ZIP_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Win64.zip';
 const WIN_EXE_URL =
-  'https://github.com/sereinibex/jcc-lab/releases/download/v1.6.0/JccLab-Setup-1.6.0.exe';
+  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.6.0.exe';
 
 export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, onClose }) => {
   if (!open) return null;
@@ -66,7 +66,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
                   Android 客户端（安卓 / 鸿蒙 4.x APK）
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  下载直接安装，支持免重装热更与一键存分享图到相册
+                  下载直接安装（约 9.3 MB），支持热更新与一键存图到相册
                 </div>
               </div>
             </div>
@@ -92,7 +92,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
                   iOS 客户端（无签 IPA）
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  支持巨魔商店永久安装或自签，约 8.3 MB
+                  支持巨魔商店永久安装或自签（约 8.7 MB），已适配状态栏与相册直存
                 </div>
               </div>
             </div>
