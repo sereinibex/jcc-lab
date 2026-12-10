@@ -314,24 +314,28 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
 
         {/* Base Stats */}
         {unit.stats && (
-          <div className="grid grid-cols-4 gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5 text-center tabular-nums">
-            <div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5 text-center tabular-nums">
+            <div className="min-w-0">
               <div className="text-[10px] text-[var(--text-muted)]">生命值</div>
-              <div className="font-semibold text-[var(--text-primary)]">{unit.stats.hp || '-'}</div>
+              <div className="font-semibold text-[var(--text-primary)] whitespace-nowrap">
+                {unit.stats.hp || '-'}
+              </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] text-[var(--text-muted)]">攻击力</div>
-              <div className="font-semibold text-[var(--text-primary)]">{unit.stats.ad || '-'}</div>
+              <div className="font-semibold text-[var(--text-primary)] whitespace-nowrap">
+                {unit.stats.ad || '-'}
+              </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] text-[var(--text-muted)]">攻速 / 射程</div>
-              <div className="font-semibold text-[var(--text-primary)]">
+              <div className="font-semibold text-[var(--text-primary)] whitespace-nowrap">
                 {unit.stats.as || '-'} / {unit.stats.range}格
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] text-[var(--text-muted)]">护甲 / 魔抗</div>
-              <div className="font-semibold text-[var(--text-primary)]">
+              <div className="font-semibold text-[var(--text-primary)] whitespace-nowrap">
                 {unit.stats.armor} / {unit.stats.mr}
               </div>
             </div>
