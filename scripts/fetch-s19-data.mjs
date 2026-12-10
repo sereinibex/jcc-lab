@@ -209,8 +209,10 @@ async function fetchDatatftData() {
     try {
       const res = await fetch(url);
       if (res.ok) {
+        const json = await res.json();
+        const fileName = path.basename(new URL(url).pathname);
         console.log(`Loaded S19 static data from ${url}`);
-        return await res.json();
+        return { data: json, fileName };
       }
     } catch {
       // try next URL
@@ -574,20 +576,43 @@ async function fetchJccRewardTables(unitsByChessId) {
 }
 
 async function main() {
+  const ifChangedOnly = process.argv.includes('--if-changed');
   ensureDir(path.dirname(OUT_DATA_PATH));
   ensureDir(UNITS_DIR);
   ensureDir(TRAITS_DIR);
   ensureDir(EMBLEMS_DIR);
   ensureDir(EQUIPS_DIR);
 
-  console.log('Fetching S19 static datasets from maomitft & jcc.datatft.com...');
-  const [maomi, datatft] = await Promise.all([
-    fetch(MAOMI_STATIC_URL).then((r) => {
-      if (!r.ok) throw new Error(`Failed maomitft fetch: ${r.status}`);
-      return r.json();
-    }),
-    fetchDatatftData(),
-  ]);
+  let existingMeta = null;
+  if (fs.existsSync(OUT_DATA_PATH)) {
+    try {
+      existingMeta = JSON.parse(fs.readFileSync(OUT_DATA_PATH, 'utf-8'))?.meta || null;
+    } catch {
+      existingMeta = null;
+    }
+  }
+
+  console.log('Checking latest S19 static dataset from jcc.datatft.com...');
+  const { data: datatft, fileName: datatftFile } = await fetchDatatftData();
+  const datatftUpdateTime = String(datatft.databaseUpdateTime || '');
+
+  if (
+    ifChangedOnly &&
+    existingMeta &&
+    existingMeta.datatftFile === datatftFile &&
+    existingMeta.datatftUpdateTime === datatftUpdateTime
+  ) {
+    console.log(
+      `No S19 static data change (still ${datatftFile}, databaseUpdateTime=${datatftUpdateTime}). Skipping.`
+    );
+    return;
+  }
+
+  console.log('Fetching S19 static dataset from maomitft...');
+  const maomi = await fetch(MAOMI_STATIC_URL).then((r) => {
+    if (!r.ok) throw new Error(`Failed maomitft fetch: ${r.status}`);
+    return r.json();
+  });
 
   // Build datatft lookup by normalized name + disambiguation for Akali
   const dtByName = new Map();
@@ -939,6 +964,8 @@ async function main() {
       version: String((maomi.meta && maomi.meta.version) || 's19'),
       updatedAt: new Date().toISOString(),
       targetTraits: 9,
+      datatftFile,
+      datatftUpdateTime,
     },
     units,
     traits,

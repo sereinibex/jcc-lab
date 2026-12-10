@@ -171,6 +171,8 @@ export interface S19Data {
     version: string;
     updatedAt: string;
     targetTraits: number;
+    datatftFile?: string;
+    datatftUpdateTime?: string;
   };
   units: S19Unit[];
   traits: S19Trait[];

@@ -1,0 +1,52 @@
+name: Sync JCC S19 Patch Static Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每 6 小时轻量检测一次 jcc.datatft.com 是否发布新版本/热修静态数值包（无变更 3 秒退出，不触发部署）
+    - cron: '25 */6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-s19-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Check and sync S19 static unit/trait/equip data if updated
+        run: node scripts/fetch-s19-data.mjs --if-changed
+
+      - name: Check if static data changed
+        id: diff
+        run: |
+          if git diff --quiet src/data/s19-data.json public/assets && [ -z "$(git ls-files --others --exclude-standard public/assets)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No static S19 patch update detected."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Detected new S19 patch static data!"
+          fi
+
+      - name: Run full safety-gate unit tests before publishing
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+
+      - name: Commit and push updated S19 static data (triggers Web + OTA hot-update)
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/s19-data.json public/assets
+          git commit -m "chore(data): auto-sync S19 patch unit/trait/equip stats"
+          git push

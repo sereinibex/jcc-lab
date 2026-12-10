@@ -1,8 +1,10 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-10T07:53:38.237Z",
-    "targetTraits": 9
+    "updatedAt": "2026-12-10T08:00:39.509Z",
+    "targetTraits": 9,
+    "datatftFile": "h5-data-cn-19-BDFwoaet.json",
+    "datatftUpdateTime": "1796809319454"
   },
   "units": [
     {
