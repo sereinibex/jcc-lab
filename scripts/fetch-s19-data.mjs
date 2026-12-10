@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const MAOMI_STATIC_URL = 'https://maomitft.com/tft_s19_static_data.json';
-const DATATFT_JCC_URL = 'https://jcc.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
-const DATATFT_FALLBACK_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BkIdjSVP.json';
+const DATATFT_JCC_URL = 'https://jcc.datatft.com/assets/h5-data-cn-19-BDFwoaet.json';
+const DATATFT_FALLBACK_URL = 'https://www.datatft.com/assets/h5-data-cn-19-BDFwoaet.json';
 const MAOMI_ORIGIN = 'https://maomitft.com';
 
 const ROOT = process.cwd();
@@ -93,6 +93,7 @@ function cleanRichText(raw) {
   if (!s) return '';
   s = s
     .replace(/K\|DA/g, 'K/DA')
+    .replace(/&nbsp;/gi, ' ')
     .replace(/<div\s+class=['"]skill-divider['"][^>]*>\s*<\/div>/gi, '\n')
     .replace(/<\/div>\s*<div\s+class=['"]skill-text-white2['"][^>]*>/gi, ' ')
     .replace(/<div\s+class=['"]skill-flex['"][^>]*>/gi, '\n')
@@ -171,11 +172,46 @@ async function runPool(tasks, concurrency = 10) {
   return results;
 }
 
+async function discoverLatestDatatftDataUrls() {
+  const urls = [];
+  try {
+    const html = await fetch('https://jcc.datatft.com/').then((r) => (r.ok ? r.text() : ''));
+    const direct = html.match(/assets\/h5-data-cn-19-[a-zA-Z0-9_-]+\.json/);
+    if (direct) {
+      urls.push(`https://jcc.datatft.com/${direct[0]}`);
+      urls.push(`https://www.datatft.com/${direct[0]}`);
+    } else {
+      const jsMatches = [...new Set([...html.matchAll(/assets\/[a-zA-Z0-9_.-]+\.js/g)].map((m) => m[0]))];
+      const prioritized = [
+        ...jsMatches.filter((f) => f.includes('h5-data-cn-19') || f.includes('h5-standalone')),
+        ...jsMatches.filter((f) => !f.includes('h5-data-cn-19') && !f.includes('h5-standalone')),
+      ];
+      for (const jf of prioritized.slice(0, 6)) {
+        const js = await fetch(`https://jcc.datatft.com/${jf}`).then((r) => (r.ok ? r.text() : ''));
+        const m = js.match(/h5-data-cn-19-[a-zA-Z0-9_-]+\.json/);
+        if (m) {
+          urls.push(`https://jcc.datatft.com/assets/${m[0]}`);
+          urls.push(`https://www.datatft.com/assets/${m[0]}`);
+          break;
+        }
+      }
+    }
+  } catch {
+    // fall back to static URLs below
+  }
+  urls.push(DATATFT_JCC_URL, DATATFT_FALLBACK_URL);
+  return [...new Set(urls)];
+}
+
 async function fetchDatatftData() {
-  for (const url of [DATATFT_JCC_URL, DATATFT_FALLBACK_URL]) {
+  const candidates = await discoverLatestDatatftDataUrls();
+  for (const url of candidates) {
     try {
       const res = await fetch(url);
-      if (res.ok) return await res.json();
+      if (res.ok) {
+        console.log(`Loaded S19 static data from ${url}`);
+        return await res.json();
+      }
     } catch {
       // try next URL
     }

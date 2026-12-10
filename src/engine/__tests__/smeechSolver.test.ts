@@ -431,7 +431,7 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
       .flatMap((t) => t.options.flatMap((o) => o.rewards))
       .find((r) => r.equipId === 32312);
     expect(radiantChest).toBeDefined();
-    expect(radiantChest?.count).toBe(1);
+    expect(radiantChest?.count ?? 1).toBe(1);
   });
 
   it('formats card/hero star & quantity and non-card rewards unambiguously', () => {

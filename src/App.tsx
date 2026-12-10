@@ -599,11 +599,25 @@ export const App: React.FC = () => {
     return 'comps';
   };
 
+  const isIosLightStatusBarFix =
+    Capacitor.isNativePlatform() &&
+    Capacitor.getPlatform() === 'ios' &&
+    !Capacitor.isPluginAvailable('StatusBar') &&
+    state.theme === 'light';
+
   return (
     <div className="h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-hidden">
+      {/* Keep iOS native white status bar icons crisp in light mode without requiring IPA reinstall */}
+      {isIosLightStatusBarFix && (
+        <div
+          aria-hidden="true"
+          className="shrink-0 bg-[#0f1115]"
+          style={{ height: 'max(env(safe-area-inset-top), 20px)' }}
+        />
+      )}
       {/* Full-Width Minimal Top Bar */}
       <header
-        className={`safe-top shrink-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
+        className={`${isIosLightStatusBarFix ? '' : 'safe-top'} shrink-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
           isDesktop ? 'drag-region' : ''
         }`}
       >
