@@ -203,10 +203,19 @@ export interface MetaCompStrategy {
   finalDesc?: string;
 }
 
+export type CompTier = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
+
+export interface CompTierOverride {
+  tier: CompTier;
+  rosterSig: string;
+  compName?: string;
+  updatedAt?: string;
+}
+
 export interface CuratedCompRecord {
   id: string;
   name: string;
-  tier: 'S' | 'A' | 'B' | 'C' | 'D';
+  tier: CompTier;
   playstyle?: string;
   jccCode?: string;
   notes?: string;
@@ -222,6 +231,7 @@ export interface CuratedCompRecord {
 export interface CuratedCompsStore {
   updatedAt: string;
   comps: CuratedCompRecord[];
+  tierOverrides?: Record<string, CompTierOverride>;
 }
 
 export interface MetaComp {
@@ -236,6 +246,8 @@ export interface MetaComp {
   author?: string;
   updatedAt?: string;
   tier: string;
+  originalTier?: string;
+  tierOverridden?: boolean;
   tierRank: number;
   avgRank: number | null;
   top4Rate: number | null;

@@ -6,10 +6,12 @@ import {
   Edit3,
   ImagePlus,
   KeyRound,
+  ListOrdered,
   Loader2,
   LogOut,
   Pin,
   Plus,
+  RotateCcw,
   Search,
   Sparkles,
   Star,
@@ -17,14 +19,28 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import type { CuratedCompRecord, CuratedCompsStore, MetaCompUnit, S19Data } from '../../types/s19';
+import type {
+  CompTier,
+  CompTierOverride,
+  CuratedCompRecord,
+  CuratedCompsStore,
+  MetaComp,
+  MetaCompUnit,
+  S19Data,
+} from '../../types/s19';
 import {
+  COMP_TIERS,
   compressImageToDataUrl,
   deleteCuratedComp,
   extractNameFromJccCode,
+  getCompOverrideKey,
+  getCompRosterSignature,
   getSavedAdminToken,
   parseCuratedImageWithAI,
+  pruneStaleTierOverrides,
+  replaceCompTierOverrides,
   saveAdminToken,
+  saveCompTierOverride,
   saveCuratedComp,
   uploadCuratedImage,
   verifyAdminPasscode,
@@ -37,20 +53,44 @@ interface CuratedAdminModalProps {
   onClose: () => void;
   data: S19Data;
   curatedComps: CuratedCompRecord[];
+  officialComps?: MetaComp[];
+  tierOverrides?: Record<string, CompTierOverride>;
   onUpdated: (store: CuratedCompsStore) => void;
+  onTierOverridesUpdated?: (tierOverrides: Record<string, CompTierOverride>) => void;
   onAdminStateChange?: (isAuthed: boolean) => void;
   onToast: (msg: string) => void;
 }
 
-const TIERS: Array<'S' | 'A' | 'B' | 'C'> = ['S', 'A', 'B', 'C'];
+const TIERS: CompTier[] = ['S+', 'S', 'A', 'B', 'C', 'D'];
 const PLAYSTYLE_PRESETS = ['速升8级', '6级慢D', '7级慢D', '九五运营', '低费赌狗', '专属强化'];
+
+function adminTierBtnClass(tier: CompTier, active: boolean): string {
+  if (!active) {
+    return 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]';
+  }
+  switch (tier) {
+    case 'S+':
+      return 'border-rose-600 bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-xs';
+    case 'S':
+      return 'border-[var(--accent-rose)] bg-[var(--accent-rose)] text-white';
+    case 'A':
+      return 'border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white';
+    case 'B':
+      return 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white';
+    default:
+      return 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]';
+  }
+}
 
 export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   open,
   onClose,
   data,
   curatedComps,
+  officialComps = [],
+  tierOverrides = {},
   onUpdated,
+  onTierOverridesUpdated,
   onAdminStateChange,
   onToast,
 }) => {
@@ -60,12 +100,15 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const [verifying, setVerifying] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  const [mode, setMode] = useState<'form' | 'list'>('form');
+  const [mode, setMode] = useState<'form' | 'list' | 'tiers'>('form');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [tierSearch, setTierSearch] = useState('');
+  const [savingTierKey, setSavingTierKey] = useState<string | null>(null);
+  const [pruningTiers, setPruningTiers] = useState(false);
 
   // Form fields
   const [name, setName] = useState('');
-  const [tier, setTier] = useState<'S' | 'A' | 'B' | 'C'>('S');
+  const [tier, setTier] = useState<CompTier>('S');
   const [playstyle, setPlaystyle] = useState('');
   const [jccCode, setJccCode] = useState('');
   const [notes, setNotes] = useState('');
@@ -421,6 +464,69 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
     onToast('已删除');
   };
 
+  const overriddenCount = useMemo(
+    () => officialComps.filter((c) => c.tierOverridden).length,
+    [officialComps]
+  );
+
+  const staleOverrideCount = useMemo(() => {
+    const clean = pruneStaleTierOverrides(officialComps, tierOverrides);
+    return Math.max(0, Object.keys(tierOverrides).length - Object.keys(clean).length);
+  }, [officialComps, tierOverrides]);
+
+  const filteredOfficialComps = useMemo(() => {
+    const q = tierSearch.trim().toLowerCase();
+    if (!q) return officialComps;
+    return officialComps.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.tier.toLowerCase().includes(q) ||
+        c.units.some((u) => u.name.toLowerCase().includes(q))
+    );
+  }, [officialComps, tierSearch]);
+
+  const handleSetOfficialTier = async (comp: MetaComp, nextTier: CompTier | null) => {
+    const key = getCompOverrideKey(comp);
+    setSavingTierKey(key);
+    const res = await saveCompTierOverride(token, comp, nextTier);
+    setSavingTierKey(null);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      onToast(res.error);
+      return;
+    }
+    onTierOverridesUpdated?.(res.tierOverrides);
+    onToast(nextTier ? `已将「${comp.name}」定级为 ${nextTier}，全端生效` : `已恢复「${comp.name}」默认评级`);
+  };
+
+  const handlePruneStaleOverrides = async () => {
+    setPruningTiers(true);
+    const clean = pruneStaleTierOverrides(officialComps, tierOverrides);
+    const res = await replaceCompTierOverrides(token, clean);
+    setPruningTiers(false);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      onToast(res.error);
+      return;
+    }
+    onTierOverridesUpdated?.(res.tierOverrides);
+    onToast('已清理失效定级记录');
+  };
+
+  const handleResetAllOverrides = async () => {
+    if (!window.confirm('确定将所有官方阵容恢复为数据源默认评级吗？')) return;
+    setPruningTiers(true);
+    const res = await replaceCompTierOverrides(token, {});
+    setPruningTiers(false);
+    if (!res.ok) {
+      if (res.error.includes('口令')) handleLogout();
+      onToast(res.error);
+      return;
+    }
+    onTierOverridesUpdated?.(res.tierOverrides);
+    onToast('已全部恢复默认评级');
+  };
+
   if (!open) return null;
 
   return (
@@ -536,6 +642,18 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                 >
                   已发布（{curatedComps.length}）
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('tiers')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium transition ${
+                    mode === 'tiers'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <ListOrdered className="h-3.5 w-3.5" />
+                  榜单定级{overriddenCount > 0 ? `（${overriddenCount}）` : ''}
+                </button>
               </div>
               {editingId && mode === 'form' && (
                 <button
@@ -570,17 +688,16 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                       <label className="text-xs font-semibold text-[var(--text-primary)]">
                         推荐评级
                       </label>
-                      <div className="grid grid-cols-4 gap-1">
+                      <div className="grid grid-cols-6 gap-1">
                         {TIERS.map((t) => (
                           <button
                             key={t}
                             type="button"
                             onClick={() => setTier(t)}
-                            className={`rounded-xl border py-2 text-xs font-bold transition ${
+                            className={`rounded-xl border py-2 text-xs font-bold transition ${adminTierBtnClass(
+                              t,
                               tier === t
-                                ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white'
-                                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                            }`}
+                            )}`}
                           >
                             {t}
                           </button>
@@ -1080,7 +1197,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                     {editingId ? '保存修改并同步全端' : '立即发布到「版主推荐」'}
                   </button>
                 </form>
-              ) : (
+              ) : mode === 'list' ? (
                 <div className="space-y-2.5">
                   {curatedComps.length === 0 ? (
                     <div className="py-10 text-center text-xs text-[var(--text-muted)]">
@@ -1151,6 +1268,131 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
                       </div>
                     ))
                   )}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    在此给抓取到的官方阵容自定义 <b className="text-[var(--text-primary)]">S+ / S / A / B / C / D</b> 评级，全端秒级生效。后续自动同步时若阵容弈子不变则始终保留你的定级；若弈子变动则自动恢复默认评级，抓取方下架则同步移除。
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="relative flex-1 min-w-[180px]">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                      <input
+                        type="search"
+                        value={tierSearch}
+                        onChange={(e) => setTierSearch(e.target.value)}
+                        placeholder="搜阵容名 / 弈子 / 评级..."
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 pl-8 pr-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
+                      />
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {staleOverrideCount > 0 && (
+                        <button
+                          type="button"
+                          disabled={pruningTiers}
+                          onClick={() => void handlePruneStaleOverrides()}
+                          className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-50"
+                        >
+                          清理 {staleOverrideCount} 条失效记录
+                        </button>
+                      )}
+                      {overriddenCount > 0 && (
+                        <button
+                          type="button"
+                          disabled={pruningTiers}
+                          onClick={() => void handleResetAllOverrides()}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-50"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          全部恢复
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {filteredOfficialComps.map((comp) => {
+                      const key = getCompOverrideKey(comp);
+                      const ov = tierOverrides[key];
+                      const currentSig = getCompRosterSignature(comp);
+                      const expired = Boolean(ov && ov.rosterSig !== currentSig);
+                      const busy = savingTierKey === key;
+
+                      return (
+                        <div
+                          key={comp.id}
+                          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                            comp.tierOverridden
+                              ? 'border-indigo-500/35 bg-indigo-500/5'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`inline-flex h-5 min-w-6 items-center justify-center rounded px-1 text-[10px] font-bold ${adminTierBtnClass(
+                                  (comp.tier.toUpperCase() as CompTier) || 'B',
+                                  true
+                                )}`}
+                              >
+                                {comp.tier}
+                              </span>
+                              <span className="truncate text-xs font-bold text-[var(--text-primary)]">
+                                {comp.name}
+                              </span>
+                              {comp.tierOverridden && comp.originalTier && (
+                                <span className="shrink-0 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                                  原 {comp.originalTier}
+                                </span>
+                              )}
+                              {expired && (
+                                <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+                                  弈子已变·已自动重置
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-0.5 truncate text-[10px] text-[var(--text-muted)]">
+                              {comp.avgRank != null ? `均名 ${comp.avgRank.toFixed(2)}` : '实时榜单'}
+                              {comp.top4Rate != null ? ` · 前四 ${(comp.top4Rate * 100).toFixed(0)}%` : ''}
+                              {comp.units.length > 0 ? ` · ${comp.units.map((u) => u.name).slice(0, 6).join('、')}` : ''}
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1 shrink-0">
+                            {COMP_TIERS.map((t) => {
+                              const active = comp.tier.toUpperCase() === t;
+                              return (
+                                <button
+                                  key={t}
+                                  type="button"
+                                  disabled={busy}
+                                  onClick={() => void handleSetOfficialTier(comp, t)}
+                                  className={`rounded-lg border px-2 py-1 text-[11px] font-bold transition disabled:opacity-50 ${adminTierBtnClass(
+                                    t,
+                                    active
+                                  )}`}
+                                >
+                                  {t}
+                                </button>
+                              );
+                            })}
+                            {comp.tierOverridden && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => void handleSetOfficialTier(comp, null)}
+                                title="恢复数据源默认评级"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
+                              >
+                                <RotateCcw className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>

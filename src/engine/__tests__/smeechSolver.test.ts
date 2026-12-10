@@ -31,8 +31,12 @@ import { evaluateBoardUnlocks, getUnlockMetaList } from '../unlockEvaluator';
 import { formatRewardDisplay } from '../../components/ui/RewardTableView';
 import { calculateRollOdds } from '../rollOdds';
 import {
+  applyCompTierOverrides,
   curatedRecordsToMetaComps,
   extractNameFromJccCode,
+  getCompOverrideKey,
+  getCompRosterSignature,
+  pruneStaleTierOverrides,
   resolveAiParsedUnits,
 } from '../curatedSync';
 import { sanitizeCardFilename } from '../compCardExporter';
@@ -671,6 +675,39 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
     expect(sanitizeCardFilename('6护卫/烈娜塔: S级')).toBe('铲研所-6护卫-烈娜塔-S级.png');
     expect(DEFAULT_EDGE_URL).toBe('https://jcc.74759809.xyz/api/meta');
     expect(DEFAULT_NOTICES_EDGE_URL).toBe('https://jcc.74759809.xyz/api/notices');
+
+    // Moderator S+ tier override: persists across stat changes, auto-resets on roster change, prunes deleted comps
+    const sampleMetaComps = (s19MetaRaw as unknown as S19MetaData).comps.slice(0, 3);
+    const targetComp = sampleMetaComps[2];
+    const targetKey = getCompOverrideKey(targetComp);
+    const targetSig = getCompRosterSignature(targetComp);
+    const overrides = {
+      [targetKey]: { tier: 'S+' as const, rosterSig: targetSig, compName: targetComp.name },
+      'strategy:99999999': { tier: 'S' as const, rosterSig: '不存在的已删阵容' },
+    };
+
+    // 1. Same units (even with modified stats) -> keeps S+ and sorts first
+    const statsChangedComps = sampleMetaComps.map((c, idx) =>
+      idx === 2 ? { ...c, avgRank: 4.12 } : c
+    );
+    const applied = applyCompTierOverrides(statsChangedComps, overrides);
+    expect(applied[0].name).toBe(targetComp.name);
+    expect(applied[0].tier).toBe('S+');
+    expect(applied[0].tierRank).toBe(0);
+    expect(applied[0].tierOverridden).toBe(true);
+
+    // 2. Roster unit changed -> override expires automatically back to original tier
+    const rosterChangedComps = sampleMetaComps.map((c, idx) =>
+      idx === 2 ? { ...c, units: [...c.units.slice(0, -1), { name: '吉格斯' }] } : c
+    );
+    const expired = applyCompTierOverrides(rosterChangedComps, overrides);
+    const targetAfterChange = expired.find((c) => c.name === targetComp.name)!;
+    expect(targetAfterChange.tier).toBe(targetComp.tier);
+    expect(targetAfterChange.tierOverridden).toBe(false);
+
+    // 3. Prune deletes removed & roster-changed overrides
+    const pruned = pruneStaleTierOverrides(sampleMetaComps, overrides);
+    expect(Object.keys(pruned)).toEqual([targetKey]);
   });
 
   it('provides pure jcc.datatft.com unitEquips (core BIS + S+/S/A flex/artifacts/radiants) without Thiefs Gloves, Crowns, or role mismatches', async () => {

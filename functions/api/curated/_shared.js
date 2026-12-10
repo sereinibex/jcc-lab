@@ -1,4 +1,5 @@
 export const CURATED_LIST_KEY = 'curated:list';
+export const TIER_OVERRIDES_KEY = 'curated:tier_overrides';
 export const PUBLIC_ORIGIN = 'https://jcc.74759809.xyz';
 
 export const CORS_HEADERS = {
@@ -73,7 +74,60 @@ export async function writeCuratedStore(env, comps) {
   return payload;
 }
 
-const VALID_TIERS = new Set(['S', 'A', 'B', 'C', 'D']);
+export const VALID_TIERS = new Set(['S+', 'S', 'A', 'B', 'C', 'D']);
+
+export async function readTierOverrides(env) {
+  if (!env?.JCC_CURATED_KV) return {};
+  const raw = await env.JCC_CURATED_KV.get(TIER_OVERRIDES_KEY, { type: 'json' });
+  if (!raw || typeof raw !== 'object') return {};
+  const map = raw.overrides && typeof raw.overrides === 'object' ? raw.overrides : raw;
+  return sanitizeTierOverrideMap(map);
+}
+
+export async function writeTierOverrides(env, overrides) {
+  const clean = sanitizeTierOverrideMap(overrides);
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    overrides: clean,
+  };
+  await env.JCC_CURATED_KV.put(TIER_OVERRIDES_KEY, JSON.stringify(payload));
+  return { updatedAt: payload.updatedAt, tierOverrides: clean };
+}
+
+export function sanitizeTierOverrideEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const tier = String(raw.tier || '').trim().toUpperCase();
+  if (!VALID_TIERS.has(tier)) return null;
+  const rosterSig = String(raw.rosterSig || '').trim().slice(0, 400);
+  if (!rosterSig) return null;
+  const compName = String(raw.compName || '').trim().slice(0, 60);
+  const updatedAt =
+    typeof raw.updatedAt === 'string' && raw.updatedAt.trim()
+      ? raw.updatedAt.trim().slice(0, 40)
+      : new Date().toISOString();
+  return {
+    tier,
+    rosterSig,
+    ...(compName ? { compName } : {}),
+    updatedAt,
+  };
+}
+
+export function sanitizeTierOverrideMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (count >= 120) break;
+    const key = String(k || '').trim().slice(0, 100);
+    if (!key) continue;
+    const entry = sanitizeTierOverrideEntry(v);
+    if (!entry) continue;
+    out[key] = entry;
+    count++;
+  }
+  return out;
+}
 
 export function sanitizeCompInput(raw) {
   if (!raw || typeof raw !== 'object') {

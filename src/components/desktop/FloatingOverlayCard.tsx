@@ -311,7 +311,7 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = ({
   const filteredComps = useMemo(() => {
     const q = compSearch.trim().toLowerCase();
     return allComps.filter((c) => {
-      if (compFilter === 'strong' && !['S', 'A'].includes(c.tier.toUpperCase())) return false;
+      if (compFilter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (compFilter === 'smeech' && !c.hasSmeech) return false;
       if (!q) return true;
       return (

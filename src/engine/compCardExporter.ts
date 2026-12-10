@@ -85,6 +85,8 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
 
 function tierBgColor(tier: string): string {
   switch (tier.toUpperCase()) {
+    case 'S+':
+      return '#be123c';
     case 'S':
       return '#e11d48';
     case 'A':
@@ -396,9 +398,10 @@ export async function generateCompShareCard(
   ctx.fillStyle = tierBgColor(comp.tier);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
-  ctx.font = `800 22px ${FONT_STACK}`;
+  const tierText = comp.tier.toUpperCase();
+  ctx.font = `800 ${tierText.length > 1 ? 19 : 22}px ${FONT_STACK}`;
   ctx.textAlign = 'center';
-  ctx.fillText(comp.tier.toUpperCase(), startX + badgeSize / 2, curY + 4 + badgeSize / 2 + 1);
+  ctx.fillText(tierText, startX + badgeSize / 2, curY + 4 + badgeSize / 2 + 1);
 
   // Comp Name
   const titleX = startX + badgeSize + 16;

@@ -2,6 +2,7 @@ import {
   corsPreflight,
   jsonResponse,
   readCuratedStore,
+  readTierOverrides,
   sanitizeCompInput,
   verifyAdmin,
   writeCuratedStore,
@@ -12,8 +13,11 @@ export async function onRequestOptions() {
 }
 
 export async function onRequestGet({ env }) {
-  const store = await readCuratedStore(env);
-  return jsonResponse({ ok: true, ...store });
+  const [store, tierOverrides] = await Promise.all([
+    readCuratedStore(env),
+    readTierOverrides(env),
+  ]);
+  return jsonResponse({ ok: true, ...store, tierOverrides });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -74,7 +78,8 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  return jsonResponse({ ok: true, comp: record, ...saved });
+  const tierOverrides = await readTierOverrides(env);
+  return jsonResponse({ ok: true, comp: record, ...saved, tierOverrides });
 }
 
 export async function onRequestDelete({ request, env }) {
@@ -117,5 +122,6 @@ export async function onRequestDelete({ request, env }) {
     }
   }
 
-  return jsonResponse({ ok: true, deletedId: id, ...saved });
+  const tierOverrides = await readTierOverrides(env);
+  return jsonResponse({ ok: true, deletedId: id, ...saved, tierOverrides });
 }

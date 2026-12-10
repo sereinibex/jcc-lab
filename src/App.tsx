@@ -19,7 +19,14 @@ import {
 import s19DataRaw from './data/s19-data.json';
 import s19MetaRaw from './data/s19-meta.json';
 import jccNoticesRaw from './data/jcc-notices.json';
-import type { CuratedCompsStore, JccNoticesData, S19Data, S19MetaData } from './types/s19';
+import type {
+  CompTier,
+  CuratedCompsStore,
+  JccNoticesData,
+  MetaComp,
+  S19Data,
+  S19MetaData,
+} from './types/s19';
 import './types/desktop';
 import { useAppStore, type AppTab, type SandboxEntry } from './store/useAppStore';
 import {
@@ -39,10 +46,12 @@ import {
   type OtaUpdateReady,
 } from './engine/otaUpdater';
 import {
+  applyCompTierOverrides,
   curatedRecordsToMetaComps,
   fetchLatestCuratedComps,
   getInitialCuratedStore,
   getSavedAdminToken,
+  saveCompTierOverride,
 } from './engine/curatedSync';
 import { CuratedAdminModal } from './components/ui/CuratedAdminModal';
 import { ClientDownloadModal } from './components/ui/ClientDownloadModal';
@@ -201,18 +210,49 @@ export const App: React.FC = () => {
     await window.desktopAPI?.setOverlayMode(false);
   }, []);
 
+  const effectiveMetaData = useMemo<S19MetaData>(
+    () => ({
+      ...metaData,
+      comps: applyCompTierOverrides(metaData.comps, curatedStore.tierOverrides),
+    }),
+    [metaData, curatedStore.tierOverrides]
+  );
+
   const curatedMetaComps = useMemo(
     () => curatedRecordsToMetaComps(curatedStore.comps, s19Data),
     [curatedStore.comps]
   );
 
   const overlayMetaData = useMemo<S19MetaData>(() => {
-    if (!curatedMetaComps.length) return metaData;
+    if (!curatedMetaComps.length) return effectiveMetaData;
     return {
-      ...metaData,
-      comps: [...curatedMetaComps, ...metaData.comps],
+      ...effectiveMetaData,
+      comps: [...curatedMetaComps, ...effectiveMetaData.comps],
     };
-  }, [curatedMetaComps, metaData]);
+  }, [curatedMetaComps, effectiveMetaData]);
+
+  const handleQuickTierOverride = useCallback(
+    async (comp: MetaComp, tier: CompTier | null) => {
+      const token = getSavedAdminToken();
+      if (!token) {
+        setIsAdminAuthed(false);
+        setAdminModalOpen(true);
+        showToast('请先验证版主口令');
+        return;
+      }
+      const res = await saveCompTierOverride(token, comp, tier);
+      if (!res.ok) {
+        if (res.error.includes('口令')) setIsAdminAuthed(false);
+        showToast(res.error);
+        return;
+      }
+      setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
+      showToast(
+        tier ? `已将「${comp.name}」定级为 ${tier}，全端生效` : `已恢复「${comp.name}」默认评级`
+      );
+    },
+    [showToast]
+  );
 
   const handleLogoTap = useCallback(() => {
     const now = Date.now();
@@ -482,7 +522,12 @@ export const App: React.FC = () => {
         onClose={() => setAdminModalOpen(false)}
         data={s19Data}
         curatedComps={curatedStore.comps}
+        officialComps={effectiveMetaData.comps}
+        tierOverrides={curatedStore.tierOverrides || {}}
         onUpdated={(store) => setCuratedStore(store)}
+        onTierOverridesUpdated={(tierOverrides) =>
+          setCuratedStore((prev) => ({ ...prev, tierOverrides }))
+        }
         onAdminStateChange={(authed) => setIsAdminAuthed(authed)}
         onToast={showToast}
       />
@@ -699,10 +744,11 @@ export const App: React.FC = () => {
             {state.tab === 'comps' && (
               <CompsTab
                 data={s19Data}
-                metaData={metaData}
+                metaData={effectiveMetaData}
                 curatedComps={curatedMetaComps}
                 isAdminAuthed={isAdminAuthed}
                 onOpenAdmin={() => setAdminModalOpen(true)}
+                onQuickTierChange={isAdminAuthed ? handleQuickTierOverride : undefined}
                 refreshing={refreshingMeta}
                 isDesktop={isDesktop}
                 latestNotice={latestNotice}
@@ -721,7 +767,7 @@ export const App: React.FC = () => {
             {state.tab === 'wiki' && (
               <WikiTab
                 data={s19Data}
-                metaData={metaData}
+                metaData={effectiveMetaData}
                 unlocked={state.unlocked}
                 onInspectUnit={inspectUnit}
                 onInspectTrait={inspectTrait}
@@ -802,7 +848,12 @@ export const App: React.FC = () => {
         onClose={() => setAdminModalOpen(false)}
         data={s19Data}
         curatedComps={curatedStore.comps}
+        officialComps={effectiveMetaData.comps}
+        tierOverrides={curatedStore.tierOverrides || {}}
         onUpdated={(store) => setCuratedStore(store)}
+        onTierOverridesUpdated={(tierOverrides) =>
+          setCuratedStore((prev) => ({ ...prev, tierOverrides }))
+        }
         onAdminStateChange={(authed) => setIsAdminAuthed(authed)}
         onToast={showToast}
       />

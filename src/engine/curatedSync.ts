@@ -1,5 +1,7 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type {
+  CompTier,
+  CompTierOverride,
   CuratedCompRecord,
   CuratedCompsStore,
   MetaComp,
@@ -11,7 +13,84 @@ export const CURATED_API_ORIGIN = 'https://jcc.74759809.xyz';
 const CURATED_CACHE_KEY = 'jcc_s19_curated_cache_v1';
 const ADMIN_TOKEN_STORAGE_KEY = 'jcc_s19_admin_token_v1';
 
-const TIER_RANK_MAP: Record<string, number> = { S: 1, A: 2, B: 3, C: 4, D: 5 };
+export const COMP_TIERS: CompTier[] = ['S+', 'S', 'A', 'B', 'C', 'D'];
+export const TIER_RANK_MAP: Record<string, number> = {
+  'S+': 0,
+  S: 1,
+  A: 2,
+  B: 3,
+  C: 4,
+  D: 5,
+};
+
+export function getCompOverrideKey(comp: Pick<MetaComp, 'strategyId' | 'name'>): string {
+  if (comp.strategyId && Number.isFinite(Number(comp.strategyId)) && Number(comp.strategyId) > 0) {
+    return `strategy:${Number(comp.strategyId)}`;
+  }
+  return `name:${String(comp.name || '').trim()}`;
+}
+
+export function getCompRosterSignature(comp: Pick<MetaComp, 'units'>): string {
+  const names = Array.from(
+    new Set((comp.units || []).map((u) => String(u.name || '').trim()).filter(Boolean))
+  ).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  return names.join('|');
+}
+
+export function applyCompTierOverrides(
+  comps: MetaComp[],
+  tierOverrides?: Record<string, CompTierOverride>
+): MetaComp[] {
+  const map = tierOverrides && typeof tierOverrides === 'object' ? tierOverrides : {};
+  const mapped = comps.map((c) => {
+    const key = getCompOverrideKey(c);
+    const ov = map[key];
+    const sig = getCompRosterSignature(c);
+    const origTier = c.originalTier || c.tier;
+    if (ov && ov.rosterSig === sig && ov.tier && TIER_RANK_MAP[ov.tier] !== undefined) {
+      return {
+        ...c,
+        originalTier: origTier,
+        tier: ov.tier,
+        tierRank: TIER_RANK_MAP[ov.tier],
+        tierOverridden: ov.tier.toUpperCase() !== origTier.toUpperCase(),
+      };
+    }
+    return {
+      ...c,
+      originalTier: origTier,
+      tier: origTier,
+      tierRank: TIER_RANK_MAP[origTier.toUpperCase()] ?? c.tierRank ?? 4,
+      tierOverridden: false,
+    };
+  });
+
+  return mapped.sort(
+    (a, b) =>
+      a.tierRank - b.tierRank ||
+      (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+      (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+  );
+}
+
+export function pruneStaleTierOverrides(
+  comps: MetaComp[],
+  tierOverrides?: Record<string, CompTierOverride>
+): Record<string, CompTierOverride> {
+  const map = tierOverrides && typeof tierOverrides === 'object' ? tierOverrides : {};
+  const sigByKey = new Map<string, string>();
+  for (const c of comps) {
+    sigByKey.set(getCompOverrideKey(c), getCompRosterSignature(c));
+  }
+  const clean: Record<string, CompTierOverride> = {};
+  for (const [k, v] of Object.entries(map)) {
+    const liveSig = sigByKey.get(k);
+    if (liveSig && v && v.rosterSig === liveSig) {
+      clean[k] = v;
+    }
+  }
+  return clean;
+}
 
 function getApiBase(): string {
   if (
@@ -47,15 +126,19 @@ export function saveAdminToken(token: string): void {
 export function getInitialCuratedStore(): CuratedCompsStore {
   try {
     const raw = localStorage.getItem(CURATED_CACHE_KEY);
-    if (!raw) return { updatedAt: '', comps: [] };
+    if (!raw) return { updatedAt: '', comps: [], tierOverrides: {} };
     const parsed = JSON.parse(raw) as Partial<CuratedCompsStore>;
-    if (!Array.isArray(parsed.comps)) return { updatedAt: '', comps: [] };
+    if (!Array.isArray(parsed.comps)) return { updatedAt: '', comps: [], tierOverrides: {} };
     return {
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : '',
       comps: parsed.comps,
+      tierOverrides:
+        parsed.tierOverrides && typeof parsed.tierOverrides === 'object'
+          ? parsed.tierOverrides
+          : {},
     };
   } catch {
-    return { updatedAt: '', comps: [] };
+    return { updatedAt: '', comps: [], tierOverrides: {} };
   }
 }
 
@@ -161,16 +244,22 @@ export async function fetchLatestCuratedComps(): Promise<
   { ok: true; store: CuratedCompsStore } | { ok: false; error: string }
 > {
   const bust = Date.now();
-  const res = await apiRequestJson<{ ok?: boolean; updatedAt?: string; comps?: CuratedCompRecord[] }>(
-    `${getApiBase()}?t=${bust}`,
-    { method: 'GET', timeoutMs: 10000 }
-  );
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    updatedAt?: string;
+    comps?: CuratedCompRecord[];
+    tierOverrides?: Record<string, CompTierOverride>;
+  }>(`${getApiBase()}?t=${bust}`, { method: 'GET', timeoutMs: 10000 });
   if (!res.ok || !res.data || !Array.isArray(res.data.comps)) {
     return { ok: false, error: res.error || '拉取版主推荐失败' };
   }
   const store: CuratedCompsStore = {
     updatedAt: typeof res.data.updatedAt === 'string' ? res.data.updatedAt : new Date().toISOString(),
     comps: res.data.comps,
+    tierOverrides:
+      res.data.tierOverrides && typeof res.data.tierOverrides === 'object'
+        ? res.data.tierOverrides
+        : {},
   };
   cacheCuratedStore(store);
   return { ok: true, store };
@@ -216,6 +305,7 @@ export async function saveCuratedComp(
     ok?: boolean;
     updatedAt?: string;
     comps?: CuratedCompRecord[];
+    tierOverrides?: Record<string, CompTierOverride>;
     error?: string;
   }>(getApiBase(), {
     method: 'POST',
@@ -225,9 +315,14 @@ export async function saveCuratedComp(
   if (!res.ok || !res.data || !Array.isArray(res.data.comps)) {
     return { ok: false, error: res.error || '保存失败' };
   }
+  const prev = getInitialCuratedStore();
   const store: CuratedCompsStore = {
     updatedAt: res.data.updatedAt || new Date().toISOString(),
     comps: res.data.comps,
+    tierOverrides:
+      res.data.tierOverrides && typeof res.data.tierOverrides === 'object'
+        ? res.data.tierOverrides
+        : prev.tierOverrides || {},
   };
   cacheCuratedStore(store);
   return { ok: true, store };
@@ -241,6 +336,7 @@ export async function deleteCuratedComp(
     ok?: boolean;
     updatedAt?: string;
     comps?: CuratedCompRecord[];
+    tierOverrides?: Record<string, CompTierOverride>;
     error?: string;
   }>(`${getApiBase()}?id=${encodeURIComponent(id)}`, {
     method: 'DELETE',
@@ -249,12 +345,73 @@ export async function deleteCuratedComp(
   if (!res.ok || !res.data || !Array.isArray(res.data.comps)) {
     return { ok: false, error: res.error || '删除失败' };
   }
+  const prev = getInitialCuratedStore();
   const store: CuratedCompsStore = {
     updatedAt: res.data.updatedAt || new Date().toISOString(),
     comps: res.data.comps,
+    tierOverrides:
+      res.data.tierOverrides && typeof res.data.tierOverrides === 'object'
+        ? res.data.tierOverrides
+        : prev.tierOverrides || {},
   };
   cacheCuratedStore(store);
   return { ok: true, store };
+}
+
+export async function saveCompTierOverride(
+  token: string,
+  comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
+  tier: CompTier | null
+): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
+  const key = getCompOverrideKey(comp);
+  const body = tier
+    ? {
+        action: 'set',
+        key,
+        tier,
+        rosterSig: getCompRosterSignature(comp),
+        compName: comp.name,
+      }
+    : {
+        action: 'reset',
+        key,
+      };
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    tierOverrides?: Record<string, CompTierOverride>;
+    error?: string;
+  }>(`${getApiBase()}/tiers`, {
+    method: 'POST',
+    token: token.trim(),
+    body,
+  });
+  if (!res.ok || !res.data?.tierOverrides) {
+    return { ok: false, error: res.error || '保存定级失败' };
+  }
+  const prev = getInitialCuratedStore();
+  cacheCuratedStore({ ...prev, tierOverrides: res.data.tierOverrides });
+  return { ok: true, tierOverrides: res.data.tierOverrides };
+}
+
+export async function replaceCompTierOverrides(
+  token: string,
+  overrides: Record<string, CompTierOverride>
+): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    tierOverrides?: Record<string, CompTierOverride>;
+    error?: string;
+  }>(`${getApiBase()}/tiers`, {
+    method: 'POST',
+    token: token.trim(),
+    body: { action: 'replace', overrides },
+  });
+  if (!res.ok || !res.data?.tierOverrides) {
+    return { ok: false, error: res.error || '同步定级失败' };
+  }
+  const prev = getInitialCuratedStore();
+  cacheCuratedStore({ ...prev, tierOverrides: res.data.tierOverrides });
+  return { ok: true, tierOverrides: res.data.tierOverrides };
 }
 
 export function curatedRecordsToMetaComps(

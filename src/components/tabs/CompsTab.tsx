@@ -21,6 +21,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import type {
+  CompTier,
   JccNotice,
   MetaComp,
   S19Augment,
@@ -30,6 +31,7 @@ import type {
   S19Trait,
   S19Unit,
 } from '../../types/s19';
+import { COMP_TIERS } from '../../engine/curatedSync';
 import type { SandboxEntry } from '../../store/useAppStore';
 import {
   classifyCompGear,
@@ -53,6 +55,7 @@ interface CompsTabProps {
   curatedComps?: MetaComp[];
   isAdminAuthed?: boolean;
   onOpenAdmin?: () => void;
+  onQuickTierChange?: (comp: MetaComp, tier: CompTier | null) => Promise<void> | void;
   refreshing: boolean;
   isDesktop?: boolean;
   latestNotice?: JccNotice | null;
@@ -72,6 +75,8 @@ type CompFilter = 'all' | 'curated' | 'strong' | 'smeech' | 'fast8' | 'reroll';
 
 function tierBadgeStyle(tier: string): string {
   switch (tier.toUpperCase()) {
+    case 'S+':
+      return 'bg-gradient-to-r from-rose-600 to-amber-500 text-white font-extrabold shadow-xs';
     case 'S':
       return 'bg-[var(--accent-rose)] text-white font-bold';
     case 'A':
@@ -89,6 +94,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   curatedComps = [],
   isAdminAuthed = false,
   onOpenAdmin,
+  onQuickTierChange,
   refreshing,
   isDesktop = false,
   latestNotice,
@@ -113,6 +119,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const [shareComp, setShareComp] = useState<MetaComp | null>(null);
+  const [savingTierCompId, setSavingTierCompId] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   // Hide share-card button on older iOS IPA shells that lack Info.plist photo-library permission (Media plugin)
   const canShareCard = !(
@@ -152,7 +159,7 @@ export const CompsTab: React.FC<CompsTabProps> = ({
     const q = search.trim().toLowerCase();
     return allComps.filter((c) => {
       if (filter === 'curated' && !c.curated) return false;
-      if (filter === 'strong' && !['S', 'A'].includes(c.tier.toUpperCase())) return false;
+      if (filter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (filter === 'smeech' && !c.hasSmeech) return false;
       if (filter === 'fast8' && !(c.playstyle || '').includes('8')) return false;
       if (filter === 'reroll' && !(c.playstyle || '').includes('三') && !(c.playstyle || '').includes('慢D')) return false;
@@ -819,6 +826,64 @@ export const CompsTab: React.FC<CompsTabProps> = ({
         </div>
       </div>
 
+      {isAdminAuthed && onQuickTierChange && comp.source === 'jcc' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-3 py-1.5 text-[11px]">
+          <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-semibold">
+            <Star className="h-3 w-3" />
+            <span>版主定级</span>
+            {comp.tierOverridden && comp.originalTier && (
+              <span className="font-normal text-[var(--text-muted)]">
+                （原 {comp.originalTier} → 现 {comp.tier}）
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-1">
+            {COMP_TIERS.map((t) => {
+              const active = comp.tier.toUpperCase() === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  disabled={savingTierCompId === comp.id}
+                  onClick={async () => {
+                    setSavingTierCompId(comp.id);
+                    try {
+                      await onQuickTierChange(comp, t);
+                    } finally {
+                      setSavingTierCompId(null);
+                    }
+                  }}
+                  className={`rounded-lg px-2 py-0.5 text-[11px] font-bold transition disabled:opacity-50 ${
+                    active
+                      ? tierBadgeStyle(t)
+                      : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                  }`}
+                >
+                  {t}
+                </button>
+              );
+            })}
+            {comp.tierOverridden && (
+              <button
+                type="button"
+                disabled={savingTierCompId === comp.id}
+                onClick={async () => {
+                  setSavingTierCompId(comp.id);
+                  try {
+                    await onQuickTierChange(comp, null);
+                  } finally {
+                    setSavingTierCompId(null);
+                  }
+                }}
+                className="ml-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
+              >
+                恢复默认
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {renderCompDetailSections(comp, isSplitDesktop)}
     </article>
   );
@@ -1020,6 +1085,62 @@ export const CompsTab: React.FC<CompsTabProps> = ({
                 </>
               )}
             </div>
+
+            {isAdminAuthed && onQuickTierChange && comp.source === 'jcc' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-2.5 py-1.5 text-[11px]">
+                <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold">
+                  <Star className="h-3 w-3" />
+                  版主定级
+                  {comp.tierOverridden && comp.originalTier && (
+                    <span className="font-normal text-[var(--text-muted)]">（原 {comp.originalTier}）</span>
+                  )}
+                </span>
+                <div className="flex flex-wrap items-center gap-1">
+                  {COMP_TIERS.map((t) => {
+                    const active = comp.tier.toUpperCase() === t;
+                    return (
+                      <button
+                        key={t}
+                        type="button"
+                        disabled={savingTierCompId === comp.id}
+                        onClick={async () => {
+                          setSavingTierCompId(comp.id);
+                          try {
+                            await onQuickTierChange(comp, t);
+                          } finally {
+                            setSavingTierCompId(null);
+                          }
+                        }}
+                        className={`rounded-lg px-2 py-0.5 text-[11px] font-bold transition disabled:opacity-50 ${
+                          active
+                            ? tierBadgeStyle(t)
+                            : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {t}
+                      </button>
+                    );
+                  })}
+                  {comp.tierOverridden && (
+                    <button
+                      type="button"
+                      disabled={savingTierCompId === comp.id}
+                      onClick={async () => {
+                        setSavingTierCompId(comp.id);
+                        try {
+                          await onQuickTierChange(comp, null);
+                        } finally {
+                          setSavingTierCompId(null);
+                        }
+                      }}
+                      className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]"
+                    >
+                      恢复
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
             {renderCompDetailSections(comp, false)}
 
