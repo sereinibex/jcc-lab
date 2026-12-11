@@ -55,6 +55,7 @@ import {
   saveCompHiddenState,
   saveCompTierOverride,
 } from './engine/curatedSync';
+import { reportAppVisit } from './engine/analyticsPing';
 import { CuratedAdminModal } from './components/ui/CuratedAdminModal';
 import { ClientDownloadModal } from './components/ui/ClientDownloadModal';
 import { SmeechTab } from './components/tabs/SmeechTab';
@@ -348,6 +349,7 @@ export const App: React.FC = () => {
   );
 
   useEffect(() => {
+    void reportAppVisit();
     void fetchLatestCuratedComps().then((res) => {
       if (res.ok) setCuratedStore(res.store);
     });

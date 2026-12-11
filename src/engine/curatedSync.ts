@@ -902,3 +902,77 @@ export function resolveDatajUnitsToS19(
   });
   return resolveAiParsedUnits(normalized, data);
 }
+
+export interface PlatformCounts {
+  web: number;
+  ios: number;
+  android: number;
+  windows: number;
+}
+
+export interface AnalyticsTrendPoint {
+  day: string;
+  dau: number;
+  newUsers: number;
+  hits: number;
+  byPlatform: PlatformCounts;
+}
+
+export interface AnalyticsStatsPayload {
+  generatedAt: string;
+  today: string;
+  summary: {
+    todayDau: number;
+    todayHits: number;
+    todayNew: number;
+    yesterdayDau: number;
+    wau7d: number;
+    mau30d: number;
+    totalDevices: number;
+  };
+  todayByPlatform: PlatformCounts;
+  totalByPlatform: PlatformCounts;
+  trend: AnalyticsTrendPoint[];
+  releases: {
+    tag: string;
+    totalDownloads: number;
+    assets: Array<{
+      name: string;
+      downloadCount: number;
+      size: number;
+      updatedAt: string;
+    }>;
+  } | null;
+}
+
+export async function fetchAnalyticsStats(
+  token: string,
+  force = false
+): Promise<{ ok: true; stats: AnalyticsStatsPayload } | { ok: false; error: string }> {
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    error?: string;
+  } & Partial<AnalyticsStatsPayload>>(
+    `${getApiBase()}/stats?t=${Date.now()}${force ? '&force=1' : ''}`,
+    {
+      method: 'GET',
+      token: token.trim(),
+      timeoutMs: 15000,
+    }
+  );
+  if (!res.ok || !res.data?.summary || !Array.isArray(res.data?.trend)) {
+    return { ok: false, error: res.error || '拉取统计数据失败' };
+  }
+  return {
+    ok: true,
+    stats: {
+      generatedAt: res.data.generatedAt || new Date().toISOString(),
+      today: res.data.today || '',
+      summary: res.data.summary,
+      todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
+      totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
+      trend: res.data.trend,
+      releases: res.data.releases ?? null,
+    },
+  };
+}
