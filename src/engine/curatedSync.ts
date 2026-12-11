@@ -945,6 +945,33 @@ export interface AnalyticsStatsPayload {
   } | null;
 }
 
+async function fetchGithubReleaseStatsClientFallback(): Promise<AnalyticsStatsPayload['releases']> {
+  const res = await apiRequestJson<{
+    tag_name?: string;
+    assets?: Array<{
+      name?: string;
+      download_count?: number;
+      size?: number;
+      updated_at?: string;
+    }>;
+  }>('https://api.github.com/repos/sereinibex/jcc-lab/releases/latest', {
+    method: 'GET',
+    timeoutMs: 7000,
+  });
+  if (!res.ok || !res.data || !Array.isArray(res.data.assets)) return null;
+  const assets = res.data.assets.map((a) => ({
+    name: String(a.name || ''),
+    downloadCount: Number(a.download_count) || 0,
+    size: Number(a.size) || 0,
+    updatedAt: String(a.updated_at || ''),
+  }));
+  return {
+    tag: String(res.data.tag_name || ''),
+    totalDownloads: assets.reduce((sum, a) => sum + a.downloadCount, 0),
+    assets,
+  };
+}
+
 export async function fetchAnalyticsStats(
   token: string,
   force = false
@@ -963,6 +990,10 @@ export async function fetchAnalyticsStats(
   if (!res.ok || !res.data?.summary || !Array.isArray(res.data?.trend)) {
     return { ok: false, error: res.error || '拉取统计数据失败' };
   }
+  let releases = res.data.releases ?? null;
+  if (!releases) {
+    releases = await fetchGithubReleaseStatsClientFallback();
+  }
   return {
     ok: true,
     stats: {
@@ -972,7 +1003,7 @@ export async function fetchAnalyticsStats(
       todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
       totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
       trend: res.data.trend,
-      releases: res.data.releases ?? null,
+      releases,
     },
   };
 }

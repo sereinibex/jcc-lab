@@ -1,7 +1,8 @@
 import { corsPreflight, jsonResponse, verifyAdmin } from './_shared.js';
 
 const GITHUB_RELEASE_URL = 'https://api.github.com/repos/sereinibex/jcc-lab/releases/latest';
-const RELEASE_CACHE_TTL = 300; // 5 minutes
+const RELEASE_CACHE_TTL = 1800; // 30 minutes
+const KV_RELEASES_CACHE_KEY = 'stats:releases_cache_v1';
 
 function getBeijingDayOffset(offsetDays = 0, now = new Date()) {
   const bj = new Date(now.getTime() + 8 * 3600 * 1000 + offsetDays * 86400 * 1000);
@@ -12,7 +13,7 @@ function emptyPlatforms() {
   return { web: 0, ios: 0, android: 0, windows: 0 };
 }
 
-async function fetchGithubReleaseStats(forceRefresh = false) {
+async function fetchGithubReleaseStats(env, forceRefresh = false) {
   const cacheKey = new Request('https://jcc-github-release-cache.internal/latest', { method: 'GET' });
   let cache = null;
   try {
@@ -31,47 +32,67 @@ async function fetchGithubReleaseStats(forceRefresh = false) {
   }
 
   try {
-    const res = await fetch(GITHUB_RELEASE_URL, {
-      headers: {
-        'User-Agent': 'JCC-Lab-Stats/1.0',
-        Accept: 'application/vnd.github+json',
-      },
-    });
-    if (!res.ok) return null;
-    const raw = await res.json();
-    const assets = Array.isArray(raw.assets)
-      ? raw.assets.map((a) => ({
-          name: String(a.name || ''),
-          downloadCount: Number(a.download_count) || 0,
-          size: Number(a.size) || 0,
-          updatedAt: String(a.updated_at || ''),
-        }))
-      : [];
-    const payload = {
-      tag: String(raw.tag_name || ''),
-      totalDownloads: assets.reduce((sum, a) => sum + a.downloadCount, 0),
-      assets,
+    const headers = {
+      'User-Agent': 'JCC-Lab-Stats/1.0',
+      Accept: 'application/vnd.github+json',
     };
-    if (cache) {
-      try {
-        await cache.put(
-          cacheKey,
-          new Response(JSON.stringify(payload), {
-            status: 200,
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': `public, max-age=${RELEASE_CACHE_TTL}`,
-            },
-          })
-        );
-      } catch {
-        // ignore cache write error
+    const ghToken = String(env?.GITHUB_TOKEN || '').trim();
+    if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
+
+    const res = await fetch(GITHUB_RELEASE_URL, { headers });
+    if (res.ok) {
+      const raw = await res.json();
+      const assets = Array.isArray(raw.assets)
+        ? raw.assets.map((a) => ({
+            name: String(a.name || ''),
+            downloadCount: Number(a.download_count) || 0,
+            size: Number(a.size) || 0,
+            updatedAt: String(a.updated_at || ''),
+          }))
+        : [];
+      const payload = {
+        tag: String(raw.tag_name || ''),
+        totalDownloads: assets.reduce((sum, a) => sum + a.downloadCount, 0),
+        assets,
+      };
+      if (cache) {
+        try {
+          await cache.put(
+            cacheKey,
+            new Response(JSON.stringify(payload), {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': `public, max-age=${RELEASE_CACHE_TTL}`,
+              },
+            })
+          );
+        } catch {
+          // ignore cache write error
+        }
       }
+      if (env?.JCC_CURATED_KV) {
+        try {
+          await env.JCC_CURATED_KV.put(KV_RELEASES_CACHE_KEY, JSON.stringify(payload));
+        } catch {
+          // ignore KV write error
+        }
+      }
+      return payload;
     }
-    return payload;
   } catch {
-    return null;
+    // fall through to stale KV cache
   }
+
+  if (env?.JCC_CURATED_KV) {
+    try {
+      const stale = await env.JCC_CURATED_KV.get(KV_RELEASES_CACHE_KEY, { type: 'json' });
+      if (stale && Array.isArray(stale.assets)) return stale;
+    } catch {
+      // ignore
+    }
+  }
+  return null;
 }
 
 export async function onRequestOptions() {
@@ -149,7 +170,7 @@ export async function onRequestGet({ request, env }) {
           )
           .bind(start14d),
       ]),
-      fetchGithubReleaseStats(forceRefresh),
+      fetchGithubReleaseStats(env, forceRefresh),
     ]);
 
     const summaryRow = batchResults[0]?.results?.[0] || {};
