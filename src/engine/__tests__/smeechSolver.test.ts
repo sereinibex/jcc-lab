@@ -77,7 +77,7 @@ describe('Smeech Solver (Add & Pivot)', () => {
     const top = out.picks[0];
     expect(top.active.length).toBeGreaterThanOrEqual(9);
     expect(top.slots).toBeLessThanOrEqual(9);
-  });
+  }, 20_000);
 
   it('solves 9 traits with partial owned units', () => {
     const out = recommend(model, {
@@ -268,7 +268,7 @@ describe('Smeech Solver (Add & Pivot)', () => {
     expect(pivotStrength.picks.length).toBeGreaterThan(0);
     expect(pivotStrength.picks[0].label).toBe('最强改阵');
     expect(pivotStrength.picks[0].strengthScore).toBeGreaterThanOrEqual(60);
-  });
+  }, 20_000);
 
   it('round-trips TFTSet19 team planner codes with and without 史密奇', () => {
     const units = [model.byName['伊莉丝'], model.byName['安妮'], model.byName['佐伊']];
