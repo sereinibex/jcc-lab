@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-10T08:00:39.509Z",
+    "updatedAt": "2026-12-11T06:02:47.917Z",
     "targetTraits": 9,
-    "datatftFile": "h5-data-cn-19-BDFwoaet.json",
-    "datatftUpdateTime": "1796809319454"
+    "datatftFile": "h5-data-cn-19-C3Mb6fg4.json",
+    "datatftUpdateTime": "1796964126063"
   },
   "units": [
     {
@@ -5131,7 +5131,7 @@
         },
         {
           "level": 5,
-          "style": 2,
+          "style": 3,
           "desc": "30%真实伤害。每次击杀获得4【珠光贵气】，赢得对战再+20。"
         },
         {
@@ -5141,12 +5141,12 @@
         },
         {
           "level": 3,
-          "style": 2,
+          "style": 1,
           "desc": "B面：失败\n在失败后，获得20+4×处于B面时的连败数的【珠光贵气】。如果你胜利了，失去你的20%【珠光贵气】。"
         },
         {
           "level": 5,
-          "style": 2,
+          "style": 3,
           "desc": "每回合战斗结束后，治疗2玩家生命值，并获得2经验值。"
         },
         {
@@ -12777,20 +12777,6 @@
       ]
     },
     {
-      "id": "DA_PandorasBox",
-      "name": "潘朵拉的盒子",
-      "tier": "gold",
-      "rounds": [
-        "3-2"
-      ],
-      "desc": "你棋盘上的弈子永久变形为1个比自身高1费的随机弈子(最高5费)。然后重铸你的所有装备，获得1个随机黄金阶强化符文，并获得1件随机成装。",
-      "aliases": [
-        "Pandora's Box",
-        "pb",
-        "潘朵拉的寶盒"
-      ]
-    },
-    {
       "id": "DA_BlindBoxII",
       "name": "盲盒 II",
       "tier": "gold",
@@ -15147,6 +15133,20 @@
         "Jeweled Lotus II",
         "jli",
         "珠光蓮花II"
+      ]
+    },
+    {
+      "id": "DA_PandorasBox",
+      "name": "潘朵拉的盒子",
+      "tier": "prismatic",
+      "rounds": [
+        "3-2"
+      ],
+      "desc": "你棋盘上的弈子永久变形为1个比自身高1费的随机弈子(最高5费)。然后重铸你的所有装备，获得1个随机黄金阶强化符文，并获得1件随机成装。",
+      "aliases": [
+        "Pandora's Box",
+        "pb",
+        "潘朵拉的寶盒"
       ]
     }
   ],
