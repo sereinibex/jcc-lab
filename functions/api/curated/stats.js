@@ -39,7 +39,14 @@ async function fetchGithubReleaseStats(env, forceRefresh = false) {
     const ghToken = String(env?.GITHUB_TOKEN || '').trim();
     if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
 
-    const res = await fetch(GITHUB_RELEASE_URL, { headers });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    let res;
+    try {
+      res = await fetch(GITHUB_RELEASE_URL, { headers, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
     if (res.ok) {
       const raw = await res.json();
       const assets = Array.isArray(raw.assets)

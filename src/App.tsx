@@ -105,6 +105,7 @@ export const App: React.FC = () => {
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
   const logoTapRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
+  const refreshingRef = useRef(false);
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [otaUpdate, setOtaUpdate] = useState<OtaUpdateReady | null>(null);
   const [otaDismissed, setOtaDismissed] = useState(false);
@@ -304,48 +305,53 @@ export const App: React.FC = () => {
 
   const handleRefreshMeta = useCallback(
     async (silent = false) => {
-      if (refreshingMeta) return;
-      setRefreshingMeta(true);
-      const [metaRes, noticeRes, curatedRes] = await Promise.all([
-        fetchLatestMeta(state.customMetaUrl, metaData),
-        fetchLatestNotices(noticesData),
-        fetchLatestCuratedComps(),
-      ]);
-      void checkForOtaUpdate().then((otaRes) => {
-        if (otaRes.hasUpdate) {
-          setOtaUpdate(otaRes);
-          setOtaDismissed(false);
+      if (refreshingRef.current) return;
+      refreshingRef.current = true;
+      if (!silent) setRefreshingMeta(true);
+      try {
+        const [metaRes, noticeRes, curatedRes] = await Promise.all([
+          fetchLatestMeta(state.customMetaUrl, metaData),
+          fetchLatestNotices(noticesData),
+          fetchLatestCuratedComps(),
+        ]);
+        void checkForOtaUpdate().then((otaRes) => {
+          if (otaRes.hasUpdate) {
+            setOtaUpdate(otaRes);
+            setOtaDismissed(false);
+          }
+        });
+        if (noticeRes.ok) {
+          setNoticesData(noticeRes.data);
         }
-      });
-      setRefreshingMeta(false);
-      if (noticeRes.ok) {
-        setNoticesData(noticeRes.data);
-      }
-      if (curatedRes.ok) {
-        setCuratedStore(curatedRes.store);
-      }
-      if (metaRes.ok) {
-        setMetaData(metaRes.data);
-        if (!silent) {
-          const curatedCount = curatedRes.ok ? curatedRes.store.comps.length : curatedStore.comps.length;
-          const totalCount = metaRes.data.comps.length + curatedCount;
-          showToast(
-            noticeRes.ok
-              ? `已同步最新阵容（${totalCount} 套）与更新公告`
-              : `已同步最新阵容（${totalCount} 套）`
-          );
+        if (curatedRes.ok) {
+          setCuratedStore(curatedRes.store);
         }
-      } else if (curatedRes.ok && !silent) {
-        showToast(`已同步版主推荐（${curatedRes.store.comps.length} 套）`);
-      } else if (noticeRes.ok) {
-        if (!silent) {
-          showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
+        if (metaRes.ok) {
+          setMetaData(metaRes.data);
+          if (!silent) {
+            const curatedCount = curatedRes.ok ? curatedRes.store.comps.length : curatedStore.comps.length;
+            const totalCount = metaRes.data.comps.length + curatedCount;
+            showToast(
+              noticeRes.ok
+                ? `已同步最新阵容（${totalCount} 套）与更新公告`
+                : `已同步最新阵容（${totalCount} 套）`
+            );
+          }
+        } else if (curatedRes.ok && !silent) {
+          showToast(`已同步版主推荐（${curatedRes.store.comps.length} 套）`);
+        } else if (noticeRes.ok) {
+          if (!silent) {
+            showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
+          }
+        } else if (!silent) {
+          showToast(metaRes.error || '同步失败，当前显示本地最新数据');
         }
-      } else if (!silent) {
-        showToast(metaRes.error || '同步失败，当前显示本地最新数据');
+      } finally {
+        refreshingRef.current = false;
+        if (!silent) setRefreshingMeta(false);
       }
     },
-    [refreshingMeta, state.customMetaUrl, metaData, noticesData, curatedStore.comps.length, showToast]
+    [state.customMetaUrl, metaData, noticesData, curatedStore.comps.length, showToast]
   );
 
   useEffect(() => {

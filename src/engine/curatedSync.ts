@@ -945,7 +945,49 @@ export interface AnalyticsStatsPayload {
   } | null;
 }
 
-async function fetchGithubReleaseStatsClientFallback(): Promise<AnalyticsStatsPayload['releases']> {
+const ADMIN_STATS_CACHE_KEY = 'jcc_s19_admin_stats_cache_v1';
+const ADMIN_DATAJ_CACHE_KEY = 'jcc_s19_admin_dataj_cache_v1';
+
+export function getCachedAnalyticsStats(): AnalyticsStatsPayload | null {
+  try {
+    const raw = localStorage.getItem(ADMIN_STATS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AnalyticsStatsPayload>;
+    if (!parsed?.summary || !Array.isArray(parsed?.trend)) return null;
+    return parsed as AnalyticsStatsPayload;
+  } catch {
+    return null;
+  }
+}
+
+export function cacheAnalyticsStats(stats: AnalyticsStatsPayload): void {
+  try {
+    localStorage.setItem(ADMIN_STATS_CACHE_KEY, JSON.stringify(stats));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function getCachedDatajCompList(): DatajCompSummary[] {
+  try {
+    const raw = localStorage.getItem(ADMIN_DATAJ_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as DatajCompSummary[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function cacheDatajCompList(comps: DatajCompSummary[]): void {
+  try {
+    localStorage.setItem(ADMIN_DATAJ_CACHE_KEY, JSON.stringify(comps));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export async function fetchGithubReleaseStatsClientFallback(): Promise<AnalyticsStatsPayload['releases']> {
   const res = await apiRequestJson<{
     tag_name?: string;
     assets?: Array<{
@@ -956,7 +998,7 @@ async function fetchGithubReleaseStatsClientFallback(): Promise<AnalyticsStatsPa
     }>;
   }>('https://api.github.com/repos/sereinibex/jcc-lab/releases/latest', {
     method: 'GET',
-    timeoutMs: 7000,
+    timeoutMs: 4500,
   });
   if (!res.ok || !res.data || !Array.isArray(res.data.assets)) return null;
   const assets = res.data.assets.map((a) => ({
@@ -984,26 +1026,22 @@ export async function fetchAnalyticsStats(
     {
       method: 'GET',
       token: token.trim(),
-      timeoutMs: 15000,
+      timeoutMs: 8000,
     }
   );
   if (!res.ok || !res.data?.summary || !Array.isArray(res.data?.trend)) {
     return { ok: false, error: res.error || '拉取统计数据失败' };
   }
-  let releases = res.data.releases ?? null;
-  if (!releases) {
-    releases = await fetchGithubReleaseStatsClientFallback();
-  }
-  return {
-    ok: true,
-    stats: {
-      generatedAt: res.data.generatedAt || new Date().toISOString(),
-      today: res.data.today || '',
-      summary: res.data.summary,
-      todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
-      totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
-      trend: res.data.trend,
-      releases,
-    },
+  const prevCached = getCachedAnalyticsStats();
+  const stats: AnalyticsStatsPayload = {
+    generatedAt: res.data.generatedAt || new Date().toISOString(),
+    today: res.data.today || '',
+    summary: res.data.summary,
+    todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
+    totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
+    trend: res.data.trend,
+    releases: res.data.releases ?? prevCached?.releases ?? null,
   };
+  cacheAnalyticsStats(stats);
+  return { ok: true, stats };
 }

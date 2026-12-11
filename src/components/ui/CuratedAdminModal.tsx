@@ -40,12 +40,17 @@ import type {
 } from '../../types/s19';
 import {
   COMP_TIERS,
+  cacheAnalyticsStats,
+  cacheDatajCompList,
   compressImageToDataUrl,
   deleteCuratedComp,
   extractNameFromJccCode,
   fetchAnalyticsStats,
   fetchDatajCompDetail,
   fetchDatajCompList,
+  fetchGithubReleaseStatsClientFallback,
+  getCachedAnalyticsStats,
+  getCachedDatajCompList,
   getCompOverrideKey,
   getCompRosterSignature,
   getSavedAdminToken,
@@ -127,15 +132,19 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
   const [savingTierKey, setSavingTierKey] = useState<string | null>(null);
   const [pruningTiers, setPruningTiers] = useState(false);
 
-  // Analytics dashboard state
-  const [statsData, setStatsData] = useState<AnalyticsStatsPayload | null>(null);
+  // Analytics dashboard state (hydrated immediately from local cache for 0ms open)
+  const [statsData, setStatsData] = useState<AnalyticsStatsPayload | null>(() =>
+    getCachedAnalyticsStats()
+  );
   const [statsLoading, setStatsLoading] = useState(false);
   const [statsError, setStatsError] = useState('');
   const [platformScope, setPlatformScope] = useState<'today' | 'total'>('today');
   const [selectedTrendDay, setSelectedTrendDay] = useState<string | null>(null);
 
-  // DataJ importer state
-  const [datajComps, setDatajComps] = useState<DatajCompSummary[]>([]);
+  // DataJ importer state (hydrated immediately from local cache for 0ms open)
+  const [datajComps, setDatajComps] = useState<DatajCompSummary[]>(() =>
+    getCachedDatajCompList()
+  );
   const [datajLoading, setDatajLoading] = useState(false);
   const [datajError, setDatajError] = useState('');
   const [datajSearch, setDatajSearch] = useState('');
@@ -606,6 +615,7 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       return;
     }
     setDatajComps(res.comps);
+    cacheDatajCompList(res.comps);
     if (force) {
       setDatajDetailCache({});
     }
@@ -629,10 +639,22 @@ export const CuratedAdminModal: React.FC<CuratedAdminModalProps> = ({
       return;
     }
     setStatsData(res.stats);
+    // Fetch GitHub Release counts asynchronously so it NEVER blocks D1 stats rendering
+    if (!res.stats.releases || force) {
+      void fetchGithubReleaseStatsClientFallback().then((ghReleases) => {
+        if (!ghReleases) return;
+        setStatsData((prev) => {
+          if (!prev) return prev;
+          const merged = { ...prev, releases: ghReleases };
+          cacheAnalyticsStats(merged);
+          return merged;
+        });
+      });
+    }
   };
 
   useEffect(() => {
-    if (open && authed && mode === 'stats' && !statsData && !statsLoading) {
+    if (open && authed && mode === 'stats' && !statsLoading) {
       void loadStats(false);
     }
   }, [open, authed, mode]);
