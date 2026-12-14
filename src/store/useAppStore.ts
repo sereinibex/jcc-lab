@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import type { MetaComp } from '../types/s19';
 
-export type AppTab = 'smeech' | 'comps' | 'wiki' | 'unlocks' | 'sandbox';
+export type AppTab = 'advisor' | 'smeech' | 'comps' | 'wiki' | 'unlocks' | 'sandbox';
 export type SmeechMode = 'add' | 'pivot';
 export type SmeechSortBy = 'strength' | 'effort';
 export type ThemeMode = 'light' | 'dark';

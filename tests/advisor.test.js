@@ -1,0 +1,71 @@
+import { it, expect } from 'vitest';
+import { recommendComps } from '../src/engine/advisor';
+import { reviewFeed } from '../scripts/meta-review.mjs';
+import { visibleFeed } from '../src/engine/useCommunity';
+import { selectRelease } from '../functions/api/curated/_release';
+
+const data = {
+  units: [],
+  equips: [
+    { id: 1, name: '剑', category: 'part' },
+    { id: 2, name: '弓', category: 'part' },
+    { id: 3, category: 'common', formula: [1, 2] },
+    { id: 4, category: 'common', formula: [1, 1] },
+  ],
+};
+const comps = ['S+', 'S', 'A', 'B', 'C', 'D'].map((tier, tierRank) => ({
+  name: tier,
+  tier,
+  tierRank,
+  unlockUnits: [],
+  units: [{ name: tier, isCarry: true, pos: 1, equipIds: [3, 4] }],
+}));
+const run = (gear, reverse = true) =>
+  recommendComps(data, { comps }, { gear, stage: 4, level: 7, units: [], unlocked: [], augments: [] }, reverse);
+it('restricts reverse search to S+, S and A even with exact gear matches', () => {
+  expect(run([3]).map((r) => r.comp.tier)).toEqual(['S+', 'S', 'A']);
+  expect(run([])).toEqual([]);
+  expect(run([3], false)).toHaveLength(6);
+});
+it('never spends a component twice and distinguishes spare parts', () => {
+  expect(run([1, 2])[0].matches).toHaveLength(1);
+  expect(run([1])[0].needs).toEqual([2]);
+  expect(run([1, 1])[0].matches[0]).toMatchObject({ id: 4, reason: '可合' });
+  expect(run([1, 1, 1, 2])[0].matches).toHaveLength(2);
+  expect(run([3, 3])[0].gear).toBe(0.5);
+});
+it('keeps additions pending across collections until approved for the same roster', () => {
+  const audit = reviewFeed(comps, comps, reviewFeed(comps.slice(1), comps));
+  const config = { reviewNew: true },
+    meta = { comps, meta: { audit } };
+  expect(visibleFeed(meta, { config, review: [] })).toEqual(comps.slice(1));
+  expect(visibleFeed(meta, { config, review: [{ ...audit[0], state: 'approved' }] })).toEqual(comps);
+  expect(() => reviewFeed(comps, comps.slice(3))).toThrow(/30%/);
+});
+it('keeps legacy and incompatible devices on the last eligible release', async () => {
+  const stable = { version: 'stable', updatedAt: '2026-01-01', percent: 100, platforms: ['all'] };
+  const next = {
+    ...stable,
+    updatedAt: '2026-01-02',
+    version: 'next',
+    percent: 0,
+    testDevice: 'test',
+    minVersion: '1.7.0',
+    platforms: ['ios'],
+  };
+  const list = [next, stable];
+  expect(await selectRelease(list, 'legacy', '')).toMatchObject({ version: 'stable' });
+  expect(await selectRelease(list, 'ios', 'test', '1.6.2')).toMatchObject({ version: 'stable' });
+  expect(await selectRelease(list, 'ios', 'test', '1.10.0')).toMatchObject({ version: 'next' });
+  expect(await selectRelease(list, 'ios', 'other', '1.7.0')).toMatchObject({ version: 'stable' });
+});
+
+import { tabs, mobileEntries } from '../src/components/tabs/navigation';
+it('groups unlocks under the mobile library without losing a standalone enabled feature', () => {
+  expect(mobileEntries(tabs).map((t) => t.id)).toEqual(['smeech', 'comps', 'advisor', 'wiki', 'sandbox']);
+  for (const hidden of ['wiki', 'unlocks']) {
+    const visible = tabs.filter((t) => t.id !== hidden);
+    expect(mobileEntries(visible)).toEqual(visible);
+  }
+  expect(tabs).toHaveLength(6);
+});

@@ -826,7 +826,9 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
 
     // Explicitly assert canonical core BIS items are preserved on key carries
     const namesOf = (uName: string) => unitEquips[uName].common.map((r) => equipById.get(r.equipId)?.name);
-    expect(namesOf('吉格斯')).toEqual(expect.arrayContaining(['鬼索的狂暴之刃', '珠光护手', '朔极之矛']));
+    // Check the offline baseline's core three, excluding rotating flex alternatives.
+    expect(unitEquips['吉格斯'].common.filter(r => r.isCore).map(r => equipById.get(r.equipId)?.name).sort())
+      .toEqual(['鬼索的狂暴之刃', '珠光护手', '强袭者的链枷'].sort());
     expect(namesOf('佐伊')).toEqual(expect.arrayContaining(['珠光护手', '朔极之矛']));
     expect(namesOf('佛耶戈')).toEqual(expect.arrayContaining(['夜之锋刃', '正义之手', '无尽之刃']));
     expect(namesOf('贝蕾亚')).toEqual(expect.arrayContaining(['汲取剑', '斯特拉克的挑战护手', '泰坦的坚决']));

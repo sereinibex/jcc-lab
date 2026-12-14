@@ -1,3 +1,4 @@
+import { count } from '../../engine/operations';
 import React, { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Media } from '@capacitor-community/media';
@@ -99,7 +100,7 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
           // iOS 14+: omitting albumIdentifier uses add-only permission and writes straight to Photos
           await Media.savePhoto({ path: card.dataUrl });
         }
-        onToast('已直接保存到系统相册');
+        count('分享',comp.name);onToast('已直接保存到系统相册');
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         onToast(msg.includes('denied') ? '请在系统设置中允许访问相册权限' : '保存相册失败，请重试');
@@ -128,7 +129,7 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
     document.body.appendChild(a);
     a.click();
     a.remove();
-    onToast('已保存分享图');
+    count('分享',comp.name);onToast('已保存分享图');
   };
 
   const handleCopyImage = async () => {
@@ -141,7 +142,7 @@ export const ShareCompCardModal: React.FC<ShareCompCardModalProps> = ({
         return;
       }
       await navigator.clipboard.write([new ClipboardItemCtor({ 'image/png': blob })]);
-      onToast('图片已复制到剪贴板，可直接粘贴到微信 / 小红书');
+      count('分享',comp.name);onToast('图片已复制到剪贴板，可直接粘贴到微信 / 小红书');
     } catch {
       onToast('复制图片失败，请点击「保存图片」或长按图片保存');
     }

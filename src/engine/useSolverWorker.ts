@@ -1,120 +1,82 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { S19Data, S19MetaData } from '../types/s19';
-import {
-  buildSolverModel,
-  buildStrengthContext,
-  recommend,
-  solvePivot,
-  type PivotOutput,
-  type PivotQuery,
-  type RecommendOutput,
-  type SolveQuery,
-  type SolverModel,
-} from './smeechSolver';
-import type { WorkerRequest, WorkerResponse } from './solver.worker';
-
-export interface UseSolverWorkerState {
-  solving: boolean;
-  elapsedMs: number;
-  addResult: RecommendOutput | null;
-  pivotResult: PivotOutput | null;
-}
+import { buildSolverModel, buildStrengthContext, type PivotQuery, type SolveQuery } from './smeechSolver';
+import { runSolver, type WorkerRequest, type WorkerResponse } from './runSolver';
+import { cachedSolution, rememberSolution, solverKey } from './solverCache';
 
 export function useSolverWorker(
   data: S19Data,
   metaData: S19MetaData,
   mode: 'add' | 'pivot',
-  query: SolveQuery | PivotQuery
-): UseSolverWorkerState {
-  const [state, setState] = useState<UseSolverWorkerState>({
-    solving: true,
-    elapsedMs: 0,
-    addResult: null,
-    pivotResult: null,
-  });
-
-  const workerRef = useRef<Worker | null>(null);
-  const fallbackModelRef = useRef<SolverModel | null>(null);
-  const reqIdRef = useRef(0);
-
-  const strengthContext = useMemo(() => buildStrengthContext(metaData), [metaData]);
+  query: SolveQuery | PivotQuery,
+  enabled = true
+) {
+  const strengthContext = useMemo(() => enabled ? buildStrengthContext(metaData) : undefined,
+    [enabled, metaData]);
+  const key = useMemo(() => enabled ? solverKey({
+    mode, query: { strengthContext, ...query },
+  } as WorkerRequest) : '', [enabled, mode, query, strengthContext]);
+  const [completed, setCompleted] = useState<{
+    key: string; response?: WorkerResponse; error?: string;
+  }>();
 
   useEffect(() => {
-    let worker: Worker | null = null;
-    try {
-      worker = new Worker(new URL('./solver.worker.ts', import.meta.url), { type: 'module' });
-      worker.onmessage = (ev: MessageEvent<WorkerResponse>) => {
-        const msg = ev.data;
-        if (!msg || msg.id !== reqIdRef.current) return;
-        if (msg.mode === 'pivot') {
-          setState({ solving: false, elapsedMs: msg.ms, addResult: null, pivotResult: msg.result });
-        } else {
-          setState({ solving: false, elapsedMs: msg.ms, addResult: msg.result, pivotResult: null });
-        }
-      };
-      worker.onerror = () => {
-        worker?.terminate();
-        workerRef.current = null;
-      };
-      workerRef.current = worker;
-    } catch {
-      workerRef.current = null;
+    if (!key) return;
+    const hit = cachedSolution(data, key);
+    if (hit) {
+      setCompleted({ key, response: hit });
+      return;
     }
-    return () => {
+
+    let worker: Worker | undefined;
+    let settled = false;
+    let deadline: number | undefined;
+    const stop = () => {
+      settled = true;
+      window.clearTimeout(deadline);
       worker?.terminate();
-      workerRef.current = null;
     };
-  }, []);
-
-  // Push live meta updates into the running worker
-  useEffect(() => {
-    if (workerRef.current) {
-      workerRef.current.postMessage({ type: 'updateMeta', meta: metaData } as WorkerRequest);
-    }
-  }, [metaData]);
-
-  const queryKey = JSON.stringify({ mode, query, updatedAt: metaData.meta.updatedAt });
-
-  useEffect(() => {
-    const reqId = ++reqIdRef.current;
-    setState((prev) => ({ ...prev, solving: true }));
-
+    const finish = (response: WorkerResponse) => {
+      if (settled) return;
+      stop();
+      rememberSolution(data, key, response);
+      setCompleted({ key, response });
+    };
+    const fail = () => {
+      if (settled) return;
+      stop();
+      setCompleted({ key, error: '求解失败，请调整条件后重试' });
+    };
     const timer = window.setTimeout(() => {
-      if (workerRef.current) {
-        const payload: WorkerRequest =
-          mode === 'pivot'
-            ? { id: reqId, mode: 'pivot', query: query as PivotQuery }
-            : { id: reqId, mode: 'add', query: query as SolveQuery };
-        workerRef.current.postMessage(payload);
-      } else {
-        if (!fallbackModelRef.current) {
-          fallbackModelRef.current = buildSolverModel(data);
-        }
-        const t0 = Date.now();
-        if (mode === 'pivot') {
-          const result = solvePivot(fallbackModelRef.current, {
-            ...(query as PivotQuery),
-            strengthContext,
-          });
-          if (reqId === reqIdRef.current) {
-            setState({ solving: false, elapsedMs: Date.now() - t0, addResult: null, pivotResult: result });
-          }
-        } else {
-          const result = recommend(fallbackModelRef.current, {
-            ...(query as SolveQuery),
-            strengthContext,
-          });
-          if (reqId === reqIdRef.current) {
-            setState({ solving: false, elapsedMs: Date.now() - t0, addResult: result, pivotResult: null });
-          }
-        }
+      const request: WorkerRequest = JSON.parse(key);
+      if (typeof Worker === 'undefined') {
+        try {
+          finish(runSolver(buildSolverModel(data), request));
+        } catch { fail(); }
+        return;
       }
+      try {
+        worker = new Worker(new URL('./solver.worker.ts', import.meta.url), { type: 'module' });
+        worker.onmessage = (event: MessageEvent<WorkerResponse>) => finish(event.data);
+        worker.onerror = worker.onmessageerror = fail;
+        deadline = window.setTimeout(fail, (query.timeBudgetMs || 4000) + 5000);
+        worker.postMessage(request);
+      } catch { fail(); }
     }, 140);
-
+    // A synchronous search can't process a cancel message while running.
     return () => {
       window.clearTimeout(timer);
+      stop();
     };
-  }, [data, strengthContext, mode, queryKey]);
+  }, [data, key, query.timeBudgetMs]);
 
-  return state;
+  const current = completed?.key === key ? completed : undefined;
+  const result = current?.response;
+  return {
+    solving: enabled && !current,
+    error: current?.error,
+    elapsedMs: result?.ms ?? 0,
+    addResult: result?.mode === 'add' ? result.result : null,
+    pivotResult: result?.mode === 'pivot' ? result.result : null,
+  };
 }

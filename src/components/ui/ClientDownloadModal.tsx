@@ -14,7 +14,7 @@ const IPA_DOWNLOAD_URL =
 const WIN_ZIP_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Win64.zip';
 const WIN_EXE_URL =
-  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.6.0.exe';
+  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.7.0.exe';
 
 export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, onClose }) => {
   if (!open) return null;

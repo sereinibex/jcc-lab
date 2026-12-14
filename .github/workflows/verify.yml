@@ -1,0 +1,33 @@
+name: Verify application and OTA
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify entry size and OTA stability after feed changes
+        run: |
+          test "$(wc -c < dist/assets/index-*.js)" -lt 500000
+          cp dist/ota/bundle.zip "$RUNNER_TEMP/original.zip"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for (const file of ['public/data/s19-meta.json', 'public/data/jcc-notices.json']) {
+            const feed = JSON.parse(fs.readFileSync(file));
+            feed.meta.updatedAt = new Date().toISOString();
+            fs.writeFileSync(file, JSON.stringify(feed));
+          }
+          JS
+          npm run build
+          cmp "$RUNNER_TEMP/original.zip" dist/ota/bundle.zip

@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/s19-meta.json src/data/s19-meta.json
+          git add public/data/s19-meta.json
           if git diff --staged --quiet; then
             echo "No changes to s19-meta.json"
           else

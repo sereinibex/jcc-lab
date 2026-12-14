@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.png', 'assets/**/*'],
+      includeManifestIcons: false,
       manifest: {
         name: '铲研所 · JCC Lab',
         short_name: '铲研所',
@@ -38,12 +38,22 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,json}'],
-        globIgnores: ['ota/**'],
+        globIgnores: ['ota/**', 'data/s19-meta.json', 'data/jcc-notices.json'],
         navigateFallbackDenylist: [/^\/ota\//, /^\/api\//],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.endsWith('/data/s19-data.json')) return 'season';
+          if (/\/data\/(s19-meta|jcc-notices)\.json$/.test(id)) return 'offline';
+        },
+      },
+    },
+  },
   worker: {
     format: 'es',
   },

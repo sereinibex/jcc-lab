@@ -114,10 +114,10 @@ export function pruneStaleTierOverrides(
   return clean;
 }
 
-function getApiBase(): string {
+export function getApiBase(): string {
   if (
     typeof window !== 'undefined' &&
-    (window.location.hostname === 'jcc.74759809.xyz' ||
+    (((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && !Capacitor.isNativePlatform()) || window.location.hostname === 'jcc.74759809.xyz' ||
       window.location.hostname.endsWith('.pages.dev'))
   ) {
     return `${window.location.origin}/api/curated`;
@@ -127,22 +127,16 @@ function getApiBase(): string {
 
 export function getSavedAdminToken(): string {
   try {
-    return localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) || '';
-  } catch {
-    return '';
-  }
+    localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    return sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY)||'';
+  } catch { return ''; }
 }
 
-export function saveAdminToken(token: string): void {
+export function saveAdminToken(token:string) {
   try {
-    if (token) {
-      localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
-    } else {
-      localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
-    }
-  } catch {
-    // ignore storage failures
-  }
+    if(token)sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY,token);
+    else sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+  } catch { /* memory-only session */ }
 }
 
 export function getInitialCuratedStore(): CuratedCompsStore {
@@ -172,7 +166,7 @@ export function cacheCuratedStore(store: CuratedCompsStore): void {
   }
 }
 
-async function apiRequestJson<T = unknown>(
+export async function apiRequestJson<T = unknown>(
   url: string,
   options: {
     method?: 'GET' | 'POST' | 'DELETE';
@@ -289,13 +283,13 @@ export async function fetchLatestCuratedComps(): Promise<
 
 export async function verifyAdminPasscode(
   token: string
-): Promise<{ ok: boolean; error?: string }> {
-  const res = await apiRequestJson<{ ok?: boolean; error?: string }>(`${getApiBase()}/auth`, {
+): Promise<{ ok: boolean; token?:string; error?: string }> {
+  const res = await apiRequestJson<{ ok?: boolean; token?:string; error?: string }>(`${getApiBase()}/auth`, {
     method: 'POST',
     token: token.trim(),
     body: {},
   });
-  return res.ok ? { ok: true } : { ok: false, error: res.error || '验证失败' };
+  return res.ok && res.data?.token ? { ok: true, token:res.data.token } : { ok: false, error: res.error || '验证失败或服务端尚未升级' };
 }
 
 export async function uploadCuratedImage(
@@ -352,7 +346,8 @@ export async function saveCuratedComp(
 
 export async function deleteCuratedComp(
   token: string,
-  id: string
+  id: string,
+  revision?: string
 ): Promise<{ ok: true; store: CuratedCompsStore } | { ok: false; error: string }> {
   const res = await apiRequestJson<{
     ok?: boolean;
@@ -360,7 +355,7 @@ export async function deleteCuratedComp(
     comps?: CuratedCompRecord[];
     tierOverrides?: Record<string, CompTierOverride>;
     error?: string;
-  }>(`${getApiBase()}?id=${encodeURIComponent(id)}`, {
+  }>(`${getApiBase()}?id=${encodeURIComponent(id)}&revision=${encodeURIComponent(revision || '')}`, {
     method: 'DELETE',
     token: token.trim(),
   });
@@ -383,7 +378,8 @@ export async function deleteCuratedComp(
 export async function saveCompTierOverride(
   token: string,
   comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
-  tier: CompTier | null
+  tier: CompTier | null,
+  current: Record<string, CompTierOverride>
 ): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
   const key = getCompOverrideKey(comp);
   const body = tier
@@ -405,7 +401,7 @@ export async function saveCompTierOverride(
   }>(`${getApiBase()}/tiers`, {
     method: 'POST',
     token: token.trim(),
-    body,
+    body: { ...body, revision: current[key]?.revision ?? null },
   });
   if (!res.ok || !res.data?.tierOverrides) {
     return { ok: false, error: res.error || '保存定级失败' };
@@ -418,7 +414,8 @@ export async function saveCompTierOverride(
 export async function saveCompHiddenState(
   token: string,
   comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
-  hidden: boolean
+  hidden: boolean,
+  current: Record<string, CompTierOverride>
 ): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
   const key = getCompOverrideKey(comp);
   const body = hidden
@@ -439,7 +436,7 @@ export async function saveCompHiddenState(
   }>(`${getApiBase()}/tiers`, {
     method: 'POST',
     token: token.trim(),
-    body,
+    body: { ...body, revision: current[key]?.revision ?? null },
   });
   if (!res.ok || !res.data?.tierOverrides) {
     return { ok: false, error: res.error || (hidden ? '下架阵容失败' : '恢复阵容失败') };
@@ -451,7 +448,8 @@ export async function saveCompHiddenState(
 
 export async function replaceCompTierOverrides(
   token: string,
-  overrides: Record<string, CompTierOverride>
+  overrides: Record<string, CompTierOverride>,
+  current: Record<string, CompTierOverride>
 ): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
   const res = await apiRequestJson<{
     ok?: boolean;
@@ -460,7 +458,10 @@ export async function replaceCompTierOverrides(
   }>(`${getApiBase()}/tiers`, {
     method: 'POST',
     token: token.trim(),
-    body: { action: 'replace', overrides },
+    body: {
+      action: 'replace', overrides,
+      expected: Object.fromEntries(Object.entries(current).map(([key, item]) => [key, item.revision || ''])),
+    },
   });
   if (!res.ok || !res.data?.tierOverrides) {
     return { ok: false, error: res.error || '同步定级失败' };
@@ -485,7 +486,7 @@ export function curatedRecordsToMetaComps(
     const hasPos = validUnits.some((u) => u.pos != null);
 
     return {
-      id: rec.id,
+      id: rec.id, tags:rec.tags, order:rec.order,
       name: rec.name,
       source: 'curated',
       curated: true,
@@ -919,6 +920,8 @@ export interface AnalyticsTrendPoint {
 }
 
 export interface AnalyticsStatsPayload {
+  retention?: {days:number;day:string;cohort:number;returned:number}[];
+  versions?: {version:string;total:number}[];
   generatedAt: string;
   today: string;
   summary: {
@@ -1036,6 +1039,8 @@ export async function fetchAnalyticsStats(
   const stats: AnalyticsStatsPayload = {
     generatedAt: res.data.generatedAt || new Date().toISOString(),
     today: res.data.today || '',
+    retention: res.data.retention,
+    versions: res.data.versions,
     summary: res.data.summary,
     todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
     totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },

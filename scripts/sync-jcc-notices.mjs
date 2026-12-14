@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const OUT_SRC_PATH = path.join(ROOT, 'src/data/jcc-notices.json');
 const OUT_PUBLIC_PATH = path.join(ROOT, 'public/data/jcc-notices.json');
 
 const LIST_URL =
@@ -215,9 +214,9 @@ async function main() {
   }
 
   let updatedAt = new Date().toISOString();
-  if (fs.existsSync(OUT_SRC_PATH)) {
+  if (fs.existsSync(OUT_PUBLIC_PATH)) {
     try {
-      const prev = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
+      const prev = JSON.parse(fs.readFileSync(OUT_PUBLIC_PATH, 'utf-8'));
       if (JSON.stringify(prev?.notices) === JSON.stringify(notices) && prev?.meta?.updatedAt) {
         updatedAt = prev.meta.updatedAt;
       }
@@ -237,10 +236,9 @@ async function main() {
 
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
-  fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
   fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
 
-  console.log(`Synced ${notices.length} official JCC notices to src/data and public/data.`);
+  console.log(`Synced ${notices.length} official JCC notices to public/data.`);
 }
 
 main().catch((err) => {

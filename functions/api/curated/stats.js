@@ -176,6 +176,11 @@ export async function onRequestGet({ request, env }) {
              GROUP BY first_day`
           )
           .bind(start14d),
+        db.prepare(`SELECT d.first_day AS day, COUNT(*) AS cohort, COUNT(a.device_id) AS returned
+          FROM devices d LEFT JOIN daily_active a ON a.device_id=d.device_id AND a.day=?
+          WHERE d.first_day IN (?,?) GROUP BY d.first_day ORDER BY d.first_day DESC`)
+          .bind(today,yesterday,getBeijingDayOffset(-7,now)),
+        db.prepare("SELECT version, COUNT(*) AS total FROM daily_active WHERE day=? GROUP BY version ORDER BY total DESC").bind(today),
       ]),
       fetchGithubReleaseStats(env, forceRefresh),
     ]);
@@ -233,6 +238,8 @@ export async function onRequestGet({ request, env }) {
         mau30d: Number(summaryRow.mau_30d) || 0,
         totalDevices: Number(summaryRow.total_devices) || 0,
       },
+      retention: batchResults[5].results.map(r=>({...r,days:r.day===yesterday?1:7})),
+      versions: batchResults[6].results,
       todayByPlatform,
       totalByPlatform,
       trend: Array.from(trendMap.values()),

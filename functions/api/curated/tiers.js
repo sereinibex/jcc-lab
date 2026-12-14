@@ -1,11 +1,9 @@
+import { snapshot, conflict, change, prune } from './_records.js';
 import {
   corsPreflight,
   jsonResponse,
-  readTierOverrides,
   sanitizeTierOverrideEntry,
-  sanitizeTierOverrideMap,
   verifyAdmin,
-  writeTierOverrides,
 } from './_shared.js';
 
 export async function onRequestOptions() {
@@ -13,7 +11,7 @@ export async function onRequestOptions() {
 }
 
 export async function onRequestGet({ env }) {
-  const tierOverrides = await readTierOverrides(env);
+  const tierOverrides = (await snapshot(env)).tierOverrides;
   return jsonResponse({ ok: true, tierOverrides });
 }
 
@@ -22,8 +20,8 @@ export async function onRequestPost({ request, env }) {
   if (!auth.ok) {
     return jsonResponse({ ok: false, error: auth.error }, auth.status);
   }
-  if (!env?.JCC_CURATED_KV) {
-    return jsonResponse({ ok: false, error: 'KV 存储未绑定' }, 500);
+  if (!env?.JCC_CURATED_DB) {
+    return jsonResponse({ ok: false, error: '阵容库尚未启用，当前只读' }, 503);
   }
 
   let body;
@@ -34,12 +32,14 @@ export async function onRequestPost({ request, env }) {
   }
 
   const action = String(body?.action || 'set').trim();
-  const current = await readTierOverrides(env);
+  const current = (await snapshot(env)).tierOverrides;
 
   if (action === 'replace') {
-    const next = sanitizeTierOverrideMap(body?.overrides || {});
-    const saved = await writeTierOverrides(env, next);
-    return jsonResponse({ ok: true, ...saved });
+    if (!body.expected || typeof body.expected !== 'object') return conflict();
+    const targets = Object.fromEntries(Object.entries(body.expected)
+      .filter(([key]) => !Object.hasOwn(body.overrides || {}, key)));
+    if (!await prune(env.JCC_CURATED_DB, targets)) return conflict();
+    return onRequestGet({ env });
   }
 
   const key = String(body?.key || '').trim().slice(0, 100);
@@ -47,7 +47,8 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, error: '缺少阵容标识 key' }, 400);
   }
 
-  const next = { ...current };
+  if (body.revision !== (current[key]?.revision ?? null)) return conflict();
+  const next = Object.assign(Object.create(null), current);
   if (action === 'reset' || action === 'delete') {
     delete next[key];
   } else if (action === 'hide') {
@@ -66,6 +67,7 @@ export async function onRequestPost({ request, env }) {
     if (next[key]?.tier) {
       const rest = { ...next[key] };
       delete rest.hidden;
+      delete rest.revision;
       rest.updatedAt = new Date().toISOString();
       next[key] = rest;
     } else {
@@ -84,6 +86,6 @@ export async function onRequestPost({ request, env }) {
     next[key] = entry;
   }
 
-  const saved = await writeTierOverrides(env, next);
-  return jsonResponse({ ok: true, ...saved });
+  if (!await change(env.JCC_CURATED_DB, 'tier', key, body.revision, next[key])) return conflict();
+  return onRequestGet({ env });
 }

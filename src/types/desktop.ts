@@ -5,6 +5,7 @@ export interface DesktopFetchResult {
 }
 
 export interface DesktopOtaCheckResult {
+  notes?:string;policy?:string;
   status: 'ready' | 'up-to-date' | 'error';
   version?: string;
   error?: string;
@@ -22,7 +23,7 @@ export interface DesktopAPI {
   openExternal: (url: string) => Promise<void>;
   fetchJson: (url: string) => Promise<DesktopFetchResult>;
   confirmOtaReady: () => Promise<{ version: string }>;
-  checkOtaUpdate: () => Promise<DesktopOtaCheckResult>;
+  checkOtaUpdate: (device?:string) => Promise<DesktopOtaCheckResult>;
   applyOtaUpdate: () => Promise<{ applied: boolean; version?: string }>;
   onOtaReady: (cb: (payload: { version: string }) => void) => () => void;
   onOverlayChange: (cb: (enabled: boolean) => void) => () => void;

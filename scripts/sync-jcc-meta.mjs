@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {reviewFeed} from './meta-review.mjs';
 import path from 'node:path';
 import {
   buildDatatftUnitEquipProfiles,
@@ -7,7 +8,6 @@ import {
 
 const ROOT = process.cwd();
 const S19_DATA_PATH = path.join(ROOT, 'src/data/s19-data.json');
-const OUT_SRC_PATH = path.join(ROOT, 'src/data/s19-meta.json');
 const OUT_PUBLIC_PATH = path.join(ROOT, 'public/data/s19-meta.json');
 const DATATFT_H5_URLS = [
   'https://jcc.datatft.com/assets/h5-data-cn-19-rH9ewLLv.json',
@@ -260,7 +260,7 @@ const SEED_JCC_COMPS = [
   },
 ];
 
-const TIER_RANK_MAP = { S: 1, A: 2, B: 3, C: 4, D: 5 };
+const TIER_RANK_MAP = { 'S+':0, S: 1, A: 2, B: 3, C: 4, D: 5 };
 const COST_BASE_POWER = { 1: 42, 2: 50, 3: 58, 4: 68, 5: 78, 7: 88 };
 
 function parsePercent(raw, isPlayRate = false) {
@@ -1015,7 +1015,7 @@ function buildMetaPayload(rawList, unitByName, augmentTierBundle = {}, unitEquip
       name: c.name,
       source: 'jcc',
       tier: c.tier,
-      tierRank: TIER_RANK_MAP[c.tier] || 4,
+      tierRank: TIER_RANK_MAP[c.tier] ?? 4,
       avgRank: c.avgRank,
       top4Rate: c.top4Rate,
       top1Rate: c.top1Rate,
@@ -1161,8 +1161,8 @@ async function main() {
   const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
   const refreshStrategies = process.argv.includes('--refresh-strategies');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
-  const existingMeta = fs.existsSync(OUT_SRC_PATH)
-    ? JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'))
+  const existingMeta = fs.existsSync(OUT_PUBLIC_PATH)
+    ? JSON.parse(fs.readFileSync(OUT_PUBLIC_PATH, 'utf-8'))
     : null;
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
 
@@ -1176,8 +1176,8 @@ async function main() {
     `Fetched ${tierCount} augment tiers (platform=${augmentTierBundle.augmentTierPlatform || 'none'}, ver=${augmentTierBundle.augmentTierVersion || '-'})`
   );
 
-  if (augmentTiersOnly && fs.existsSync(OUT_SRC_PATH)) {
-    const existing = JSON.parse(fs.readFileSync(OUT_SRC_PATH, 'utf-8'));
+  if (augmentTiersOnly && fs.existsSync(OUT_PUBLIC_PATH)) {
+    const existing = JSON.parse(fs.readFileSync(OUT_PUBLIC_PATH, 'utf-8'));
     existing.meta = {
       ...existing.meta,
       updatedAt: new Date().toISOString(),
@@ -1193,7 +1193,6 @@ async function main() {
     }
     const jsonText = JSON.stringify(existing, null, 2) + '\n';
     fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
-    fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
     fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
     console.log('Updated augmentTiers on existing s19-meta.json.');
     return;
@@ -1224,6 +1223,7 @@ async function main() {
     ...basePayload,
     meta: {
       ...basePayload.meta,
+      audit: reviewFeed(existingMeta?.comps||[],basePayload.comps,existingMeta?.meta?.audit),
       ...(unitEquipsBundle.unitEquips
         ? {
             unitEquipsUpdatedAt: new Date().toISOString(),
@@ -1236,11 +1236,10 @@ async function main() {
   const jsonText = JSON.stringify(payload, null, 2) + '\n';
 
   fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
-  fs.writeFileSync(OUT_SRC_PATH, jsonText, 'utf-8');
   fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
   const eqUnitCount = payload.unitEquips ? Object.keys(payload.unitEquips).length : 0;
   console.log(
-    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers, ${eqUnitCount} unit equip profiles) to src/data and public/data.`
+    `Wrote s19-meta.json (${payload.comps.length} comps, ${Object.keys(payload.unitStrength).length} units scored, ${tierCount} augment tiers, ${eqUnitCount} unit equip profiles) to public/data.`
   );
 }
 

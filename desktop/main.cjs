@@ -131,24 +131,25 @@ async function fetchBufferWithTimeout(url, timeoutMs = 20000) {
   }
 }
 
-async function checkDesktopOtaUpdate() {
+async function checkDesktopOtaUpdate(device='') {
   if (otaCheckInFlight) return otaCheckInFlight;
   otaCheckInFlight = (async () => {
     try {
       const bust = Math.floor(Date.now() / 60000);
-      const manifestBuf = await fetchBufferWithTimeout(`${OTA_MANIFEST_URL}?t=${bust}`, 10000);
+      const manifestBuf = await fetchBufferWithTimeout(`${OTA_MANIFEST_URL}?t=${bust}&platform=windows&device=${encodeURIComponent(device)}&client=1.7.0`, 10000);
       const remote = JSON.parse(manifestBuf.toString('utf-8'));
       const version = typeof remote?.version === 'string' ? remote.version.trim() : '';
       const url = typeof remote?.url === 'string' ? remote.url.trim() : '';
       const sha256 = typeof remote?.sha256 === 'string' ? remote.sha256.trim().toLowerCase() : '';
-      if (!version || !url || !url.startsWith('https://')) {
+      if (!version) return { status:'up-to-date' };
+      if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(version) || !/^[a-f0-9]{64}$/.test(sha256) || !url.startsWith('https://jcc.74759809.xyz/ota/')) {
         return { status: 'error', error: 'Invalid OTA manifest' };
       }
-      if (version === currentActiveVersion || version === currentBuiltinVersion) {
+      if (version === currentActiveVersion) {
         return { status: 'up-to-date', version: currentActiveVersion };
       }
 
-      if (!isValidOtaBundle(version)) {
+      if (version !== currentBuiltinVersion && !isValidOtaBundle(version)) {
         const zipBuf = await fetchBufferWithTimeout(`${url}?v=${encodeURIComponent(version)}`, 30000);
         if (sha256) {
           const actual = crypto.createHash('sha256').update(zipBuf).digest('hex').toLowerCase();
@@ -180,8 +181,7 @@ async function checkDesktopOtaUpdate() {
         pendingVerify: false,
       });
       pruneOldOtaBundles(new Set([safeName, state.lastGoodVersion, currentActiveVersion].filter(Boolean)));
-      mainWin?.webContents.send('desktop:otaReady', { version: safeName });
-      return { status: 'ready', version: safeName };
+      return { status: 'ready', version: safeName, policy:remote.policy, notes:remote.notes };
     } catch (err) {
       return { status: 'error', error: err instanceof Error ? err.message : String(err) };
     } finally {
@@ -526,18 +526,18 @@ ipcMain.handle('desktop:confirmOtaReady', () => {
   return { version: currentActiveVersion };
 });
 
-ipcMain.handle('desktop:checkOtaUpdate', async () => {
-  return checkDesktopOtaUpdate();
+ipcMain.handle('desktop:checkOtaUpdate', async (_event,device) => {
+  return checkDesktopOtaUpdate(device);
 });
 
 ipcMain.handle('desktop:applyOtaUpdate', () => {
   const state = loadOtaState();
   const nextVer = state.stagedVersion || state.activeVersion;
-  if (!nextVer || !isValidOtaBundle(nextVer)) {
+  if (!nextVer || (nextVer !== currentBuiltinVersion && !isValidOtaBundle(nextVer))) {
     return { applied: false };
   }
   currentActiveVersion = nextVer;
-  currentDistRoot = path.join(otaBundlesRoot(), nextVer);
+  currentDistRoot = nextVer === currentBuiltinVersion ? resolveBuiltinDistDir() : path.join(otaBundlesRoot(), nextVer);
   saveOtaState({
     ...state,
     builtinVersion: currentBuiltinVersion,

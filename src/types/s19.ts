@@ -208,6 +208,7 @@ export interface MetaCompStrategy {
 export type CompTier = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
 export interface CompTierOverride {
+  revision?: string;
   tier?: CompTier;
   hidden?: boolean;
   rosterSig: string;
@@ -216,6 +217,14 @@ export interface CompTierOverride {
 }
 
 export interface CuratedCompRecord {
+  status?: 'draft'|'live'|'trash';
+  tags?:string;
+  pinUntil?:string;
+  publishAt?:string;
+  locked?:boolean;
+  order?:number;
+  quickImport?:boolean;
+  revision?: string;
   id: string;
   name: string;
   tier: CompTier;
@@ -246,6 +255,8 @@ export interface MetaComp {
   name: string;
   source: 'jcc' | 'curated' | 'custom';
   curated?: boolean;
+  tags?: string;
+  order?: number;
   pinned?: boolean;
   imageId?: string;
   imageUrl?: string;
@@ -320,6 +331,7 @@ export interface S19MetaData {
     source: string;
     version: string;
     compCount: number;
+    audit?:{id:string;name:string;changes:string[];signature:string}[];
     augmentTierPlatform?: string;
     augmentTierVersion?: string;
     unitEquipsUpdatedAt?: string;

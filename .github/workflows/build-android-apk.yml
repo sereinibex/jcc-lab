@@ -185,18 +185,8 @@ jobs:
               aligned-release.apk
             rm -f release.p12
           else
-            echo "No release keystore secret configured; falling back to debug keystore."
-            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey \
-              -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=JCC Lab Debug,O=JCC Lab,C=CN"
-            "$BUILD_TOOLS_DIR/apksigner" sign \
-              --ks debug.keystore \
-              --ks-key-alias androiddebugkey \
-              --ks-pass pass:android \
-              --key-pass pass:android \
-              --out JccLab-Android.apk \
-              aligned-release.apk
-            rm -f debug.keystore
+            echo "Android release signing credentials missing"
+            exit 1
           fi
 
           "$BUILD_TOOLS_DIR/apksigner" verify --print-certs JccLab-Android.apk

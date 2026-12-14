@@ -1,0 +1,76 @@
+import { corsPreflight, jsonResponse, digest } from './_shared.js';
+import { active, cut, bad, docs, uid, put, platforms, now } from './_ops.js';
+
+export const onRequestOptions = () => corsPreflight();
+export async function onRequestGet({ env }) {
+  const db = env.JCC_CURATED_DB;
+  if (!db) return bad('服务未配置', 503);
+  const [settings, notices, review] = await Promise.all(['config', 'notice', 'review'].map((k) => docs(db, k)));
+  return jsonResponse({
+    ok: true,
+    config: settings[0] || {},
+    notices: notices.filter((n) => n.enabled && active(n)),
+    review,
+  });
+}
+export async function onRequestPost({ request, env }) {
+  const db = env.JCC_CURATED_DB;
+  if (!db) return bad('服务未配置', 503);
+  if (Number(request.headers.get('Content-Length')) > 350000) return bad('内容过大');
+  const b = await request.json().catch(() => null);
+  if (!b) return bad('格式错误');
+  if (b.action === 'status') {
+    const row = await db
+      .prepare("SELECT payload FROM operations WHERE kind='feedback' AND id=?")
+      .bind(cut(b.id))
+      .first();
+    if (!row) return bad('未找到反馈');
+    const { reply, status } = JSON.parse(row.payload);
+    return jsonResponse({ ok: true, reply, status });
+  }
+  const day = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
+  if (b.action === 'count') {
+    const events = Object.entries(b.events || {})
+      .slice(0, 30)
+      .flatMap(([key, count]) => {
+        const [category, item] = key.split('|');
+        if (
+          !['页面', '详情', '复制', '分享', '更新下载', '更新启用', '公告已读'].includes(category) ||
+          !item ||
+          !Number.isInteger(count) ||
+          count < 1
+        )
+          return [];
+        return [
+          db
+            .prepare(
+              'INSERT INTO counters VALUES(?,?,?,?) ON CONFLICT(day,category,item) DO UPDATE SET total=total+excluded.total',
+            )
+            .bind(day, category, cut(item, 60), Math.min(count, 100)),
+        ];
+      });
+    if (events.length) await db.batch(events);
+    return jsonResponse({ ok: true });
+  }
+  const text = cut(b.text, 1500);
+  if (b.action !== 'submit' || text.length < 3) return bad('请至少填写 3 个字');
+  const kv = env.JCC_CURATED_KV;
+  const key = 'feedback-rate:' + (await digest(day + (request.headers.get('cf-connecting-ip') || 'dev')));
+  if (kv && (await kv.get(key))) return bad('提交过于频繁，请一分钟后再试', 429);
+  const id = uid();
+  if (kv) {
+    await kv.put(key, '1', { expirationTtl: 60 });
+    if (/^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.image) && b.image.length < 320000)
+      await kv.put('feedback:' + id, b.image, { expirationTtl: 2592000 });
+  }
+  await put(db, 'feedback', id, null, {
+    text,
+    category: cut(b.category, 16),
+    version: cut(b.version, 32),
+    platform: platforms.includes(b.platform) ? b.platform : 'web',
+    status: '待处理',
+    created: now(),
+    image: !!b.image,
+  });
+  return jsonResponse({ ok: true, id });
+}

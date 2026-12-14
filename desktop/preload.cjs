@@ -12,7 +12,7 @@ contextBridge.exposeInMainWorld('desktopAPI', {
   openExternal: (url) => ipcRenderer.invoke('desktop:openExternal', url),
   fetchJson: (url) => ipcRenderer.invoke('desktop:fetchJson', String(url)),
   confirmOtaReady: () => ipcRenderer.invoke('desktop:confirmOtaReady'),
-  checkOtaUpdate: () => ipcRenderer.invoke('desktop:checkOtaUpdate'),
+  checkOtaUpdate: device => ipcRenderer.invoke('desktop:checkOtaUpdate',device),
   applyOtaUpdate: () => ipcRenderer.invoke('desktop:applyOtaUpdate'),
   onOtaReady: (cb) => {
     const handler = (_ev, payload) => cb(payload);

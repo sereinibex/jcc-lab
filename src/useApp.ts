@@ -1,0 +1,468 @@
+import {useCommunity,visibleFeed} from './engine/useCommunity';
+import { Capacitor } from '@capacitor/core';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { reportAppVisit } from './engine/analyticsPing';
+import {
+  applyCompTierOverrides,
+  curatedRecordsToMetaComps,
+  fetchLatestCuratedComps,
+  getHiddenOfficialComps,
+  getInitialCuratedStore,
+  getSavedAdminToken,
+  saveCompHiddenState,
+  saveCompTierOverride,
+} from './engine/curatedSync';
+import {
+  fetchLatestMeta,
+  getInitialMetaData,
+  shouldAutoRefresh,
+} from './engine/metaSync';
+import {
+  fetchLatestNotices,
+  getInitialNoticesData,
+  getLastSeenNoticeId,
+  markNoticeSeen,
+} from './engine/noticesSync';
+import {
+  checkForOtaUpdate,
+  type OtaUpdateReady,
+} from './engine/otaUpdater';
+import { useAppStore, type SandboxEntry } from './store/useAppStore';
+import './types/desktop';
+import type {
+  CompTier,
+  CuratedCompsStore,
+  JccNoticesData,
+  MetaComp,
+  S19MetaData
+} from './types/s19';
+import { bundledMeta, bundledNotices, s19Data } from './bundledData';
+
+export function useApp() {
+  const {
+    state,
+    setState,
+    setTab,
+    toggleTheme,
+    toggleUnlocked,
+    ensureUnlocked,
+    resetUnlocked,
+    setEnsemble,
+  } = useAppStore();
+
+  const isDesktop = Boolean(window.desktopAPI?.isDesktop);
+  const isWebClient = !isDesktop && !Capacitor.isNativePlatform();
+  const [overlayMode, setOverlayMode] = useState(false);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [metaData, setMetaData] = useState<S19MetaData>(() => getInitialMetaData(bundledMeta));
+  const [noticesData, setNoticesData] = useState<JccNoticesData>(() =>
+    getInitialNoticesData(bundledNotices)
+  );
+  const [lastSeenNoticeId, setLastSeenNoticeId] = useState<string | null>(() =>
+    getLastSeenNoticeId()
+  );
+  const [noticesOpen, setNoticesOpen] = useState(false);
+  const [curatedStore, setCuratedStore] = useState<CuratedCompsStore>(() =>
+    getInitialCuratedStore()
+  );
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
+  const logoTapRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
+  const refreshingRef = useRef(false);
+  const [refreshingMeta, setRefreshingMeta] = useState(false);
+  const [otaUpdate, setOtaUpdate] = useState<OtaUpdateReady | null>(null);
+  const [otaDismissed, setOtaDismissed] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [detailModal, setDetailModal] = useState<
+    | { kind: 'unit'; name: string }
+    | { kind: 'trait'; name: string }
+    | { kind: 'equip'; id: number }
+    | null
+  >(null);
+
+  const inspectedUnit = useMemo(() => {
+    if (detailModal?.kind !== 'unit') return null;
+    return s19Data.units.find((u) => u.name === detailModal.name) || null;
+  }, [detailModal]);
+
+  const inspectedTrait = useMemo(() => {
+    if (detailModal?.kind !== 'trait') return null;
+    return s19Data.traits.find((t) => t.name === detailModal.name) || null;
+  }, [detailModal]);
+
+  const inspectedEquip = useMemo(() => {
+    if (detailModal?.kind !== 'equip') return null;
+    return (s19Data.equips || []).find((e) => e.id === detailModal.id) || null;
+  }, [detailModal]);
+
+  const inspectUnit = useCallback((name: string) => setDetailModal({ kind: 'unit', name }), []);
+  const inspectTrait = useCallback((name: string) => setDetailModal({ kind: 'trait', name }), []);
+  const inspectEquip = useCallback((id: number) => setDetailModal({ kind: 'equip', id }), []);
+
+  const latestNotice = noticesData.notices[0] || null;
+  const hasUnreadNotice = Boolean(latestNotice && latestNotice.id !== lastSeenNoticeId);
+
+  const openNotices = useCallback(() => {
+    setNoticesOpen(true);
+    if (latestNotice) {
+      markNoticeSeen(latestNotice.id);
+      setLastSeenNoticeId(latestNotice.id);
+    }
+  }, [latestNotice]);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const t = window.setTimeout(() => setToastMsg(null), 2400);
+    return () => window.clearTimeout(t);
+  }, [toastMsg]);
+
+  useEffect(() => {
+    const unsubOta = window.desktopAPI?.onOtaReady?.((payload) => {
+      if (!payload?.version) return;
+      setOtaUpdate({
+        hasUpdate: true,
+        version: payload.version,
+        apply: async () => {
+          await window.desktopAPI?.applyOtaUpdate();
+        },
+      });
+    });
+
+    const otaTimer = window.setTimeout(() => {
+      void checkForOtaUpdate().then((res) => {
+        if (res.hasUpdate) setOtaUpdate(res);
+      });
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(otaTimer);
+      unsubOta?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!window.desktopAPI?.onOverlayChange) return;
+    return window.desktopAPI.onOverlayChange((enabled) => {
+      setOverlayMode(enabled);
+    });
+  }, []);
+
+  const enterOverlay = useCallback(
+    async (
+      cardType?: 'smeech' | 'comps' | 'wiki' | 'unlocks',
+      opts?: { compId?: string; smeechIdx?: number }
+    ) => {
+      if (!window.desktopAPI) return;
+      setState((s) => ({
+        ...s,
+        ...(cardType ? { pinnedCardType: cardType } : {}),
+        ...(opts?.compId !== undefined ? { pinnedCompId: opts.compId } : {}),
+        ...(opts?.smeechIdx !== undefined ? { pinnedSmeechIndex: opts.smeechIdx } : {}),
+      }));
+      setOverlayMode(true);
+      await window.desktopAPI.setOverlayMode(true);
+      await window.desktopAPI.setOpacity(state.overlayOpacity);
+    },
+    [setState, state.overlayOpacity]
+  );
+
+  const exitOverlay = useCallback(async () => {
+    setOverlayMode(false);
+    await window.desktopAPI?.setOverlayMode(false);
+  }, []);
+
+  const community=useCommunity(state.tab,setTab);
+  const effectiveMetaData = useMemo<S19MetaData>(
+    () => ({
+      ...metaData,
+      comps: applyCompTierOverrides(visibleFeed(metaData,community), curatedStore.tierOverrides),
+    }),
+    [metaData, curatedStore.tierOverrides, community]
+  );
+
+  const hiddenOfficialComps = useMemo(
+    () => getHiddenOfficialComps(metaData.comps, curatedStore.tierOverrides),
+    [metaData.comps, curatedStore.tierOverrides]
+  );
+
+  const curatedMetaComps = useMemo(
+    () => curatedRecordsToMetaComps(curatedStore.comps, s19Data),
+    [curatedStore.comps]
+  );
+
+  const overlayMetaData = useMemo<S19MetaData>(() => {
+    if (!curatedMetaComps.length) return effectiveMetaData;
+    const pinnedCurated = curatedMetaComps.filter((c) => c.pinned !== false);
+    const normalCurated = curatedMetaComps.filter((c) => c.pinned === false);
+    const blended = [...normalCurated, ...effectiveMetaData.comps].sort(
+      (a, b) =>
+        a.tierRank - b.tierRank ||
+        (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
+        (b.top4Rate ?? 0) - (a.top4Rate ?? 0)
+    );
+    return {
+      ...effectiveMetaData,
+      comps: [...pinnedCurated, ...blended],
+    };
+  }, [curatedMetaComps, effectiveMetaData]);
+
+  const handleQuickTierOverride = useCallback(
+    async (comp: MetaComp, tier: CompTier | null) => {
+      const token = getSavedAdminToken();
+      if (!token) {
+        setIsAdminAuthed(false);
+        setAdminModalOpen(true);
+        showToast('请先验证版主口令');
+        return;
+      }
+      const res = await saveCompTierOverride(token, comp, tier, curatedStore.tierOverrides || {});
+      if (!res.ok) {
+        if (res.error.includes('口令')) setIsAdminAuthed(false);
+        showToast(res.error);
+        return;
+      }
+      setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
+      showToast(
+        tier ? `已将「${comp.name}」定级为 ${tier}，全端生效` : `已恢复「${comp.name}」默认评级`
+      );
+    },
+    [showToast, curatedStore.tierOverrides]
+  );
+
+  const handleQuickHideComp = useCallback(
+    async (comp: MetaComp) => {
+      const token = getSavedAdminToken();
+      if (!token) {
+        setIsAdminAuthed(false);
+        setAdminModalOpen(true);
+        showToast('请先验证版主口令');
+        return;
+      }
+      const res = await saveCompHiddenState(token, comp, true, curatedStore.tierOverrides || {});
+      if (!res.ok) {
+        if (res.error.includes('口令')) setIsAdminAuthed(false);
+        showToast(res.error);
+        return;
+      }
+      setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
+      showToast(`已下架「${comp.name}」（弈子不变不再抓取回来，可在后台恢复）`);
+    },
+    [showToast, curatedStore.tierOverrides]
+  );
+
+  const handleLogoTap = useCallback(() => {
+    const now = Date.now();
+    const prev = logoTapRef.current;
+    const count = now - prev.lastTs < 1500 ? prev.count + 1 : 1;
+    logoTapRef.current = { count, lastTs: now };
+    if (count >= 5) {
+      logoTapRef.current = { count: 0, lastTs: 0 };
+      setAdminModalOpen(true);
+    }
+  }, []);
+
+  const handleRefreshMeta = useCallback(
+    async (silent = false) => {
+      if (refreshingRef.current) return;
+      refreshingRef.current = true;
+      if (!silent) setRefreshingMeta(true);
+      try {
+        const [metaRes, noticeRes, curatedRes] = await Promise.all([
+          fetchLatestMeta(state.customMetaUrl, metaData),
+          fetchLatestNotices(noticesData),
+          fetchLatestCuratedComps(),
+        ]);
+        void checkForOtaUpdate().then((otaRes) => {
+          if (otaRes.hasUpdate) {
+            setOtaUpdate(otaRes);
+            setOtaDismissed(false);
+          }
+        });
+        if (noticeRes.ok) {
+          setNoticesData(noticeRes.data);
+        }
+        if (curatedRes.ok) {
+          setCuratedStore(curatedRes.store);
+        }
+        if (metaRes.ok) {
+          setMetaData(metaRes.data);
+          if (!silent) {
+            const curatedCount = curatedRes.ok ? curatedRes.store.comps.length : curatedStore.comps.length;
+            const totalCount = metaRes.data.comps.length + curatedCount;
+            showToast(
+              noticeRes.ok
+                ? `已同步最新阵容（${totalCount} 套）与更新公告`
+                : `已同步最新阵容（${totalCount} 套）`
+            );
+          }
+        } else if (curatedRes.ok && !silent) {
+          showToast(`已同步版主推荐（${curatedRes.store.comps.length} 套）`);
+        } else if (noticeRes.ok) {
+          if (!silent) {
+            showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
+          }
+        } else if (!silent) {
+          showToast(metaRes.error || '同步失败，当前显示本地最新数据');
+        }
+      } finally {
+        refreshingRef.current = false;
+        if (!silent) setRefreshingMeta(false);
+      }
+    },
+    [state.customMetaUrl, metaData, noticesData, curatedStore.comps.length, showToast]
+  );
+
+  useEffect(() => {
+    void reportAppVisit();
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        setAdminModalOpen(true);
+      }
+    } catch {
+      // ignore
+    }
+    if (shouldAutoRefresh()) {
+      void handleRefreshMeta(true);
+    } else if (!refreshingRef.current) {
+      void fetchLatestCuratedComps().then((res) => {
+        if (res.ok) setCuratedStore(res.store);
+      });
+    }
+  }, []);
+
+  useEffect(()=>{
+    const interval=window.setInterval(()=>{if(!document.hidden)void handleRefreshMeta(true)},(community.config.refresh||30)*60000);
+    return ()=>window.clearInterval(interval);
+  },[community.config.refresh,handleRefreshMeta]);
+
+  const handleSendToSandbox = useCallback(
+    (entries: SandboxEntry[], emblems: Record<string, number>) => {
+      setState((s) => ({
+        ...s,
+        tab: 'sandbox',
+        sandboxBoard: entries,
+        sandboxEmblems: emblems,
+      }));
+      showToast('已带入羁绊试算器');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setState, showToast]
+  );
+
+  const handleJumpToSandboxFromUnlocks = useCallback(
+    (entries: SandboxEntry[]) => {
+      setState((s) => ({
+        ...s,
+        tab: 'sandbox',
+        sandboxBoard: entries,
+      }));
+      showToast('已将关联弈子带入试算器');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setState, showToast]
+  );
+
+  const buildCompPivotStars = useCallback(
+    (unitNames: string[], threeStarUnits?: string[], prevStars?: Record<string, number>) => {
+      const threeSet = new Set(threeStarUnits || []);
+      const nextStars = { ...(prevStars || {}) };
+      for (const name of unitNames) {
+        const u = s19Data.units.find((x) => x.name === name);
+        if (threeSet.has(name)) {
+          nextStars[name] = 3;
+        } else if (u?.traits.includes('K/DA')) {
+          nextStars[name] = Math.max(2, nextStars[name] || 2);
+        }
+      }
+      return nextStars;
+    },
+    []
+  );
+
+  const handleSendCompToPivot = useCallback(
+    (unitNames: string[], threeStarUnits?: string[]) => {
+      setState((s) => {
+        const filtered = unitNames.filter((n) => n !== '史密奇');
+        const unlockedAdds = filtered.filter((name) => {
+          const u = s19Data.units.find((x) => x.name === name);
+          return Boolean(u && u.needUnlock);
+        });
+        return {
+          ...s,
+          tab: 'smeech',
+          smeechMode: 'pivot',
+          smeechSortBy: 'strength',
+          owned: filtered,
+          locked: [],
+          stars: buildCompPivotStars(filtered, threeStarUnits, s.stars),
+          unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
+        };
+      });
+      showToast('已带入改阵求解');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setState, showToast, buildCompPivotStars]
+  );
+
+  const handleSendCompToSandbox = useCallback(
+    (entries: SandboxEntry[]) => {
+      setState((s) => ({
+        ...s,
+        tab: 'sandbox',
+        sandboxBoard: entries,
+      }));
+      showToast('已带入试算器');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setState, showToast]
+  );
+
+  const handleSendToSmeechFromSandbox = useCallback(
+    (mode: 'add' | 'pivot') => {
+      setState((s) => {
+        const filtered = s.sandboxBoard.filter((b) => b.name !== '史密奇');
+        const stars = { ...s.stars };
+        for (const item of filtered) stars[item.name] = item.star;
+        const unlockedAdds = filtered
+          .filter((b) => {
+            const u = s19Data.units.find((x) => x.name === b.name);
+            return Boolean(u && u.needUnlock);
+          })
+          .map((b) => b.name);
+        return {
+          ...s,
+          tab: 'smeech',
+          smeechMode: mode,
+          owned: filtered.map((b) => b.name),
+          stars,
+          emblems: { ...s.sandboxEmblems },
+          unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
+        };
+      });
+      showToast('已发送到史密奇求解器');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setState, showToast]
+  );
+
+  return {
+    community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
+    effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
+    handleLogoTap, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
+    handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
+    hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
+    inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
+    noticesData, noticesOpen, openNotices, otaDismissed, otaUpdate, overlayMetaData, overlayMode,
+    refreshingMeta, resetUnlocked, setAdminModalOpen, setCuratedStore, setDetailModal,
+    setDownloadModalOpen, setEnsemble, setIsAdminAuthed, setNoticesOpen, setOtaDismissed, setState,
+    setTab, showToast, state, toastMsg, toggleTheme, toggleUnlocked,
+  };
+}
+
+export type AppModel = ReturnType<typeof useApp>;

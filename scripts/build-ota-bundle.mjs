@@ -38,6 +38,8 @@ function walkFiles(dir, relPrefix = '') {
       if (rel === 'ota' || rel.startsWith('ota/')) continue;
       out.push(...walkFiles(abs, rel));
     } else if (ent.isFile()) {
+      // Live feeds are fetched independently. The offline snapshots live in src/data.
+      if (rel === 'data/s19-meta.json' || rel === 'data/jcc-notices.json') continue;
       if (rel === 'ota-version.json') continue;
       out.push({ abs, rel });
     }
@@ -151,11 +153,13 @@ function main() {
   const version = `${pkg.version}-${shortHash}`;
   const builtAt = new Date().toISOString();
 
-  const versionJson = JSON.stringify({ version, builtAt }, null, 2) + '\n';
+  const versionJson = JSON.stringify({ version }, null, 2) + '\n';
   fs.writeFileSync(path.join(DIST_DIR, 'ota-version.json'), versionJson, 'utf-8');
   entries.push({ rel: 'ota-version.json', data: Buffer.from(versionJson, 'utf-8') });
 
-  const zipBuf = buildZipBuffer(entries, new Date(builtAt));
+  // Keep build time in the manifest only. Identical versions must produce
+  // identical ZIP bytes even when a client has a cached manifest.
+  const zipBuf = buildZipBuffer(entries, new Date('1980-01-01T00:00:00Z'));
   const zipSha256 = crypto.createHash('sha256').update(zipBuf).digest('hex');
 
   const otaDir = path.join(DIST_DIR, 'ota');

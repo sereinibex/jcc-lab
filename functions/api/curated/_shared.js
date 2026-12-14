@@ -31,6 +31,10 @@ async function sha256Bytes(text) {
   return new Uint8Array(digest);
 }
 
+export async function digest(value) {
+  return Array.from(await sha256Bytes(value), b=>b.toString(16).padStart(2,'0')).join('');
+}
+
 export async function verifyAdmin(request, env) {
   const expected = String(env?.ADMIN_PASSCODE || '').trim();
   if (!expected) {
@@ -39,6 +43,11 @@ export async function verifyAdmin(request, env) {
   const provided = String(request.headers.get('X-Admin-Token') || '').trim();
   if (!provided) {
     return { ok: false, status: 401, error: '请输入版主管理口令' };
+  }
+  if (provided.startsWith('session.') && env.JCC_CURATED_DB) {
+    const found=await env.JCC_CURATED_DB.prepare('SELECT expires FROM admin_sessions WHERE digest=?')
+      .bind(await digest(expected+provided)).first();
+    return found?.expires>Date.now()?{ok:true}:{ok:false,status:401,error:'管理口令已过期，请重新登录'};
   }
   const [a, b] = await Promise.all([sha256Bytes(provided), sha256Bytes(expected)]);
   let diff = 0;
@@ -51,48 +60,7 @@ export async function verifyAdmin(request, env) {
   return { ok: true };
 }
 
-export async function readCuratedStore(env) {
-  if (!env?.JCC_CURATED_KV) {
-    return { updatedAt: new Date(0).toISOString(), comps: [] };
-  }
-  const raw = await env.JCC_CURATED_KV.get(CURATED_LIST_KEY, { type: 'json' });
-  if (!raw || !Array.isArray(raw.comps)) {
-    return { updatedAt: new Date(0).toISOString(), comps: [] };
-  }
-  return {
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    comps: raw.comps,
-  };
-}
-
-export async function writeCuratedStore(env, comps) {
-  const payload = {
-    updatedAt: new Date().toISOString(),
-    comps,
-  };
-  await env.JCC_CURATED_KV.put(CURATED_LIST_KEY, JSON.stringify(payload));
-  return payload;
-}
-
 export const VALID_TIERS = new Set(['S+', 'S', 'A', 'B', 'C', 'D']);
-
-export async function readTierOverrides(env) {
-  if (!env?.JCC_CURATED_KV) return {};
-  const raw = await env.JCC_CURATED_KV.get(TIER_OVERRIDES_KEY, { type: 'json' });
-  if (!raw || typeof raw !== 'object') return {};
-  const map = raw.overrides && typeof raw.overrides === 'object' ? raw.overrides : raw;
-  return sanitizeTierOverrideMap(map);
-}
-
-export async function writeTierOverrides(env, overrides) {
-  const clean = sanitizeTierOverrideMap(overrides);
-  const payload = {
-    updatedAt: new Date().toISOString(),
-    overrides: clean,
-  };
-  await env.JCC_CURATED_KV.put(TIER_OVERRIDES_KEY, JSON.stringify(payload));
-  return { updatedAt: payload.updatedAt, tierOverrides: clean };
-}
 
 export function sanitizeTierOverrideEntry(raw) {
   if (!raw || typeof raw !== 'object') return null;
