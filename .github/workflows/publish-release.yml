@@ -1,0 +1,66 @@
+name: Publish Multi-Platform Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.7.0)'
+        required: true
+        default: 'v1.7.0'
+      win_run_id:
+        description: 'Windows build workflow run ID'
+        required: true
+      android_run_id:
+        description: 'Android build workflow run ID'
+        required: true
+      ios_run_id:
+        description: 'iOS build workflow run ID'
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows, Android & iOS artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release-raw release-out
+          gh run download "${{ inputs.win_run_id }}" -R "${{ github.repository }}" -D release-raw/win
+          gh run download "${{ inputs.android_run_id }}" -R "${{ github.repository }}" -D release-raw/android
+          gh run download "${{ inputs.ios_run_id }}" -R "${{ github.repository }}" -D release-raw/ios
+          find release-raw -type f \( -name "JccLab-Android.apk" -o -name "JccLab-unsigned.ipa" -o -name "JccLab-Win64.zip" -o -name "JccLab-Setup-*.exe" \) -exec cp {} release-out/ \;
+          ls -lh release-out
+          (cd release-out && sha256sum JccLab-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Upload assets and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          cat > release-notes.md <<'EOF'
+          ## 本次更新（v1.7.0）
+
+          - **智能对局助手（全新极简 UI）**：支持「这把玩什么」综合选阵与「装备反查阵容」，全面统一为 Antigravity 极简卡片风格，修正重复神器计分与带入试算器星级（2★）。
+          - **意见反馈与进度查询**：顶部新增反馈入口，可随时提交 Bug、阵容勘误或功能建议（支持附截图）并在本机查看处理回复。
+          - **全页面大屏自适应**：网页端移除大屏最大宽度限制，上分阵容、图鉴、解锁速查与智能对局助手在宽屏显示器下全幅铺满展示。
+          - **奖励表补全正名**：完整展示 **「作弊码（I / II / III）」** 各阶段奖励表与 **「大明星（金色星光秀）」** 奖励表。
+          - **全端体验与 OTA 升级优化**：修复原生壳版本号识别，恢复 Windows v1.7.0 桌面安装版与便携解压版同步发布，支持离线秒开与免重装热更新。
+
+          ## 下载说明
+          - **Windows 安装版**：`JccLab-Setup-1.7.0.exe`（内置半透明游戏悬浮置顶窗，`Alt + Q` 一键显隐）
+          - **Windows 便携解压版**：`JccLab-Win64.zip`
+          - **Android / 鸿蒙 4.x**：`JccLab-Android.apk`（签名版，可直接覆盖安装）
+          - **iOS 无签版**：`JccLab-unsigned.ipa`（支持巨魔商店永久安装或自签）
+          - **网页版 / PWA**：https://jcc.74759809.xyz
+          EOF
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-out/* -R "${{ github.repository }}" --clobber
+            gh release edit "$TAG" -R "${{ github.repository }}" --draft=false --latest --title "$TAG — 铲研所 · JCC Lab" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-out/* -R "${{ github.repository }}" --latest --title "$TAG — 铲研所 · JCC Lab" --notes-file release-notes.md
+          fi
