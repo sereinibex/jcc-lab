@@ -570,13 +570,13 @@ export async function compressImageToDataUrl(
   }
 }
 
-export async function compressFeedbackImage(file: Blob, maxChars = 420000): Promise<string> {
+export async function compressFeedbackImage(file: Blob, maxChars = 1400000): Promise<string> {
   const steps: Array<[number, number, number]> = [
-    [1080, 1800, 0.82],
-    [840, 1400, 0.72],
-    [680, 1100, 0.62],
-    [520, 900, 0.52],
-    [400, 720, 0.45],
+    [1440, 3200, 0.86],
+    [1200, 2600, 0.80],
+    [960, 2000, 0.72],
+    [720, 1500, 0.62],
+    [520, 1100, 0.52],
   ];
   let last = '';
   for (const [w, h, q] of steps) {

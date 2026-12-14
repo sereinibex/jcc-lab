@@ -131,8 +131,8 @@ export function CommunityBar({
     }
     wait(true);
     try {
-      const image = file ? await compressFeedbackImage(file, 420000) : '';
-      if (image.length >= 470000) throw new Error('图片过大，请换一张再试');
+      const image = file ? await compressFeedbackImage(file, 1400000) : '';
+      if (image.length >= 1490000) throw new Error('图片过大，请换一张再试');
       const res = await call<{ id: string }>('', {
         action: 'submit',
         category,
