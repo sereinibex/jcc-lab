@@ -6,6 +6,7 @@ import {
   Moon,
   Pin,
   RefreshCw,
+  ShieldCheck,
   Sun,
   X,
 } from 'lucide-react';
@@ -207,6 +208,19 @@ export const App: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-1.5 no-drag">
+            {isAdminAuthed && (
+              <button
+                type="button"
+                onClick={() => setAdminModalOpen(true)}
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-2 sm:px-2.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/18 active:scale-95"
+                aria-label="管理后台"
+                title="打开版主管理后台"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">管理后台</span>
+              </button>
+            )}
+
             {isWebClient && (
               <button
                 type="button"
