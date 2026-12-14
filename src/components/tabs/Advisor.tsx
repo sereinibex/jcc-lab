@@ -549,12 +549,19 @@ export default function Advisor({
 
           {/* Empty state */}
           {!ranked.length && (
-            <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] py-14 text-center">
+            <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-14 text-center">
               <Search className="mx-auto mb-2.5 h-6 w-6 text-[var(--text-muted)]" />
-              <p className="text-xs font-medium text-[var(--text-secondary)]">
-                {reverse && !gear.length
-                  ? '请在左侧先选择至少一件散件或成装，系统将自动反查最优上分阵容'
-                  : '当前筛选条件下没有匹配的阵容，试试放宽梯度或调整条件'}
+              <p className="text-xs leading-relaxed font-medium text-[var(--text-secondary)]">
+                {reverse && !gear.length ? (
+                  <>
+                    请在
+                    <span className="lg:hidden">上方</span>
+                    <span className="hidden lg:inline">左侧</span>
+                    先选择至少一件散件或成装，系统将自动反查最优上分阵容
+                  </>
+                ) : (
+                  '当前筛选条件下没有匹配的阵容，试试放宽梯度或调整条件'
+                )}
               </p>
             </div>
           )}

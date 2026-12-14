@@ -36,6 +36,7 @@ export function CommunityBar({
   const [busy, wait] = useState(false);
   const [checking, setChecking] = useState(false);
   const [closed, hide] = useState<string[]>([]);
+  const [activeNoticeId, setActiveNoticeId] = useState<string | null>(null);
   const [reply, status] = useState<{ state: string; text: string } | null>(null);
   const [copiedId, setCopiedId] = useState(false);
   const [time, setTime] = useState(Date.now);
@@ -81,22 +82,42 @@ export function CommunityBar({
   const notice = data.notices.find((n) => {
     if (
       (n.platform !== 'all' && n.platform !== platform()) ||
+      closed.includes(n.id) ||
       closed.includes(n.revision) ||
       Date.parse(n.end) <= time
     )
       return false;
+    if (activeNoticeId === n.id) return true;
     try {
-      return !n.once || !localStorage.getItem('notice:' + n.revision);
+      return (
+        !n.once ||
+        (!localStorage.getItem('notice-seen:' + n.id) &&
+          !localStorage.getItem('notice:' + n.revision))
+      );
     } catch {
       return true;
     }
   });
 
+  // Immediately lock once-only notices in localStorage on first display so they NEVER appear twice
+  useEffect(() => {
+    if (!notice || !notice.once) return;
+    if (activeNoticeId !== notice.id) setActiveNoticeId(notice.id);
+    try {
+      localStorage.setItem('notice-seen:' + notice.id, '1');
+      localStorage.setItem('notice:' + notice.revision, '1');
+    } catch {
+      /* private mode */
+    }
+  }, [notice, activeNoticeId]);
+
   function dismiss() {
     if (!notice) return;
-    hide([...closed, notice.revision]);
+    hide((prev) => [...prev, notice.id, notice.revision]);
+    setActiveNoticeId(null);
     count('公告已读', notice.title);
     try {
+      localStorage.setItem('notice-seen:' + notice.id, '1');
       localStorage.setItem('notice:' + notice.revision, '1');
     } catch {
       /* private mode */
@@ -194,16 +215,29 @@ export function CommunityBar({
                 </button>
               </div>
               <div className="p-4 space-y-4">
-                <p className="max-h-60 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="max-h-72 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
                   {notice.text}
                 </p>
-                <button
-                  type="button"
-                  onClick={dismiss}
-                  className="w-full rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
-                >
-                  我知道了
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      dismiss();
+                      show(true);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    去提意见
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismiss}
+                    className="rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                  >
+                    我知道了
+                  </button>
+                </div>
               </div>
             </div>
           </div>
