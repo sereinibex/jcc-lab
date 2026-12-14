@@ -1,5 +1,5 @@
 import {
-  Bell, MessageSquare,
+  MessageSquare,
   Download,
   Maximize2,
   Minus,
@@ -220,22 +220,15 @@ export const App: React.FC = () => {
               </button>
             )}
 
-            <button type="button" aria-label="意见反馈" title="意见反馈" onClick={()=>showFeedback(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]">
-              <MessageSquare size={15}/>
-            </button>
             <button
               type="button"
-              onClick={openNotices}
-              className="relative inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
-              title="查看金铲铲官方更新与热修公告"
-              aria-label="更新公告"
+              onClick={() => showFeedback(true)}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
+              title="提交意见反馈或查询回复进度"
+              aria-label="意见反馈"
             >
-              <Bell className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">更新公告</span>
-              {hasUnreadNotice && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-rose)]" />
-              )}
+              <MessageSquare className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">意见反馈</span>
             </button>
 
             <button
