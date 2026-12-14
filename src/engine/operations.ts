@@ -55,6 +55,7 @@ export interface Feedback extends Doc {
   status: string;
   created: string;
   image: boolean;
+  imageCount?: number;
   merged: string;
 }
 export interface Release extends Doc {

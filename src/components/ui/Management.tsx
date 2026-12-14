@@ -253,7 +253,7 @@ function Notices({ ctx }: { ctx: Console }) {
 function Ticket({ f, ctx }: { f: Feedback; ctx: Console }) {
   const [reply, set] = useState(f.reply || '');
   const [status, change] = useState(f.status);
-  const [image, show] = useState('');
+  const [images, showImages] = useState<string[]>([]);
   const [merged, merge] = useState(f.merged || '');
   return (
     <article className="work-line">
@@ -266,19 +266,31 @@ function Ticket({ f, ctx }: { f: Feedback; ctx: Console }) {
         </small>
       </div>
       <p className="my-2 whitespace-pre-wrap">{f.text}</p>
-      {f.image && (
+      {f.image && !images.length && (
         <button
-          className="action"
+          className="action mb-2"
           onClick={() =>
-            call<{ image: string }>(ctx.model.token, { action: 'image', id: f.id })
-              .then((x) => show(x.image))
+            call<{ image?: string; images?: string[] }>(ctx.model.token, { action: 'image', id: f.id })
+              .then((x) => showImages(x.images?.length ? x.images : x.image ? [x.image] : []))
               .catch(ctx.fail)
           }
         >
-          查看截图
+          {f.imageCount && f.imageCount > 1 ? `查看 ${f.imageCount} 张截图` : '查看截图'}
         </button>
       )}
-      {image && <img src={image} className="max-h-72" alt="反馈截图" />}
+      {images.length > 0 && (
+        <div className="mb-2.5 flex flex-wrap gap-2">
+          {images.map((src, idx) => (
+            <a key={idx} href={src} target="_blank" rel="noopener noreferrer" title="点击查看大图">
+              <img
+                src={src}
+                className="max-h-72 rounded-xl border border-[var(--border-hairline)] object-contain bg-[var(--bg-subtle)]"
+                alt={`反馈截图 ${idx + 1}`}
+              />
+            </a>
+          ))}
+        </div>
+      )}
       <textarea rows={2} value={reply} onChange={(e) => set(e.target.value)} placeholder="回复用户" />
       <div className="work-row mt-2">
         <label>

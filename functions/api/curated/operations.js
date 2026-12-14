@@ -44,8 +44,18 @@ export async function onRequestPost(ctx) {
       });
       break;
     case 'image': {
-      const image = await env.JCC_CURATED_KV.get('feedback:' + id);
-      return image ? jsonResponse({ ok: true, image }) : bad('截图已过期');
+      const raw = await env.JCC_CURATED_KV.get('feedback:' + id);
+      if (!raw) return bad('截图已过期');
+      let images = [raw];
+      if (raw.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) images = parsed.filter((x) => typeof x === 'string');
+        } catch {
+          images = [raw];
+        }
+      }
+      return jsonResponse({ ok: true, image: images[0] || '', images });
     }
     case 'approveAll': {
       if (!Array.isArray(b.changes) || b.changes.length > 150) return bad('无效的批次');

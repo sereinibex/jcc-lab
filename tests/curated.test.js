@@ -219,6 +219,25 @@ it('invokes context.waitUntil with proper receiver when pushing feedback notific
     expect(body.id).toBeTruthy();
     expect(waitPromise).toBeInstanceOf(Promise);
     await waitPromise;
+
+    // Verify batch status query returns submitted text, category and status
+    const stRes = await communityPost({
+      env: ctx.env,
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'status', ids: [body.id] }),
+      }),
+    });
+    expect(stRes.status).toBe(200);
+    const stBody = await stRes.json();
+    expect(stBody.items).toHaveLength(1);
+    expect(stBody.items[0]).toMatchObject({
+      id: body.id,
+      category: '功能建议',
+      text: '测试提交反馈正常返回',
+      status: '待处理',
+    });
   } finally {
     globalThis.fetch = origFetch;
   }
