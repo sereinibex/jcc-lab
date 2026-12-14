@@ -13,7 +13,7 @@ export async function onRequestGet({ env }) {
     review,
   });
 }
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const db = env.JCC_CURATED_DB;
   if (!db) return bad('服务未配置', 503);
   if (Number(request.headers.get('Content-Length')) > 350000) return bad('内容过大');
@@ -73,14 +73,45 @@ export async function onRequestPost({ request, env }) {
       hasImage = true;
     }
   }
+  const category = cut(b.category, 16) || '反馈';
+  const platform = platforms.includes(b.platform) ? b.platform : 'web';
   await put(db, 'feedback', id, null, {
     text,
-    category: cut(b.category, 16),
+    category,
     version: cut(b.version, 32),
-    platform: platforms.includes(b.platform) ? b.platform : 'web',
+    platform,
     status: '待处理',
     created: now(),
     image: hasImage,
   });
+  const barkUrl = typeof env.BARK_URL === 'string' ? env.BARK_URL.trim().replace(/\/+$/, '') : '';
+  if (barkUrl) {
+    const platName = { web: '网页', ios: 'iOS', android: '安卓', windows: 'Win' }[platform] || platform;
+    const summary = text.length > 120 ? text.slice(0, 120) + '…' : text;
+    const notify = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      try {
+        await fetch(barkUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify({
+            title: `铲研所新反馈 · ${category}`,
+            body: `[${platName}${hasImage ? ' · 含截图' : ''}] ${summary}`,
+            group: '铲研所反馈',
+            icon: 'https://jcc.74759809.xyz/icons/icon-192.png',
+            url: 'https://jcc.74759809.xyz/?admin=1',
+          }),
+          signal: controller.signal,
+        });
+      } catch {
+        /* Never block or fail feedback submission if Bark is unreachable. */
+      } finally {
+        clearTimeout(timer);
+      }
+    })();
+    if (typeof waitUntil === 'function') waitUntil(notify);
+    else void notify;
+  }
   return jsonResponse({ ok: true, id });
 }
