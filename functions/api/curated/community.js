@@ -13,12 +13,13 @@ export async function onRequestGet({ env }) {
     review,
   });
 }
-export async function onRequestPost({ request, env, waitUntil }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const db = env.JCC_CURATED_DB;
   if (!db) return bad('服务未配置', 503);
-  if (Number(request.headers.get('Content-Length')) > 350000) return bad('内容过大');
+  if (Number(request.headers.get('Content-Length')) > 520000) return bad('内容过大');
   const raw = await request.text().catch(() => null);
-  if (raw === null || raw.length > 350000) return bad('内容过大');
+  if (raw === null || raw.length > 520000) return bad('内容过大');
   let b = null;
   try {
     b = JSON.parse(raw);
@@ -68,7 +69,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let hasImage = false;
   if (kv) {
     await kv.put(key, '1', { expirationTtl: 60 });
-    if (typeof b.image === 'string' && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.image) && b.image.length < 320000) {
+    if (typeof b.image === 'string' && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.image) && b.image.length < 480000) {
       await kv.put('feedback:' + id, b.image, { expirationTtl: 2592000 });
       hasImage = true;
     }
@@ -110,8 +111,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
         clearTimeout(timer);
       }
     })();
-    if (typeof waitUntil === 'function') waitUntil(notify);
-    else void notify;
+    if (typeof context.waitUntil === 'function') {
+      try {
+        context.waitUntil(notify);
+      } catch {
+        /* ignore waitUntil failure */
+      }
+    } else {
+      void notify;
+    }
   }
   return jsonResponse({ ok: true, id });
 }

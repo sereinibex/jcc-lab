@@ -11,7 +11,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { compressImageToDataUrl } from '../../engine/curatedSync';
+import { compressFeedbackImage } from '../../engine/curatedSync';
 import { call, count, type PublicData } from '../../engine/operations';
 import { platform } from '../../engine/useCommunity';
 import { getOrCreateAnonDeviceId } from '../../engine/analyticsPing';
@@ -131,8 +131,8 @@ export function CommunityBar({
     }
     wait(true);
     try {
-      const image = file ? await compressImageToDataUrl(file, 720, 1200) : '';
-      if (image.length >= 320000) throw new Error('截图较大，请裁剪后再试');
+      const image = file ? await compressFeedbackImage(file, 420000) : '';
+      if (image.length >= 470000) throw new Error('图片过大，请换一张再试');
       const res = await call<{ id: string }>('', {
         action: 'submit',
         category,
@@ -141,7 +141,11 @@ export function CommunityBar({
         version: '1.7.0',
         platform: platform(),
       });
-      localStorage.setItem('last-feedback', res.id);
+      try {
+        localStorage.setItem('last-feedback', res.id);
+      } catch {
+        /* ignore private mode */
+      }
       set('');
       attach(undefined);
       status(null);

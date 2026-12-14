@@ -190,6 +190,40 @@ it('rejects stale restore without creating orphan backups or bypassing guard on 
   expect(dash2.backups.length).toBe(backupCountBefore);
 });
 
+import { onRequestPost as communityPost } from '../functions/api/curated/community.js';
+it('invokes context.waitUntil with proper receiver when pushing feedback notifications', async () => {
+  let waitPromise = null;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('{"code":200}');
+  try {
+    const ctx = {
+      env: {
+        ...env,
+        JCC_CURATED_KV: { get: async () => null, put: async () => {} },
+        BARK_URL: 'https://api.day.app/test-key',
+      },
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'submit', category: '功能建议', text: '测试提交反馈正常返回', platform: 'web' }),
+      }),
+      waitUntil(p) {
+        if (this !== ctx) throw new TypeError('Illegal invocation');
+        waitPromise = p;
+      },
+    };
+    const res = await communityPost(ctx);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.ok).toBe(true);
+    expect(body.id).toBeTruthy();
+    expect(waitPromise).toBeInstanceOf(Promise);
+    await waitPromise;
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
 it('rejects a stale review decision without approving other items in the batch', async () => {
   const a = { id: 'a', value: { report: 'today', signature: 'one' } };
   const b = { id: 'b', value: { report: 'today', signature: 'two' } };

@@ -535,7 +535,8 @@ export function curatedRecordsToMetaComps(
 export async function compressImageToDataUrl(
   file: Blob,
   maxWidth = 1600,
-  maxHeight = 3200
+  maxHeight = 3200,
+  quality = 0.86
 ): Promise<string> {
   const objectUrl = URL.createObjectURL(file);
   try {
@@ -559,14 +560,30 @@ export async function compressImageToDataUrl(
     if (!ctx) throw new Error('浏览器不支持图片处理');
     ctx.drawImage(img, 0, 0, width, height);
 
-    const webp = canvas.toDataURL('image/webp', 0.86);
+    const webp = canvas.toDataURL('image/webp', quality);
     if (webp.startsWith('data:image/webp;base64,')) {
       return webp;
     }
-    return canvas.toDataURL('image/jpeg', 0.86);
+    return canvas.toDataURL('image/jpeg', quality);
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
+}
+
+export async function compressFeedbackImage(file: Blob, maxChars = 420000): Promise<string> {
+  const steps: Array<[number, number, number]> = [
+    [1080, 1800, 0.82],
+    [840, 1400, 0.72],
+    [680, 1100, 0.62],
+    [520, 900, 0.52],
+    [400, 720, 0.45],
+  ];
+  let last = '';
+  for (const [w, h, q] of steps) {
+    last = await compressImageToDataUrl(file, w, h, q);
+    if (last.length <= maxChars) return last;
+  }
+  return last;
 }
 
 export interface AiParsedCompDraft {
