@@ -62,7 +62,7 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
 
       {/* DESKTOP MASTER-DETAIL WORKSPACE (lg+) */}
       <div
-        className={`hidden lg:grid lg:grid-cols-[310px_1fr] xl:grid-cols-[340px_1fr] lg:gap-4 ${desktopPaneHeight}`}
+        className={`hidden lg:grid lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] 2xl:grid-cols-[400px_1fr] lg:gap-4 ${desktopPaneHeight}`}
       >
         {/* Left Scrollable Master List */}
         <aside className="flex flex-col min-h-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)]">

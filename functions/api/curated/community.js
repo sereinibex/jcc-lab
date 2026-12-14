@@ -17,8 +17,15 @@ export async function onRequestPost({ request, env }) {
   const db = env.JCC_CURATED_DB;
   if (!db) return bad('服务未配置', 503);
   if (Number(request.headers.get('Content-Length')) > 350000) return bad('内容过大');
-  const b = await request.json().catch(() => null);
-  if (!b) return bad('格式错误');
+  const raw = await request.text().catch(() => null);
+  if (raw === null || raw.length > 350000) return bad('内容过大');
+  let b = null;
+  try {
+    b = JSON.parse(raw);
+  } catch {
+    b = null;
+  }
+  if (!b || typeof b !== 'object') return bad('格式错误');
   if (b.action === 'status') {
     const row = await db
       .prepare("SELECT payload FROM operations WHERE kind='feedback' AND id=?")
@@ -58,10 +65,13 @@ export async function onRequestPost({ request, env }) {
   const key = 'feedback-rate:' + (await digest(day + (request.headers.get('cf-connecting-ip') || 'dev')));
   if (kv && (await kv.get(key))) return bad('提交过于频繁，请一分钟后再试', 429);
   const id = uid();
+  let hasImage = false;
   if (kv) {
     await kv.put(key, '1', { expirationTtl: 60 });
-    if (/^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.image) && b.image.length < 320000)
+    if (typeof b.image === 'string' && /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(b.image) && b.image.length < 320000) {
       await kv.put('feedback:' + id, b.image, { expirationTtl: 2592000 });
+      hasImage = true;
+    }
   }
   await put(db, 'feedback', id, null, {
     text,
@@ -70,7 +80,7 @@ export async function onRequestPost({ request, env }) {
     platform: platforms.includes(b.platform) ? b.platform : 'web',
     status: '待处理',
     created: now(),
-    image: !!b.image,
+    image: hasImage,
   });
   return jsonResponse({ ok: true, id });
 }

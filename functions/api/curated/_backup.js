@@ -23,6 +23,9 @@ export async function restore(db, id, seq) {
   if (!row) return false;
   const saved = JSON.parse(row.payload);
   if (saved.format !== 1) return false;
+  const latest = await db.prepare('SELECT COALESCE(MAX(seq),0) AS s FROM activity').first();
+  if ((latest?.s ?? 0) !== seq) return false;
+  await db.prepare("INSERT OR IGNORE INTO curated_records VALUES('seed','v1','','{}')").run();
   await backup(db);
   const statements = [
     db

@@ -205,25 +205,42 @@ export function CuratedAdminModal(props: CuratedAdminModalProps) {
         </button>
       </header>
       {!m.authed ? (
-        <form className="work-panel grid gap-4 m-auto w-[min(92%,380px)]" onSubmit={m.handleLogin}>
-          <h2>管理员登录</h2>
-          <label>
-            管理口令
-            <input
-              autoFocus
-              type="password"
-              autoComplete="current-password"
-              value={m.passcodeInput}
-              onChange={(e) => m.setPasscodeInput(e.target.value)}
-              placeholder="输入版主口令..."
-            />
-          </label>
-          <small>会话仅在当前窗口保存，最长 12 小时。</small>
-          {m.authError && <p role="alert">{m.authError}</p>}
-          <button className="action primary" disabled={m.verifying}>
-            验证并进入管理
-          </button>
-        </form>
+        <div className="flex flex-1 items-center justify-center p-4">
+          <form
+            className="w-full max-w-sm rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-xl space-y-4"
+            onSubmit={m.handleLogin}
+          >
+            <div className="space-y-1">
+              <h2 className="text-base font-bold text-[var(--text-primary)]">管理员登录</h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                输入版主口令进入运营控制台，会话仅在当前窗口保存（最长 12 小时）。
+              </p>
+            </div>
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[var(--text-secondary)]">管理口令</span>
+              <input
+                autoFocus
+                type="password"
+                autoComplete="current-password"
+                value={m.passcodeInput}
+                onChange={(e) => m.setPasscodeInput(e.target.value)}
+                placeholder="输入版主口令..."
+                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)] focus:bg-[var(--bg-surface)]"
+              />
+            </label>
+            {m.authError && (
+              <p role="alert" className="rounded-xl bg-[var(--accent-rose-soft)] px-3 py-2 text-xs font-medium text-[var(--accent-rose)]">
+                {m.authError}
+              </p>
+            )}
+            <button
+              className="w-full rounded-xl bg-[var(--accent-solid)] py-2.5 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90 disabled:opacity-50"
+              disabled={m.verifying}
+            >
+              {m.verifying ? '正在验证…' : '验证并进入管理'}
+            </button>
+          </form>
+        </div>
       ) : (
         <div className="ops-main">
           <nav className="ops-nav">

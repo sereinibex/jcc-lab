@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
     createdAt: old?.createdAt || now, updatedAt: now };
   if (!await change(env.JCC_CURATED_DB, 'comp', record.id, body.revision, record)) return conflict();
   const saved = await snapshot(env);
-  return jsonResponse({ ok: true, savedId:record.id, comp: saved.comps.find(c => c.id === record.id), ...saved });
+  return jsonResponse({ ok: true, savedId:record.id, comp: saved.comps.find(c => c.id === record.id) || record, ...saved });
 }
 
 export async function onRequestDelete({ request, env }) {

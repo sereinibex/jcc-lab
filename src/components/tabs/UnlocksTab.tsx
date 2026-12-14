@@ -186,7 +186,7 @@ export const UnlocksTab: React.FC<UnlocksTabProps> = ({
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 items-start">
         {filtered.map((info) => {
           const isUnlocked = unlockedSet.has(info.unit.name);
           const isExpanded = expandedName === info.unit.name;

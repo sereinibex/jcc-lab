@@ -80,6 +80,18 @@ async function getCurrentBundleVersion(): Promise<string> {
   }
 }
 
+async function getNativeClientVersion(): Promise<string> {
+  try {
+    const cur = await CapacitorUpdater.current();
+    if (typeof cur?.native === 'string' && /^\d+\.\d+\.\d+/.test(cur.native)) {
+      return cur.native.trim();
+    }
+  } catch {
+    // fallback if native plugin doesn't return shell version
+  }
+  return '1.7.0';
+}
+
 export function checkForOtaUpdate(): Promise<OtaCheckResult> {
   if (inFlightCheck) return inFlightCheck;
 
@@ -104,10 +116,13 @@ export function checkForOtaUpdate(): Promise<OtaCheckResult> {
       }
 
       if (Capacitor.isNativePlatform()) {
-        const currentVersion = await getCurrentBundleVersion();
+        const [currentVersion, clientVersion] = await Promise.all([
+          getCurrentBundleVersion(),
+          getNativeClientVersion(),
+        ]);
         const bust = Math.floor(Date.now() / 60000);
         const manifestRes = await CapacitorHttp.get({
-          url: `${OTA_MANIFEST_URL}?t=${bust}&platform=${Capacitor.getPlatform()}&device=${encodeURIComponent(getOrCreateAnonDeviceId())}&client=1.7.0`,
+          url: `${OTA_MANIFEST_URL}?t=${bust}&platform=${Capacitor.getPlatform()}&device=${encodeURIComponent(getOrCreateAnonDeviceId())}&client=${encodeURIComponent(clientVersion)}`,
           connectTimeout: 8000,
           readTimeout: 10000,
           headers: { Accept: 'application/json' },

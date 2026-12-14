@@ -165,6 +165,31 @@ it('invalidates revoked admin sessions', async () => {
   expect((await check('read')).status).toBe(401);
 });
 
+it('rejects stale restore without creating orphan backups or bypassing guard on unseeded DB', async () => {
+  const freshEnv = {
+    ADMIN_PASSCODE: 'test',
+    JCC_CURATED_DB: database(),
+    JCC_CURATED_KV: { get: async () => null, put: async () => {} },
+  };
+  const opFresh = (action, params = {}) =>
+    operations({
+      env: freshEnv,
+      request: new Request('https://example.org/', {
+        method: 'POST',
+        body: JSON.stringify({ action, ...params }),
+        headers: { 'X-Admin-Token': 'test' },
+      }),
+    });
+  await opFresh('notice', { value: { title: 'n1', text: 'body', enabled: true, platform: 'all' } });
+  await opFresh('backup');
+  const dash1 = await (await opFresh('read')).json();
+  const backupCountBefore = dash1.backups.length;
+  const staleRes = await opFresh('restore', { id: dash1.backups[0].id, seq: 0 });
+  expect(staleRes.status).toBe(409);
+  const dash2 = await (await opFresh('read')).json();
+  expect(dash2.backups.length).toBe(backupCountBefore);
+});
+
 it('rejects a stale review decision without approving other items in the batch', async () => {
   const a = { id: 'a', value: { report: 'today', signature: 'one' } };
   const b = { id: 'b', value: { report: 'today', signature: 'two' } };

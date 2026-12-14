@@ -125,7 +125,7 @@ export const App: React.FC = () => {
       <>
         <React.Suspense fallback={<div>正在加载悬浮窗…</div>}>
           <FloatingOverlayCard
-            solverMeta={metaData}
+            solverMeta={effectiveMetaData}
             data={s19Data}
             metaData={overlayMetaData}
             state={state}
@@ -347,11 +347,11 @@ export const App: React.FC = () => {
         </aside>
 
         <main ref={main} className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
-          <div className="mx-auto w-full max-w-[1440px]">
-            <React.Suspense fallback={<div role="status">正在加载…</div>}>
+          <div className="w-full">
+            <React.Suspense fallback={<div role="status" className="py-8 text-center text-xs text-[var(--text-muted)]">正在加载…</div>}>
               {state.tab === 'advisor'&&<Advisor data={s19Data} meta={overlayMetaData} owned={state.owned} unlocked={state.unlocked}
                 weights={community.config.weights} limit={community.config.limit} onInspect={inspectUnit} onEquip={inspectEquip}
-                onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>setState(s=>({...s,tab:'sandbox',sandboxBoard:c.units.map(u=>({name:u.name,star:u.star||(u.isThreeStar?3:1)})),sandboxEmblems:{},sandboxLevel:Math.min(11,Math.max(6,c.units.reduce((n,u)=>n+(s19Data.units.find(x=>x.name===u.name)?.slots||1),0)))}))}/>}
+                onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>setState(s=>({...s,tab:'sandbox',sandboxBoard:c.units.map(u=>({name:u.name,star:u.star||(u.isThreeStar?3:2)})),sandboxEmblems:{},sandboxLevel:Math.min(11,Math.max(6,c.units.reduce((n,u)=>n+(s19Data.units.find(x=>x.name===u.name)?.slots||1),0)))}))}/>}
               {state.tab === 'smeech' && (
                 <SmeechTab
                   data={s19Data}

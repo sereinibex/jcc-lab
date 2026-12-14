@@ -313,14 +313,14 @@ const REWARD_TABLE_SPECS = [
   {
     rawKey: '秘籍口令',
     id: 'cheatcode',
-    name: '秘籍口令',
-    subtitle: '各阶段白银 / 黄金 / 棱彩秘籍口令对应奖励',
+    name: '作弊码（I / II / III）',
+    subtitle: '各阶段白银「作弊码」/ 黄金「作弊码 II」/ 棱彩「作弊码 III」完成指令对应奖励',
     category: 'augment',
   },
   {
     rawKey: '金色星光秀',
     id: 'staroftheshow',
-    name: '金色星光秀',
+    name: '大明星（金色星光秀）',
     subtitle: '可选英雄 + 对应纹章组合奖励表',
     category: 'augment',
   },
@@ -428,6 +428,9 @@ function normalizeRewardLabel(rawLabel, tableId) {
   }
   if (tableId === 'tango' && /^[A-Za-z][^·]*·\s*/.test(s)) {
     return s.replace(/^[A-Za-z][^·]*·\s*/, '彩蛋 · ');
+  }
+  if (tableId === 'cheatcode') {
+    return s.replace(/秘籍口令/g, '作弊码');
   }
   if (/^\d+\s+Traits$/i.test(s)) {
     return s.replace(/Traits/i, '个羁绊');

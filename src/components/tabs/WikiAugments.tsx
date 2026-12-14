@@ -97,7 +97,7 @@ export function WikiAugments({ model }: { model: WikiModel }) {
           <span>{metaData.meta.augmentTierVersion} 符文强度榜</span>
         )}
       </div>
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {filteredAugments.map((aug) => {
           const tStyle = augmentTierStyle(aug.tier);
           const rankInfo = augmentTiersMap[aug.id];

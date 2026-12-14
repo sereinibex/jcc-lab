@@ -72,7 +72,7 @@ export function WikiUnits({ model }: { model: WikiModel }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {filteredUnits.map((u) => {
           const strength = metaData.unitStrength[u.name];
           const profile = unitEquipsMap[u.name];

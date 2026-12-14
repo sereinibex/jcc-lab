@@ -112,7 +112,7 @@ export async function dashboard(env, warning = '') {
   const [store, all, activity, backups, metrics, sessions] = await Promise.all([
     snapshot(env, true),
     db
-      .prepare("SELECT * FROM operations WHERE kind!='receipt' ORDER BY json_extract(payload,'$.updatedAt') DESC")
+      .prepare("SELECT * FROM operations WHERE kind!='receipt' ORDER BY json_extract(payload,'$.updatedAt') DESC LIMIT 500")
       .all(),
     db.prepare('SELECT seq,kind,id,action,at FROM activity ORDER BY seq DESC LIMIT 100').all(),
     db.prepare('SELECT id,created FROM backups ORDER BY created DESC LIMIT 30').all(),

@@ -34,6 +34,25 @@ it('never spends a component twice and distinguishes spare parts', () => {
   expect(run([1, 1, 1, 2])[0].matches).toHaveLength(2);
   expect(run([3, 3])[0].gear).toBe(0.5);
 });
+it('does not double-count duplicate artifacts on the same unit', () => {
+  const artData = {
+    units: [],
+    equips: [{ id: 99, name: '虚空护手', category: 'aoen' }],
+  };
+  const artMeta = {
+    comps: [{ name: '测试阵', tier: 'S', tierRank: 1, unlockUnits: [], units: [{ name: '可酷伯', equipIds: [] }] }],
+    unitEquips: { 可酷伯: { common: [], artifacts: [{ equipId: 99 }], radiants: [] } },
+  };
+  const res = recommendComps(
+    artData,
+    artMeta,
+    { gear: [99, 99], stage: 4, level: 7, units: [], unlocked: [], augments: [] },
+    true,
+  );
+  expect(res[0].matches).toHaveLength(1);
+  expect(res[0].gear).toBeCloseTo(0.4);
+});
+
 it('keeps additions pending across collections until approved for the same roster', () => {
   const audit = reviewFeed(comps, comps, reviewFeed(comps.slice(1), comps));
   const config = { reviewNew: true },

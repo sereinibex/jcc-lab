@@ -154,7 +154,17 @@ function Versions({ ctx }: { ctx: Console }) {
             <button
               className="action"
               disabled={busy}
-              onClick={() => publish({ ...r, start: '', policy: 'normal', platforms: ['all'], percent: 100 })}
+              onClick={() =>
+                publish({
+                  ...r,
+                  start: '',
+                  policy: 'normal',
+                  platforms: ['all'],
+                  percent: 100,
+                  testDevice: '',
+                  minVersion: '',
+                })
+              }
             >
               全量回滚至此版本
             </button>

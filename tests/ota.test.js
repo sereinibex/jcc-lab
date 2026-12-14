@@ -55,6 +55,13 @@ it('routes Windows via its existing IPC bridge, without native calls', async () 
   expect(CapacitorHttp.get).not.toHaveBeenCalled();
 });
 
+it('reports real native shell version from CapacitorUpdater.current() instead of hardcoded bundle version', async () => {
+  Capacitor.getPlatform.mockReturnValue('ios');
+  CapacitorUpdater.current.mockResolvedValueOnce({ bundle: { id: 'b1', version: '1.7.0-abc' }, native: '1.6.0' });
+  await checkForOtaUpdate();
+  expect(CapacitorHttp.get.mock.calls[0][0].url).toContain('client=1.6.0');
+});
+
 it('skips OTA on web', async () => {
   Capacitor.isNativePlatform.mockReturnValue(false);
   expect((await checkForOtaUpdate()).hasUpdate).toBe(false);

@@ -3,6 +3,8 @@ import { GripVertical } from 'lucide-react';
 import type { CuratedCompRecord } from '../../types/s19';
 import { call, dateText, type History } from '../../engine/operations';
 import { TIERS } from './AdminTypes';
+import { UnitAvatar } from './Common';
+import { tierBadgeStyle } from '../tabs/CompsTypes';
 import type { Console } from './useConsole';
 
 function state(c: CuratedCompRecord) {
@@ -141,11 +143,25 @@ export function AdminLineups({ ctx }: { ctx: Console }) {
                 <GripVertical size={17} />
               </span>
             )}
-            <b>
-              {c.tier} · {c.name}
-            </b>
-            <small className="mr-auto">
-              {state(c)} {state(c) === '定时发布' && dateText(c.publishAt)} {c.locked ? '已锁定' : ''} {c.tags}
+            <span
+              className={`inline-flex h-6 min-w-[26px] items-center justify-center rounded-lg px-1.5 text-[11px] font-bold ${tierBadgeStyle(
+                c.tier,
+              )}`}
+            >
+              {c.tier}
+            </span>
+            <b className="text-[13px] text-[var(--text-primary)]">{c.name}</b>
+            <small className="mr-auto flex items-center gap-1.5">
+              <span className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-secondary)]">
+                {state(c)}
+              </span>
+              {state(c) === '定时发布' && <span>{dateText(c.publishAt)}</span>}
+              {c.locked && (
+                <span className="rounded-md bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--accent-amber)]">
+                  已锁定
+                </span>
+              )}
+              {c.tags && <span>{c.tags}</span>}
             </small>
             {c.status === 'trash' ? (
               <button className="action" onClick={() => batch([c], { status: 'draft' })}>
@@ -184,17 +200,21 @@ export function AdminLineups({ ctx }: { ctx: Console }) {
               历史
             </button>
           </div>
-          <div className="work-row mt-2">
-            {c.units.map((u) => (
-              <img
-                key={u.name}
-                title={u.name}
-                alt={u.name}
-                className="size-7 rounded"
-                src={m.unitsByName.get(u.name)?.icon}
-              />
-            ))}
-            <small>更新于 {dateText(c.updatedAt)}</small>
+          <div className="work-row mt-2.5">
+            {c.units.map((u) => {
+              const unit = m.unitsByName.get(u.name);
+              return unit ? (
+                <UnitAvatar key={u.name} unit={unit} size="xs" />
+              ) : (
+                <span
+                  key={u.name}
+                  className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px]"
+                >
+                  {u.name}
+                </span>
+              );
+            })}
+            <small className="ml-1">更新于 {dateText(c.updatedAt)}</small>
           </div>
           {past?.id === c.id && (
             <div className="mt-3">

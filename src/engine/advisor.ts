@@ -31,6 +31,7 @@ export function recommendComps(
       const names = new Set(comp.units.map((u) => u.name));
       const matches: { id: number; name: string; reason: string }[] = [];
       const missing = [...slots];
+      const usedSpecial = new Set<string>();
       let hit = 0;
       for (const item of finished) {
         const index = missing.findIndex((x) => x.id === item.id);
@@ -45,12 +46,14 @@ export function recommendComps(
           }
         } else if (item.category === 'aoen' || item.category === 'guangming') {
           const target = comp.units.find((u) => {
+            if (usedSpecial.has(u.name + ':' + item.id)) return false;
             const profile = meta.unitEquips?.[u.name];
             return (item.category === 'aoen' ? profile?.artifacts : profile?.radiants)?.some(
               (r) => r.equipId === item.id,
             );
           });
           if (target) {
+            usedSpecial.add(target.name + ':' + item.id);
             matches.push({ id: item.id, name: target.name, reason: '弈子推荐' });
             hit += 0.8;
           }

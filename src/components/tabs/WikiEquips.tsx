@@ -72,7 +72,7 @@ export function WikiEquips({ model }: { model: WikiModel }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {filteredEquips.map((eq) => {
           const formulaParts = eq.formula
             .map((id) => equipsById.get(id))
