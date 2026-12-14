@@ -240,40 +240,48 @@ export function AdminStats({ model }: { model: AdminModel }) {
                 </div>
 
                 {/* GitHub Release Client Downloads */}
-                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--text-primary)]">
-                      客户端包体下载量 {statsData.releases?.tag ? `(${statsData.releases.tag})` : ''}
-                    </span>
-                    {statsData.releases && (
-                      <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
-                        合计 {statsData.releases.totalDownloads} 次
-                      </span>
-                    )}
-                  </div>
+                {(() => {
+                  const packageAssets = (statsData.releases?.assets || []).filter((a) =>
+                    /\.(apk|ipa|exe|zip)$/i.test(a.name)
+                  );
+                  const totalPkgDownloads = packageAssets.reduce((sum, a) => sum + a.downloadCount, 0);
+                  return (
+                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-[var(--text-primary)]">
+                          客户端包体下载量 {statsData.releases?.tag ? `(${statsData.releases.tag})` : ''}
+                        </span>
+                        {statsData.releases && (
+                          <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                            合计 {totalPkgDownloads} 次
+                          </span>
+                        )}
+                      </div>
 
-                  {statsData.releases && statsData.releases.assets.length > 0 ? (
-                    <div className="space-y-1.5">
-                      {statsData.releases.assets.map((asset) => (
-                        <div
-                          key={asset.name}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[11px] tabular-nums"
-                        >
-                          <span className="truncate font-medium text-[var(--text-primary)]">
-                            {asset.name}
-                          </span>
-                          <span className="shrink-0 font-bold text-[var(--accent-blue)]">
-                            {asset.downloadCount} 次
-                          </span>
+                      {packageAssets.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {packageAssets.map((asset) => (
+                            <div
+                              key={asset.name}
+                              className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[11px] tabular-nums"
+                            >
+                              <span className="truncate font-medium text-[var(--text-primary)]">
+                                {asset.name}
+                              </span>
+                              <span className="shrink-0 font-bold text-[var(--accent-blue)]">
+                                {asset.downloadCount} 次
+                              </span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      ) : (
+                        <div className="py-6 text-center text-[11px] text-[var(--text-muted)]">
+                          暂未获取到 GitHub Release 下载记录
+                        </div>
+                      )}
                     </div>
-                  ) : (
-                    <div className="py-6 text-center text-[11px] text-[var(--text-muted)]">
-                      暂未获取到 GitHub Release 下载记录
-                    </div>
-                  )}
-                </div>
+                  );
+                })()}
               </div>
             </div>
           );
