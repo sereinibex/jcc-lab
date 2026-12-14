@@ -5,6 +5,7 @@ import {
   computeUnitsActiveTraits,
   hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
+import { reconcileCompBoard } from '../../engine/boardPositioner';
 import { getUnlockMetaList } from '../../engine/unlockEvaluator';
 import type {
   MetaComp,
@@ -146,7 +147,8 @@ export function useOverlay(props: FloatingOverlayCardProps) {
 
   const selectedCompBoardData = useMemo(() => {
     if (!selectedComp) return null;
-    const finalPos = (selectedComp.strategy?.finalUnits || []).filter((u) => u.pos != null);
+    const reconciled = reconcileCompBoard(selectedComp, unitsByName, equipsById);
+    const finalPos = reconciled.units;
     const earlyPos = (selectedComp.strategy?.earlyUnits || []).filter((u) => u.pos != null);
     if (!finalPos.length && !earlyPos.length) return null;
     const fallbackEquips = new Map(
@@ -154,8 +156,8 @@ export function useOverlay(props: FloatingOverlayCardProps) {
         .filter((cu) => cu.equipIds && cu.equipIds.length > 0)
         .map((cu) => [cu.name, cu.equipIds!])
     );
-    return { finalPos, earlyPos, fallbackEquips };
-  }, [selectedComp]);
+    return { finalPos, earlyPos, fallbackEquips, boardMode: reconciled.mode };
+  }, [selectedComp, unitsByName, equipsById]);
 
   const activeBoardStage: 'final' | 'early' =
     boardStage === 'early' && selectedCompBoardData?.earlyPos.length

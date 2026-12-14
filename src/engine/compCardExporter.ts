@@ -1,5 +1,6 @@
 import type { MetaComp, S19Data, S19Equip, S19Trait, S19Unit } from '../types/s19';
 import { classifyCompGear, computeCompActiveTraits } from './compAnalyzer';
+import { reconcileCompBoard } from './boardPositioner';
 
 export type ShareCardTheme = 'light' | 'dark';
 
@@ -226,7 +227,7 @@ export async function generateCompShareCard(
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
   const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
 
-  const boardUnits = (comp.strategy?.finalUnits || comp.units).filter((u) => u.pos != null);
+  const boardUnits = reconcileCompBoard(comp, unitsByName, equipsById).units;
   const hasBoard = boardUnits.length > 0;
   const fallbackEquipsByUnit = new Map(
     comp.units

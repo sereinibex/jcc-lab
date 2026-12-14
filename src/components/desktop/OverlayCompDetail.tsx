@@ -153,6 +153,11 @@ export function OverlayCompDetail({ model }: { model: OverlayModel }) {
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-primary)]"
                 >
                   <span>推荐站位</span>
+                  {activeBoardStage === 'final' && selectedCompBoardData.boardMode !== 'official' && (
+                    <span className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1 py-0 text-[9px] font-medium text-[var(--text-muted)]">
+                      {selectedCompBoardData.boardMode === 'patched' ? '补位' : '参考'}
+                    </span>
+                  )}
                   {boardOpen ? (
                     <ChevronUp className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   ) : (

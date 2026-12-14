@@ -11,6 +11,7 @@ import {
   computeUnitsActiveTraits,
   hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
+import { reconcileCompBoard } from '../../engine/boardPositioner';
 import type {
   MetaComp,
   S19Equip
@@ -35,7 +36,8 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
   const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
   const officialStrategy = hasOfficialStrategy(comp) ? comp.strategy! : null;
-  const finalPosUnits = (officialStrategy?.finalUnits || []).filter((u) => u.pos != null);
+  const reconciledFinal = reconcileCompBoard(comp, unitsByName, equipsById);
+  const finalPosUnits = reconciledFinal.units;
   const earlyUnits = officialStrategy?.earlyUnits || [];
   const earlyPosUnits = earlyUnits.filter((u) => u.pos != null);
   const hasBoardPos = finalPosUnits.length > 0 || earlyPosUnits.length > 0;
@@ -238,7 +240,21 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
       {hasBoardPos && (
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[var(--text-primary)]">推荐站位</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">推荐站位</span>
+              {boardStage === 'final' && reconciledFinal.mode !== 'official' && (
+                <span
+                  title={
+                    reconciledFinal.mode === 'patched'
+                      ? `已保留官方站位，并为新增弈子（${reconciledFinal.autoFilledNames.join('、')}）智能补位，实战请按对位灵活调整`
+                      : '源站暂无固定站位，已按弈子射程与定位自动排布参考站位，实战请按对位灵活调整'
+                  }
+                  className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]"
+                >
+                  {reconciledFinal.mode === 'patched' ? '智能补位' : '智能参考站位'}
+                </span>
+              )}
+            </div>
             {finalPosUnits.length > 0 && earlyPosUnits.length > 0 && (
               <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[11px]">
                 <button

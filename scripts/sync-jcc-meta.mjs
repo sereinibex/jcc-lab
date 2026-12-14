@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import {reviewFeed} from './meta-review.mjs';
 import path from 'node:path';
 import {
@@ -395,7 +396,16 @@ async function buildDatatftMaps() {
 
 const JCC_MAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!<>.';
 
-function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName) {
+export function normalizeJccCode(raw) {
+  let code = String(raw || '').trim();
+  if (!code) return '';
+  if (code.startsWith('阵容码】')) {
+    code = `【${code}`;
+  }
+  return code;
+}
+
+export function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName) {
   let e = String(rawUrl || '')
     .trim()
     .replace(/^https?:\/\/(?:www|jcc)\.datatft\.com\/(?:team-builder|simulator)\//i, '')
@@ -420,11 +430,11 @@ function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByN
     const posChar = e[s++];
     const posIdx = JCC_MAP_CHARS.indexOf(posChar);
     if (posIdx < 0) break;
+    if (s + 2 > e.length) break;
 
     const hCode = e.slice(s, s + 2);
     s += 2;
     const chessId = heroCodeMap.get(hCode);
-    if (chessId == null) break;
 
     const equipIds = [];
     if (s < e.length && /^\d$/.test(e[s])) {
@@ -466,7 +476,9 @@ function decodeJccTeamUrl(rawUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByN
       isMain = true;
     }
 
-    if (posIdx < 28) {
+    // Non-hero tokens (e.g. S19 placeable instruments zC/zD/zE or summons) have no chessId:
+    // skip them WITHOUT breaking so subsequent heroes on the board are still decoded!
+    if (chessId != null && posIdx < 28) {
       const canonical = resolveCanonicalName('', chessId, unitByName, chessIdMap);
       if (canonical && !seenNames.has(canonical)) {
         seenNames.add(canonical);
@@ -781,7 +793,7 @@ async function scrapeLiveJccComps(unitByName, maps, existingMeta = null, refresh
 
       const apiMatch =
         apiByTitle.get(rc.name) || apiByNormTitle.get(rc.name.replace(/\s+/g, ''));
-      const jccCode = apiMatch?.jccCode ? String(apiMatch.jccCode).trim() : '';
+      const jccCode = normalizeJccCode(apiMatch?.jccCode);
       const strategyId =
         apiMatch?.strategyId && Number(apiMatch.strategyId) > 0
           ? Number(apiMatch.strategyId)
@@ -817,25 +829,51 @@ async function scrapeLiveJccComps(unitByName, maps, existingMeta = null, refresh
     }
 
     // 2. Build carry-over cache of known-good strategies from existing s19-meta.json
+    const rosterSigOf = (list) =>
+      [...(list || [])]
+        .map((u) => (typeof u === 'string' ? u : u?.name || ''))
+        .filter(Boolean)
+        .sort()
+        .join('|');
     const existingStrategyById = new Map();
     for (const oldComp of existingMeta?.comps || []) {
       const sid = Number(oldComp?.strategyId);
-      const hasGoodPos = (oldComp?.strategy?.finalUnits || []).filter((u) => u.pos != null).length >= 2;
+      const finalUnits = oldComp?.strategy?.finalUnits || [];
+      const hasGoodPos = finalUnits.filter((u) => u.pos != null).length >= 2;
       if (Number.isFinite(sid) && sid > 0 && oldComp.strategy && hasGoodPos) {
         existingStrategyById.set(sid, {
+          name: String(oldComp.name || ''),
+          rosterSig: rosterSigOf(oldComp.units),
+          finalUnitNames: new Set(finalUnits.filter((u) => u.pos != null).map((u) => u.name)),
           strategy: oldComp.strategy,
-          jccCode: oldComp.jccCode || '',
+          jccCode: normalizeJccCode(oldComp.jccCode),
         });
       }
     }
 
-    // Fetch official transition boards & strategy notes via intent-wheel S19 detail route
+    // Re-fetch strategy whenever a comp is new, renamed, changed units, or has missing board positions
     const uniqueStrategyIds = Array.from(
       new Set(mapped.map((m) => m.strategyId).filter((id) => Number.isFinite(id)))
     );
-    const idsToFetch = refreshStrategies
-      ? uniqueStrategyIds
-      : uniqueStrategyIds.filter((sid) => !existingStrategyById.has(sid));
+    const needsRefreshIds = new Set();
+    for (const comp of mapped) {
+      if (!comp.strategyId) continue;
+      if (refreshStrategies) {
+        needsRefreshIds.add(comp.strategyId);
+        continue;
+      }
+      const cached = existingStrategyById.get(comp.strategyId);
+      if (!cached) {
+        needsRefreshIds.add(comp.strategyId);
+        continue;
+      }
+      const currentSig = rosterSigOf(comp.units);
+      const missingPosUnit = comp.units.some((uName) => !cached.finalUnitNames.has(uName));
+      if (cached.rosterSig !== currentSig || cached.name !== comp.name || missingPosUnit) {
+        needsRefreshIds.add(comp.strategyId);
+      }
+    }
+    const idsToFetch = uniqueStrategyIds.filter((sid) => needsRefreshIds.has(sid));
 
     console.log(
       `Strategies total: ${uniqueStrategyIds.length}, cached: ${uniqueStrategyIds.length - idsToFetch.length}, to fetch live: ${idsToFetch.length}`
@@ -843,32 +881,70 @@ async function scrapeLiveJccComps(unitByName, maps, existingMeta = null, refresh
 
     const strategyById = new Map();
     let rateLimited = false;
-    page.on('response', async (res) => {
-      try {
-        if (res.url().includes('/team/strategy')) {
-          if (res.status() === 429) {
+
+    // Fast path: direct POST https://api.datatft.com/team/strategy
+    if (idsToFetch.length > 0) {
+      for (const sid of idsToFetch) {
+        if (rateLimited) break;
+        try {
+          const res = await fetch('https://api.datatft.com/team/strategy', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Origin: 'https://jcc.datatft.com',
+              Referer: 'https://jcc.datatft.com/',
+            },
+            body: JSON.stringify({ id: sid, platform: 'jcc' }),
+          });
+          if (res.status === 429) {
             rateLimited = true;
-            return;
+            break;
           }
-          if (res.status() === 200) {
+          if (res.ok) {
             const json = await res.json();
             if (json?.code === 42901) {
               rateLimited = true;
-              return;
+              break;
             }
             const id = Number(json?.data?.id);
             if (json?.code === 1 && Number.isFinite(id) && id > 0) {
               strategyById.set(id, json.data);
             }
           }
+        } catch {
+          // fall through to Playwright fallback for missed IDs
         }
-      } catch {
-        // ignore non-json responses
+        await new Promise((r) => setTimeout(r, 220));
       }
-    });
+    }
 
-    if (idsToFetch.length > 0) {
-      const firstId = idsToFetch[0];
+    const remainingIds = idsToFetch.filter((sid) => !strategyById.has(sid));
+    if (remainingIds.length > 0 && !rateLimited) {
+      page.on('response', async (res) => {
+        try {
+          if (res.url().includes('/team/strategy')) {
+            if (res.status() === 429) {
+              rateLimited = true;
+              return;
+            }
+            if (res.status() === 200) {
+              const json = await res.json();
+              if (json?.code === 42901) {
+                rateLimited = true;
+                return;
+              }
+              const id = Number(json?.data?.id);
+              if (json?.code === 1 && Number.isFinite(id) && id > 0) {
+                strategyById.set(id, json.data);
+              }
+            }
+          }
+        } catch {
+          // ignore non-json responses
+        }
+      });
+
+      const firstId = remainingIds[0];
       try {
         await page.goto(
           `https://jcc.datatft.com/service/tool/intent-wheel.html?season=19#/comps/a/${firstId}/detail`,
@@ -882,7 +958,7 @@ async function scrapeLiveJccComps(unitByName, maps, existingMeta = null, refresh
         // continue to hash updates if initial networkidle timed out
       }
 
-      for (const sid of idsToFetch.slice(1)) {
+      for (const sid of remainingIds.slice(1)) {
         if (rateLimited) {
           console.warn('Warning: jcc.datatft.com rate-limited /team/strategy; stopping remaining live fetches and using cached strategies.');
           break;
@@ -908,8 +984,11 @@ async function scrapeLiveJccComps(unitByName, maps, existingMeta = null, refresh
       if (!comp.strategyId) continue;
       const st = strategyById.get(comp.strategyId);
       if (st && Number(st.id) === comp.strategyId) {
-        if (!comp.jccCode && st.jccCode) {
-          comp.jccCode = String(st.jccCode).trim();
+        const freshCode = normalizeJccCode(st.jccCode);
+        if (freshCode) {
+          comp.jccCode = freshCode;
+        } else if (comp.jccCode) {
+          comp.jccCode = normalizeJccCode(comp.jccCode);
         }
         const finalUnits = st.teamUrl
           ? decodeJccTeamUrl(st.teamUrl, heroCodeMap, equipCodeMap, chessIdMap, unitByName)
@@ -1160,6 +1239,7 @@ async function main() {
   const useSeed = process.argv.includes('--seed');
   const augmentTiersOnly = process.argv.includes('--augment-tiers-only');
   const refreshStrategies = process.argv.includes('--refresh-strategies');
+  const repairStrategies = process.argv.includes('--repair-strategies');
   const s19Data = JSON.parse(fs.readFileSync(S19_DATA_PATH, 'utf-8'));
   const existingMeta = fs.existsSync(OUT_PUBLIC_PATH)
     ? JSON.parse(fs.readFileSync(OUT_PUBLIC_PATH, 'utf-8'))
@@ -1167,6 +1247,74 @@ async function main() {
   const unitByName = new Map(s19Data.units.map((u) => [u.name, u]));
 
   const maps = await buildDatatftMaps();
+
+  if (repairStrategies && existingMeta) {
+    let repaired = 0;
+    for (const comp of existingMeta.comps || []) {
+      if (comp.jccCode) {
+        comp.jccCode = normalizeJccCode(comp.jccCode);
+      }
+      if (!comp.strategyId) continue;
+      const finalNames = new Set((comp.strategy?.finalUnits || []).filter((u) => u.pos != null).map((u) => u.name));
+      const missingPos = (comp.units || []).some((u) => !finalNames.has(u.name));
+      if (!missingPos && !refreshStrategies) continue;
+      const res = await fetch('https://api.datatft.com/team/strategy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: 'https://jcc.datatft.com',
+          Referer: 'https://jcc.datatft.com/',
+        },
+        body: JSON.stringify({ id: comp.strategyId, platform: 'jcc' }),
+      });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const st = json?.data;
+      if (json?.code !== 1 || Number(st?.id) !== comp.strategyId) continue;
+      const freshCode = normalizeJccCode(st.jccCode);
+      if (freshCode) comp.jccCode = freshCode;
+      const finalUnits = st.teamUrl
+        ? decodeJccTeamUrl(st.teamUrl, maps.heroCodeMap, maps.equipCodeMap, maps.chessIdMap, unitByName)
+        : [];
+      const recommendedAugments = st.teamUrl
+        ? decodeJccTeamUrlHexes(st.teamUrl, maps.hexCodeMap)
+        : [];
+      const earlyUnits = st.earlyTeamUrl
+        ? decodeJccTeamUrl(st.earlyTeamUrl, maps.heroCodeMap, maps.equipCodeMap, maps.chessIdMap, unitByName)
+        : [];
+      const open = cleanStrategyText(st.open);
+      const core = cleanStrategyText(st.core);
+      const earlyDesc = cleanStrategyText(st.earlyDesc);
+      const midDesc = cleanStrategyText(st.midDesc);
+      const finalDesc = cleanStrategyText(st.finalDesc);
+      comp.strategy = {
+        ...(finalUnits.length ? { finalUnits } : {}),
+        ...(earlyUnits.length ? { earlyUnits } : {}),
+        ...(recommendedAugments.length ? { recommendedAugments } : {}),
+        ...(open ? { open } : {}),
+        ...(core ? { core } : {}),
+        ...(earlyDesc ? { earlyDesc } : {}),
+        ...(midDesc ? { midDesc } : {}),
+        ...(finalDesc ? { finalDesc } : {}),
+      };
+      const posMap = new Map(finalUnits.filter((u) => u.pos != null).map((u) => [u.name, u.pos]));
+      comp.units = comp.units.map((u) => {
+        const pos = posMap.get(u.name);
+        if (pos != null) return { ...u, pos };
+        const { pos: _drop, ...rest } = u;
+        return rest;
+      });
+      repaired++;
+      await new Promise((r) => setTimeout(r, 220));
+    }
+    existingMeta.meta = { ...existingMeta.meta, updatedAt: new Date().toISOString() };
+    const jsonText = JSON.stringify(existingMeta, null, 2) + '\n';
+    fs.writeFileSync(OUT_PUBLIC_PATH, jsonText, 'utf-8');
+    const srcMetaPath = path.join(ROOT, 'src/data/s19-meta.json');
+    if (fs.existsSync(srcMetaPath)) fs.writeFileSync(srcMetaPath, jsonText, 'utf-8');
+    console.log(`Repaired ${repaired} strategies and synced public/data & src/data s19-meta.json.`);
+    return;
+  }
 
   const augmentTierBundle = await fetchAugmentTiers(maps.hexCodeMap);
   const tierCount = augmentTierBundle.augmentTiers
@@ -1243,7 +1391,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

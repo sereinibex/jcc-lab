@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-14T01:29:37.925Z",
+    "updatedAt": "2026-12-14T09:10:24.213Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 42,
@@ -232,6 +232,32 @@
           {
             "name": "斯维因",
             "pos": 12
+          },
+          {
+            "name": "凯尔",
+            "pos": 21,
+            "equipIds": [
+              539,
+              565,
+              521
+            ]
+          },
+          {
+            "name": "梅尔",
+            "pos": 22,
+            "equipIds": [
+              561,
+              31008,
+              525
+            ]
+          },
+          {
+            "name": "史密奇",
+            "pos": 23
+          },
+          {
+            "name": "巴德",
+            "pos": 27
           }
         ],
         "earlyUnits": [
@@ -257,21 +283,15 @@
           }
         ],
         "recommendedAugments": [
-          "DA_SilverDestinyPlus",
-          "DA_GlassCannon_Silver",
-          "DA_PartialAscension",
-          "DA_EpicRolldown",
-          "DA_SpeedyDoubleKill",
-          "DA_BaronsLair",
-          "DA_ComebackStory",
-          "DA_ShimmerscaleEssence",
-          "DA_AllThatShimmers"
+          "DA_CapitalGainsI",
+          "DA_AllThatShimmers",
+          "DA_ShimmerscaleEssence"
         ],
-        "open": "开局五杀弈子数量多且起手有羊刀，拿到经济海克斯玩这套最优。",
-        "core": "依靠爵士乐提供高坦度增伤，凯尔负责输出频率，梅尔负责清理残局，上9补出任意心之钢单位自动解锁史密奇提高上限，尽量走连胜，连胜情况可以上8小d划水，上9级补出史密奇替换巴德，如果连败存在同行较多情况上限不足，天使的强势就强势在4阶段，4阶段外面阵容成型度不足，五杀羁绊处决效果作用非常大，可以接受质量不饱满存钱寻找更高的上限",
-        "earlyDesc": "三五杀两主宰打工，装备能做的尽量都做，选秀优先拿羊刀散件。尽量走连胜，三五杀有处决效果且单位阵亡以后有召唤物很容易走出连胜，尽量不要太贪图利息自降质量刻意摆烂。",
-        "midDesc": "连胜可以三阶段亏一两块钱利息拉7解锁凯尔续连胜，4-1拉8D约里克凯尔双2星，随后存钱上人口。史密奇没来之前用巴德替代。",
-        "finalDesc": "上9自动解锁史密奇，可以根据史密奇发的文章调整阵容构筑换成高费卡，尽量不要亏太多羁绊，史密奇二星阵容大成。"
+        "open": "Best to play this when you start with many Pentakill units and an early Guinsoo's Rageblade, and pick up an econ augment.",
+        "core": "Rely on Jazz for high durability and damage amp, Kayle handles attack frequency, Mel cleans up leftovers",
+        "earlyDesc": "Run three Pentakill and two Juggernaut early, craft as many items as you can, and prioritize Guinsoo's Rageblade components in carousel. Aim for a win streak — three Pentakill has an execute effect and spawns Summoner units when units die, making win streaks easy; don't get too greedy for interest and deliberately tank your board quality. On a win streak you can push 8 and light roll, then go 9 to add Smeech and replace Bard. If you're on a loss streak with many contesters, your ceiling may be limited — Kayle is strong in Stage 4, when other boards aren't fully online yet, and the Pentakill execute effect is huge then, so it's fine to bank gold with an incomplete board and chase a higher ceiling",
+        "midDesc": "On a win streak you can sacrifice 1-2 gold of interest in Stage 3 to push 7 and unlock Kayle to continue the streak, then at 4-1 push 8 and roll for Yorick and Kayle both 2-star, then bank gold and push levels. Use Bard as a placeholder until Smeech arrives.",
+        "finalDesc": "Push to 9 and add any Heartsteel unit to auto-unlock Smeech; you can adjust Team Building based on the articles Smeech posts to swap in high-cost units, try not to lose too many traits, and the comp is complete once Smeech is 2-star."
       },
       "units": [
         {
@@ -290,7 +310,8 @@
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 27
         },
         {
           "name": "约里克",
@@ -313,7 +334,8 @@
             521,
             539,
             565
-          ]
+          ],
+          "pos": 21
         },
         {
           "name": "梅尔",
@@ -322,10 +344,12 @@
             561,
             525,
             31008
-          ]
+          ],
+          "pos": 22
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "pos": 23
         }
       ],
       "hasSmeech": true,
@@ -372,6 +396,34 @@
           {
             "name": "塔里克",
             "pos": 14
+          },
+          {
+            "name": "艾希",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              31010,
+              539,
+              519
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "萨勒芬妮",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              525,
+              31008,
+              561
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "巴德",
+            "pos": 27
           }
         ],
         "earlyUnits": [
@@ -382,6 +434,18 @@
           {
             "name": "塔里克",
             "pos": 2
+          },
+          {
+            "name": "佐伊",
+            "pos": 21
+          },
+          {
+            "name": "艾希",
+            "pos": 22
+          },
+          {
+            "name": "萨勒芬妮",
+            "pos": 23
           }
         ],
         "recommendedAugments": [
@@ -394,12 +458,7 @@
           "DA_RollingForDays",
           "DA_PromisedProtection",
           "DA_MarksmanApprentice"
-        ],
-        "open": "开局优先抢艾希的攻速，起手有海之歌棋子能解锁艾希，胡俄洛伊再考虑玩这套。前期给任意海之歌棋子两件装备解锁艾希，2-3 之前d四下牌库解锁萨勒芬妮。选秀优先拿艾希输出装或者俄洛伊的肉装，海克斯优先选战力或者经济类，装备对且体系牌来的多再确定玩这套。",
-        "core": "俄洛伊 + 艾希主唱海之歌体系，靠俄洛伊技能爆金币滚雪球，艾希作为主 C 打输出。优先追三星艾希、俄洛伊，靠俄洛伊的技能积攒名望拿到金币，经济起来之后再拉人口补羁绊，不建议6人口把钱花光。有同行就多观察外面节奏，优先保证血量。",
-        "earlyDesc": "3-2 拉 6 人口，D 牌找两星艾希、俄洛伊、萨勒芬妮，开出 3 海之歌、2主唱羁绊稳住血量。之后卡利息慢慢慢 D，优先把艾希、俄洛伊追三星。有装备就和尤其肉装，俄洛伊要尽量早点叠名望层数，如果血量危险，就小 D 保血，不要非硬吃50利息",
-        "midDesc": "艾希、俄洛伊三星之后，存钱上人口，补挂件补齐羁绊。艾希站后排输出，俄洛伊放前排扛伤打钱，萨勒芬妮带功能装补输出。靠俄洛伊的经济优势补质量，后期有机会上 9 补高费卡继续拉高上限。",
-        "finalDesc": "低费卡全员三星可拉人口补努努、泽丽、芮尔，没有重伤可以单挂卡牌补充减治疗。"
+        ]
       },
       "units": [
         {
@@ -434,7 +493,8 @@
             535,
             31010
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "萨勒芬妮",
@@ -444,7 +504,8 @@
             561,
             525
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 22
         },
         {
           "name": "布隆",
@@ -454,7 +515,8 @@
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 27
         }
       ],
       "hasSmeech": false,
@@ -829,9 +891,9 @@
             "name": "内瑟斯",
             "pos": 3,
             "equipIds": [
-              31012,
-              611,
-              583
+              555,
+              529,
+              613
             ],
             "isThreeStar": true,
             "star": 3
@@ -843,6 +905,10 @@
           {
             "name": "凯南",
             "pos": 10
+          },
+          {
+            "name": "贾克斯",
+            "pos": 14
           },
           {
             "name": "蕾欧娜",
@@ -857,25 +923,25 @@
             "pos": 18
           },
           {
-            "name": "烈娜塔·戈拉斯克",
+            "name": "萨勒芬妮",
             "pos": 21,
             "isCarry": true,
             "equipIds": [
-              555,
-              567,
-              610
+              31008,
+              561,
+              525
             ],
             "isThreeStar": true,
             "star": 3
           },
           {
-            "name": "贾克斯",
-            "pos": 22,
+            "name": "烈娜塔·戈拉斯克",
+            "pos": 27,
             "isCarry": true,
             "equipIds": [
-              525,
-              529,
-              613
+              555,
+              610,
+              555
             ],
             "isThreeStar": true,
             "star": 3
@@ -904,21 +970,15 @@
           }
         ],
         "recommendedAugments": [
-          "DA_Expedition",
-          "DA_PartialAscension",
-          "DA_SeraphimsStaff",
-          "DA_NoScoutNoPivot",
-          "DA_Ascension",
-          "DA_PandorasItemsIIMinus",
-          "DA_BaronsLair",
-          "DA_SoulAwakening",
-          "DA_PrismaticTicket"
+          "DA_PatienceIsAVirtue",
+          "DA_TradeSector",
+          "DA_BaronsLair"
         ],
-        "open": "开局护卫数量多或爆出烈娜塔，或有炽天使之拥海克斯时",
-        "core": "六护卫高双抗，萨勒芬妮每回合配送弈子且4个三星后发放奖励 ，烈娜塔持续毒伤和内瑟斯的团队回血",
-        "earlyDesc": "可用两护卫搭配任意二星法系后排棋子，2阶段选秀前解锁萨勒芬妮",
-        "midDesc": "选秀优先拿大棒眼泪，3-2拉6D到烈娜塔和内瑟斯二星，蕾欧娜没来时先用提伯斯代替，烈娜塔和内瑟斯双三可上人口，武器和萨勒芬妮看数量与是否有合适装备再决定追不追三",
-        "finalDesc": "上人口补充高费编舞师，武器三星可带蔚，如有护卫转可以替换掉莉莉娅"
+        "open": "When you start with lots of Defender units, hit Renata early, or get a Seraphim's Staff augment",
+        "core": "Six Defender units with high dual resistances, paired with Renata's sustained poison damage and Nasus's team healing",
+        "earlyDesc": "Can use two Defender units with any 2-star AP backline unit",
+        "midDesc": "Prioritize grabbing Needlessly Large Rod and Tear Of The Goddess at carousel; at 3-2 push to level 6 and roll for Renata and Nasus 2-star, use Tibbers as a placeholder if Leona hasn't shown up, and once Renata and Nasus are both 3-star you can push levels; decide whether to chase Weapon 3-star based on copies and whether you have suitable items",
+        "finalDesc": "Push levels to add high-cost Choreographers; if Weapon is 3-star he can hold Vi's items, and if you have a Defender emblem you can replace Lillia"
       },
       "units": [
         {
@@ -945,7 +1005,7 @@
         {
           "name": "贾克斯",
           "isThreeStar": true,
-          "pos": 22
+          "pos": 14
         },
         {
           "name": "萨勒芬妮",
@@ -955,7 +1015,8 @@
             525,
             31008
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "烈娜塔·戈拉斯克",
@@ -966,7 +1027,7 @@
             610
           ],
           "isThreeStar": true,
-          "pos": 21
+          "pos": 27
         },
         {
           "name": "奎桑提",
@@ -3600,6 +3661,48 @@
               620,
               31012
             ]
+          },
+          {
+            "name": "加里奥",
+            "pos": 4
+          },
+          {
+            "name": "斯维因",
+            "pos": 5
+          },
+          {
+            "name": "派克",
+            "pos": 9,
+            "equipIds": [
+              618,
+              615,
+              577
+            ]
+          },
+          {
+            "name": "弗拉基米尔",
+            "pos": 18
+          },
+          {
+            "name": "薇恩",
+            "pos": 21,
+            "equipIds": [
+              539,
+              551,
+              31010
+            ]
+          },
+          {
+            "name": "莎弥拉",
+            "pos": 22
+          },
+          {
+            "name": "卡蜜尔",
+            "pos": 23
+          },
+          {
+            "name": "史密奇",
+            "pos": 24
           }
         ],
         "earlyUnits": [
@@ -3610,6 +3713,18 @@
           {
             "name": "奥拉夫",
             "pos": 3
+          },
+          {
+            "name": "卡蜜尔",
+            "pos": 15
+          },
+          {
+            "name": "凯隐",
+            "pos": 16
+          },
+          {
+            "name": "韦鲁斯",
+            "pos": 21
           }
         ],
         "recommendedAugments": [
@@ -3622,30 +3737,34 @@
           "DA_ComebackStory",
           "DA_PartialAscension"
         ],
-        "open": "野怪爆出羊刀可直接选择这套阵容",
-        "core": "以薇恩为核心的常规四费阵容，保证经济情况下尽量多拿装备海克斯。",
-        "earlyDesc": "前期先用任意三恶魔或三五杀过渡，三恶魔召唤剑魔多一个单位很容易打出连胜，选秀优先拿攻速和大剑。",
-        "midDesc": "三阶段中期不要着急拉7解锁薇恩，存够85金币七级把派克和薇恩一同解锁，随后拉8D牌，做吸血鬼解锁任务。阵容不刚需4费坦克，主要依靠爆杀，主c装备齐全尽量给派克做一个保命装让他稳定全场收割。",
-        "finalDesc": "拉到9级上永恩或凯隐凑够九个羁绊解锁史密奇，卡牌或芮尔二星下掉卡米尔换上去，五费卡全二星阵容即大成。"
+        "open": "If the Riftbeast drops a Guinsoo's Rageblade, you can go straight into this comp",
+        "core": "A standard 4-cost comp built around Vayne, grabbing as many item augments as possible while keeping your economy intact.",
+        "earlyDesc": "Open with any three Rock or three Pentakill units. Three Rock Summoner Aatrox gives you an extra unit, making win streaks easy, and prioritize attack speed and B.F. Sword on the carousel.",
+        "midDesc": "Don't rush level 7 to unlock Vayne in stage 3 — save up 85 gold, unlock Pyke and Vayne together at level 7, then push level 8 and roll, completing the Vladimir unlock quest. The comp doesn't need a 4-cost tank; it relies on bursting enemies down, so give your main carry full items and try to build a survivability item on Pyke so he can reliably clean up the whole fight.",
+        "finalDesc": "Push to level 9 and add Yone or Kayn to hit nine traits and unlock Smeech, then swap out a 2-star Twisted Fate or Rell for Camille — once all your 5-costs are 2-star, the comp is complete."
       },
       "units": [
         {
-          "name": "莎弥拉"
+          "name": "莎弥拉",
+          "pos": 22
         },
         {
-          "name": "卡蜜尔"
+          "name": "卡蜜尔",
+          "pos": 23
         },
         {
           "name": "加里奥",
           "equipIds": [
             33062
-          ]
+          ],
+          "pos": 4
         },
         {
           "name": "斯维因",
           "equipIds": [
             33065
-          ]
+          ],
+          "pos": 5
         },
         {
           "name": "薇恩",
@@ -3654,7 +3773,8 @@
             539,
             535,
             551
-          ]
+          ],
+          "pos": 21
         },
         {
           "name": "芮尔",
@@ -3667,13 +3787,16 @@
           "pos": 2
         },
         {
-          "name": "派克"
+          "name": "派克",
+          "pos": 9
         },
         {
-          "name": "弗拉基米尔"
+          "name": "弗拉基米尔",
+          "pos": 18
         },
         {
-          "name": "史密奇"
+          "name": "史密奇",
+          "pos": 24
         }
       ],
       "hasSmeech": true,
@@ -3697,7 +3820,7 @@
       "playRate": 0.0002,
       "playstyle": "6级追三星",
       "difficulty": "简单",
-      "jccCode": "阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2OTc2OTg3NTc3",
+      "jccCode": "【阵容码】##MjIwMDIzMzU0MTU0ODE0MTIxNzk2OTc2OTg3NTc3",
       "strategyId": 16417,
       "strategy": {
         "finalUnits": [
@@ -3719,6 +3842,42 @@
           {
             "name": "塔里克",
             "pos": 8
+          },
+          {
+            "name": "辛德拉",
+            "pos": 14
+          },
+          {
+            "name": "格雷福斯",
+            "pos": 16
+          },
+          {
+            "name": "艾希",
+            "pos": 21,
+            "isCarry": true,
+            "equipIds": [
+              521,
+              535,
+              31010
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "璐璐",
+            "pos": 22,
+            "isCarry": true,
+            "equipIds": [
+              525,
+              555,
+              525
+            ],
+            "isThreeStar": true,
+            "star": 3
+          },
+          {
+            "name": "吉格斯",
+            "pos": 27
           }
         ],
         "earlyUnits": [
@@ -3750,11 +3909,11 @@
           "DA_RollingForDays",
           "DA_PrismaticTicket"
         ],
-        "open": "起手2 星炸弹加上物理装多可以考虑玩这个阵容，先给 2 星炸弹装备解锁可酷伯，做解锁露露任务，给海之歌棋子俩件装备解锁寒冰，装备优先级 寒冰大于安妮大于璐璐，6 级慢D出寒冰、安妮和露露三星，7 级可以随便先上个编舞师，8 级上扎克和掘墓，9 级补出5海，露露能让队友普攻附加魔法伤害，而艾希技能是一次普攻变成三次，能高频率触发魔法伤害。",
-        "core": "露露能让队友普攻附加魔法伤害，而艾希技能是一次普攻变成三次，能高频率触发魔法伤害。",
-        "earlyDesc": "前期两星吉格斯开解锁可酷伯，尽量能合装备就合，要尽早解锁露露。选秀优先拿暴风之剑，装备能合尽量合保证节奏。",
-        "midDesc": "3-2拉6D全员二星，随后卡50利息慢D,前排坦克最好追安妮，追不出来就追雷克顿，但要构筑一个主唱上场。",
-        "finalDesc": "三个二费全部三星后上人口补出五海之歌，把质量补出全员二星阵容即可大成。"
+        "open": "If you open with a 2-star bomb unit and lots of AD items, consider running this comp.",
+        "core": "Lulu lets allies' basic attacks deal bonus magic damage, while Ashe's ability turns one basic attack into three, triggering that magic damage at high frequency.",
+        "earlyDesc": "Early on, play a 2-star Ziggs to unlock Kobuko. Slam items whenever you can, and unlock Lulu as early as possible. Prioritize B.F. Sword on the carousel and slam items to keep your tempo up.",
+        "midDesc": "At 3-2, level to 6 and roll for all 2-stars, then slow roll while staying above 50 gold. For your frontline tank, chase Annie first; if you can't hit her, chase Renekton instead, but make sure you field a Frontman. Item priority: Ashe > Annie > Lulu. At level 7 you can throw in any Choreographer, at level 8 add Zac and Yorick, and at level 9 round out the fifth Beach Pop. Lulu lets allies' basic attacks deal bonus magic damage, while Ashe's ability turns one basic attack into three, triggering that magic damage at high frequency.",
+        "finalDesc": "Once all three 2-costs are 3-star, push levels and add the fifth Beach Pop unit; just round out the board with everyone at 2-star and the comp is complete."
       },
       "units": [
         {
@@ -3766,7 +3925,8 @@
           "pos": 8
         },
         {
-          "name": "吉格斯"
+          "name": "吉格斯",
+          "pos": 27
         },
         {
           "name": "安妮",
@@ -3787,21 +3947,25 @@
             535,
             551
           ],
-          "isThreeStar": true
+          "isThreeStar": true,
+          "pos": 21
         },
         {
           "name": "璐璐",
-          "isCarry": true
+          "isCarry": true,
+          "pos": 22
         },
         {
-          "name": "辛德拉"
+          "name": "辛德拉",
+          "pos": 14
         },
         {
           "name": "扎克",
           "pos": 7
         },
         {
-          "name": "格雷福斯"
+          "name": "格雷福斯",
+          "pos": 16
         }
       ],
       "hasSmeech": false,
@@ -4851,6 +5015,49 @@
           {
             "name": "加里奥",
             "pos": 2
+          },
+          {
+            "name": "洛克",
+            "pos": 4
+          },
+          {
+            "name": "阿利斯塔",
+            "pos": 5,
+            "equipIds": [
+              581,
+              31012,
+              597
+            ]
+          },
+          {
+            "name": "巴德",
+            "pos": 21
+          },
+          {
+            "name": "梅尔",
+            "pos": 24,
+            "equipIds": [
+              31008,
+              561
+            ]
+          },
+          {
+            "name": "派克",
+            "pos": 26,
+            "equipIds": [
+              529,
+              618,
+              615
+            ]
+          },
+          {
+            "name": "阿萝拉",
+            "pos": 27,
+            "equipIds": [
+              525,
+              565,
+              553
+            ]
           }
         ],
         "earlyUnits": [
@@ -4885,11 +5092,11 @@
           "DA_BigGrabBag",
           "DA_StaffSmith1"
         ],
-        "open": "开局法系装备居多，拿到经济海克斯即可玩这套阵容。",
-        "core": "优先做阿萝拉装备，派克能处决敌人最好有夜刃存活久一些，梅尔带功能装",
-        "earlyDesc": "野怪环节多留法系对子，天才或者法师谁2了用谁，前排用主唱主宰护卫都可以，能连胜尽量连胜，选秀优先拿大棒。",
-        "midDesc": "中期不能急着拉7解牛头，因为要凑够85金币解锁派克。最好的节奏是3-7拉7正好有85金币，牛头派克一起解锁。4-1开始大D，阿萝拉牛头双二即可攒钱上人口。牛头左二右二站位眩晕对手C位，洛克左三右三掏对手底角C位。",
-        "finalDesc": "牛头阿萝拉二星以后拉9，可以补芮尔开两RNB,没钱可以补卢锡安开三爵士。把五费卡全D到二星阵容即可大成。"
+        "open": "Open with mostly AP items and an economy augment, and you can play this comp.",
+        "core": "Prioritize Aurora items; Pyke can execute enemies and ideally holds Edge of Night to survive longer; give Mel utility items",
+        "earlyDesc": "During the Riftbeast round, hold extra AP pairs—use whichever of Prodigy or Arcanist hits 2 first. For frontline, Frontman, Juggernaut, or Bodyguard all work. Win-streak whenever possible, and prioritize grabbing Needlessly Large Rod in the carousel.",
+        "midDesc": "Don't rush level 7 in the mid game to unlock Alistar, since you need to save up 85 gold to unlock Pyke. The best tempo is to hit level 7 at 3-7 with exactly 85 gold, unlocking Alistar and Pyke together. Start a big roll at 4-1; once Aurora and Alistar are both 2-star, save gold and push levels. Position Alistar at the second hex from the left and right to stun the enemy carry, and Locke at the third hex from the left and right to dive the enemy back-corner carry.",
+        "finalDesc": "Once Alistar and Aurora are 2-star, push to level 9 and add Rell for the two RNB. If gold is tight, add Lucian for three Jazz. Roll all 5-costs to 2-star and the comp is complete."
       },
       "units": [
         {
@@ -4904,10 +5111,12 @@
           "name": "巴德",
           "equipIds": [
             33078
-          ]
+          ],
+          "pos": 21
         },
         {
-          "name": "洛克"
+          "name": "洛克",
+          "pos": 4
         },
         {
           "name": "阿利斯塔",
@@ -4916,13 +5125,15 @@
             616,
             616,
             616
-          ]
+          ],
+          "pos": 5
         },
         {
           "name": "梅尔",
           "equipIds": [
             31008
-          ]
+          ],
+          "pos": 24
         },
         {
           "name": "阿萝拉",
@@ -4931,13 +5142,15 @@
             565,
             553,
             525
-          ]
+          ],
+          "pos": 27
         },
         {
           "name": "派克",
           "equipIds": [
             615
-          ]
+          ],
+          "pos": 26
         }
       ],
       "hasSmeech": false,
