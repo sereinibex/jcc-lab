@@ -67,7 +67,7 @@
 | Web / PWA | [在线使用](https://jcc.74759809.xyz) | 首次联网加载完成后可离线查资料。iPhone 可在 Safari 中添加到主屏幕。 |
 | Android | [签名 APK](https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Android.apk) | 请从项目发布页下载安装。 |
 | iOS | [IPA](https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-unsigned.ipa) | 需要自行签名或使用兼容的侧载环境。 |
-| Windows x64 | [便携 ZIP](https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Win64.zip) · [安装程序](https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.0) | 支持悬浮窗。新版主进程支持按设备灰度。 |
+| Windows x64 | [1.6.0 安装程序和便携版](https://github.com/sereinibex/jcc-lab/releases/tag/v1.6.0) | 本次不发布新 Windows 安装包，已有客户端可继续接收兼容的 OTA。 |
 
 已安装支持 OTA 的版本可继续接收兼容的网页资源更新。原生插件、桌面主进程和系统权限变化需要更新安装包。在线榜单、图片、反馈和管理操作需要联网。
 
