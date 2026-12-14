@@ -52,7 +52,13 @@ export const HexBoardView: React.FC<HexBoardViewProps> = ({
   }, [units]);
 
   return (
-    <div className={compact ? 'space-y-1 pt-0.5 pb-1' : 'space-y-1.5 pt-1 pb-1.5'}>
+    <div
+      className={
+        compact
+          ? 'space-y-1 pt-0.5 pb-1'
+          : 'mx-auto w-full max-w-[520px] space-y-1.5 pt-1 pb-1.5'
+      }
+    >
       <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] px-0.5">
         <span>前排（第 1~2 排）</span>
         <span>后排（第 3~4 排）</span>

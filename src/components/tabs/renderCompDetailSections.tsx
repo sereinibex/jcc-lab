@@ -234,7 +234,15 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
       </div>
       )}
 
-      {/* Official 4x7 Hex Board Positioning */}
+      {/* Official 4x7 Hex Board Positioning + Early Transition & Strategy (Side-by-Side on Wide Screens) */}
+      {(hasBoardPos || (officialStrategy && hasTransitionOrNotes)) && (
+        <div
+          className={
+            hasBoardPos && officialStrategy && hasTransitionOrNotes
+              ? 'space-y-3 xl:grid xl:grid-cols-[minmax(420px,540px)_1fr] xl:gap-3 xl:space-y-0 xl:items-start'
+              : 'space-y-3'
+          }
+        >
       {hasBoardPos && (
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
@@ -423,6 +431,8 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
               )}
             </div>
           )}
+        </div>
+      )}
         </div>
       )}
 

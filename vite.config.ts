@@ -37,6 +37,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,json}'],
         globIgnores: ['ota/**', 'data/s19-meta.json', 'data/jcc-notices.json'],
         navigateFallbackDenylist: [/^\/ota\//, /^\/api\//],
