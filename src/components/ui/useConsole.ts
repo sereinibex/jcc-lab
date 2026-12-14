@@ -4,8 +4,30 @@ import { fetchLatestCuratedComps } from '../../engine/curatedSync';
 import type { CuratedAdminModalProps } from './AdminTypes';
 import { useAdmin } from './useAdmin';
 
+const ADMIN_DASH_CACHE_KEY = 'jcc_admin_dash_cache_v1';
+
+function loadCachedDash(): Dashboard | undefined {
+  try {
+    const raw = localStorage.getItem(ADMIN_DASH_CACHE_KEY);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Dashboard;
+    return parsed && parsed.store && parsed.groups ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function saveCachedDash(value?: Dashboard) {
+  try {
+    if (value) localStorage.setItem(ADMIN_DASH_CACHE_KEY, JSON.stringify(value));
+    else localStorage.removeItem(ADMIN_DASH_CACHE_KEY);
+  } catch {
+    /* ignore storage quota */
+  }
+}
+
 export function useConsole(props: CuratedAdminModalProps) {
-  const [dash, setDash] = useState<Dashboard>();
+  const [dash, setDash] = useState<Dashboard | undefined>(loadCachedDash);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const seq = useRef(0);
@@ -32,14 +54,20 @@ export function useConsole(props: CuratedAdminModalProps) {
     setError('');
     try {
       const value = await call<Dashboard>(token, { action: 'read' });
-      if (request === seq.current) setDash(value);
+      if (request === seq.current) {
+        setDash(value);
+        saveCachedDash(value);
+      }
     } catch (e) {
       if (request === seq.current) fail(e);
     }
   }
   useEffect(() => {
     if (open && authed) void reload();
-    if (!authed) setDash(undefined);
+    if (!authed) {
+      setDash(undefined);
+      saveCachedDash(undefined);
+    }
     return () => {
       seq.current++;
     };

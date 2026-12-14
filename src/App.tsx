@@ -25,16 +25,31 @@ import { useApp } from './useApp';
 
 import { OtaReady } from './components/ui/OtaReady';
 
-const Advisor=React.lazy(()=>import('./components/tabs/Advisor'));
-const CuratedAdminModal = React.lazy(() => import('./components/ui/CuratedAdminModal').then(m => ({ default: m.CuratedAdminModal })));
-const ClientDownloadModal = React.lazy(() => import('./components/ui/ClientDownloadModal').then(m => ({ default: m.ClientDownloadModal })));
-const SmeechTab = React.lazy(() => import('./components/tabs/SmeechTab').then(m => ({ default: m.SmeechTab })));
-const CompsTab = React.lazy(() => import('./components/tabs/CompsTab').then(m => ({ default: m.CompsTab })));
-const WikiTab = React.lazy(() => import('./components/tabs/WikiTab').then(m => ({ default: m.WikiTab })));
-const UnlocksTab = React.lazy(() => import('./components/tabs/UnlocksTab').then(m => ({ default: m.UnlocksTab })));
-const SandboxTab = React.lazy(() => import('./components/tabs/SandboxTab').then(m => ({ default: m.SandboxTab })));
-const FloatingOverlayCard = React.lazy(() => import('./components/desktop/FloatingOverlayCard').then(m => ({ default: m.FloatingOverlayCard })));
-const NoticesSheet = React.lazy(() => import('./components/ui/NoticesSheet').then(m => ({ default: m.NoticesSheet })));
+const loadAdvisor = () => import('./components/tabs/Advisor');
+const loadCuratedAdminModal = () =>
+  import('./components/ui/CuratedAdminModal').then((m) => ({ default: m.CuratedAdminModal }));
+const loadClientDownloadModal = () =>
+  import('./components/ui/ClientDownloadModal').then((m) => ({ default: m.ClientDownloadModal }));
+const loadSmeechTab = () => import('./components/tabs/SmeechTab').then((m) => ({ default: m.SmeechTab }));
+const loadCompsTab = () => import('./components/tabs/CompsTab').then((m) => ({ default: m.CompsTab }));
+const loadWikiTab = () => import('./components/tabs/WikiTab').then((m) => ({ default: m.WikiTab }));
+const loadUnlocksTab = () => import('./components/tabs/UnlocksTab').then((m) => ({ default: m.UnlocksTab }));
+const loadSandboxTab = () => import('./components/tabs/SandboxTab').then((m) => ({ default: m.SandboxTab }));
+const loadFloatingOverlayCard = () =>
+  import('./components/desktop/FloatingOverlayCard').then((m) => ({ default: m.FloatingOverlayCard }));
+const loadNoticesSheet = () =>
+  import('./components/ui/NoticesSheet').then((m) => ({ default: m.NoticesSheet }));
+
+const Advisor = React.lazy(loadAdvisor);
+const CuratedAdminModal = React.lazy(loadCuratedAdminModal);
+const ClientDownloadModal = React.lazy(loadClientDownloadModal);
+const SmeechTab = React.lazy(loadSmeechTab);
+const CompsTab = React.lazy(loadCompsTab);
+const WikiTab = React.lazy(loadWikiTab);
+const UnlocksTab = React.lazy(loadUnlocksTab);
+const SandboxTab = React.lazy(loadSandboxTab);
+const FloatingOverlayCard = React.lazy(loadFloatingOverlayCard);
+const NoticesSheet = React.lazy(loadNoticesSheet);
 
 export const App: React.FC = () => {
   const model = useApp();
@@ -43,6 +58,37 @@ export const App: React.FC = () => {
   React.useLayoutEffect(() => { main.current?.scrollTo(0, 0); }, [model.state.tab]);
   const [adminLoaded, setAdminLoaded] = React.useState(false);
   React.useEffect(() => { if (model.adminModalOpen) setAdminLoaded(true); }, [model.adminModalOpen]);
+
+  // Silently preload all tab chunks after first paint so switching tabs is 0ms with zero loading flash
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void loadCompsTab();
+      void loadSmeechTab();
+      void loadAdvisor();
+      void loadWikiTab();
+      void loadUnlocksTab();
+      void loadSandboxTab();
+      void loadNoticesSheet();
+      if (model.isAdminAuthed) void loadCuratedAdminModal();
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [model.isAdminAuthed]);
+
+  const switchTab = React.useCallback(
+    (next: typeof model.state.tab) => {
+      React.startTransition(() => {
+        model.setTab(next);
+      });
+    },
+    [model.setTab],
+  );
+
+  const openAdminSmooth = React.useCallback(() => {
+    void loadCuratedAdminModal();
+    React.startTransition(() => {
+      model.setAdminModalOpen(true);
+    });
+  }, [model.setAdminModalOpen]);
   const {
     community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
     effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
@@ -211,7 +257,8 @@ export const App: React.FC = () => {
             {isAdminAuthed && (
               <button
                 type="button"
-                onClick={() => setAdminModalOpen(true)}
+                onMouseEnter={() => void loadCuratedAdminModal()}
+                onClick={openAdminSmooth}
                 className="inline-flex h-8 items-center gap-1 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-2 sm:px-2.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/18 active:scale-95"
                 aria-label="管理后台"
                 title="打开版主管理后台"
@@ -325,7 +372,7 @@ export const App: React.FC = () => {
                 <button
                   key={t.id}
                   type="button"
-                  onClick={() => setTab(t.id)}
+                  onClick={() => switchTab(t.id)}
                   className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
                     active
                       ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold border border-[var(--border-hairline)]'
@@ -355,7 +402,7 @@ export const App: React.FC = () => {
 
         <main ref={main} className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
           <div className="w-full">
-            <React.Suspense fallback={<div role="status" className="py-8 text-center text-xs text-[var(--text-muted)]">正在加载…</div>}>
+            <React.Suspense fallback={null}>
               {state.tab === 'advisor'&&<Advisor data={s19Data} meta={overlayMetaData} owned={state.owned} unlocked={state.unlocked}
                 weights={community.config.weights} limit={community.config.limit} onInspect={inspectUnit} onEquip={inspectEquip}
                 onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>setState(s=>({...s,tab:'sandbox',sandboxBoard:c.units.map(u=>({name:u.name,star:u.star||(u.isThreeStar?3:2)})),sandboxEmblems:{},sandboxLevel:Math.min(11,Math.max(6,c.units.reduce((n,u)=>n+(s19Data.units.find(x=>x.name===u.name)?.slots||1),0)))}))}/>}
@@ -383,7 +430,7 @@ export const App: React.FC = () => {
                   metaData={effectiveMetaData}
                   curatedComps={curatedMetaComps}
                   isAdminAuthed={isAdminAuthed}
-                  onOpenAdmin={() => setAdminModalOpen(true)}
+                  onOpenAdmin={openAdminSmooth}
                   onQuickTierChange={isAdminAuthed ? handleQuickTierOverride : undefined}
                   onToggleHideComp={isAdminAuthed ? handleQuickHideComp : undefined}
                   refreshing={refreshingMeta}
@@ -401,7 +448,7 @@ export const App: React.FC = () => {
                   onToast={showToast}
                 />
               )}
-              <MobileLibrarySwitch visibleTabs={visibleTabs} current={state.tab} setTab={setTab} />
+              <MobileLibrarySwitch visibleTabs={visibleTabs} current={state.tab} setTab={switchTab} />
               {state.tab === 'wiki' && (
                 <WikiTab
                   data={s19Data}
@@ -442,7 +489,7 @@ export const App: React.FC = () => {
         </main>
       </div>
 
-      <MobileNavigation visibleTabs={visibleTabs} current={state.tab} setTab={setTab} />
+      <MobileNavigation visibleTabs={visibleTabs} current={state.tab} setTab={switchTab} />
 
       {dialogs}
 
