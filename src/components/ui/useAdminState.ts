@@ -43,7 +43,7 @@ export function useAdminState({
   const [verifying, setVerifying] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  const [mode, setMode] = useState<Mode>('home');
+  const [mode, setMode] = useState<Mode>('stats');
   const [options,setOptions]=useState<Pick<CuratedCompRecord,'publishAt'|'pinUntil'|'locked'|'tags'>>({});
   const [editingRevision, setEditingRevision] = useState<string>();
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -245,7 +245,7 @@ export function useAdminState({
 
   const handleLogout = () => {
     if(token) void call(token,{action:'revoke'}).catch(()=>{});
-    setMode('home');
+    setMode('stats');
     saveAdminToken('');
     setToken('');
     setAuthed(false);

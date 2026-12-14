@@ -160,9 +160,15 @@
 
 .work-columns {
   display: grid;
-  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.work-columns > .work-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Full-screen Antigravity Admin Console */

@@ -32,13 +32,13 @@ import { Publishing } from './Publishing';
 import { Review } from './Review';
 
 const pages = [
+  ['stats', '数据看板', ChartColumn],
   ['home', '运营概览', LayoutDashboard],
   ['list', '阵容管理', Layers],
   ['form', '发布阵容', PlusSquare],
   ['tiers', '官方榜管理', Trophy],
   ['dataj', 'DataJ 导入', Download],
   ['review', '采集审核', ShieldCheck],
-  ['stats', '数据看板', ChartColumn],
   ['notice', '公告管理', Megaphone],
   ['feedback', '用户反馈', MessageSquare],
   ['config', '远程配置', Settings2],
