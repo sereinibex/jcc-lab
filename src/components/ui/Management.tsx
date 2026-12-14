@@ -5,8 +5,8 @@ import type { AppTab } from '../../store/useAppStore';
 import type { Console } from './useConsole';
 
 const tabs: Record<AppTab, string> = {
-  smeech: '史密奇',
   comps: '上分阵容',
+  smeech: '史密奇',
   advisor: '智能对局助手',
   wiki: '资料图鉴',
   unlocks: '解锁速查',
@@ -24,7 +24,7 @@ const weightNames = {
 function Settings({ ctx }: { ctx: Console }) {
   const saved = ctx.dash?.groups.config?.[0];
   const [v, set] = useState<Partial<Config>>(
-    saved || { limit: 10, home: 'smeech', refresh: 30, weights: defaultWeights },
+    saved || { limit: 10, home: 'comps', refresh: 30, weights: defaultWeights },
   );
   const hidden = v.hidden || [];
   const weights = v.weights || defaultWeights;

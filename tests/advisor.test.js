@@ -81,7 +81,7 @@ it('keeps legacy and incompatible devices on the last eligible release', async (
 
 import { tabs, mobileEntries } from '../src/components/tabs/navigation';
 it('groups unlocks under the mobile library without losing a standalone enabled feature', () => {
-  expect(mobileEntries(tabs).map((t) => t.id)).toEqual(['smeech', 'comps', 'advisor', 'wiki', 'sandbox']);
+  expect(mobileEntries(tabs).map((t) => t.id)).toEqual(['comps', 'smeech', 'advisor', 'wiki', 'sandbox']);
   for (const hidden of ['wiki', 'unlocks']) {
     const visible = tabs.filter((t) => t.id !== hidden);
     expect(mobileEntries(visible)).toEqual(visible);

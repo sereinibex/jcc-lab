@@ -1,8 +1,8 @@
 import { WandSparkles, FlaskConical, Library, Sparkles, Trophy, BookOpen } from 'lucide-react';
 import type { AppTab } from '../../store/useAppStore';
 export const tabs: { id: AppTab; label: string; desktopLabel: string; icon: React.ReactNode }[] = [
-  { id: 'smeech', label: '史密奇', desktopLabel: '史密奇求解', icon: <Sparkles className="h-4 w-4" /> },
   { id: 'comps', label: '上分阵容', desktopLabel: '上分阵容', icon: <Trophy className="h-4 w-4" /> },
+  { id: 'smeech', label: '史密奇', desktopLabel: '史密奇求解', icon: <Sparkles className="h-4 w-4" /> },
   { id: 'advisor', label: '助手', desktopLabel: '智能对局助手', icon: <WandSparkles size={16} /> },
   { id: 'wiki', label: '图鉴', desktopLabel: '资料图鉴', icon: <Library className="h-4 w-4" /> },
   { id: 'unlocks', label: '解锁', desktopLabel: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },

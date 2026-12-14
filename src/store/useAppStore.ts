@@ -50,7 +50,7 @@ const STORAGE_KEY = 'jcc_s19_helper_v1';
 
 const DEFAULT_STATE: PersistedState = {
   theme: 'light',
-  tab: 'smeech',
+  tab: 'comps',
   unlocked: [],
   ensemble: null,
   ensembleOn: true,
@@ -83,6 +83,7 @@ function loadInitialState(): PersistedState {
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      tab: 'comps',
       theme: parsed.theme === 'dark' ? 'dark' : 'light',
       smeechSortBy: parsed.smeechSortBy === 'effort' ? 'effort' : 'strength',
       unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],

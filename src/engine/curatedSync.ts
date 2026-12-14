@@ -127,16 +127,31 @@ export function getApiBase(): string {
 
 export function getSavedAdminToken(): string {
   try {
-    localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
-    return sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY)||'';
-  } catch { return ''; }
+    const persisted = localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY);
+    if (persisted) return persisted;
+    const legacy = sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) || '';
+    if (legacy) {
+      localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, legacy);
+      sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    }
+    return legacy;
+  } catch {
+    return '';
+  }
 }
 
-export function saveAdminToken(token:string) {
+export function saveAdminToken(token: string) {
   try {
-    if(token)sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY,token);
-    else sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
-  } catch { /* memory-only session */ }
+    if (token) {
+      localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
+      sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    } else {
+      localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+      sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    /* memory-only session */
+  }
 }
 
 export function getInitialCuratedStore(): CuratedCompsStore {

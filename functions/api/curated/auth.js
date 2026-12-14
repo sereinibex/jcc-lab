@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   const supplied = request.headers.get('X-Admin-Token')?.trim();
   if (!db || supplied?.startsWith('session.')) return jsonResponse({ ok: true });
   const token = 'session.' + crypto.randomUUID() + crypto.randomUUID();
-  const expires = Date.now() + 12 * 3600000;
+  const expires = Date.now() + 365 * 86400000;
   await db.batch([
     db.prepare('DELETE FROM admin_sessions WHERE expires<=?').bind(Date.now()),
     db

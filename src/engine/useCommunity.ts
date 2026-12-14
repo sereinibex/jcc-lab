@@ -42,7 +42,7 @@ export function useCommunity(tab: AppTab, setTab: (t: AppTab) => void) {
       first = !localStorage.getItem('jcc_home_applied');
       localStorage.setItem('jcc_home_applied', '1');
     } catch {}
-    if ((first && tab === 'smeech') || c.hidden?.includes(tab)) setTab(c.home);
+    if ((first && tab === 'comps') || c.hidden?.includes(tab)) setTab(c.home);
   }, [data.config, tab, setTab]);
   useEffect(() => {
     count('页面', tab);
