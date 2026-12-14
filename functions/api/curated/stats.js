@@ -50,12 +50,14 @@ async function fetchGithubReleaseStats(env, forceRefresh = false) {
     if (res.ok) {
       const raw = await res.json();
       const assets = Array.isArray(raw.assets)
-        ? raw.assets.map((a) => ({
-            name: String(a.name || ''),
-            downloadCount: Number(a.download_count) || 0,
-            size: Number(a.size) || 0,
-            updatedAt: String(a.updated_at || ''),
-          }))
+        ? raw.assets
+            .map((a) => ({
+              name: String(a.name || ''),
+              downloadCount: Number(a.download_count) || 0,
+              size: Number(a.size) || 0,
+              updatedAt: String(a.updated_at || ''),
+            }))
+            .filter((a) => /\.(apk|ipa|exe|zip)$/i.test(a.name))
         : [];
       const payload = {
         tag: String(raw.tag_name || ''),

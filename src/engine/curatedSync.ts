@@ -1019,12 +1019,14 @@ export async function fetchGithubReleaseStatsClientFallback(): Promise<Analytics
     timeoutMs: 4500,
   });
   if (!res.ok || !res.data || !Array.isArray(res.data.assets)) return null;
-  const assets = res.data.assets.map((a) => ({
-    name: String(a.name || ''),
-    downloadCount: Number(a.download_count) || 0,
-    size: Number(a.size) || 0,
-    updatedAt: String(a.updated_at || ''),
-  }));
+  const assets = res.data.assets
+    .map((a) => ({
+      name: String(a.name || ''),
+      downloadCount: Number(a.download_count) || 0,
+      size: Number(a.size) || 0,
+      updatedAt: String(a.updated_at || ''),
+    }))
+    .filter((a) => /\.(apk|ipa|exe|zip)$/i.test(a.name));
   return {
     tag: String(res.data.tag_name || ''),
     totalDownloads: assets.reduce((sum, a) => sum + a.downloadCount, 0),
