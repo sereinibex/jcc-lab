@@ -1,7 +1,9 @@
 import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useMemo } from 'react';
+import { computeUnitsActiveTraits } from '../../engine/compAnalyzer';
 import type { SandboxEntry } from '../../engine/workshopStorage';
-import { UnitAvatar } from './Common';
+import type { S19Trait } from '../../types/s19';
+import { TraitIcon, UnitAvatar } from './Common';
 import { EquipIcon } from './DetailModals';
 import { InteractiveHexBoard } from './InteractiveHexBoard';
 import { WorkshopUnitInspector } from './WorkshopUnitInspector';
@@ -48,6 +50,23 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
         roleTag: u.isCarry ? 'mainCarry' : undefined,
       })),
     [selectedUnits]
+  );
+
+  const traitsByNameRecord = useMemo(() => {
+    const rec: Record<string, S19Trait> = {};
+    for (const t of data.traits) rec[t.name] = t;
+    return rec;
+  }, [data.traits]);
+
+  const liveActiveTraits = useMemo(
+    () =>
+      computeUnitsActiveTraits(
+        selectedUnits,
+        unitsByNameRecord,
+        traitsByNameRecord,
+        equipsById
+      ),
+    [selectedUnits, unitsByNameRecord, traitsByNameRecord, equipsById]
   );
 
   const activeBoardEntry = useMemo(
@@ -141,6 +160,25 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
               );
             })}
           </div>
+
+          {liveActiveTraits.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="text-[10.5px] font-medium text-[var(--text-muted)] mr-0.5">
+                实时羁绊（含纹章）：
+              </span>
+              {liveActiveTraits.map(({ trait, displayCount }) => (
+                <span
+                  key={trait.id}
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]"
+                >
+                  <TraitIcon trait={trait} className="h-3 w-3" />
+                  <span>
+                    {displayCount} {trait.name}
+                  </span>
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
             <span>与「阵容工坊」同款编辑器：支持拖拽摆位与大数据推荐装备一键装配</span>

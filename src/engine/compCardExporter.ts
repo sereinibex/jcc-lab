@@ -223,7 +223,7 @@ export async function generateCompShareCard(
   const equipsById = new Map<number, S19Equip>();
   for (const eq of data.equips || []) equipsById.set(eq.id, eq);
 
-  const activeTraits = computeCompActiveTraits(comp, unitsByName, traitsByName);
+  const activeTraits = computeCompActiveTraits(comp, unitsByName, traitsByName, equipsById);
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
   const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
 

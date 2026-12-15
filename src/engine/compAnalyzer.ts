@@ -23,13 +23,27 @@ export interface ClassifiedCompGear {
 }
 
 /**
+ * Resolve an emblem equipment item (category === 'emblem') to its corresponding S19 trait name.
+ */
+export function resolveEmblemTraitName(
+  equip: S19Equip | undefined,
+  traitsByName: Record<string, S19Trait>
+): string | null {
+  if (!equip || equip.category !== 'emblem') return null;
+  const cleaned = equip.name.replace(/纹章$|转职$/, '').trim();
+  return traitsByName[cleaned] ? cleaned : null;
+}
+
+/**
  * Compute active traits for an arbitrary MetaCompUnit list, counting K/DA by star sum
- * (2★ baseline for standard units unless explicit `star` or `isThreeStar` is present).
+ * (2★ baseline for standard units unless explicit `star` or `isThreeStar` is present)
+ * and honoring any emblem items equipped on units when `equipsById` is provided.
  */
 export function computeUnitsActiveTraits(
   units: MetaCompUnit[],
   unitsByName: Record<string, S19Unit>,
-  traitsByName: Record<string, S19Trait>
+  traitsByName: Record<string, S19Trait>,
+  equipsById?: Map<number, S19Equip>
 ): CompActiveTrait[] {
   const counts: Record<string, number> = {};
   const seen = new Set<string>();
@@ -40,7 +54,14 @@ export function computeUnitsActiveTraits(
     const u = unitsByName[cu.name];
     if (!u) continue;
     const starVal = cu.star ?? (cu.isThreeStar ? 3 : 2);
-    for (const trName of u.traits) {
+    const effectiveTraits = new Set<string>(u.traits);
+    if (equipsById && cu.equipIds?.length) {
+      for (const eid of cu.equipIds) {
+        const embTrait = resolveEmblemTraitName(equipsById.get(eid), traitsByName);
+        if (embTrait) effectiveTraits.add(embTrait);
+      }
+    }
+    for (const trName of effectiveTraits) {
       const tr = traitsByName[trName];
       counts[trName] = (counts[trName] || 0) + (tr?.isStarTrait ? starVal : 1);
     }
@@ -67,14 +88,15 @@ export function computeUnitsActiveTraits(
 }
 
 /**
- * Compute active traits for a comp, properly counting K/DA by star sum.
+ * Compute active traits for a comp, properly counting K/DA by star sum and equipped emblems.
  */
 export function computeCompActiveTraits(
   comp: MetaComp,
   unitsByName: Record<string, S19Unit>,
-  traitsByName: Record<string, S19Trait>
+  traitsByName: Record<string, S19Trait>,
+  equipsById?: Map<number, S19Equip>
 ): CompActiveTrait[] {
-  return computeUnitsActiveTraits(comp.units, unitsByName, traitsByName);
+  return computeUnitsActiveTraits(comp.units, unitsByName, traitsByName, equipsById);
 }
 
 export function hasOfficialStrategy(comp: MetaComp): boolean {

@@ -123,8 +123,8 @@ export function useOverlay(props: FloatingOverlayCardProps) {
 
   const selectedCompTraits = useMemo(() => {
     if (!selectedComp) return [];
-    return computeCompActiveTraits(selectedComp, unitsByName, traitsByName);
-  }, [selectedComp, unitsByName, traitsByName]);
+    return computeCompActiveTraits(selectedComp, unitsByName, traitsByName, equipsById);
+  }, [selectedComp, unitsByName, traitsByName, equipsById]);
 
   const selectedCompGeared = useMemo(() => {
     if (!selectedComp) return [];
@@ -143,8 +143,8 @@ export function useOverlay(props: FloatingOverlayCardProps) {
 
   const selectedCompEarlyTraits = useMemo(() => {
     if (!selectedCompStrategy?.earlyUnits?.length) return [];
-    return computeUnitsActiveTraits(selectedCompStrategy.earlyUnits, unitsByName, traitsByName);
-  }, [selectedCompStrategy, unitsByName, traitsByName]);
+    return computeUnitsActiveTraits(selectedCompStrategy.earlyUnits, unitsByName, traitsByName, equipsById);
+  }, [selectedCompStrategy, unitsByName, traitsByName, equipsById]);
 
   const selectedCompBoardData = useMemo(() => {
     if (!selectedComp) return null;

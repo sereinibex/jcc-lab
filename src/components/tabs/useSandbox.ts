@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
+import { resolveEmblemTraitName } from '../../engine/compAnalyzer';
 import { evaluateBoardUnlocks } from '../../engine/unlockEvaluator';
 import {
   EMPTY_WORKSHOP_META,
@@ -89,28 +90,35 @@ export function useSandbox({
     const entries = state.sandboxBoard
       .map((item) => {
         const u = unitsByName[item.name];
-        return u ? { unit: u, star: item.star } : null;
+        return u ? { unit: u, star: item.star, equipIds: item.equipIds } : null;
       })
-      .filter((x): x is { unit: S19Unit; star: number } => Boolean(x));
+      .filter((x): x is { unit: S19Unit; star: number; equipIds: number[] | undefined } => Boolean(x));
 
     const slotsUsed = entries.reduce((s, e) => s + e.unit.slots, 0);
 
-    const distinctMap = new Map<string, { unit: S19Unit; star: number }>();
+    const distinctMap = new Map<string, { unit: S19Unit; star: number; equipIds?: number[] }>();
     for (const e of entries) {
       const prev = distinctMap.get(e.unit.name);
       if (!prev || e.star > prev.star) distinctMap.set(e.unit.name, e);
     }
 
     const counts: Record<string, number> = {};
-    for (const { unit, star } of distinctMap.values()) {
-      const effectiveTraits = [...unit.traits];
+    const unitEffectiveTraits = new Map<string, Set<string>>();
+    for (const { unit, star, equipIds } of distinctMap.values()) {
+      const effectiveTraits = new Set<string>(unit.traits);
       if (
         activeEnsembleUnits &&
-        (ensembleSet.has(unit.name) || unit.name === '娑娜') &&
-        !effectiveTraits.includes('合奏')
+        (ensembleSet.has(unit.name) || unit.name === '娑娜')
       ) {
-        effectiveTraits.push('合奏');
+        effectiveTraits.add('合奏');
       }
+      if (equipIds?.length) {
+        for (const eid of equipIds) {
+          const embTrait = resolveEmblemTraitName(equipsById.get(eid), traitsByName);
+          if (embTrait) effectiveTraits.add(embTrait);
+        }
+      }
+      unitEffectiveTraits.set(unit.name, effectiveTraits);
       for (const tName of effectiveTraits) {
         const tr = traitsByName[tName];
         if (!tr) continue;
@@ -122,7 +130,7 @@ export function useSandbox({
       if (embCount <= 0) continue;
       if (traitsByName[embTrait]?.isStarTrait) {
         const eligibleStars = Array.from(distinctMap.values())
-          .filter((e) => !e.unit.traits.includes(embTrait))
+          .filter((e) => !unitEffectiveTraits.get(e.unit.name)?.has(embTrait))
           .map((e) => e.star || 1)
           .sort((a, b) => b - a);
         for (let idx = 0; idx < embCount; idx++) {
@@ -174,6 +182,7 @@ export function useSandbox({
     state.sandboxLevel,
     unitsByName,
     traitsByName,
+    equipsById,
     data.traits,
     activeEnsembleUnits,
     ensembleSet,

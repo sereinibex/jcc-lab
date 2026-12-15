@@ -32,7 +32,7 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
     setBoardStageMap, setExpandedUnlockKey, setLightboxImage,
     setMobileTransitionOpenId, traitsByName, unitsByName,
   } = model;
-  const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName);
+  const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName, equipsById);
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
   const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
   const officialStrategy = hasOfficialStrategy(comp) ? comp.strategy! : null;
@@ -62,7 +62,7 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
       officialStrategy?.finalDesc
   );
   const earlyTraits = earlyUnits.length
-    ? computeUnitsActiveTraits(earlyUnits, unitsByName, traitsByName)
+    ? computeUnitsActiveTraits(earlyUnits, unitsByName, traitsByName, equipsById)
     : [];
   const showTransitions = isSplitDesktop || mobileTransitionOpenId === comp.id;
   const unlockInfoOpenKey = expandedUnlockKey?.startsWith(`${comp.id}:`)

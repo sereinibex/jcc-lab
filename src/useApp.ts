@@ -27,6 +27,7 @@ import {
   checkForOtaUpdate,
   type OtaUpdateReady,
 } from './engine/otaUpdater';
+import { resolveEmblemTraitName } from './engine/compAnalyzer';
 import {
   EMPTY_WORKSHOP_META,
   buildSandboxEntriesFromComp,
@@ -481,10 +482,24 @@ export function useApp() {
 
   const handleSendToSmeechFromSandbox = useCallback(
     (mode: 'add' | 'pivot') => {
+      const equipsById = new Map((s19Data.equips || []).map((e) => [e.id, e]));
+      const traitsByName = Object.fromEntries(s19Data.traits.map((t) => [t.name, t]));
       setState((s) => {
         const filtered = s.sandboxBoard.filter((b) => b.name !== '史密奇');
         const stars = { ...s.stars };
-        for (const item of filtered) stars[item.name] = item.star;
+        const mergedEmblems = { ...s.sandboxEmblems };
+        for (const item of filtered) {
+          stars[item.name] = item.star;
+          const u = s19Data.units.find((x) => x.name === item.name);
+          const addedOnUnit = new Set<string>(u?.traits || []);
+          for (const eid of item.equipIds || []) {
+            const embTrait = resolveEmblemTraitName(equipsById.get(eid), traitsByName);
+            if (embTrait && !addedOnUnit.has(embTrait)) {
+              addedOnUnit.add(embTrait);
+              mergedEmblems[embTrait] = (mergedEmblems[embTrait] || 0) + 1;
+            }
+          }
+        }
         const unlockedAdds = filtered
           .filter((b) => {
             const u = s19Data.units.find((x) => x.name === b.name);
@@ -497,7 +512,7 @@ export function useApp() {
           smeechMode: mode,
           owned: filtered.map((b) => b.name),
           stars,
-          emblems: { ...s.sandboxEmblems },
+          emblems: mergedEmblems,
           unlocked: Array.from(new Set([...s.unlocked, ...unlockedAdds])),
         };
       });

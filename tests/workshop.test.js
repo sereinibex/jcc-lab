@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  computeUnitsActiveTraits,
+  resolveEmblemTraitName,
+} from '../src/engine/compAnalyzer';
+import {
   assignAutoPosForNewUnit,
   buildSandboxEntriesFromComp,
   buildWorkshopMetaFromComp,
@@ -89,5 +93,49 @@ describe('workshopStorage share codes & comp conversion', () => {
     expect(mc.source).toBe('custom');
     expect(mc.strategy?.finalUnits).toHaveLength(3);
     expect(mc.unlockUnits).toContain('萨勒芬妮');
+  });
+
+  it('counts equipped emblems (normal & K/DA star-based) in active traits without double-counting innate traits', () => {
+    const traitsByName = Object.fromEntries(s19Data.traits.map((t) => [t.name, t]));
+    const guardianEmb = s19Data.equips.find((e) => e.name === '护卫纹章');
+    const kdaEmb = s19Data.equips.find((e) => e.name === 'K/DA纹章');
+    expect(resolveEmblemTraitName(guardianEmb, traitsByName)).toBe('护卫');
+    expect(resolveEmblemTraitName(kdaEmb, traitsByName)).toBe('K/DA');
+
+    // 1 innate 护卫 (内瑟斯) + 1 non-护卫 carrying 护卫纹章 (阿狸) => 2 护卫 active!
+    // Giving 护卫纹章 to 内瑟斯 (already 护卫) must NOT double-count to 2!
+    const dupOnInnate = computeUnitsActiveTraits(
+      [{ name: '内瑟斯', equipIds: [guardianEmb.id] }],
+      unitsByName,
+      traitsByName,
+      equipsById
+    );
+    expect(dupOnInnate.some((t) => t.trait.name === '护卫')).toBe(false);
+
+    const withEmblem = computeUnitsActiveTraits(
+      [
+        { name: '内瑟斯', star: 2 },
+        { name: '阿狸', star: 3, equipIds: [guardianEmb.id, kdaEmb.id] },
+      ],
+      unitsByName,
+      traitsByName,
+      equipsById
+    );
+    expect(withEmblem.find((t) => t.trait.name === '护卫')?.count).toBe(2);
+    // 阿狸 is already K/DA (3★), so kdaEmb on 阿狸 must NOT double-count her stars!
+    const kdaOnAhri = withEmblem.find((t) => t.trait.name === 'K/DA');
+    expect(kdaOnAhri?.count).toBe(3);
+
+    // K/DA emblem on a 3★ non-K/DA unit (内瑟斯) adds 3★ to K/DA!
+    const kdaOnNasus = computeUnitsActiveTraits(
+      [
+        { name: '内瑟斯', star: 3, equipIds: [kdaEmb.id] },
+        { name: '阿狸', star: 2 },
+      ],
+      unitsByName,
+      traitsByName,
+      equipsById
+    );
+    expect(kdaOnNasus.find((t) => t.trait.name === 'K/DA')?.count).toBe(5);
   });
 });
