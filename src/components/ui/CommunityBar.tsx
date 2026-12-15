@@ -276,7 +276,7 @@ export function CommunityBar({
             onClick={dismiss}
           >
             <div
-              className="w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+              className="w-full max-w-md sm:max-w-[580px] rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3">
@@ -295,8 +295,8 @@ export function CommunityBar({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="p-4 space-y-4">
-                <p className="max-h-72 overflow-y-auto whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
+              <div className="p-4 sm:p-5 space-y-4">
+                <p className="max-h-[62vh] sm:max-h-[75vh] overflow-y-auto whitespace-pre-wrap text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
                   {notice.text}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
