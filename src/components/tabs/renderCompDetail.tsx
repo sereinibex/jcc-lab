@@ -114,13 +114,15 @@ export const renderCompDetail = (model: CompsModel, comp: MetaComp, isSplitDeskt
                 type="button"
                 onClick={() =>
                   onSendCompToSandbox(
-                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 }))
+                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 })),
+                    comp
                   )
                 }
-                className="inline-flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-                title="带入羁绊试算器"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                title="带入阵容工坊（继承站位与装备自由微调）"
               >
-                <FlaskConical className="h-4 w-4" />
+                <FlaskConical className="h-3.5 w-3.5" />
+                带入工坊
               </button>
             </>
           )}

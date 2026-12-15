@@ -92,14 +92,15 @@ export const App: React.FC = () => {
   const {
     community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
     effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
+    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
     noticesData, noticesOpen, openNotices, otaDismissed, otaUpdate, overlayMetaData, overlayMode,
-    refreshingMeta, resetUnlocked, setAdminModalOpen, setCuratedStore, setDetailModal,
-    setDownloadModalOpen, setEnsemble, setIsAdminAuthed, setNoticesOpen, setOtaDismissed, setState,
-    setTab, showToast, state, toastMsg, toggleTheme, toggleUnlocked,
+    pendingAdminDraft, refreshingMeta, resetUnlocked, savedWorkshopMetaComps, setAdminModalOpen,
+    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setIsAdminAuthed,
+    setNoticesOpen, setOtaDismissed, setPendingAdminDraft, setState, setTab, showToast, state,
+    toastMsg, toggleTheme, toggleUnlocked,
   } = model;
   const renderDetailModals = () => (
     <>
@@ -143,7 +144,7 @@ export const App: React.FC = () => {
       />}
 
       {(adminLoaded || adminModalOpen) && <CuratedAdminModal
-        open={adminModalOpen} rawComps={metaData.comps} audit={metaData.meta.audit} metaUpdatedAt={metaData.meta.updatedAt} refreshFeed={()=>void handleRefreshMeta(false)}
+        open={adminModalOpen} rawComps={metaData.comps} metaData={effectiveMetaData} initialDraft={pendingAdminDraft} onConsumeDraft={() => setPendingAdminDraft(null)} audit={metaData.meta.audit} metaUpdatedAt={metaData.meta.updatedAt} refreshFeed={()=>void handleRefreshMeta(false)}
         onClose={() => setAdminModalOpen(false)}
         data={s19Data}
         curatedComps={curatedStore.comps}
@@ -174,7 +175,14 @@ export const App: React.FC = () => {
           <FloatingOverlayCard
             solverMeta={effectiveMetaData}
             data={s19Data}
-            metaData={overlayMetaData}
+            metaData={
+              savedWorkshopMetaComps.length
+                ? {
+                    ...overlayMetaData,
+                    comps: [...savedWorkshopMetaComps, ...overlayMetaData.comps],
+                  }
+                : overlayMetaData
+            }
             state={state}
             setState={setState}
             refreshing={refreshingMeta}
@@ -405,7 +413,7 @@ export const App: React.FC = () => {
             <React.Suspense fallback={null}>
               {state.tab === 'advisor'&&<Advisor data={s19Data} meta={overlayMetaData} owned={state.owned} unlocked={state.unlocked}
                 weights={community.config.weights} limit={community.config.limit} onInspect={inspectUnit} onEquip={inspectEquip}
-                onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>setState(s=>({...s,tab:'sandbox',sandboxBoard:c.units.map(u=>({name:u.name,star:u.star||(u.isThreeStar?3:2)})),sandboxEmblems:{},sandboxLevel:Math.min(11,Math.max(6,c.units.reduce((n,u)=>n+(s19Data.units.find(x=>x.name===u.name)?.slots||1),0)))}))}/>}
+                onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>handleSendCompToSandbox([],c)}/>}
               {state.tab === 'smeech' && (
                 <SmeechTab
                   data={s19Data}
@@ -474,8 +482,11 @@ export const App: React.FC = () => {
               {state.tab === 'sandbox' && (
                 <SandboxTab
                   data={s19Data}
+                  metaData={effectiveMetaData}
                   state={state}
                   setState={setState}
+                  isAdminAuthed={isAdminAuthed}
+                  onPublishToAdmin={handlePublishWorkshopToAdmin}
                   onSelectEnsemble={setEnsemble}
                   onSendToSmeech={handleSendToSmeechFromSandbox}
                   onInspectUnit={inspectUnit}

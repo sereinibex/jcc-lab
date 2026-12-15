@@ -4,12 +4,16 @@ import type {
   CuratedCompRecord,
   CuratedCompsStore,
   MetaComp,
-  S19Data
+  S19Data,
+  S19MetaData
 } from '../../types/s19';
 
 export interface CuratedAdminModalProps {
   open: boolean;
   rawComps?:MetaComp[];
+  metaData?: S19MetaData;
+  initialDraft?: MetaComp | null;
+  onConsumeDraft?: () => void;
   metaUpdatedAt?:string;
   audit?:import('../../types/s19').S19MetaData['meta']['audit'];
   refreshFeed?:()=>void;

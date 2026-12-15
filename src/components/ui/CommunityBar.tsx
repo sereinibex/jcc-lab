@@ -235,7 +235,7 @@ export function CommunityBar({
         category,
         text: text.trim(),
         images,
-        version: '1.7.0',
+        version: '1.7.1',
         platform: platform(),
       });
       const updatedIds = saveMyFeedbackId(res.id);

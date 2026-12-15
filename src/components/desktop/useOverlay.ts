@@ -28,6 +28,7 @@ export function useOverlay(props: FloatingOverlayCardProps) {
   const filteredComps = useMemo(() => {
     const q = compSearch.trim().toLowerCase();
     return allComps.filter((c) => {
+      if (compFilter === 'mine' && c.source !== 'custom') return false;
       if (compFilter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (compFilter === 'smeech' && !c.hasSmeech) return false;
       if (!q) return true;

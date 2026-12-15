@@ -615,7 +615,7 @@ export default function Advisor({
                           onClick={() => onTrial(c)}
                           className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
                         >
-                          <span>试算</span>
+                          <span>带入工坊</span>
                           <ArrowRight className="h-3 w-3" />
                         </button>
                       )}

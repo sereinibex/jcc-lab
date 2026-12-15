@@ -23,6 +23,8 @@ import type {
   MetaComp,
   MetaCompUnit
 } from '../../types/s19';
+import { reconcileCompBoard } from '../../engine/boardPositioner';
+import { assignAutoPosForNewUnit, type WorkshopRoleTag } from '../../engine/workshopStorage';
 import { CuratedAdminModalProps } from './AdminTypes';
 import { useAdminState } from './useAdminState';
 
@@ -52,7 +54,22 @@ export function useAdmin(props: CuratedAdminModalProps) {
         onToast('最多选择 12 个弈子');
         return prev;
       }
-      return [...prev, { name: unitName }];
+      const unitObj = stateModel.unitsByNameRecord[unitName];
+      const autoPos = unitObj
+        ? assignAutoPosForNewUnit(
+            prev.map((u) => ({
+              name: u.name,
+              star: u.star || (u.isThreeStar ? 3 : 2),
+              pos: u.pos,
+              equipIds: u.equipIds,
+              roleTag: u.isCarry ? 'mainCarry' : undefined,
+            })),
+            unitObj,
+            stateModel.unitsByNameRecord,
+            stateModel.equipsById
+          )
+        : undefined;
+      return [...prev, { name: unitName, ...(autoPos != null ? { pos: autoPos } : {}) }];
     });
   };
 
@@ -104,23 +121,69 @@ export function useAdmin(props: CuratedAdminModalProps) {
   };
 
   const assignUnitPos = (unitName: string, pos: number) => {
-    setSelectedUnits((prev) =>
-      prev.map((u) => {
-        if (u.name === unitName) {
-          if (u.pos === pos) {
-            const { pos: _p, ...rest } = u;
-            return rest;
-          }
-          return { ...u, pos };
-        }
-        // If another unit occupied this hex, clear its pos
-        if (u.pos === pos) {
+    setSelectedUnits((prev) => {
+      const mover = prev.find((u) => u.name === unitName);
+      if (!mover || mover.pos === pos) return prev;
+      const oldPos = mover.pos;
+      const occupant = prev.find((u) => u.pos === pos && u.name !== unitName);
+      return prev.map((u) => {
+        if (u.name === unitName) return { ...u, pos };
+        if (occupant && u.name === occupant.name) {
+          if (oldPos != null) return { ...u, pos: oldPos };
           const { pos: _p, ...rest } = u;
           return rest;
         }
         return u;
+      });
+    });
+  };
+
+  const setUnitStar = (unitName: string, star: number) => {
+    setSelectedUnits((prev) =>
+      prev.map((u) => {
+        if (u.name !== unitName) return u;
+        const copy: MetaCompUnit = { ...u, star };
+        if (star >= 3) copy.isThreeStar = true;
+        else delete copy.isThreeStar;
+        return copy;
       })
     );
+  };
+
+  const setUnitRoleTag = (unitName: string, roleTag?: WorkshopRoleTag) => {
+    setSelectedUnits((prev) =>
+      prev.map((u) => {
+        if (u.name !== unitName) return u;
+        const copy: MetaCompUnit = { ...u };
+        if (roleTag === 'mainCarry' || roleTag === 'subCarry') copy.isCarry = true;
+        else delete copy.isCarry;
+        return copy;
+      })
+    );
+  };
+
+  const autoLayoutSelectedUnits = () => {
+    if (!selectedUnits.length) return;
+    const temp: MetaComp = {
+      id: 'admin_auto',
+      name: 'admin_auto',
+      source: 'curated',
+      tier: 'S',
+      tierRank: 1,
+      avgRank: null,
+      top4Rate: null,
+      top1Rate: null,
+      playRate: null,
+      playstyle: '',
+      difficulty: '',
+      hasSmeech: false,
+      unlockUnits: [],
+      units: selectedUnits.map(({ pos: _p, ...rest }) => rest),
+    };
+    const reconciled = reconcileCompBoard(temp, stateModel.unitsByNameRecord, stateModel.equipsById);
+    const posMap = new Map(reconciled.units.map((u) => [u.name, u.pos]));
+    setSelectedUnits((prev) => prev.map((u) => ({ ...u, pos: posMap.get(u.name) })));
+    onToast('已智能排布 4×7 站位');
   };
 
   const handleSubmit = async (e?: React.FormEvent, draft=false) => {
@@ -452,11 +515,11 @@ export function useAdmin(props: CuratedAdminModalProps) {
 
   return {
     ...stateModel,rawComps:props.rawComps,metaUpdatedAt:props.metaUpdatedAt,audit:props.audit,refreshFeed:props.refreshFeed,
-    assignUnitPos, filteredDatajComps, filteredHiddenComps, filteredOfficialComps, handleDelete,
+    assignUnitPos, autoLayoutSelectedUnits, filteredDatajComps, filteredHiddenComps, filteredOfficialComps, handleDelete,
     handleImportDatajComp, handlePruneStaleOverrides, handleQuickPublishDataj, handleResetAllOverrides,
     handleSetOfficialTier, handleSubmit, handleToggleExpandDataj, handleToggleHideOfficial,
-    loadDatajList, loadStats, overriddenCount, removeUnitEquipAt, staleOverrideCount, toggleUnitEquip,
-    toggleUnitFlag, toggleUnitSelection,
+    loadDatajList, loadStats, overriddenCount, removeUnitEquipAt, setUnitRoleTag, setUnitStar,
+    staleOverrideCount, toggleUnitEquip, toggleUnitFlag, toggleUnitSelection,
   };
 }
 

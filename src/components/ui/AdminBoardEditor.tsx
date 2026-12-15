@@ -1,22 +1,61 @@
-import {
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Search,
-  X
-} from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import { useMemo } from 'react';
+import type { SandboxEntry } from '../../engine/workshopStorage';
 import { UnitAvatar } from './Common';
 import { EquipIcon } from './DetailModals';
+import { InteractiveHexBoard } from './InteractiveHexBoard';
+import { WorkshopUnitInspector } from './WorkshopUnitInspector';
 import { type AdminModel } from './useAdmin';
 
 export function AdminBoardEditor({ model }: { model: AdminModel }) {
   const {
-    activeEditUnit, activeEditUnitName, assignUnitPos, availableCosts, boardEditorOpen, equipSearch,
-    equipsById, filteredEquips, filteredUnits, onToast, removeUnitEquipAt, selectedUnits,
-    setActiveEditUnitName, setBoardEditorOpen, setEquipSearch, setUnitCostFilter, setUnitPickerOpen,
-    setUnitSearch, toggleUnitEquip, toggleUnitFlag, toggleUnitSelection, unitCostFilter, unitPickerOpen,
-    unitPickerRef, unitSearch, unitsByName,
+    activeEditUnit,
+    activeEditUnitName,
+    assignUnitPos,
+    autoLayoutSelectedUnits,
+    availableCosts,
+    boardEditorOpen,
+    data,
+    equipsById,
+    filteredUnits,
+    metaData,
+    removeUnitEquipAt,
+    selectedUnits,
+    setActiveEditUnitName,
+    setBoardEditorOpen,
+    setUnitCostFilter,
+    setUnitPickerOpen,
+    setUnitRoleTag,
+    setUnitSearch,
+    setUnitStar,
+    toggleUnitEquip,
+    toggleUnitSelection,
+    unitCostFilter,
+    unitPickerOpen,
+    unitPickerRef,
+    unitSearch,
+    unitsByName,
+    unitsByNameRecord,
   } = model;
+
+  const boardEntries = useMemo<SandboxEntry[]>(
+    () =>
+      selectedUnits.map((u) => ({
+        name: u.name,
+        star: u.star || (u.isThreeStar ? 3 : 2),
+        pos: u.pos,
+        equipIds: u.equipIds,
+        roleTag: u.isCarry ? 'mainCarry' : undefined,
+      })),
+    [selectedUnits]
+  );
+
+  const activeBoardEntry = useMemo(
+    () => (activeEditUnit ? boardEntries.find((b) => b.name === activeEditUnit.name) || null : null),
+    [activeEditUnit, boardEntries]
+  );
+  const activeUnitObj = activeBoardEntry ? unitsByNameRecord[activeBoardEntry.name] : undefined;
+
   return (
     <div
       ref={unitPickerRef}
@@ -41,7 +80,7 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
         className="flex w-full items-center justify-between px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
       >
         <span>
-          成型弈子 / 装备 / 站位（已选 {selectedUnits.length}，不传图也可直接手动选）
+          成型弈子 / 推荐出装 / 4×7 拖拽站位（已选 {selectedUnits.length}）
         </span>
         {unitPickerOpen ? (
           <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
@@ -50,9 +89,9 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
         )}
       </button>
 
-      {/* Selected Units Strip */}
+      {/* Selected Units Strip + Reusable Interactive 4x7 Hex Board & Inspector */}
       {selectedUnits.length > 0 && (
-        <div className="border-t border-[var(--border-hairline)] px-3 py-2 space-y-2">
+        <div className="border-t border-[var(--border-hairline)] px-3 py-2.5 space-y-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             {selectedUnits.map((su) => {
               const u = unitsByName.get(su.name);
@@ -72,12 +111,10 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
                   <button
                     type="button"
                     onClick={() =>
-                      setActiveEditUnitName((cur) =>
-                        cur === su.name ? null : su.name
-                      )
+                      setActiveEditUnitName((cur) => (cur === su.name ? null : su.name))
                     }
                     className="font-medium text-[var(--text-primary)]"
-                    title="点击配置主C / 三星 / 装备 / 站位"
+                    title="点击配置星级 / 主C / 推荐出装 / 站位"
                   >
                     {su.name}
                     {su.isThreeStar ? ' ★★★' : su.isCarry ? ' (C)' : ''}
@@ -104,163 +141,47 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
-            <span>点击已选弈子可设置「主C / ★★★ / 装备 / 站位」</span>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
+            <span>与「阵容工坊」同款编辑器：支持拖拽摆位与大数据推荐装备一键装配</span>
             <button
               type="button"
               onClick={() => setBoardEditorOpen((v) => !v)}
               className="font-semibold text-[var(--accent-blue)] hover:underline"
             >
-              {boardEditorOpen ? '收起 4×7 站位棋盘' : '展开 4×7 站位摆盘'}
+              {boardEditorOpen ? '收起 4×7 拖拽棋盘' : '展开 4×7 拖拽棋盘'}
             </button>
           </div>
 
-          {/* Active Unit Quick Inspector (Carry / 3★ / Equips) */}
-          {activeEditUnit && (
-            <div className="rounded-xl border border-[var(--accent-blue)]/40 bg-[var(--bg-surface)] p-2.5 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[var(--text-primary)]">
-                  配置：{activeEditUnit.name}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleUnitFlag(activeEditUnit.name, 'isCarry')}
-                    className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
-                      activeEditUnit.isCarry
-                        ? 'border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white'
-                        : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    主C
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleUnitFlag(activeEditUnit.name, 'isThreeStar')}
-                    className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
-                      activeEditUnit.isThreeStar
-                        ? 'border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white'
-                        : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    追三星 ★★★
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                {(activeEditUnit.equipIds?.length || 0) > 0 && (
-                  <div className="flex flex-wrap items-center gap-1">
-                    <span className="text-[10px] text-[var(--text-muted)]">已配装（点击移除）：</span>
-                    {activeEditUnit.equipIds!.map((eid, eIdx) => {
-                      const eq = equipsById.get(eid);
-                      if (!eq) return null;
-                      return (
-                        <button
-                          key={`${eid}-${eIdx}`}
-                          type="button"
-                          onClick={() => removeUnitEquipAt(activeEditUnit.name, eIdx)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-blue)]"
-                          title="点击卸下该装备"
-                        >
-                          <EquipIcon equip={eq} size="xs" />
-                          <span>{eq.name}</span>
-                          <X className="h-2.5 w-2.5" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <input
-                    type="text"
-                    value={equipSearch}
-                    onChange={(e) => setEquipSearch(e.target.value)}
-                    placeholder="搜装备（如：青龙刀、羊刀、泰坦、狂徒...最多选3件）"
-                    className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1 pl-7 pr-2 text-[11px] text-[var(--text-primary)] outline-none"
-                  />
-                </div>
-                <div className="flex max-h-24 flex-wrap gap-1 overflow-y-auto">
-                  {filteredEquips.map((eq) => {
-                    const equipped = (activeEditUnit.equipIds || []).includes(eq.id);
-                    return (
-                      <button
-                        key={eq.id}
-                        type="button"
-                        onClick={() => toggleUnitEquip(activeEditUnit.name, eq.id)}
-                        className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] transition ${
-                          equipped
-                            ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] font-semibold text-[var(--accent-blue)]'
-                            : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
-                        }`}
-                      >
-                        <EquipIcon equip={eq} size="xs" />
-                        <span>{eq.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+          {boardEditorOpen && (
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+              <InteractiveHexBoard
+                compact
+                entries={boardEntries}
+                unitsByName={unitsByNameRecord}
+                equipsById={equipsById}
+                selectedUnitName={activeEditUnitName}
+                onSelectUnit={setActiveEditUnitName}
+                onMoveUnit={assignUnitPos}
+                onAutoLayout={autoLayoutSelectedUnits}
+              />
             </div>
           )}
 
-          {/* Interactive 4x7 Board Position Editor */}
-          {boardEditorOpen && (
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 space-y-2">
-              <div className="text-[11px] text-[var(--text-secondary)]">
-                {activeEditUnit
-                  ? `点击下方格子放置「${activeEditUnit.name}」（第 1 排前排，第 4 排后排）`
-                  : '先点上方某个已选弈子，再点下方格子摆站位'}
-              </div>
-              <div className="space-y-1">
-                {[0, 1, 2, 3].map((row) => (
-                  <div
-                    key={row}
-                    className={`grid grid-cols-7 gap-1 ${row % 2 === 1 ? 'pl-3' : 'pr-3'}`}
-                  >
-                    {[0, 1, 2, 3, 4, 5, 6].map((col) => {
-                      const pos = row * 7 + col;
-                      const occupant = selectedUnits.find((u) => u.pos === pos);
-                      const occUnit = occupant
-                        ? unitsByName.get(occupant.name)
-                        : undefined;
-                      return (
-                        <button
-                          key={pos}
-                          type="button"
-                          onClick={() => {
-                            if (activeEditUnit) {
-                              assignUnitPos(activeEditUnit.name, pos);
-                            } else if (occupant) {
-                              setActiveEditUnitName(occupant.name);
-                            } else {
-                              onToast('请先点击上方某个已选弈子再点格子');
-                            }
-                          }}
-                          className={`flex h-9 items-center justify-center rounded-lg border text-[10px] transition ${
-                            occupant
-                              ? occupant.name === activeEditUnitName
-                                ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)]'
-                                : 'border-[var(--border-strong)] bg-[var(--bg-subtle)]'
-                              : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 hover:border-[var(--accent-blue)]'
-                          }`}
-                          title={occupant ? occupant.name : `第${row + 1}排第${col + 1}列`}
-                        >
-                          {occUnit ? (
-                            <UnitAvatar unit={occUnit} size="xs" />
-                          ) : (
-                            <span className="text-[9px] text-[var(--text-muted)]/60">
-                              {row + 1}-{col + 1}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-            </div>
+          {activeBoardEntry && activeUnitObj && (
+            <WorkshopUnitInspector
+              entry={activeBoardEntry}
+              unit={activeUnitObj}
+              equips={data.equips || []}
+              equipsById={equipsById}
+              unitEquipProfile={metaData?.unitEquips?.[activeUnitObj.name]}
+              onChangeStar={(star) => setUnitStar(activeBoardEntry.name, star)}
+              onChangeRole={(role) => setUnitRoleTag(activeBoardEntry.name, role)}
+              onAddEquip={(eqId) => toggleUnitEquip(activeBoardEntry.name, eqId)}
+              onRemoveEquipAt={(idx) => removeUnitEquipAt(activeBoardEntry.name, idx)}
+              onRemoveUnit={() => toggleUnitSelection(activeBoardEntry.name)}
+              onClose={() => setActiveEditUnitName(null)}
+            />
           )}
         </div>
       )}
@@ -287,7 +208,7 @@ export function AdminBoardEditor({ model }: { model: AdminModel }) {
                   onClick={() => setUnitCostFilter(cost)}
                   className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
                     unitCostFilter === cost
-                      ? 'border-[var(--accent-blue)] bg-[var(--accent-blue)] text-white'
+                      ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
                       : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
                   }`}
                 >

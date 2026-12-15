@@ -27,6 +27,12 @@ import {
   checkForOtaUpdate,
   type OtaUpdateReady,
 } from './engine/otaUpdater';
+import {
+  EMPTY_WORKSHOP_META,
+  buildSandboxEntriesFromComp,
+  buildWorkshopMetaFromComp,
+  workshopToMetaComp,
+} from './engine/workshopStorage';
 import { useAppStore, type SandboxEntry } from './store/useAppStore';
 import './types/desktop';
 import type {
@@ -66,6 +72,7 @@ export function useApp() {
     getInitialCuratedStore()
   );
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [pendingAdminDraft, setPendingAdminDraft] = useState<MetaComp | null>(null);
   const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
   const logoTapRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
   const refreshingRef = useRef(false);
@@ -348,8 +355,9 @@ export function useApp() {
         tab: 'sandbox',
         sandboxBoard: entries,
         sandboxEmblems: emblems,
+        sandboxMeta: { ...EMPTY_WORKSHOP_META },
       }));
-      showToast('已带入羁绊试算器');
+      showToast('已带入阵容工坊');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [setState, showToast]
@@ -361,8 +369,9 @@ export function useApp() {
         ...s,
         tab: 'sandbox',
         sandboxBoard: entries,
+        sandboxMeta: { ...EMPTY_WORKSHOP_META },
       }));
-      showToast('已将关联弈子带入试算器');
+      showToast('已将关联弈子带入阵容工坊');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [setState, showToast]
@@ -411,17 +420,64 @@ export function useApp() {
   );
 
   const handleSendCompToSandbox = useCallback(
-    (entries: SandboxEntry[]) => {
-      setState((s) => ({
-        ...s,
-        tab: 'sandbox',
-        sandboxBoard: entries,
-      }));
-      showToast('已带入试算器');
+    (entries: SandboxEntry[], sourceComp?: MetaComp) => {
+      if (sourceComp) {
+        const unitsByName = Object.fromEntries(s19Data.units.map((u) => [u.name, u]));
+        const equipsById = new Map((s19Data.equips || []).map((e) => [e.id, e]));
+        const richEntries = buildSandboxEntriesFromComp(sourceComp, unitsByName, equipsById);
+        const slots = richEntries.reduce(
+          (sum, e) => sum + (unitsByName[e.name]?.slots || 1),
+          0
+        );
+        setState((s) => ({
+          ...s,
+          tab: 'sandbox',
+          sandboxBoard: richEntries,
+          sandboxEmblems: {},
+          sandboxLevel: Math.min(11, Math.max(6, slots)),
+          sandboxMeta: buildWorkshopMetaFromComp(sourceComp),
+        }));
+        showToast(`已将「${sourceComp.name}」带入阵容工坊（含站位与装备）`);
+      } else {
+        setState((s) => ({
+          ...s,
+          tab: 'sandbox',
+          sandboxBoard: entries,
+          sandboxMeta: { ...EMPTY_WORKSHOP_META },
+        }));
+        showToast('已带入阵容工坊');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [setState, showToast]
   );
+
+  const handlePublishWorkshopToAdmin = useCallback(
+    (comp: MetaComp) => {
+      setPendingAdminDraft(comp);
+      setAdminModalOpen(true);
+    },
+    []
+  );
+
+  const savedWorkshopMetaComps = useMemo(() => {
+    if (!state.savedWorkshopComps.length) return [];
+    const unitsByName = Object.fromEntries(s19Data.units.map((u) => [u.name, u]));
+    return state.savedWorkshopComps.map((saved) =>
+      workshopToMetaComp(
+        {
+          id: saved.id,
+          name: saved.name,
+          playstyle: saved.playstyle,
+          notes: saved.notes,
+          jccCode: saved.jccCode,
+          units: saved.units,
+          updatedAt: saved.updatedAt,
+        },
+        unitsByName
+      )
+    );
+  }, [state.savedWorkshopComps]);
 
   const handleSendToSmeechFromSandbox = useCallback(
     (mode: 'add' | 'pivot') => {
@@ -454,14 +510,15 @@ export function useApp() {
   return {
     community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
     effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
+    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
     noticesData, noticesOpen, openNotices, otaDismissed, otaUpdate, overlayMetaData, overlayMode,
-    refreshingMeta, resetUnlocked, setAdminModalOpen, setCuratedStore, setDetailModal,
-    setDownloadModalOpen, setEnsemble, setIsAdminAuthed, setNoticesOpen, setOtaDismissed, setState,
-    setTab, showToast, state, toastMsg, toggleTheme, toggleUnlocked,
+    pendingAdminDraft, refreshingMeta, resetUnlocked, savedWorkshopMetaComps, setAdminModalOpen,
+    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setIsAdminAuthed,
+    setNoticesOpen, setOtaDismissed, setPendingAdminDraft, setState, setTab, showToast, state,
+    toastMsg, toggleTheme, toggleUnlocked,
   };
 }
 

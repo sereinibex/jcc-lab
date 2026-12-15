@@ -23,7 +23,7 @@ export interface CompsTabProps {
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;
-  onSendCompToSandbox: (entries: SandboxEntry[]) => void;
+  onSendCompToSandbox: (entries: SandboxEntry[], sourceComp?: MetaComp) => void;
   onInspectUnit?: (name: string) => void;
   onInspectTrait?: (name: string) => void;
   onInspectEquip?: (id: number) => void;

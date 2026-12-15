@@ -1,4 +1,5 @@
-import {ImagePlus,Loader2,Pin,Sparkles,Upload} from 'lucide-react';
+import { useState } from 'react';
+import {Download,ImagePlus,Loader2,Pin,Sparkles,Upload} from 'lucide-react';
 import { extractNameFromJccCode } from '../../engine/curatedSync';
 import { AdminBoardEditor } from './AdminBoardEditor';
 import { PLAYSTYLE_PRESETS, TIERS, adminTierBtnClass } from './AdminTypes';
@@ -24,9 +25,59 @@ function EditorOptions({model:m}:{model:AdminModel}){
 }
 
 export function AdminEditor({model}:{model:AdminModel}){
-  const {aiParsing, author, autoAiParse, avgRank, editingId, fileInputRef, handleImageBlob, handleSubmit, imageId, imageUrl, jccCode, name, notes, pinned, playstyle, runAiParse, saving, setAuthor, setAutoAiParse, setImageId, setImageUrl, setJccCode, setName, setNotes, setPinned, setPlaystyle, setTier, sourceRef, tier, top1Rate, top4Rate, uploadingImage}=model;
+  const {aiParsing, author, autoAiParse, avgRank, editingId, fileInputRef, handleImageBlob, handleSubmit, imageId, imageUrl, importWorkshopCode, jccCode, name, notes, pinned, playstyle, runAiParse, saving, setAuthor, setAutoAiParse, setImageId, setImageUrl, setJccCode, setName, setNotes, setPinned, setPlaystyle, setTier, sourceRef, tier, top1Rate, top4Rate, uploadingImage}=model;
+  const [wsImportOpen, setWsImportOpen] = useState(false);
+  const [wsImportText, setWsImportText] = useState('');
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 px-3 py-2 text-xs">
+        <span className="text-[var(--text-secondary)]">
+          支持直接粘贴玩家/工坊生成的 <b className="text-[var(--text-primary)]">【铲研所】</b> 口令一键导入站位与装备
+        </span>
+        <button
+          type="button"
+          onClick={() => setWsImportOpen((v) => !v)}
+          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+        >
+          <Download className="h-3 w-3" />
+          {wsImportOpen ? '收起口令导入' : '导入铲研所口令'}
+        </button>
+      </div>
+      {wsImportOpen && (
+        <div className="rounded-xl border border-[var(--accent-blue)]/35 bg-[var(--bg-subtle)] p-2.5 space-y-2">
+          <textarea
+            rows={2}
+            value={wsImportText}
+            onChange={(e) => setWsImportText(e.target.value)}
+            placeholder="粘贴【铲研所】#阵容名#... 口令"
+            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-mono text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
+          />
+          <div className="flex justify-end gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setWsImportText('');
+                setWsImportOpen(false);
+              }}
+              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (importWorkshopCode(wsImportText)) {
+                  setWsImportText('');
+                  setWsImportOpen(false);
+                }
+              }}
+              className="rounded-lg bg-[var(--accent-solid)] px-3 py-1 text-xs font-semibold text-[var(--accent-solid-fg)]"
+            >
+              一键填充表单
+            </button>
+          </div>
+        </div>
+      )}
       {(sourceRef || avgRank != null) && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/8 px-3 py-2 text-[11px]">
           <div className="flex flex-wrap items-center gap-2 text-indigo-600 dark:text-indigo-400">

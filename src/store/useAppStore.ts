@@ -2,17 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import type { MetaComp } from '../types/s19';
+import {
+  EMPTY_WORKSHOP_META,
+  type SandboxEntry,
+  type SavedWorkshopComp,
+  type WorkshopMeta,
+} from '../engine/workshopStorage';
+
+export type { SandboxEntry, SavedWorkshopComp, WorkshopMeta };
 
 export type AppTab = 'advisor' | 'smeech' | 'comps' | 'wiki' | 'unlocks' | 'sandbox';
 export type SmeechMode = 'add' | 'pivot';
 export type SmeechSortBy = 'strength' | 'effort';
 export type ThemeMode = 'light' | 'dark';
 export type PinnedCardType = 'smeech' | 'comps' | 'wiki' | 'unlocks';
-
-export interface SandboxEntry {
-  name: string;
-  star: number;
-}
 
 export interface PersistedState {
   theme: ThemeMode;
@@ -34,10 +37,12 @@ export interface PersistedState {
   // Tab 2: Comps custom saves & optional custom meta URL
   customComps: MetaComp[];
   customMetaUrl: string;
-  // Tab 3: Sandbox
+  // Tab 3: Sandbox / Workshop
   sandboxLevel: number;
   sandboxBoard: SandboxEntry[];
   sandboxEmblems: Record<string, number>;
+  sandboxMeta: WorkshopMeta;
+  savedWorkshopComps: SavedWorkshopComp[];
   // Desktop overlay preferences
   overlayOpacity: number;
   overlayScale: number;
@@ -68,6 +73,8 @@ const DEFAULT_STATE: PersistedState = {
   sandboxLevel: 9,
   sandboxBoard: [],
   sandboxEmblems: {},
+  sandboxMeta: { ...EMPTY_WORKSHOP_META },
+  savedWorkshopComps: [],
   overlayOpacity: 0.95,
   overlayScale: 1.1,
   pinnedCardType: 'comps',
@@ -98,6 +105,16 @@ function loadInitialState(): PersistedState {
         parsed.sandboxEmblems && typeof parsed.sandboxEmblems === 'object'
           ? parsed.sandboxEmblems
           : {},
+      sandboxMeta:
+        parsed.sandboxMeta && typeof parsed.sandboxMeta === 'object'
+          ? {
+              ...EMPTY_WORKSHOP_META,
+              ...parsed.sandboxMeta,
+            }
+          : { ...EMPTY_WORKSHOP_META },
+      savedWorkshopComps: Array.isArray(parsed.savedWorkshopComps)
+        ? parsed.savedWorkshopComps
+        : [],
       overlayOpacity:
         typeof parsed.overlayOpacity === 'number' &&
         parsed.overlayOpacity >= 0.55 &&

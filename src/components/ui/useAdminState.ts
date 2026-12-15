@@ -21,11 +21,18 @@ import type {
   S19Trait,
   S19Unit
 } from '../../types/s19';
+import {
+  decodeWorkshopCode,
+  sandboxEntriesToMetaUnits,
+} from '../../engine/workshopStorage';
 import { matchesUnitSearch } from './Common';
 import { CuratedAdminModalProps } from './AdminTypes';
 
 export function useAdminState({
   open,
+  metaData,
+  initialDraft,
+  onConsumeDraft,
   onClose,
   data,
   curatedComps,
@@ -110,6 +117,51 @@ export function useAdminState({
       setAuthed(true);
     }
   }, [open]);
+
+  useEffect(() => {
+    if (!open || !authed || !initialDraft) return;
+    setEditingId(null);
+    setEditingRevision(undefined);
+    setOptions({});
+    setName(initialDraft.name || '');
+    setTier((COMP_TIERS.includes(initialDraft.tier as CompTier) ? initialDraft.tier : 'S') as CompTier);
+    setPlaystyle(initialDraft.playstyle || '');
+    setJccCode(initialDraft.jccCode || '');
+    setNotes(initialDraft.notes || '');
+    setAuthor('版主推荐');
+    setPinned(true);
+    setAvgRank(null);
+    setTop4Rate(null);
+    setTop1Rate(null);
+    setSourceRef('');
+    setImageId('');
+    setImageUrl('');
+    setSelectedUnits(initialDraft.units || []);
+    setUnitPickerOpen(true);
+    setActiveEditUnitName(null);
+    setBoardEditorOpen(true);
+    setMode('form');
+    onConsumeDraft?.();
+  }, [open, authed, initialDraft, onConsumeDraft]);
+
+  const importWorkshopCode = (rawText: string): boolean => {
+    const res = decodeWorkshopCode(rawText, data);
+    if (!res.ok) {
+      onToast(res.error);
+      return false;
+    }
+    const v = res.value;
+    setName(v.name);
+    if (v.playstyle) setPlaystyle(v.playstyle);
+    if (v.notes) setNotes(v.notes);
+    if (v.jccCode) setJccCode(v.jccCode);
+    setSelectedUnits(sandboxEntriesToMetaUnits(v.units));
+    setUnitPickerOpen(true);
+    setBoardEditorOpen(true);
+    setActiveEditUnitName(null);
+    onToast(`已从铲研所口令导入「${v.name}」（${v.units.length} 弈子）`);
+    return true;
+  };
 
   const unitsByName = useMemo(() => {
     const m = new Map(data.units.map((u) => [u.name, u]));
@@ -344,19 +396,21 @@ export function useAdminState({
     availableCosts, avgRank, boardEditorOpen, curatedComps, data, datajComps, datajDetailCache,
     datajError, datajLoading, datajSearch, deletingId, editingId, editingRevision, equipSearch,
     equipsById, expandedDatajId, fileInputRef, filteredEquips, filteredUnits, handleImageBlob,
-    handleLogin, handleLogout, hiddenOfficialComps, imageId, imageUrl, importingDatajId, jccCode,
-    loadForEdit, loadingDetailId, mode, name, notes, officialComps, onClose, onTierOverridesUpdated,
-    onToast, onUpdated, open, passcodeInput, pinned, platformScope, playstyle, pruningTiers,
-    quickPublishingId, resetForm, runAiParse, saving, savingTierKey, selectedTrendDay, selectedUnits,
-    setActiveEditUnitName, setAuthor, setAutoAiParse, setAvgRank, setBoardEditorOpen, setDatajComps,
-    setDatajDetailCache, setDatajError, setDatajLoading, setDatajSearch, setDeletingId, setEditingId,
+    handleLogin, handleLogout, hiddenOfficialComps, imageId, imageUrl, importWorkshopCode,
+    importingDatajId, jccCode, loadForEdit, loadingDetailId, metaData, mode, name, notes,
+    officialComps, onClose, onTierOverridesUpdated, onToast, onUpdated, open, passcodeInput,
+    pinned, platformScope, playstyle, pruningTiers, quickPublishingId, resetForm, runAiParse,
+    saving, savingTierKey, selectedTrendDay, selectedUnits, setActiveEditUnitName, setAuthor,
+    setAutoAiParse, setAvgRank, setBoardEditorOpen, setDatajComps, setDatajDetailCache,
+    setDatajError, setDatajLoading, setDatajSearch, setDeletingId, setEditingId,
     setEditingRevision, setEquipSearch, setExpandedDatajId, setImageId, setImageUrl,
-    setImportingDatajId, setJccCode, setLoadingDetailId, setMode, setName, setNotes, setPasscodeInput,
-    setPinned, setPlatformScope, setPlaystyle, setPruningTiers, setQuickPublishingId, setSaving,
-    setSavingTierKey, setSelectedTrendDay, setSelectedUnits, setSourceRef, setStatsData, setStatsError,
-    setStatsLoading, setTier, setTierSearch, setTop1Rate, setTop4Rate, setUnitCostFilter,
-    setUnitPickerOpen, setUnitSearch, sourceRef, statsData, statsError, statsLoading, tier,
-    tierOverrides, tierSearch, token, top1Rate, top4Rate, traitsByName, unitCostFilter, unitPickerOpen,
-    unitPickerRef, unitSearch, unitsByName, unitsByNameRecord, uploadingImage, verifying,
+    setImportingDatajId, setJccCode, setLoadingDetailId, setMode, setName, setNotes,
+    setPasscodeInput, setPinned, setPlatformScope, setPlaystyle, setPruningTiers,
+    setQuickPublishingId, setSaving, setSavingTierKey, setSelectedTrendDay, setSelectedUnits,
+    setSourceRef, setStatsData, setStatsError, setStatsLoading, setTier, setTierSearch,
+    setTop1Rate, setTop4Rate, setUnitCostFilter, setUnitPickerOpen, setUnitSearch, sourceRef,
+    statsData, statsError, statsLoading, tier, tierOverrides, tierSearch, token, top1Rate,
+    top4Rate, traitsByName, unitCostFilter, unitPickerOpen, unitPickerRef, unitSearch,
+    unitsByName, unitsByNameRecord, uploadingImage, verifying,
   };
 }

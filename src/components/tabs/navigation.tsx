@@ -1,4 +1,4 @@
-import { WandSparkles, FlaskConical, Library, Sparkles, Trophy, BookOpen } from 'lucide-react';
+import { WandSparkles, LayoutGrid, Library, Sparkles, Trophy, BookOpen } from 'lucide-react';
 import type { AppTab } from '../../store/useAppStore';
 export const tabs: { id: AppTab; label: string; desktopLabel: string; icon: React.ReactNode }[] = [
   { id: 'comps', label: '上分阵容', desktopLabel: '上分阵容', icon: <Trophy className="h-4 w-4" /> },
@@ -6,7 +6,7 @@ export const tabs: { id: AppTab; label: string; desktopLabel: string; icon: Reac
   { id: 'advisor', label: '助手', desktopLabel: '智能对局助手', icon: <WandSparkles size={16} /> },
   { id: 'wiki', label: '图鉴', desktopLabel: '资料图鉴', icon: <Library className="h-4 w-4" /> },
   { id: 'unlocks', label: '解锁', desktopLabel: '解锁速查', icon: <BookOpen className="h-4 w-4" /> },
-  { id: 'sandbox', label: '试算器', desktopLabel: '羁绊试算器', icon: <FlaskConical className="h-4 w-4" /> },
+  { id: 'sandbox', label: '工坊', desktopLabel: '阵容工坊', icon: <LayoutGrid className="h-4 w-4" /> },
 ];
 
 interface NavigationProps {

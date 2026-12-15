@@ -63,7 +63,7 @@ const TAB_LABELS: Record<string, string> = {
   advisor: '智能对局助手',
   wiki: '资料图鉴',
   unlocks: '解锁速查',
-  sandbox: '羁绊试算器',
+  sandbox: '阵容工坊',
 };
 const METRIC_CATEGORY_META: Record<string, { label: string; cls: string }> = {
   页面: { label: '页面访问', cls: 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]' },

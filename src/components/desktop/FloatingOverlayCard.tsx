@@ -267,6 +267,12 @@ export const FloatingOverlayCard: React.FC<FloatingOverlayCardProps> = (props) =
                       {(
                         [
                           ['all', `全部(${allComps.length})`],
+                          ...(allComps.some((c) => c.source === 'custom')
+                            ? ([['mine', `我的(${allComps.filter((c) => c.source === 'custom').length})`]] as [
+                                OverlayCompFilter,
+                                string,
+                              ][])
+                            : []),
                           ['strong', 'S/A'],
                           ['smeech', '史密奇'],
                         ] as [OverlayCompFilter, string][]
