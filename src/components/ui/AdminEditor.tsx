@@ -84,7 +84,9 @@ export function AdminEditor({model}:{model:AdminModel}){
             <span className="font-semibold">
               {sourceRef.startsWith('dataj:')
                 ? `已从 DataJ 精确导入（#${sourceRef.slice(6)}）`
-                : '附带大数据战绩'}
+                : sourceRef.startsWith('submission:')
+                  ? '来自玩家投稿（正式发布后将自动标为已采纳）'
+                  : '附带大数据战绩'}
             </span>
             {avgRank != null && <span>均名 {avgRank.toFixed(2)}</span>}
             {top4Rate != null && <span>前四 {(top4Rate * 100).toFixed(1)}%</span>}

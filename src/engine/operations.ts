@@ -1,5 +1,6 @@
 import { apiRequestJson, getApiBase } from './curatedSync';
 import type { CuratedCompRecord, CuratedCompsStore } from '../types/s19';
+import type { SandboxEntry } from './workshopStorage';
 import type { Weights } from './advisor';
 import type { AppTab } from '../store/useAppStore';
 
@@ -11,6 +12,7 @@ export type Mode =
   | 'dataj'
   | 'stats'
   | 'review'
+  | 'submissions'
   | 'notice'
   | 'feedback'
   | 'config'
@@ -58,6 +60,20 @@ export interface Feedback extends Doc {
   imageCount?: number;
   merged: string;
 }
+export interface CompSubmission extends Doc {
+  name: string;
+  author: string;
+  playstyle: string;
+  notes: string;
+  jccCode: string;
+  workshopCode: string;
+  level: number;
+  platform: string;
+  units: SandboxEntry[];
+  status: string;
+  reply: string;
+  created: string;
+}
 export interface Release extends Doc {
   version: string;
   sha256: string;
@@ -85,6 +101,7 @@ export interface Dashboard {
     notice?: Notice[];
     config?: Config[];
     feedback?: Feedback[];
+    submission?: CompSubmission[];
     review?: Review[];
     release?: Release[];
     package?: Release[];

@@ -9,15 +9,20 @@ import {
   FilePlus2,
   FolderOpen,
   Image as ImageIcon,
+  Inbox,
+  Loader2,
   Music,
+  RefreshCw,
   Save,
   Send,
   Share2,
   ShieldCheck,
   Trash2,
+  Upload,
   X,
 } from 'lucide-react';
 import React from 'react';
+import { dateText } from '../../engine/operations';
 import { TraitIcon, UnitAvatar } from '../ui/Common';
 import { EmblemSheet } from '../ui/EmblemSheet';
 import { EnsembleSheet } from '../ui/EnsembleSheet';
@@ -56,15 +61,20 @@ export const SandboxTab: React.FC<SandboxTabProps> = (props) => {
     handleSaveComp,
     handleSetRole,
     handleSetStar,
+    handleSubmitCompToReview,
     handleToggleBoardUnit,
     importOpen,
     importText,
     isAdminAuthed,
+    loadingSubmissions,
     metaData,
+    mySubmissionIds,
+    mySubmissions,
     onInspectTrait,
     onInspectUnit,
     onSelectEnsemble,
     onSendToSmeech,
+    refreshMySubmissions,
     selectedEntry,
     selectedNames,
     selectedUnitName,
@@ -75,9 +85,16 @@ export const SandboxTab: React.FC<SandboxTabProps> = (props) => {
     setSelectedUnitName,
     setShareComp,
     setState,
+    setSubmissionsOpen,
+    setSubmitAuthor,
+    setSubmitOpen,
     setTrackerOpen,
     shareComp,
     state,
+    submissionsOpen,
+    submitAuthor,
+    submitOpen,
+    submitting,
     totalSandboxEmblems,
     trackerOpen,
     unitsByName,
@@ -471,6 +488,55 @@ export const SandboxTab: React.FC<SandboxTabProps> = (props) => {
             </button>
           </div>
 
+          <button
+            type="button"
+            onClick={() => setSubmitOpen((v) => !v)}
+            disabled={state.sandboxBoard.length < 3}
+            className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition disabled:opacity-40 ${
+              submitOpen
+                ? 'border-[var(--accent-blue)] bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
+            }`}
+            title="将这套自定义阵容投稿给版主审核，采纳后将上架至「版主推荐」"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            {submitOpen ? '收起投稿表单' : '投稿给版主审核（采纳可上版主推荐）'}
+          </button>
+
+          {submitOpen && (
+            <div className="rounded-xl border border-[var(--accent-blue)]/35 bg-[var(--bg-subtle)]/80 p-3 space-y-2.5">
+              <div className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                将把当前 <b className="text-[var(--text-primary)]">{state.sandboxMeta.name.trim() || '（请先填顶部阵容名）'}</b>（{state.sandboxBoard.length} 弈子、装备、星级、站位与备注）提交给版主审核，审核通过后将展示在「上分阵容 · 版主推荐」中。
+              </div>
+              <input
+                type="text"
+                value={submitAuthor}
+                onChange={(e) => setSubmitAuthor(e.target.value)}
+                placeholder="署名昵称（选填，不填默认「热心铲友」）"
+                maxLength={20}
+                className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-blue)]"
+              />
+              <div className="flex justify-end gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSubmitOpen(false)}
+                  className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => void handleSubmitCompToReview()}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-solid)] px-3 py-1 text-xs font-semibold text-[var(--accent-solid-fg)] disabled:opacity-50"
+                >
+                  {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
+                  {submitting ? '正在投稿…' : '确认投稿'}
+                </button>
+              </div>
+            </div>
+          )}
+
           {isAdminAuthed && (
             <button
               type="button"
@@ -537,6 +603,79 @@ export const SandboxTab: React.FC<SandboxTabProps> = (props) => {
             />
           </div>
         </div>
+
+        {/* My Submissions Status Tracker */}
+        {mySubmissionIds.length > 0 && (
+          <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)] space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setSubmissionsOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)]"
+              >
+                <Inbox className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
+                <span>我的投稿（{mySubmissionIds.length}）</span>
+                {submissionsOpen ? (
+                  <ChevronUp className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                )}
+              </button>
+              {submissionsOpen && (
+                <button
+                  type="button"
+                  disabled={loadingSubmissions}
+                  onClick={() => void refreshMySubmissions()}
+                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                >
+                  <RefreshCw className={`h-3 w-3 ${loadingSubmissions ? 'animate-spin' : ''}`} />
+                  刷新
+                </button>
+              )}
+            </div>
+
+            {submissionsOpen && (
+              <div className="space-y-2 max-h-[240px] overflow-y-auto pr-0.5">
+                {loadingSubmissions && !mySubmissions.length ? (
+                  <p className="py-3 text-center text-[11px] text-[var(--text-muted)]">正在查询审核状态…</p>
+                ) : (
+                  mySubmissions.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-2.5 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-xs font-bold text-[var(--text-primary)]">
+                          {item.name}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                            item.status === '已采纳'
+                              ? 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
+                              : item.status === '未采纳'
+                                ? 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                                : 'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]'
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+                      <div className="text-[10.5px] text-[var(--text-muted)]">
+                        署名 {item.author} · {item.unitCount} 弈子 · {dateText(item.created)}
+                      </div>
+                      {item.reply && (
+                        <div className="rounded-lg border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2 py-1.5 text-[11px] text-[var(--text-primary)]">
+                          <span className="font-semibold text-[var(--accent-blue)]">版主回复：</span>
+                          {item.reply}
+                        </div>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Saved My Comps */}
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-card)] space-y-2">

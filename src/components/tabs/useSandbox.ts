@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
 import { resolveEmblemTraitName } from '../../engine/compAnalyzer';
+import { call } from '../../engine/operations';
 import { evaluateBoardUnlocks } from '../../engine/unlockEvaluator';
+import { platform } from '../../engine/useCommunity';
 import {
   EMPTY_WORKSHOP_META,
   assignAutoPosForNewUnit,
@@ -14,6 +16,38 @@ import {
 } from '../../engine/workshopStorage';
 import type { MetaComp, S19Equip, S19Trait, S19Unit } from '../../types/s19';
 import { SandboxTabProps } from './SandboxTypes';
+
+export interface MySubmissionStatus {
+  id: string;
+  name: string;
+  author: string;
+  unitCount: number;
+  status: string;
+  reply: string;
+  created: string;
+}
+
+const MY_SUBMISSIONS_KEY = 'jcc_my_submissions_v1';
+
+function loadMySubmissionIds(): string[] {
+  try {
+    const raw = localStorage.getItem(MY_SUBMISSIONS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string' && !!x).slice(0, 20) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveMySubmissionId(id: string): string[] {
+  const next = [id, ...loadMySubmissionIds().filter((x) => x !== id)].slice(0, 20);
+  try {
+    localStorage.setItem(MY_SUBMISSIONS_KEY, JSON.stringify(next));
+  } catch {
+    /* private mode */
+  }
+  return next;
+}
 
 export function useSandbox({
   data,
@@ -35,6 +69,13 @@ export function useSandbox({
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [shareComp, setShareComp] = useState<MetaComp | null>(null);
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [submitAuthor, setSubmitAuthor] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [mySubmissionIds, setMySubmissionIds] = useState<string[]>(loadMySubmissionIds);
+  const [mySubmissions, setMySubmissions] = useState<MySubmissionStatus[]>([]);
+  const [loadingSubmissions, setLoadingSubmissions] = useState(false);
+  const [submissionsOpen, setSubmissionsOpen] = useState(false);
 
   const unitsByName = useMemo(() => {
     const m: Record<string, S19Unit> = {};
@@ -554,6 +595,82 @@ export function useSandbox({
     setShareComp(mc);
   };
 
+  const refreshMySubmissions = useCallback(async (idsOverride?: string[]) => {
+    const ids = idsOverride ?? loadMySubmissionIds();
+    setMySubmissionIds(ids);
+    if (!ids.length) {
+      setMySubmissions([]);
+      return;
+    }
+    setLoadingSubmissions(true);
+    try {
+      const res = await call<{ items?: MySubmissionStatus[] }>('', {
+        action: 'submissionStatus',
+        ids,
+      });
+      setMySubmissions(Array.isArray(res.items) ? res.items : []);
+    } catch {
+      /* ignore transient fetch error */
+    } finally {
+      setLoadingSubmissions(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (submissionsOpen && mySubmissionIds.length > 0) {
+      void refreshMySubmissions(mySubmissionIds);
+    }
+  }, [submissionsOpen, mySubmissionIds, refreshMySubmissions]);
+
+  const handleSubmitCompToReview = async () => {
+    const compName = state.sandboxMeta.name.trim();
+    if (compName.length < 2) {
+      onToast('请先在顶部填写至少 2 个字的阵容名称');
+      return;
+    }
+    if (state.sandboxBoard.length < 3) {
+      onToast('投稿阵容至少需要放置 3 个弈子');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const workshopCode = encodeWorkshopCode(
+        {
+          name: compName,
+          playstyle: state.sandboxMeta.playstyle,
+          notes: state.sandboxMeta.notes,
+          jccCode: state.sandboxMeta.jccCode,
+          level: state.sandboxLevel,
+          emblems: state.sandboxEmblems,
+          units: state.sandboxBoard,
+        },
+        unitsByName
+      );
+      const res = await call<{ id: string }>('', {
+        action: 'submitComp',
+        name: compName,
+        author: submitAuthor.trim() || '热心铲友',
+        playstyle: state.sandboxMeta.playstyle.trim(),
+        notes: state.sandboxMeta.notes.trim(),
+        jccCode: state.sandboxMeta.jccCode.trim(),
+        workshopCode,
+        level: state.sandboxLevel,
+        platform: platform(),
+        units: state.sandboxBoard,
+      });
+      const updated = saveMySubmissionId(res.id);
+      setMySubmissionIds(updated);
+      setSubmitOpen(false);
+      setSubmissionsOpen(true);
+      void refreshMySubmissions(updated);
+      onToast('已投稿给版主审核，可在「我的投稿」查看进度！');
+    } catch (e) {
+      onToast((e as Error).message || '投稿失败，请稍后重试');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handlePublishToAdmin = () => {
     if (!onPublishToAdmin) return;
     if (!state.sandboxBoard.length) {
@@ -605,15 +722,20 @@ export function useSandbox({
     handleSaveComp,
     handleSetRole,
     handleSetStar,
+    handleSubmitCompToReview,
     handleToggleBoardUnit,
     importOpen,
     importText,
     isAdminAuthed,
+    loadingSubmissions,
     metaData,
+    mySubmissionIds,
+    mySubmissions,
     onInspectTrait,
     onInspectUnit,
     onSelectEnsemble,
     onSendToSmeech,
+    refreshMySubmissions,
     selectedEntry,
     selectedNames,
     selectedUnitName,
@@ -624,9 +746,16 @@ export function useSandbox({
     setSelectedUnitName,
     setShareComp,
     setState,
+    setSubmissionsOpen,
+    setSubmitAuthor,
+    setSubmitOpen,
     setTrackerOpen,
     shareComp,
     state,
+    submissionsOpen,
+    submitAuthor,
+    submitOpen,
+    submitting,
     totalSandboxEmblems,
     trackerOpen,
     unitsByName,

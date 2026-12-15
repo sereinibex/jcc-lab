@@ -1,4 +1,4 @@
-import {call,type Mode} from '../../engine/operations';
+import {call,type CompSubmission,type Mode} from '../../engine/operations';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   COMP_TIERS,
@@ -54,6 +54,7 @@ export function useAdminState({
   const [options,setOptions]=useState<Pick<CuratedCompRecord,'publishAt'|'pinUntil'|'locked'|'tags'>>({});
   const [editingRevision, setEditingRevision] = useState<string>();
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [adoptingSubmission, setAdoptingSubmission] = useState<{ id: string; revision: string } | null>(null);
   const [tierSearch, setTierSearch] = useState('');
   const [savingTierKey, setSavingTierKey] = useState<string | null>(null);
   const [pruningTiers, setPruningTiers] = useState(false);
@@ -226,6 +227,7 @@ export function useAdminState({
     setOptions({});
     setEditingId(null);
     setEditingRevision(undefined);
+    setAdoptingSubmission(null);
     setName('');
     setTier('S');
     setPlaystyle('');
@@ -248,7 +250,36 @@ export function useAdminState({
     setBoardEditorOpen(false);
   };
 
+  const loadSubmissionForAdopt = (sub: CompSubmission) => {
+    setOptions({});
+    setEditingId(null);
+    setEditingRevision(undefined);
+    setAdoptingSubmission({ id: sub.id, revision: sub.revision });
+    setName(sub.name || '');
+    setTier('A');
+    setPlaystyle(sub.playstyle || '玩家投稿');
+    setJccCode(sub.jccCode || '');
+    setNotes(sub.notes || '');
+    setAuthor(
+      sub.author && sub.author !== '热心铲友' ? `玩家投稿 · ${sub.author}` : '玩家投稿'
+    );
+    setPinned(true);
+    setAvgRank(null);
+    setTop4Rate(null);
+    setTop1Rate(null);
+    setSourceRef(`submission:${sub.id}`);
+    setImageId('');
+    setImageUrl('');
+    setSelectedUnits(sandboxEntriesToMetaUnits(sub.units || []));
+    setUnitPickerOpen(true);
+    setActiveEditUnitName(null);
+    setBoardEditorOpen(true);
+    setMode('form');
+    onToast('已载入玩家投稿，选好评级后点发布即刻上架');
+  };
+
   const loadForEdit = (rec: CuratedCompRecord) => {
+    setAdoptingSubmission(null);
     setOptions({publishAt:rec.publishAt,pinUntil:rec.pinUntil,locked:rec.locked,tags:rec.tags});
     setEditingId(rec.id||null);
     setEditingRevision(rec.revision);
@@ -392,15 +423,15 @@ export function useAdminState({
   }, [open, authed, mode, token]);
 
   return {
-    options,setOptions,activeEditUnit, activeEditUnitName, aiParsing, authError, authed, author, autoAiParse,
+    options,setOptions,activeEditUnit, activeEditUnitName, adoptingSubmission, aiParsing, authError, authed, author, autoAiParse,
     availableCosts, avgRank, boardEditorOpen, curatedComps, data, datajComps, datajDetailCache,
     datajError, datajLoading, datajSearch, deletingId, editingId, editingRevision, equipSearch,
     equipsById, expandedDatajId, fileInputRef, filteredEquips, filteredUnits, handleImageBlob,
     handleLogin, handleLogout, hiddenOfficialComps, imageId, imageUrl, importWorkshopCode,
-    importingDatajId, jccCode, loadForEdit, loadingDetailId, metaData, mode, name, notes,
+    importingDatajId, jccCode, loadForEdit, loadSubmissionForAdopt, loadingDetailId, metaData, mode, name, notes,
     officialComps, onClose, onTierOverridesUpdated, onToast, onUpdated, open, passcodeInput,
     pinned, platformScope, playstyle, pruningTiers, quickPublishingId, resetForm, runAiParse,
-    saving, savingTierKey, selectedTrendDay, selectedUnits, setActiveEditUnitName, setAuthor,
+    saving, savingTierKey, selectedTrendDay, selectedUnits, setActiveEditUnitName, setAdoptingSubmission, setAuthor,
     setAutoAiParse, setAvgRank, setBoardEditorOpen, setDatajComps, setDatajDetailCache,
     setDatajError, setDatajLoading, setDatajSearch, setDeletingId, setEditingId,
     setEditingRevision, setEquipSearch, setExpandedDatajId, setImageId, setImageUrl,

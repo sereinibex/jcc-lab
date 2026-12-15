@@ -9,6 +9,7 @@ import {
   ChartColumn,
   Megaphone,
   MessageSquare,
+  Inbox,
   Settings2,
   Package,
   Database,
@@ -24,6 +25,7 @@ import { AdminEditor } from './AdminEditor';
 import { AdminLineups } from './AdminLineups';
 import { AdminImports } from './AdminImports';
 import { AdminStats } from './AdminStats';
+import { AdminSubmissions } from './AdminSubmissions';
 import { AdminTiers } from './AdminTiers';
 import { useConsole, type Console } from './useConsole';
 import { dateText, type Mode } from '../../engine/operations';
@@ -39,6 +41,7 @@ const pages = [
   ['tiers', '官方榜管理', Trophy],
   ['dataj', 'DataJ 导入', Download],
   ['review', '采集审核', ShieldCheck],
+  ['submissions', '阵容投稿', Inbox],
   ['notice', '公告管理', Megaphone],
   ['feedback', '用户反馈', MessageSquare],
   ['config', '远程配置', Settings2],
@@ -51,6 +54,7 @@ const kinds: Record<string, string> = {
   config: '配置',
   notice: '公告',
   feedback: '反馈',
+  submission: '投稿',
   release: '发布',
   package: '归档',
   review: '采集审核',
@@ -121,15 +125,18 @@ function Home({ ctx }: { ctx: Console }) {
   if (!d) return null;
   const records = d.store.comps;
   const pending = d.groups.feedback?.filter((x) => x.status === '待处理').length || 0;
+  const pendingSubs = d.groups.submission?.filter((x) => x.status === '待审核').length || 0;
   const scheduled = records.filter(
     (x) => x.status === 'live' && Date.parse(x.publishAt || '') > Date.now(),
   ).length;
   const stats = [
     ['已发布', records.filter((x) => !x.status || x.status === 'live').length - scheduled, Files, 'list'],
-    ['草稿', records.filter((x) => x.status === 'draft').length, FilePenLine, 'list'],
+    ['待审投稿', pendingSubs, Inbox, 'submissions'],
     ['待处理反馈', pending, MessageSquare, 'feedback'],
+    ['草稿', records.filter((x) => x.status === 'draft').length, FilePenLine, 'list'],
   ] as const;
   const tasks: [Mode, string, string][] = [
+    ['submissions', '审核玩家阵容投稿', pendingSubs + ' 套待审'],
     ['review', '查看采集变化与异常', dateText(m.metaUpdatedAt)],
     ['feedback', '处理用户反馈', pending + ' 条'],
     ['list', '检查定时发布', scheduled + ' 套'],
@@ -280,12 +287,25 @@ export function CuratedAdminModal(props: CuratedAdminModalProps) {
       ) : (
         <div className="ops-main">
           <nav className="ops-nav">
-            {pages.map(([id, label, Icon]) => (
-              <button key={id} aria-current={mode === id} onClick={() => setMode(id)}>
-                <Icon size={17} />
-                {label}
-              </button>
-            ))}
+            {pages.map(([id, label, Icon]) => {
+              const badge =
+                id === 'submissions'
+                  ? dash?.groups.submission?.filter((x) => x.status === '待审核').length || 0
+                  : id === 'feedback'
+                    ? dash?.groups.feedback?.filter((x) => x.status === '待处理').length || 0
+                    : 0;
+              return (
+                <button key={id} aria-current={mode === id} onClick={() => setMode(id)}>
+                  <Icon size={17} />
+                  <span className="mr-auto">{label}</span>
+                  {badge > 0 && (
+                    <span className="rounded-full bg-[var(--accent-rose)] px-1.5 py-0 text-[10px] font-bold text-white">
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </nav>
           <div className="ops-body" ref={body}>
             <div className="ops-inner">
@@ -372,6 +392,8 @@ export function CuratedAdminModal(props: CuratedAdminModalProps) {
                 <AdminLineups ctx={ctx} />
               ) : mode === 'review' ? (
                 <Review ctx={ctx} />
+              ) : mode === 'submissions' ? (
+                <AdminSubmissions ctx={ctx} />
               ) : mode === 'release' || mode === 'backup' ? (
                 <Publishing ctx={ctx} />
               ) : (

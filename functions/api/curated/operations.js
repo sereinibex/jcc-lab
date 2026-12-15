@@ -100,6 +100,17 @@ export async function onRequestPost(ctx) {
       });
       break;
     }
+    case 'submission': {
+      const row = await db.prepare("SELECT * FROM operations WHERE kind='submission' AND id=?").bind(id).first();
+      if (!row || !['待审核', '已采纳', '未采纳'].includes(v.status)) return bad('投稿不存在或状态错误');
+      const old = unpack(row);
+      ok = await put(db, 'submission', id, revision, {
+        ...old,
+        status: v.status,
+        reply: cut(v.reply, 400),
+      });
+      break;
+    }
     case 'history': {
       const rows = await db
         .prepare(

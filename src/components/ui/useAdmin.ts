@@ -24,6 +24,7 @@ import type {
   MetaCompUnit
 } from '../../types/s19';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
+import { call } from '../../engine/operations';
 import { assignAutoPosForNewUnit, type WorkshopRoleTag } from '../../engine/workshopStorage';
 import { CuratedAdminModalProps } from './AdminTypes';
 import { useAdminState } from './useAdminState';
@@ -221,6 +222,22 @@ export function useAdmin(props: CuratedAdminModalProps) {
       if (res.error.includes('口令')) handleLogout();
       onToast(res.error);
       return;
+    }
+
+    if (!draft && stateModel.adoptingSubmission) {
+      try {
+        await call(token, {
+          action: 'submission',
+          id: stateModel.adoptingSubmission.id,
+          revision: stateModel.adoptingSubmission.revision,
+          value: {
+            status: '已采纳',
+            reply: `已定级 ${tier} 级并上架至上分阵容，感谢投稿！`,
+          },
+        });
+      } catch {
+        /* ignore submission status sync error */
+      }
     }
 
     onUpdated(res.store);

@@ -250,3 +250,139 @@ it('rejects a stale review decision without approving other items in the batch',
   expect((await op('approveAll', { changes: [a, b] })).status).toBe(409);
   expect((await dashboard()).groups.review).toHaveLength(1);
 });
+
+it('handles player comp submissions, Bark push, status lookup and admin adoption review', async () => {
+  let waitPromise = null;
+  let barkPayload = null;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    barkPayload = JSON.parse(init.body);
+    return new Response('{"code":200}');
+  };
+  const kvStore = new Map();
+  const subEnv = {
+    ...env,
+    BARK_URL: 'https://api.day.app/test-key',
+    JCC_CURATED_KV: {
+      get: async (k) => kvStore.get(k) || null,
+      put: async (k, v) => kvStore.set(k, v),
+    },
+  };
+  try {
+    // Reject < 3 units
+    const badRes = await communityPost({
+      env: subEnv,
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submitComp',
+          name: '太短的阵',
+          units: [{ name: '内瑟斯', star: 2 }],
+        }),
+      }),
+    });
+    expect(badRes.status).toBe(400);
+
+    // Valid submission triggers Bark via context.waitUntil
+    const ctx = {
+      env: subEnv,
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submitComp',
+          name: '六护卫阿狸黑科技',
+          author: '铲神小明',
+          notes: '护卫转阿狸非常强',
+          platform: 'web',
+          units: [
+            { name: '内瑟斯', star: 3, pos: 3, roleTag: 'mainTank' },
+            { name: '阿狸', star: 3, pos: 21, equipIds: [33059], roleTag: 'mainCarry' },
+            { name: '蕾欧娜', star: 2, pos: 16 },
+          ],
+        }),
+      }),
+      waitUntil(p) {
+        if (this !== ctx) throw new TypeError('Illegal invocation');
+        waitPromise = p;
+      },
+    };
+    const subRes = await communityPost(ctx);
+    expect(subRes.status).toBe(200);
+    const { id } = await subRes.json();
+    expect(id).toBeTruthy();
+    expect(waitPromise).toBeInstanceOf(Promise);
+    await waitPromise;
+    expect(barkPayload.title).toContain('六护卫阿狸黑科技');
+    expect(barkPayload.body).toContain('铲神小明');
+
+    // Rate limit blocks immediate second submission
+    const rateRes = await communityPost({
+      env: subEnv,
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'submitComp',
+          name: '重复投稿',
+          units: [
+            { name: '内瑟斯', star: 2 },
+            { name: '阿狸', star: 2 },
+            { name: '蕾欧娜', star: 2 },
+          ],
+        }),
+      }),
+    });
+    expect(rateRes.status).toBe(429);
+
+    // Admin dashboard lists the submission and approves it
+    const dashBefore = await (
+      await operations({
+        env: subEnv,
+        request: new Request('https://example.org/', {
+          method: 'POST',
+          headers: { 'X-Admin-Token': 'test' },
+          body: JSON.stringify({ action: 'read' }),
+        }),
+      })
+    ).json();
+    const record = dashBefore.groups.submission.find((s) => s.id === id);
+    expect(record).toMatchObject({ name: '六护卫阿狸黑科技', author: '铲神小明', status: '待审核' });
+
+    const approveRes = await operations({
+      env: subEnv,
+      request: new Request('https://example.org/', {
+        method: 'POST',
+        headers: { 'X-Admin-Token': 'test' },
+        body: JSON.stringify({
+          action: 'submission',
+          id,
+          revision: record.revision,
+          value: { status: '已采纳', reply: '已定级 S 上架！' },
+        }),
+      }),
+    });
+    expect(approveRes.status).toBe(200);
+
+    // Player status query reflects approved status and reply
+    const statusRes = await communityPost({
+      env: subEnv,
+      request: new Request('https://example.org/api/curated/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'submissionStatus', ids: [id] }),
+      }),
+    });
+    const statusBody = await statusRes.json();
+    expect(statusBody.items).toHaveLength(1);
+    expect(statusBody.items[0]).toMatchObject({
+      id,
+      name: '六护卫阿狸黑科技',
+      status: '已采纳',
+      reply: '已定级 S 上架！',
+    });
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
