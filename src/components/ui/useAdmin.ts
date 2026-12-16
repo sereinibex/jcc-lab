@@ -347,13 +347,13 @@ export function useAdmin(props: CuratedAdminModalProps) {
       return;
     }
     setStatsData(res.stats);
-    // Fetch GitHub Release counts asynchronously so it NEVER blocks D1 stats rendering
-    if (!res.stats.releases || force) {
+    // Always refresh GitHub Release counts asynchronously from the admin browser when server hit stale/rate-limited cache
+    if (!res.stats.releases || res.stats.releases.stale || force) {
       void fetchGithubReleaseStatsClientFallback().then((ghReleases) => {
         if (!ghReleases) return;
         setStatsData((prev) => {
           if (!prev) return prev;
-          const merged = { ...prev, releases: ghReleases };
+          const merged = { ...prev, releases: { ...ghReleases, stale: false } };
           cacheAnalyticsStats(merged);
           return merged;
         });

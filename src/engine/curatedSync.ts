@@ -971,6 +971,8 @@ export interface AnalyticsStatsPayload {
   releases: {
     tag: string;
     totalDownloads: number;
+    fetchedAt?: string;
+    stale?: boolean;
     assets: Array<{
       name: string;
       downloadCount: number;

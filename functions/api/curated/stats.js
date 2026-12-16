@@ -1,7 +1,7 @@
 import { corsPreflight, jsonResponse, verifyAdmin } from './_shared.js';
 
 const GITHUB_RELEASE_URL = 'https://api.github.com/repos/sereinibex/jcc-lab/releases/latest';
-const RELEASE_CACHE_TTL = 1800; // 30 minutes
+const RELEASE_CACHE_TTL = 300; // 5 minutes
 const KV_RELEASES_CACHE_KEY = 'stats:releases_cache_v1';
 
 function getBeijingDayOffset(offsetDays = 0, now = new Date()) {
@@ -63,6 +63,8 @@ async function fetchGithubReleaseStats(env, forceRefresh = false) {
         tag: String(raw.tag_name || ''),
         totalDownloads: assets.reduce((sum, a) => sum + a.downloadCount, 0),
         assets,
+        fetchedAt: new Date().toISOString(),
+        stale: false,
       };
       if (cache) {
         try {
@@ -96,7 +98,7 @@ async function fetchGithubReleaseStats(env, forceRefresh = false) {
   if (env?.JCC_CURATED_KV) {
     try {
       const stale = await env.JCC_CURATED_KV.get(KV_RELEASES_CACHE_KEY, { type: 'json' });
-      if (stale && Array.isArray(stale.assets)) return stale;
+      if (stale && Array.isArray(stale.assets)) return { ...stale, stale: true };
     } catch {
       // ignore
     }

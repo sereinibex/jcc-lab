@@ -78,8 +78,13 @@ export async function reportAppVisit(): Promise<void> {
   try {
     const raw = localStorage.getItem(LAST_PING_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as { day?: string; ts?: number };
-      if (parsed.day === today && typeof parsed.ts === 'number' && nowMs - parsed.ts < PING_INTERVAL_MS) {
+      const parsed = JSON.parse(raw) as { day?: string; ts?: number; version?: string };
+      if (
+        parsed.day === today &&
+        parsed.version === APP_VERSION &&
+        typeof parsed.ts === 'number' &&
+        nowMs - parsed.ts < PING_INTERVAL_MS
+      ) {
         return;
       }
     }
@@ -104,7 +109,7 @@ export async function reportAppVisit(): Promise<void> {
         readTimeout: 5000,
       });
       if (res.status >= 200 && res.status < 300) {
-        localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs }));
+        localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION }));
       }
       return;
     }
@@ -116,7 +121,7 @@ export async function reportAppVisit(): Promise<void> {
       keepalive: true,
     });
     if (res.ok) {
-      localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs }));
+      localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION }));
     }
   } catch {
     // offline or blocked: silently ignore
