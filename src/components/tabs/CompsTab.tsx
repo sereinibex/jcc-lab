@@ -98,14 +98,14 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
                         {c.name}
                       </span>
                     </div>
-                    {c.avgRank != null ? (
-                      <span className="shrink-0 text-[11px] font-bold tabular-nums text-[var(--text-primary)]">
-                        均{c.avgRank.toFixed(2)}
-                      </span>
-                    ) : c.curated ? (
+                    {c.curated ? (
                       <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
                         <Star className="h-2.5 w-2.5" />
                         版主推荐
+                      </span>
+                    ) : c.avgRank != null ? (
+                      <span className="shrink-0 text-[11px] font-bold tabular-nums text-[var(--text-primary)]">
+                        均{c.avgRank.toFixed(2)}
                       </span>
                     ) : null}
                   </div>

@@ -84,13 +84,13 @@ export const renderMobileCompCard = (model: CompsModel, comp: MetaComp) => {
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="text-right tabular-nums leading-tight">
-            {comp.avgRank != null ? (
-              <div className="text-xs font-bold text-[var(--text-primary)]">
-                均{comp.avgRank.toFixed(2)}
-              </div>
-            ) : comp.curated ? (
+            {comp.curated ? (
               <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
                 版主推荐
+              </div>
+            ) : comp.avgRank != null ? (
+              <div className="text-xs font-bold text-[var(--text-primary)]">
+                均{comp.avgRank.toFixed(2)}
               </div>
             ) : null}
             {comp.top4Rate != null ? (
