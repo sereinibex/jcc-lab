@@ -36,6 +36,7 @@ function walkFiles(dir, relPrefix = '') {
     const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
     if (ent.isDirectory()) {
       if (rel === 'ota' || rel.startsWith('ota/')) continue;
+      if (rel === 'guides' || rel.startsWith('guides/')) continue;
       out.push(...walkFiles(abs, rel));
     } else if (ent.isFile()) {
       // Live feeds are fetched independently. The offline snapshots live in src/data.

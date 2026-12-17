@@ -9,8 +9,8 @@ import { type CompsModel } from './useComps';
 
 export const renderFilterToolbar = (model: CompsModel, compact = false) => {
   const {
-    allComps, curatedComps, filter, isAdminAuthed, onOpenAdmin, onRefreshMeta, refreshing, search,
-    searchInputRef, setFilter, setSearch,
+    allComps, curatedComps, filter, infographicCount, isAdminAuthed, onOpenAdmin, onRefreshMeta,
+    refreshing, search, searchInputRef, setFilter, setSearch,
   } = model;
   return (
     <div className="space-y-2">
@@ -68,9 +68,12 @@ export const renderFilterToolbar = (model: CompsModel, compact = false) => {
             ...(curatedComps.length > 0 || isAdminAuthed
               ? ([['curated', `版主推荐 (${curatedComps.length})`]] as [CompFilter, string][])
               : []),
+            ...(infographicCount > 0
+              ? ([['infographic', `独家一图流 (${infographicCount})`]] as [CompFilter, string][])
+              : []),
             ['strong', 'S/A 强势'],
             ['smeech', '含史密奇'],
-            ['fast8', '速升8级'],
+            ['fast8', '速升8/9'],
             ['reroll', '追三星'],
           ] as [CompFilter, string][]
         ).map(([k, label]) => (

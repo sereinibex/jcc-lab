@@ -1,5 +1,6 @@
 import { count } from '../../engine/operations';
 import { Capacitor } from '@capacitor/core';
+import { Media } from '@capacitor-community/media';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   MetaComp,
@@ -43,6 +44,7 @@ export function useComps({
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const [shareComp, setShareComp] = useState<MetaComp | null>(null);
+  const [savingImageUrl, setSavingImageUrl] = useState<string | null>(null);
   const [savingTierCompId, setSavingTierCompId] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   // Hide share-card button on older iOS IPA shells that lack Info.plist photo-library permission (Media plugin)
@@ -87,13 +89,19 @@ export function useComps({
     return [...pinnedCurated, ...blended];
   }, [curatedComps, metaData.comps]);
 
+  const infographicCount = useMemo(
+    () => allComps.filter((c) => Boolean(c.imageUrl)).length,
+    [allComps]
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allComps.filter((c) => {
       if (filter === 'curated' && !c.curated) return false;
+      if (filter === 'infographic' && !c.imageUrl) return false;
       if (filter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (filter === 'smeech' && !c.hasSmeech) return false;
-      if (filter === 'fast8' && !(c.playstyle || '').includes('8')) return false;
+      if (filter === 'fast8' && !(c.playstyle || '').includes('8') && !(c.playstyle || '').includes('9')) return false;
       if (filter === 'reroll' && !(c.playstyle || '').includes('三') && !(c.playstyle || '').includes('慢D')) return false;
       if (!q) return true;
       if (c.name.toLowerCase().includes(q)) return true;
@@ -164,16 +172,55 @@ export function useComps({
     }
   };
 
+  const handleSaveInfographic = async (url: string, title: string) => {
+    if (!url || savingImageUrl) return;
+    setSavingImageUrl(url);
+    try {
+      const res = await fetch(url, { mode: 'cors' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const safeName = `${title.replace(/[\\/:*?"<>|]/g, '_')}-一图流.jpg`;
+      if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('Media')) {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('读取图片失败'));
+          reader.readAsDataURL(blob);
+        });
+        await Media.savePhoto({ path: dataUrl, fileName: safeName });
+        count('分享', `${title}(一图流)`);
+        onToast('已保存高清一图流到相册');
+        return;
+      }
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = safeName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
+      count('分享', `${title}(一图流)`);
+      onToast('已开始下载高清一图流');
+    } catch {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      onToast('已在新窗口打开原图，可长按或右键保存');
+    } finally {
+      setSavingImageUrl(null);
+    }
+  };
+
   return {
     activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, data, equipsById,
     expandedAugmentKey, expandedMobileCompId, expandedUnlockKey, filter, filtered, handleCopyCode,
-    hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice, lightboxImage, metaData,
-    mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit, onOpenAdmin, onOpenNotices,
-    onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot, onSendCompToSandbox, onToast,
-    onToggleHideComp, refreshing, savingTierCompId, search, searchInputRef, setBoardStageMap,
-    setExpandedAugmentKey, setExpandedMobileCompId, setExpandedUnlockKey, setFilter, setLightboxImage,
-    setMobileTransitionOpenId, setSavingTierCompId, setSearch, setSelectedId, setShareComp, shareComp,
-    traitsByName, unitsByName,
+    handleSaveInfographic, hasUnreadNotice, infographicCount, isAdminAuthed, isDesktop, latestNotice,
+    lightboxImage, metaData, mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit,
+    onOpenAdmin, onOpenNotices, onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot,
+    onSendCompToSandbox, onToast, onToggleHideComp, refreshing, savingImageUrl, savingTierCompId,
+    search, searchInputRef, setBoardStageMap, setExpandedAugmentKey, setExpandedMobileCompId,
+    setExpandedUnlockKey, setFilter, setLightboxImage, setMobileTransitionOpenId,
+    setSavingTierCompId, setSearch, setSelectedId, setShareComp, shareComp, traitsByName,
+    unitsByName,
   };
 }
 

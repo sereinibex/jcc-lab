@@ -1,6 +1,7 @@
 import {
   Bell,
   ChevronRight,
+  Download,
   Star,
   X
 } from 'lucide-react';
@@ -175,15 +176,31 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
           onClick={() => setLightboxImage(null)}
         >
           <div className="flex items-center justify-between gap-2 pb-2 text-white">
-            <span className="truncate text-sm font-semibold">{lightboxImage.title}</span>
-            <button
-              type="button"
-              onClick={() => setLightboxImage(null)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-              aria-label="关闭大图"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <span className="truncate text-sm font-semibold">{lightboxImage.title} · 独家一图流</span>
+            <div className="flex items-center gap-2 shrink-0">
+              {model.canShareCard && (
+                <button
+                  type="button"
+                  disabled={model.savingImageUrl === lightboxImage.url}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void model.handleSaveInfographic(lightboxImage.url, lightboxImage.title);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/25 disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  {model.savingImageUrl === lightboxImage.url ? '保存中…' : '保存原图'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setLightboxImage(null)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                aria-label="关闭大图"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
           <div
             className="flex flex-1 min-h-0 items-center justify-center overflow-auto"
