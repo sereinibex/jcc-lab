@@ -785,8 +785,8 @@ async function main() {
     const breakpoints = parseBreakpoints(t.breakpoints);
     const min = breakpoints.length > 0 ? breakpoints[0] : 0;
     const isUnique = type === '独占';
-    // Keep R&B (marked 独占 upstream due to Smeech non-unique exclusion) excluded from Smeech solver
-    const isExcludedFromSmeech = isUnique || t.type === '独占' || name === '神秘乐器';
+    // Follow JCC classification: multi-unit non-unique traits like R&B count toward Smeech (TFT had a bug)
+    const isExcludedFromSmeech = isUnique || name === '神秘乐器';
     const isStarTrait = name === 'K/DA';
 
     const apiKey = EMBLEM_API[name] || safeSlug(t.api_name || name, `trait_${i}`);

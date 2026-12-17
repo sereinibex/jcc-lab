@@ -62,15 +62,15 @@ describe('S19 Data & Solver Model', () => {
     expect(model.byName['史密奇']).toBeUndefined();
   });
 
-  it('excludes unique traits, 神秘乐器, and R&B from Smeech while keeping 心之钢 (min=1)', () => {
+  it('excludes unique traits and 神秘乐器 while keeping non-unique min=1 traits (心之钢, R&B)', () => {
     expect(model.traits['8比特音乐']).toBeUndefined();
     expect(model.traits['神秘乐器']).toBeUndefined();
     expect(model.traits['心之钢']?.min).toBe(1);
     const rnb = data.traits.find((t) => t.name === 'R&B');
     expect(rnb?.type).toBe('种族');
     expect(rnb?.isUnique).toBe(false);
-    expect(rnb?.isExcludedFromSmeech).toBe(true);
-    expect(model.traits['R&B']).toBeUndefined();
+    expect(rnb?.isExcludedFromSmeech).toBe(false);
+    expect(model.traits['R&B']?.min).toBe(1);
   });
 });
 

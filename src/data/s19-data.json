@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-17T01:12:47.986Z",
+    "updatedAt": "2026-12-17T01:18:05.702Z",
     "targetTraits": 9,
     "datatftFile": "h5-data-cn-19-Bfb3An52.json",
     "datatftUpdateTime": "1797436760009"
@@ -6538,7 +6538,7 @@
       "min": 1,
       "desc": "(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。\n(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。",
       "isUnique": false,
-      "isExcludedFromSmeech": true,
+      "isExcludedFromSmeech": false,
       "isStarTrait": false,
       "icon": "./assets/traits/DA_RnB19.png",
       "introduce": "(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。\n(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。",
