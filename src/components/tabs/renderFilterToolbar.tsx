@@ -9,7 +9,7 @@ import { type CompsModel } from './useComps';
 
 export const renderFilterToolbar = (model: CompsModel, compact = false) => {
   const {
-    allComps, curatedComps, filter, infographicCount, isAdminAuthed, onOpenAdmin, onRefreshMeta,
+    allComps, curatedComps, filter, isAdminAuthed, onOpenAdmin, onRefreshMeta,
     refreshing, search, searchInputRef, setFilter, setSearch,
   } = model;
   return (
@@ -67,9 +67,6 @@ export const renderFilterToolbar = (model: CompsModel, compact = false) => {
             ['all', `全部 (${allComps.length})`],
             ...(curatedComps.length > 0 || isAdminAuthed
               ? ([['curated', `版主推荐 (${curatedComps.length})`]] as [CompFilter, string][])
-              : []),
-            ...(infographicCount > 0
-              ? ([['infographic', `独家一图流 (${infographicCount})`]] as [CompFilter, string][])
               : []),
             ['strong', 'S/A 强势'],
             ['smeech', '含史密奇'],

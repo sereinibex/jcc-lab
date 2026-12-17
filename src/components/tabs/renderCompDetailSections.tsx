@@ -132,7 +132,7 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
                 <ImageIcon className="h-3 w-3" />
               </span>
               <span className="text-xs font-semibold text-[var(--text-primary)]">
-                独家一图流攻略
+                一图流攻略
               </span>
               <span className="rounded-md bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-amber)]">
                 一图看懂

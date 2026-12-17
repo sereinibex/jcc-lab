@@ -89,16 +89,10 @@ export function useComps({
     return [...pinnedCurated, ...blended];
   }, [curatedComps, metaData.comps]);
 
-  const infographicCount = useMemo(
-    () => allComps.filter((c) => Boolean(c.imageUrl)).length,
-    [allComps]
-  );
-
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allComps.filter((c) => {
       if (filter === 'curated' && !c.curated) return false;
-      if (filter === 'infographic' && !c.imageUrl) return false;
       if (filter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
       if (filter === 'smeech' && !c.hasSmeech) return false;
       if (filter === 'fast8' && !(c.playstyle || '').includes('8') && !(c.playstyle || '').includes('9')) return false;
@@ -213,7 +207,7 @@ export function useComps({
   return {
     activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, data, equipsById,
     expandedAugmentKey, expandedMobileCompId, expandedUnlockKey, filter, filtered, handleCopyCode,
-    handleSaveInfographic, hasUnreadNotice, infographicCount, isAdminAuthed, isDesktop, latestNotice,
+    handleSaveInfographic, hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice,
     lightboxImage, metaData, mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit,
     onOpenAdmin, onOpenNotices, onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot,
     onSendCompToSandbox, onToast, onToggleHideComp, refreshing, savingImageUrl, savingTierCompId,
