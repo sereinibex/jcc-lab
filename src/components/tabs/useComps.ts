@@ -77,7 +77,7 @@ export function useComps({
 
   const allComps = useMemo(() => {
     const pinnedCurated = [...curatedComps.filter((c) => c.pinned !== false)].sort(
-      (a, b) => (a.order??100000)-(b.order??100000) || a.tierRank - b.tierRank || (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
+      (a, b) => a.tierRank - b.tierRank || (a.order??100000)-(b.order??100000) || (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
     );
     const normalCurated = curatedComps.filter((c) => c.pinned === false);
     const blended = [...normalCurated, ...metaData.comps].sort(
