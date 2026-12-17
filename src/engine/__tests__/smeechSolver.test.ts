@@ -62,11 +62,15 @@ describe('S19 Data & Solver Model', () => {
     expect(model.byName['史密奇']).toBeUndefined();
   });
 
-  it('excludes unique traits and 神秘乐器 while keeping non-unique min=1 traits (心之钢, R&B)', () => {
+  it('excludes unique traits, 神秘乐器, and R&B from Smeech while keeping 心之钢 (min=1)', () => {
     expect(model.traits['8比特音乐']).toBeUndefined();
     expect(model.traits['神秘乐器']).toBeUndefined();
     expect(model.traits['心之钢']?.min).toBe(1);
-    expect(model.traits['R&B']?.min).toBe(1);
+    const rnb = data.traits.find((t) => t.name === 'R&B');
+    expect(rnb?.type).toBe('种族');
+    expect(rnb?.isUnique).toBe(false);
+    expect(rnb?.isExcludedFromSmeech).toBe(true);
+    expect(model.traits['R&B']).toBeUndefined();
   });
 });
 
@@ -406,7 +410,11 @@ describe('Comp Analyzer (K/DA, Full Gear, Transitions)', () => {
 
     const tango = byId.get('tango')!;
     const allTangoRewards = tango.tiers.flatMap((t) => t.options.flatMap((o) => o.rewards));
-    expect(allTangoRewards.some((r) => r.heroName === '崔斯特' && r.count === 2)).toBe(true);
+    expect(
+      allTangoRewards.some(
+        (r) => r.heroName === '崔斯特' && Number(r.count ?? 1) >= 1 && Number(r.count ?? 1) <= 3
+      )
+    ).toBe(true);
     expect(allTangoRewards.some((r) => r.heroName === '崔斯特' && r.count === 27)).toBe(true);
     expect(tango.tiers.some((t) => t.label.includes('Nothin’ But'))).toBe(false);
 

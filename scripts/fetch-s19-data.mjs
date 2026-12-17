@@ -767,11 +767,26 @@ async function main() {
     const name = normTrait(t.name);
     if (name === '合奏') ensembleRaw = t;
 
-    const type = t.type === '独占' ? '独占' : t.type === '种族' ? '种族' : '职业';
+    const svgObj = dtTraitIconByName.get(name);
+    const dtTrait = dtTraitByName.get(name);
+    const unitNames = (unitsByTrait.get(name) || []).map((u) => u.name);
+
+    const isMultiUnitNonUniqueInJcc =
+      t.type === '独占' &&
+      unitNames.length > 1 &&
+      !/_UniqueTrait$/i.test(String(dtTrait?.key || t.api_name || ''));
+    const type = isMultiUnitNonUniqueInJcc
+      ? '种族'
+      : t.type === '独占'
+        ? '独占'
+        : t.type === '种族'
+          ? '种族'
+          : '职业';
     const breakpoints = parseBreakpoints(t.breakpoints);
     const min = breakpoints.length > 0 ? breakpoints[0] : 0;
     const isUnique = type === '独占';
-    const isExcludedFromSmeech = isUnique || name === '神秘乐器';
+    // Keep R&B (marked 独占 upstream due to Smeech non-unique exclusion) excluded from Smeech solver
+    const isExcludedFromSmeech = isUnique || t.type === '独占' || name === '神秘乐器';
     const isStarTrait = name === 'K/DA';
 
     const apiKey = EMBLEM_API[name] || safeSlug(t.api_name || name, `trait_${i}`);
@@ -784,8 +799,6 @@ async function main() {
       downloadTasks.push(() => downloadFile(remoteUrl, path.join(TRAITS_DIR, localFileName)));
     }
 
-    const svgObj = dtTraitIconByName.get(name);
-    const dtTrait = dtTraitByName.get(name);
     const introduce = dtTrait?.introduce ? cleanRichText(dtTrait.introduce) : cleanRichText(t.desc || '');
     const levels = Array.isArray(dtTrait?.level)
       ? dtTrait.level.map((lv) => ({
@@ -794,7 +807,6 @@ async function main() {
           desc: cleanRichText(lv.levelDesc || ''),
         }))
       : undefined;
-    const unitNames = (unitsByTrait.get(name) || []).map((u) => u.name);
 
     traits.push({
       id: apiKey,

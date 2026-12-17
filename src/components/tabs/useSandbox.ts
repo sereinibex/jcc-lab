@@ -190,7 +190,7 @@ export function useSandbox({
       const c = counts[tr.name] || 0;
       if (c <= 0 || tr.min <= 0) continue;
       if (c >= tr.min) {
-        if (tr.isUnique || tr.name === '神秘乐器') {
+        if (tr.isExcludedFromSmeech || tr.isUnique || tr.name === '神秘乐器') {
           activeUnique.push({ trait: tr, count: c });
         } else {
           activeNonUnique.push({ trait: tr, count: c });
