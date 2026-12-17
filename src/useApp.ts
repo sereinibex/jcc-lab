@@ -10,6 +10,7 @@ import {
   getInitialCuratedStore,
   getSavedAdminToken,
   saveCompHiddenState,
+  saveCompRecommendedState,
   saveCompTierOverride,
 } from './engine/curatedSync';
 import {
@@ -258,6 +259,37 @@ export function useApp() {
       }
       setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
       showToast(`已下架「${comp.name}」（弈子不变不再抓取回来，可在后台恢复）`);
+    },
+    [showToast, curatedStore.tierOverrides]
+  );
+
+  const handleQuickToggleRecommendComp = useCallback(
+    async (comp: MetaComp) => {
+      const token = getSavedAdminToken();
+      if (!token) {
+        setIsAdminAuthed(false);
+        setAdminModalOpen(true);
+        showToast('请先验证版主口令');
+        return;
+      }
+      const nextRecommended = !comp.curated;
+      const res = await saveCompRecommendedState(
+        token,
+        comp,
+        nextRecommended,
+        curatedStore.tierOverrides || {}
+      );
+      if (!res.ok) {
+        if (res.error.includes('口令')) setIsAdminAuthed(false);
+        showToast(res.error);
+        return;
+      }
+      setCuratedStore((prev) => ({ ...prev, tierOverrides: res.tierOverrides }));
+      showToast(
+        nextRecommended
+          ? `已将「${comp.name}」设为版主推荐并置顶到上方`
+          : `已取消「${comp.name}」的版主推荐置顶`
+      );
     },
     [showToast, curatedStore.tierOverrides]
   );
@@ -525,7 +557,8 @@ export function useApp() {
   return {
     community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
     effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
+    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
+    handleQuickToggleRecommendComp, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,

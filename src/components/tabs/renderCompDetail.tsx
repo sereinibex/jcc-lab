@@ -16,8 +16,8 @@ import { type CompsModel } from './useComps';
 export const renderCompDetail = (model: CompsModel, comp: MetaComp, isSplitDesktop: boolean) => {
   const {
     canShareCard, handleCopyCode, isAdminAuthed, isDesktop, onPinComp, onQuickTierChange,
-    onSendCompToPivot, onSendCompToSandbox, onToggleHideComp, savingTierCompId, setSavingTierCompId,
-    setShareComp,
+    onSendCompToPivot, onSendCompToSandbox, onToggleHideComp, onToggleRecommendComp,
+    savingTierCompId, setSavingTierCompId, setShareComp,
   } = model;
   return (
     <article
@@ -181,6 +181,29 @@ export const renderCompDetail = (model: CompsModel, comp: MetaComp, isSplitDeskt
                 className="ml-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
               >
                 恢复默认
+              </button>
+            )}
+            {onToggleRecommendComp && (
+              <button
+                type="button"
+                disabled={savingTierCompId === comp.id}
+                onClick={async () => {
+                  setSavingTierCompId(comp.id);
+                  try {
+                    await onToggleRecommendComp(comp);
+                  } finally {
+                    setSavingTierCompId(null);
+                  }
+                }}
+                className={`ml-1 inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-semibold transition disabled:opacity-50 ${
+                  comp.curated
+                    ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                    : 'border border-indigo-500/35 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20'
+                }`}
+                title={comp.curated ? '取消版主推荐置顶' : '设为版主推荐并置顶到上方'}
+              >
+                <Star className={`h-3 w-3 ${comp.curated ? 'fill-current' : ''}`} />
+                {comp.curated ? '已版主推荐' : '版主推荐'}
               </button>
             )}
             {onToggleHideComp && (

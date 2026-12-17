@@ -68,6 +68,7 @@ export function applyCompTierOverrides(
       continue;
     }
     const origTier = c.originalTier || c.tier;
+    const isRecommended = Boolean(ov && ov.recommended === true && ov.rosterSig === sig);
     if (ov && ov.rosterSig === sig && ov.tier && TIER_RANK_MAP[ov.tier] !== undefined) {
       mapped.push({
         ...c,
@@ -75,6 +76,7 @@ export function applyCompTierOverrides(
         tier: ov.tier,
         tierRank: TIER_RANK_MAP[ov.tier],
         tierOverridden: ov.tier.toUpperCase() !== origTier.toUpperCase(),
+        ...(isRecommended ? { curated: true, pinned: true } : {}),
       });
     } else {
       mapped.push({
@@ -83,6 +85,7 @@ export function applyCompTierOverrides(
         tier: origTier,
         tierRank: TIER_RANK_MAP[origTier.toUpperCase()] ?? c.tierRank ?? 4,
         tierOverridden: false,
+        ...(isRecommended ? { curated: true, pinned: true } : {}),
       });
     }
   }
@@ -420,6 +423,44 @@ export async function saveCompTierOverride(
   });
   if (!res.ok || !res.data?.tierOverrides) {
     return { ok: false, error: res.error || '保存定级失败' };
+  }
+  const prev = getInitialCuratedStore();
+  cacheCuratedStore({ ...prev, tierOverrides: res.data.tierOverrides });
+  return { ok: true, tierOverrides: res.data.tierOverrides };
+}
+
+export async function saveCompRecommendedState(
+  token: string,
+  comp: Pick<MetaComp, 'strategyId' | 'name' | 'units'>,
+  recommended: boolean,
+  current: Record<string, CompTierOverride>
+): Promise<{ ok: true; tierOverrides: Record<string, CompTierOverride> } | { ok: false; error: string }> {
+  const key = getCompOverrideKey(comp);
+  const body = recommended
+    ? {
+        action: 'recommend',
+        key,
+        rosterSig: getCompRosterSignature(comp),
+        compName: comp.name,
+      }
+    : {
+        action: 'unrecommend',
+        key,
+      };
+  const res = await apiRequestJson<{
+    ok?: boolean;
+    tierOverrides?: Record<string, CompTierOverride>;
+    error?: string;
+  }>(`${getApiBase()}/tiers`, {
+    method: 'POST',
+    token: token.trim(),
+    body: { ...body, revision: current[key]?.revision ?? null },
+  });
+  if (!res.ok || !res.data?.tierOverrides) {
+    return {
+      ok: false,
+      error: res.error || (recommended ? '设为版主推荐失败' : '取消版主推荐失败'),
+    };
   }
   const prev = getInitialCuratedStore();
   cacheCuratedStore({ ...prev, tierOverrides: res.data.tierOverrides });

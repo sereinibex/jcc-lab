@@ -67,7 +67,8 @@ export function sanitizeTierOverrideEntry(raw) {
   const rawTier = String(raw.tier || '').trim().toUpperCase();
   const tier = VALID_TIERS.has(rawTier) ? rawTier : undefined;
   const hidden = raw.hidden === true;
-  if (!tier && !hidden) return null;
+  const recommended = !hidden && raw.recommended === true;
+  if (!tier && !hidden && !recommended) return null;
   const rosterSig = String(raw.rosterSig || '').trim().slice(0, 400);
   if (!rosterSig) return null;
   const compName = String(raw.compName || '').trim().slice(0, 60);
@@ -78,6 +79,7 @@ export function sanitizeTierOverrideEntry(raw) {
   return {
     ...(tier ? { tier } : {}),
     ...(hidden ? { hidden: true } : {}),
+    ...(recommended ? { recommended: true } : {}),
     rosterSig,
     ...(compName ? { compName } : {}),
     updatedAt,

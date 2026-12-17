@@ -19,8 +19,8 @@ import { type CompsModel } from './useComps';
 export const renderMobileCompCard = (model: CompsModel, comp: MetaComp) => {
   const {
     canShareCard, expandedMobileCompId, handleCopyCode, isAdminAuthed, onQuickTierChange,
-    onSendCompToPivot, onSendCompToSandbox, onToggleHideComp, savingTierCompId, setExpandedMobileCompId,
-    setSavingTierCompId, setShareComp, unitsByName,
+    onSendCompToPivot, onSendCompToSandbox, onToggleHideComp, onToggleRecommendComp,
+    savingTierCompId, setExpandedMobileCompId, setSavingTierCompId, setShareComp, unitsByName,
   } = model;
   const isExpanded = expandedMobileCompId === comp.id;
   const toggleExpand = () =>
@@ -270,6 +270,28 @@ export const renderMobileCompCard = (model: CompsModel, comp: MetaComp) => {
                     className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]"
                   >
                     恢复
+                  </button>
+                )}
+                {onToggleRecommendComp && (
+                  <button
+                    type="button"
+                    disabled={savingTierCompId === comp.id}
+                    onClick={async () => {
+                      setSavingTierCompId(comp.id);
+                      try {
+                        await onToggleRecommendComp(comp);
+                      } finally {
+                        setSavingTierCompId(null);
+                      }
+                    }}
+                    className={`inline-flex items-center gap-0.5 rounded-lg px-2 py-0.5 text-[10px] font-semibold transition disabled:opacity-50 ${
+                      comp.curated
+                        ? 'bg-indigo-600 text-white'
+                        : 'border border-indigo-500/35 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
+                    }`}
+                  >
+                    <Star className={`h-3 w-3 ${comp.curated ? 'fill-current' : ''}`} />
+                    {comp.curated ? '已推荐' : '版主推荐'}
                   </button>
                 )}
                 {onToggleHideComp && (

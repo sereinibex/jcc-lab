@@ -211,6 +211,7 @@ export interface CompTierOverride {
   revision?: string;
   tier?: CompTier;
   hidden?: boolean;
+  recommended?: boolean;
   rosterSig: string;
   compName?: string;
   updatedAt?: string;

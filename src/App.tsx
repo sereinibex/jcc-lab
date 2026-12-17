@@ -92,7 +92,8 @@ export const App: React.FC = () => {
   const {
     community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
     effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride, handleRefreshMeta,
+    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
+    handleQuickToggleRecommendComp, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
@@ -440,6 +441,7 @@ export const App: React.FC = () => {
                   isAdminAuthed={isAdminAuthed}
                   onOpenAdmin={openAdminSmooth}
                   onQuickTierChange={isAdminAuthed ? handleQuickTierOverride : undefined}
+                  onToggleRecommendComp={isAdminAuthed ? handleQuickToggleRecommendComp : undefined}
                   onToggleHideComp={isAdminAuthed ? handleQuickHideComp : undefined}
                   refreshing={refreshingMeta}
                   isDesktop={isDesktop}

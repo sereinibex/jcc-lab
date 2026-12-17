@@ -14,6 +14,7 @@ export interface CompsTabProps {
   isAdminAuthed?: boolean;
   onOpenAdmin?: () => void;
   onQuickTierChange?: (comp: MetaComp, tier: CompTier | null) => Promise<void> | void;
+  onToggleRecommendComp?: (comp: MetaComp) => Promise<void> | void;
   onToggleHideComp?: (comp: MetaComp) => Promise<void> | void;
   refreshing: boolean;
   isDesktop?: boolean;

@@ -19,6 +19,7 @@ export function useComps({
   isAdminAuthed = false,
   onOpenAdmin,
   onQuickTierChange,
+  onToggleRecommendComp,
   onToggleHideComp,
   refreshing,
   isDesktop = false,
@@ -76,11 +77,19 @@ export function useComps({
   }, [data.augments]);
 
   const allComps = useMemo(() => {
-    const pinnedCurated = [...curatedComps.filter((c) => c.pinned !== false)].sort(
-      (a, b) => a.tierRank - b.tierRank || (a.order??100000)-(b.order??100000) || (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
+    const pinnedOfficial = metaData.comps.filter((c) => c.curated && c.pinned !== false);
+    const normalOfficial = metaData.comps.filter((c) => !(c.curated && c.pinned !== false));
+    const pinnedCurated = [
+      ...curatedComps.filter((c) => c.pinned !== false),
+      ...pinnedOfficial,
+    ].sort(
+      (a, b) =>
+        a.tierRank - b.tierRank ||
+        (a.order ?? 100000) - (b.order ?? 100000) ||
+        (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
     );
     const normalCurated = curatedComps.filter((c) => c.pinned === false);
-    const blended = [...normalCurated, ...metaData.comps].sort(
+    const blended = [...normalCurated, ...normalOfficial].sort(
       (a, b) =>
         a.tierRank - b.tierRank ||
         (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
@@ -88,6 +97,11 @@ export function useComps({
     );
     return [...pinnedCurated, ...blended];
   }, [curatedComps, metaData.comps]);
+
+  const curatedTotalCount = useMemo(
+    () => allComps.filter((c) => Boolean(c.curated)).length,
+    [allComps]
+  );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -205,16 +219,16 @@ export function useComps({
   };
 
   return {
-    activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, data, equipsById,
-    expandedAugmentKey, expandedMobileCompId, expandedUnlockKey, filter, filtered, handleCopyCode,
-    handleSaveInfographic, hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice,
+    activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, curatedTotalCount,
+    data, equipsById, expandedAugmentKey, expandedMobileCompId, expandedUnlockKey, filter, filtered,
+    handleCopyCode, handleSaveInfographic, hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice,
     lightboxImage, metaData, mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit,
     onOpenAdmin, onOpenNotices, onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot,
-    onSendCompToSandbox, onToast, onToggleHideComp, refreshing, savingImageUrl, savingTierCompId,
-    search, searchInputRef, setBoardStageMap, setExpandedAugmentKey, setExpandedMobileCompId,
-    setExpandedUnlockKey, setFilter, setLightboxImage, setMobileTransitionOpenId,
-    setSavingTierCompId, setSearch, setSelectedId, setShareComp, shareComp, traitsByName,
-    unitsByName,
+    onSendCompToSandbox, onToast, onToggleHideComp, onToggleRecommendComp, refreshing, savingImageUrl,
+    savingTierCompId, search, searchInputRef, setBoardStageMap, setExpandedAugmentKey,
+    setExpandedMobileCompId, setExpandedUnlockKey, setFilter, setLightboxImage,
+    setMobileTransitionOpenId, setSavingTierCompId, setSearch, setSelectedId, setShareComp, shareComp,
+    traitsByName, unitsByName,
   };
 }
 

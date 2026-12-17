@@ -50,7 +50,15 @@ export async function onRequestPost({ request, env }) {
   if (body.revision !== (current[key]?.revision ?? null)) return conflict();
   const next = Object.assign(Object.create(null), current);
   if (action === 'reset' || action === 'delete') {
-    delete next[key];
+    if (action === 'reset' && next[key]?.recommended) {
+      const rest = { ...next[key] };
+      delete rest.tier;
+      delete rest.revision;
+      rest.updatedAt = new Date().toISOString();
+      next[key] = rest;
+    } else {
+      delete next[key];
+    }
   } else if (action === 'hide') {
     const entry = sanitizeTierOverrideEntry({
       ...(current[key]?.tier ? { tier: current[key].tier } : {}),
@@ -64,9 +72,31 @@ export async function onRequestPost({ request, env }) {
     }
     next[key] = entry;
   } else if (action === 'unhide') {
-    if (next[key]?.tier) {
+    if (next[key]?.tier || next[key]?.recommended) {
       const rest = { ...next[key] };
       delete rest.hidden;
+      delete rest.revision;
+      rest.updatedAt = new Date().toISOString();
+      next[key] = rest;
+    } else {
+      delete next[key];
+    }
+  } else if (action === 'recommend') {
+    const entry = sanitizeTierOverrideEntry({
+      ...(current[key]?.tier ? { tier: current[key].tier } : {}),
+      recommended: true,
+      rosterSig: body?.rosterSig,
+      compName: body?.compName,
+      updatedAt: new Date().toISOString(),
+    });
+    if (!entry) {
+      return jsonResponse({ ok: false, error: '缺少阵容弈子指纹' }, 400);
+    }
+    next[key] = entry;
+  } else if (action === 'unrecommend') {
+    if (next[key]?.tier || next[key]?.hidden) {
+      const rest = { ...next[key] };
+      delete rest.recommended;
       delete rest.revision;
       rest.updatedAt = new Date().toISOString();
       next[key] = rest;
@@ -76,6 +106,7 @@ export async function onRequestPost({ request, env }) {
   } else {
     const entry = sanitizeTierOverrideEntry({
       tier: body?.tier,
+      ...(current[key]?.recommended ? { recommended: true } : {}),
       rosterSig: body?.rosterSig,
       compName: body?.compName,
       updatedAt: new Date().toISOString(),
