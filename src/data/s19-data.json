@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-19T21:29:59.933Z",
+    "updatedAt": "2026-12-20T05:20:02.166Z",
     "targetTraits": 9,
-    "datatftFile": "h5-data-cn-19-Bfb3An52.json",
-    "datatftUpdateTime": "1797436760009"
+    "datatftFile": "h5-data-cn-19-Cr8LdTmx.json",
+    "datatftUpdateTime": "1797736940406"
   },
   "units": [
     {
@@ -8550,21 +8550,6 @@
       "effectAttr": "攻击力+150%距离护甲+30距离魔抗+30距离全能吸血+30%",
       "effect": "为携带者提供免疫晕眩，并且携带者的攻击可以使目标晕眩0.8秒。\n携带者的攻击速度被锁定在0.5。",
       "icon": "./assets/equips/30012.png"
-    },
-    {
-      "id": 30013,
-      "name": "暗行者之爪",
-      "tftName": "暗行者之爪",
-      "nickname": "",
-      "aliases": [
-        "暗爪",
-        "跳刀"
-      ],
-      "category": "aoen",
-      "formula": [],
-      "effectAttr": "攻击力+35%距离暴击率+45%距离生命值+300",
-      "effect": "在击杀一个目标后，摆脱负面效果并冲刺到4格内相距最远的那个目标处。下两次暴击攻击造成50%额外暴击伤害。\n该装备云顶已移除，金铲铲正常。",
-      "icon": "./assets/equips/30013.png"
     },
     {
       "id": 30016,
