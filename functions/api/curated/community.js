@@ -193,7 +193,7 @@ export async function onRequestPost(context) {
       reply: '',
       created: now(),
     });
-    const platName = { web: '网页', ios: 'iOS', android: '安卓', windows: 'Win' }[platform] || platform;
+    const platName = { web: '网页', pwa: '主屏幕PWA', ios: 'iOS', android: '安卓', windows: 'Win' }[platform] || platform;
     const notePreview = notes ? ` · ${notes.slice(0, 60)}${notes.length > 60 ? '…' : ''}` : '';
     pushBark(context, env, {
       title: `铲研所阵容投稿 · ${name}`,
@@ -264,7 +264,7 @@ export async function onRequestPost(context) {
     image: hasImage,
     ...(imageCount > 0 ? { imageCount } : {}),
   });
-  const platName = { web: '网页', ios: 'iOS', android: '安卓', windows: 'Win' }[platform] || platform;
+  const platName = { web: '网页', pwa: '主屏幕PWA', ios: 'iOS', android: '安卓', windows: 'Win' }[platform] || platform;
   const summary = text.length > 120 ? text.slice(0, 120) + '…' : text;
   const imgTag = imageCount > 1 ? ` · 含 ${imageCount} 张截图` : hasImage ? ' · 含截图' : '';
   pushBark(context, env, {

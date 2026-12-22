@@ -10,7 +10,7 @@ function getBeijingDayOffset(offsetDays = 0, now = new Date()) {
 }
 
 function emptyPlatforms() {
-  return { web: 0, ios: 0, android: 0, windows: 0 };
+  return { web: 0, pwa: 0, ios: 0, android: 0, windows: 0 };
 }
 
 async function fetchGithubReleaseStats(env, forceRefresh = false) {

@@ -990,6 +990,7 @@ export function resolveDatajUnitsToS19(
 
 export interface PlatformCounts {
   web: number;
+  pwa?: number;
   ios: number;
   android: number;
   windows: number;
@@ -1130,8 +1131,8 @@ export async function fetchAnalyticsStats(
     retention: res.data.retention,
     versions: res.data.versions,
     summary: res.data.summary,
-    todayByPlatform: res.data.todayByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
-    totalByPlatform: res.data.totalByPlatform || { web: 0, ios: 0, android: 0, windows: 0 },
+    todayByPlatform: res.data.todayByPlatform || { web: 0, pwa: 0, ios: 0, android: 0, windows: 0 },
+    totalByPlatform: res.data.totalByPlatform || { web: 0, pwa: 0, ios: 0, android: 0, windows: 0 },
     trend: res.data.trend,
     releases: res.data.releases ?? prevCached?.releases ?? null,
   };

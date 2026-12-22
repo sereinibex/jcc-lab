@@ -1,6 +1,6 @@
 import { corsPreflight, jsonResponse } from '../curated/_shared.js';
 
-const VALID_PLATFORMS = new Set(['web', 'ios', 'android', 'windows']);
+const VALID_PLATFORMS = new Set(['web', 'pwa', 'ios', 'android', 'windows']);
 
 function getBeijingDate(now = new Date()) {
   const bj = new Date(now.getTime() + 8 * 3600 * 1000);

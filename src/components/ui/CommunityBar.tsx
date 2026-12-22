@@ -171,9 +171,14 @@ export function CommunityBar({
     }
   }, [feedback, view, loadHistory]);
 
+  const curPlatform = platform();
   const notice = data.notices.find((n) => {
+    const platMatches =
+      n.platform === 'all' ||
+      n.platform === curPlatform ||
+      (n.platform === 'web' && curPlatform === 'pwa');
     if (
-      (n.platform !== 'all' && n.platform !== platform()) ||
+      !platMatches ||
       closed.includes(n.id) ||
       closed.includes(n.revision) ||
       Date.parse(n.end) <= time

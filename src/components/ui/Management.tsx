@@ -179,9 +179,9 @@ function Notices({ ctx }: { ctx: Console }) {
         <label>
           平台
           <select value={v.platform} onChange={(e) => set({ ...v, platform: e.target.value })}>
-            {['all', 'web', 'android', 'ios', 'windows'].map((x) => (
+            {['all', 'web', 'pwa', 'android', 'ios', 'windows'].map((x) => (
               <option key={x} value={x}>
-                {x === 'all' ? '全平台' : x}
+                {x === 'all' ? '全平台' : x === 'pwa' ? '主屏幕 (PWA)' : x}
               </option>
             ))}
           </select>

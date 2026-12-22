@@ -3,7 +3,8 @@ import {
   Loader2,
   Monitor,
   RefreshCw,
-  Smartphone
+  Smartphone,
+  TabletSmartphone
 } from 'lucide-react';
 import React from 'react';
 import { type AdminModel } from './useAdmin';
@@ -17,7 +18,7 @@ export function AdminStats({ model }: { model: AdminModel }) {
     <div className="space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-[11px]">
         <span className="text-[var(--text-secondary)]">
-          全端匿名设备日活统计（北京时间自然日 · 网页 / iOS / 安卓 / Windows 自动上报）
+          全端匿名设备日活统计（北京时间自然日 · 网页 / 主屏幕PWA / iOS / 安卓 / Windows 自动上报）
         </span>
         <button
           type="button"
@@ -49,14 +50,15 @@ export function AdminStats({ model }: { model: AdminModel }) {
               ? statsData.todayByPlatform
               : statsData.totalByPlatform;
           const pTotal =
-            pMap.web + pMap.ios + pMap.android + pMap.windows;
+            (pMap.web || 0) + (pMap.pwa || 0) + (pMap.ios || 0) + (pMap.android || 0) + (pMap.windows || 0);
           const platformRows: Array<{
-            key: 'web' | 'ios' | 'android' | 'windows';
+            key: 'web' | 'pwa' | 'ios' | 'android' | 'windows';
             label: string;
             color: string;
             icon: React.ReactNode;
           }> = [
-            { key: 'web', label: '网页版 / PWA', color: 'bg-blue-500', icon: <Globe className="h-3.5 w-3.5 text-blue-500" /> },
+            { key: 'web', label: '网页浏览器', color: 'bg-blue-500', icon: <Globe className="h-3.5 w-3.5 text-blue-500" /> },
+            { key: 'pwa', label: '主屏幕 (PWA)', color: 'bg-cyan-500', icon: <TabletSmartphone className="h-3.5 w-3.5 text-cyan-500" /> },
             { key: 'ios', label: 'iOS 客户端 (IPA)', color: 'bg-indigo-500', icon: <Smartphone className="h-3.5 w-3.5 text-indigo-500" /> },
             { key: 'android', label: '安卓客户端 (APK)', color: 'bg-emerald-500', icon: <Smartphone className="h-3.5 w-3.5 text-emerald-500" /> },
             { key: 'windows', label: 'Windows 桌面端', color: 'bg-amber-500', icon: <Monitor className="h-3.5 w-3.5 text-amber-500" /> },
@@ -131,7 +133,7 @@ export function AdminStats({ model }: { model: AdminModel }) {
                   </span>
                   {activeTrend && (
                     <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
-                      <b>{activeTrend.day}</b>：DAU <b>{activeTrend.dau}</b> · 新增 +{activeTrend.newUsers} · 网页 {activeTrend.byPlatform.web} / iOS {activeTrend.byPlatform.ios} / 安卓 {activeTrend.byPlatform.android} / Win {activeTrend.byPlatform.windows}
+                      <b>{activeTrend.day}</b>：DAU <b>{activeTrend.dau}</b> · 新增 +{activeTrend.newUsers} · 网页 {activeTrend.byPlatform.web} / PWA {activeTrend.byPlatform.pwa || 0} / iOS {activeTrend.byPlatform.ios} / 安卓 {activeTrend.byPlatform.android} / Win {activeTrend.byPlatform.windows}
                     </span>
                   )}
                 </div>
@@ -214,7 +216,7 @@ export function AdminStats({ model }: { model: AdminModel }) {
 
                   <div className="space-y-2">
                     {platformRows.map((row) => {
-                      const val = pMap[row.key];
+                      const val = pMap[row.key] || 0;
                       const pct = pTotal > 0 ? Math.round((val / pTotal) * 100) : 0;
                       return (
                         <div key={row.key} className="space-y-1">

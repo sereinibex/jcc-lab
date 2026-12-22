@@ -6,11 +6,27 @@ const LAST_PING_KEY = 'jcc_s19_last_ping_v1';
 const PING_INTERVAL_MS = 30 * 60 * 1000; // 30 min throttle within same Beijing day
 const APP_VERSION = '1.7.1';
 
-export type AnalyticsPlatform = 'web' | 'ios' | 'android' | 'windows';
+export type AnalyticsPlatform = 'web' | 'pwa' | 'ios' | 'android' | 'windows';
 
 function getBeijingDay(now = new Date()): string {
   const bj = new Date(now.getTime() + 8 * 3600 * 1000);
   return bj.toISOString().slice(0, 10);
+}
+
+export function isStandalonePwa(): boolean {
+  if (typeof window === 'undefined') return false;
+  const nav = window.navigator as Navigator & { standalone?: boolean };
+  if (nav.standalone === true) return true;
+  if (typeof window.matchMedia === 'function') {
+    if (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.matchMedia('(display-mode: minimal-ui)').matches
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function detectAnalyticsPlatform(): AnalyticsPlatform {
@@ -21,6 +37,9 @@ export function detectAnalyticsPlatform(): AnalyticsPlatform {
     const p = Capacitor.getPlatform();
     if (p === 'ios') return 'ios';
     if (p === 'android') return 'android';
+  }
+  if (isStandalonePwa()) {
+    return 'pwa';
   }
   return 'web';
 }
@@ -75,13 +94,20 @@ export async function reportAppVisit(): Promise<void> {
 
   const today = getBeijingDay();
   const nowMs = Date.now();
+  const currentPlatform = detectAnalyticsPlatform();
   try {
     const raw = localStorage.getItem(LAST_PING_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as { day?: string; ts?: number; version?: string };
+      const parsed = JSON.parse(raw) as {
+        day?: string;
+        ts?: number;
+        version?: string;
+        platform?: string;
+      };
       if (
         parsed.day === today &&
         parsed.version === APP_VERSION &&
+        parsed.platform === currentPlatform &&
         typeof parsed.ts === 'number' &&
         nowMs - parsed.ts < PING_INTERVAL_MS
       ) {
@@ -94,7 +120,7 @@ export async function reportAppVisit(): Promise<void> {
 
   const payload = {
     deviceId,
-    platform: detectAnalyticsPlatform(),
+    platform: currentPlatform,
     version: APP_VERSION,
   };
   const url = getPingUrl();
@@ -109,7 +135,10 @@ export async function reportAppVisit(): Promise<void> {
         readTimeout: 5000,
       });
       if (res.status >= 200 && res.status < 300) {
-        localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION }));
+        localStorage.setItem(
+          LAST_PING_KEY,
+          JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION, platform: currentPlatform })
+        );
       }
       return;
     }
@@ -121,7 +150,10 @@ export async function reportAppVisit(): Promise<void> {
       keepalive: true,
     });
     if (res.ok) {
-      localStorage.setItem(LAST_PING_KEY, JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION }));
+      localStorage.setItem(
+        LAST_PING_KEY,
+        JSON.stringify({ day: today, ts: nowMs, version: APP_VERSION, platform: currentPlatform })
+      );
     }
   } catch {
     // offline or blocked: silently ignore

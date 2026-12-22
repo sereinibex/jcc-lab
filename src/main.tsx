@@ -4,17 +4,8 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import './index.css';
 
-// Register offline service worker and auto-reload when a newly deployed web bundle activates
+// Register offline service worker; download updates silently in background and activate on next cold launch
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  let reloading = false;
-
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloading) return;
-    reloading = true;
-    window.location.reload();
-  });
-
   registerSW({
     immediate: true,
     onRegisteredSW(_swUrl, registration) {
@@ -25,7 +16,7 @@ if ('serviceWorker' in navigator && window.location.protocol.startsWith('http'))
         }
       };
       document.addEventListener('visibilitychange', checkUpdate);
-      window.setInterval(checkUpdate, 10 * 60 * 1000);
+      window.setInterval(checkUpdate, 15 * 60 * 1000);
     },
   });
 }

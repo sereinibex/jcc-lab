@@ -9,7 +9,7 @@ export const cut = (s, n = 100) =>
   String(s ?? '')
     .trim()
     .slice(0, n);
-export const platforms = ['all', 'web', 'ios', 'android', 'windows'];
+export const platforms = ['all', 'web', 'pwa', 'ios', 'android', 'windows'];
 export const active = (x, t = Date.now()) =>
   (!x.start || Date.parse(x.start) <= t) && (!x.end || Date.parse(x.end) > t);
 export async function authorized({ env, request }) {
