@@ -629,7 +629,7 @@ export async function compressFeedbackImage(file: Blob, maxChars = 1400000): Pro
 
 export interface AiParsedCompDraft {
   name: string;
-  tier: 'S' | 'A' | 'B' | 'C';
+  tier: CompTier;
   playstyle: string;
   author: string;
   jccCode: string;
@@ -658,25 +658,32 @@ const EQUIP_SLANG: Record<string, string> = {
   巨杀: '巨人杀手',
   法爆: '珠光护手',
   帽子: '灭世者的死亡之帽',
+  大帽: '灭世者的死亡之帽',
   饮血: '汲取剑',
   饮血剑: '汲取剑',
   血手: '斯特拉克的挑战护手',
   夜刃: '夜之锋刃',
+  夜锋: '夜之锋刃',
   水银: '水银',
   正义: '正义之手',
   纳什: '纳什之牙',
   头盔: '适应性头盔',
   冕卫: '冕卫',
-  破防者: '破防者',
-  强袭者的链枷: '破防者',
+  坚定: '坚定之心',
+  破防者: '强袭者的链枷',
+  链枷: '强袭者的链枷',
+  强袭者的链枷: '强袭者的链枷',
   振奋: '振奋盔甲',
   冰甲: '薄暮法袍',
   薄暮: '薄暮法袍',
   救赎: '振奋盔甲',
-  杀人剑: '死亡之刃',
+  杀人剑: '锐利之刃',
+  死亡之刃: '锐利之刃',
   电刀: '斯塔缇克电刃',
+  虚空杖: '虚空之杖',
   虚空之杖: '虚空之杖',
   海妖: '海妖之怒',
+  五杀转: '五杀乐队纹章',
   光明版冕卫: '棱彩版冕卫',
   纳沃利烁刃: '烁刃',
 };
@@ -720,6 +727,7 @@ const UNIT_SLANG: Record<string, string> = {
   炸弹人: '吉格斯',
   发条: '奥莉安娜',
   努努: '努努和威朗普',
+  豹女: '奈德丽',
 };
 
 export function extractNameFromJccCode(code: string): string {
@@ -848,8 +856,11 @@ export async function parseCuratedImageWithAI(
       ...(input.imageId ? { imageId: input.imageId } : {}),
       ...(input.dataUrl ? { dataUrl: input.dataUrl } : {}),
       validUnits: data.units.map((u) => u.name),
+      validEquips: (data.equips || [])
+        .filter((e) => e.category === 'common' || e.category === 'emblem' || e.category === 'aoen')
+        .map((e) => e.name),
     },
-    timeoutMs: 45000,
+    timeoutMs: 60000,
   });
 
   if (!res.ok || !res.data?.result) {
@@ -858,7 +869,7 @@ export async function parseCuratedImageWithAI(
 
   const r = res.data.result;
   const rawTier = String(r.tier || 'S').toUpperCase();
-  const tier = (['S', 'A', 'B', 'C'].includes(rawTier) ? rawTier : 'S') as 'S' | 'A' | 'B' | 'C';
+  const tier = (['S+', 'S', 'A', 'B', 'C'].includes(rawTier) ? rawTier : 'S') as CompTier;
   const units = resolveAiParsedUnits(r.units || [], data);
 
   return {
