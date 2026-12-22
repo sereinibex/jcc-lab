@@ -107,7 +107,7 @@ export function useComps({
     const q = search.trim().toLowerCase();
     return allComps.filter((c) => {
       if (filter === 'curated' && !c.curated) return false;
-      if (filter === 'strong' && !['S+', 'S', 'A'].includes(c.tier.toUpperCase())) return false;
+      if ((filter === 'S+' || filter === 'S' || filter === 'A') && c.tier.toUpperCase() !== filter) return false;
       if (filter === 'smeech' && !c.hasSmeech) return false;
       if (filter === 'fast8' && !(c.playstyle || '').includes('8') && !(c.playstyle || '').includes('9')) return false;
       if (filter === 'reroll' && !(c.playstyle || '').includes('三') && !(c.playstyle || '').includes('慢D')) return false;

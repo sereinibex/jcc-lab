@@ -31,7 +31,7 @@ export interface CompsTabProps {
   onToast: (msg: string) => void;
 }
 
-export type CompFilter = 'all' | 'curated' | 'strong' | 'smeech' | 'fast8' | 'reroll';
+export type CompFilter = 'all' | 'S+' | 'S' | 'A' | 'curated' | 'smeech' | 'fast8' | 'reroll';
 
 export function tierBadgeStyle(tier: string): string {
   switch (tier.toUpperCase()) {

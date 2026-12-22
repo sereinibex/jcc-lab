@@ -28,7 +28,7 @@ export interface FloatingOverlayCardProps {
   onToast: (msg: string) => void;
 }
 
-export type OverlayCompFilter = 'all' | 'mine' | 'strong' | 'smeech';
+export type OverlayCompFilter = 'all' | 'S+' | 'S' | 'A' | 'mine' | 'smeech';
 
 export type OverlayUnlockFilter = 'locked' | 'cost7' | 'all';
 

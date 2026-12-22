@@ -65,10 +65,12 @@ export const renderFilterToolbar = (model: CompsModel, compact = false) => {
         {(
           [
             ['all', `全部 (${allComps.length})`],
+            ['S+', 'S+'],
+            ['S', 'S'],
+            ['A', 'A'],
             ...(curatedTotalCount > 0 || isAdminAuthed
               ? ([['curated', `版主推荐 (${curatedTotalCount})`]] as [CompFilter, string][])
               : []),
-            ['strong', 'S/A 强势'],
             ['smeech', '含史密奇'],
             ['fast8', '速升8/9'],
             ['reroll', '追三星'],

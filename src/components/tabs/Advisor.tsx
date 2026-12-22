@@ -520,7 +520,7 @@ export default function Advisor({
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1">
-                {['全部', ...(reverse ? ['S+', 'S', 'A'] : ['S+', 'S', 'A', 'B', 'C', 'D'])].map((x) => {
+                {['全部', 'S+', 'S', 'A'].map((x) => {
                   const active = tier === x;
                   return (
                     <button
