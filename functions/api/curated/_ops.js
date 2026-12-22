@@ -118,7 +118,7 @@ export async function dashboard(env, warning = '') {
     db.prepare('SELECT id,created FROM backups ORDER BY created DESC LIMIT 30').all(),
     db
       .prepare(
-        "SELECT category,item,SUM(total) AS total FROM counters WHERE day>=date('now','+8 hours','-6 days') GROUP BY category,item ORDER BY total DESC LIMIT 100",
+        "SELECT category,item,SUM(total) AS total FROM counters WHERE day>=date('now','+8 hours','-6 days') GROUP BY category,item ORDER BY total DESC LIMIT 300",
       )
       .all(),
     db

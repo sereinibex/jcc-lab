@@ -24,6 +24,7 @@ import type { CuratedAdminModalProps } from './AdminTypes';
 import { AdminEditor } from './AdminEditor';
 import { AdminLineups } from './AdminLineups';
 import { AdminImports } from './AdminImports';
+import { AdminPopularMetrics } from './AdminPopularMetrics';
 import { AdminStats } from './AdminStats';
 import { AdminSubmissions } from './AdminSubmissions';
 import { AdminTiers } from './AdminTiers';
@@ -61,31 +62,6 @@ const kinds: Record<string, string> = {
   backup: '备份',
 };
 const verbs: Record<string, string> = { INSERT: '新增', UPDATE: '修改', DELETE: '移除', RESTORE: '恢复' };
-const TAB_LABELS: Record<string, string> = {
-  comps: '上分阵容',
-  smeech: '史密奇求解',
-  advisor: '智能对局助手',
-  wiki: '资料图鉴',
-  unlocks: '解锁速查',
-  sandbox: '阵容工坊',
-};
-const METRIC_CATEGORY_META: Record<string, { label: string; cls: string }> = {
-  页面: { label: '页面访问', cls: 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]' },
-  详情: { label: '查看阵容', cls: 'bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]' },
-  复制: { label: '复制阵容码', cls: 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]' },
-  分享: { label: '生成分享图', cls: 'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]' },
-  更新下载: { label: '热更下载', cls: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]' },
-  更新启用: { label: '热更生效', cls: 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]' },
-  公告已读: { label: '阅读公告', cls: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]' },
-};
-function formatMetric(category: string, item: string) {
-  const meta = METRIC_CATEGORY_META[category] || {
-    label: category,
-    cls: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]',
-  };
-  const label = category === '页面' ? TAB_LABELS[item] || item : item;
-  return { badge: meta.label, cls: meta.cls, label };
-}
 export function ActivityLog({ ctx, limit = 100 }: { ctx: Console; limit?: number }) {
   const { dash } = ctx;
   return (
@@ -169,38 +145,14 @@ function Home({ ctx }: { ctx: Console }) {
         </div>
         <ActivityLog ctx={ctx} limit={6} />
       </div>
-      <div className="work-panel">
+      <div className="space-y-3">
         <div className="work-row">
-          <h3 className="mr-auto">近七天使用排行</h3>
+          <h3 className="mr-auto text-sm font-bold text-[var(--text-primary)]">近七天板块与阵容热度</h3>
           <button className="action" onClick={() => m.setMode('stats')}>
             用户数据看板
           </button>
         </div>
-        {d.metrics.length ? (
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            {d.metrics.slice(0, 10).map((r) => {
-              const info = formatMetric(r.category, r.item);
-              return (
-                <div
-                  key={r.category + r.item}
-                  className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3 space-y-1.5"
-                >
-                  <span className={`inline-block rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${info.cls}`}>
-                    {info.badge}
-                  </span>
-                  <div className="truncate text-xs font-medium text-[var(--text-primary)]" title={info.label}>
-                    {info.label}
-                  </div>
-                  <div className="text-base font-bold tabular-nums text-[var(--text-primary)]">
-                    {r.total} <span className="text-[11px] font-normal text-[var(--text-muted)]">次</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <small>暂无匿名事件统计</small>
-        )}
+        <AdminPopularMetrics metrics={d.metrics} />
       </div>
     </>
   );
@@ -356,37 +308,7 @@ export function CuratedAdminModal(props: CuratedAdminModalProps) {
               ) : mode === 'stats' ? (
                 <>
                   <AdminStats model={m} />
-                  {dash && (
-                    <div className="work-panel space-y-2">
-                      <div className="flex items-center justify-between">
-                        <h3>近七天热门功能与阵容</h3>
-                        <small>按访问 / 点击次数排序</small>
-                      </div>
-                      {!dash.metrics.length && <p className="py-4 text-xs text-[var(--text-muted)]">暂无统计记录</p>}
-                      <div className="divide-y divide-[var(--border-hairline)]">
-                        {dash.metrics.map((x) => {
-                          const info = formatMetric(x.category, x.item);
-                          return (
-                            <div key={x.category + x.item} className="flex items-center justify-between gap-3 py-2.5">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span
-                                  className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ${info.cls}`}
-                                >
-                                  {info.badge}
-                                </span>
-                                <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                                  {info.label}
-                                </span>
-                              </div>
-                              <b className="shrink-0 text-xs tabular-nums text-[var(--text-primary)]">
-                                {x.total} 次
-                              </b>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
+                  {dash && <AdminPopularMetrics metrics={dash.metrics} />}
                 </>
               ) : !dash ? null : mode === 'list' ? (
                 <AdminLineups ctx={ctx} />
