@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { call, type PublicData, count } from './operations';
-import { getCompOverrideKey } from './curatedSync';
+import { getCompOverrideKey, getCompRosterSignature } from './curatedSync';
 import type { S19MetaData } from '../types/s19';
 import type { AppTab } from '../store/useAppStore';
 import { detectAnalyticsPlatform } from './analyticsPing';
@@ -52,15 +52,17 @@ export function useCommunity(tab: AppTab, setTab: (t: AppTab) => void) {
 
 export function visibleFeed(meta: S19MetaData, data: PublicData) {
   if (!data.config.reviewNew) return meta.comps;
-  const awaiting = new Set(
-    meta.meta.audit
-      ?.filter(
-        (x) =>
-          x.changes.includes('新增') &&
-          !data.review.some((r) => r.id === x.id && r.signature === x.signature && r.state === 'approved'),
-      )
-      .map((x) => x.id),
-  );
-  return meta.comps.filter((c) => !awaiting.has(getCompOverrideKey(c)));
+  const approvedById = new Map<string, string>();
+  for (const r of data.review || []) {
+    if (r.state === 'approved' && r.id) {
+      approvedById.set(r.id, r.signature || '');
+    }
+  }
+  return meta.comps.filter((c) => {
+    const id = getCompOverrideKey(c);
+    const sig = approvedById.get(id);
+    if (sig === undefined) return false;
+    return !sig || sig === getCompRosterSignature(c);
+  });
 }
 export const platform = detectAnalyticsPlatform;

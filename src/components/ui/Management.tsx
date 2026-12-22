@@ -107,7 +107,7 @@ function Settings({ ctx }: { ctx: Console }) {
           checked={!!v.reviewNew}
           onChange={(e) => set({ ...v, reviewNew: e.target.checked })}
         />
-        新增阵容需审核后展示，未确认时持续隐藏
+        外部采集阵容全部先审后上（仅在「采集审核」点上架后才对外展示）
       </label>
       <h3>这把玩什么 · 相对权重</h3>
       <div className="fields">

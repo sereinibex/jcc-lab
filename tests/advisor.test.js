@@ -53,12 +53,12 @@ it('does not double-count duplicate artifacts on the same unit', () => {
   expect(res[0].gear).toBeCloseTo(0.4);
 });
 
-it('keeps additions pending across collections until approved for the same roster', () => {
+it('hides all unapproved external feed comps when reviewNew whitelist mode is enabled', () => {
   const audit = reviewFeed(comps, comps, reviewFeed(comps.slice(1), comps));
   const config = { reviewNew: true },
     meta = { comps, meta: { audit } };
-  expect(visibleFeed(meta, { config, review: [] })).toEqual(comps.slice(1));
-  expect(visibleFeed(meta, { config, review: [{ ...audit[0], state: 'approved' }] })).toEqual(comps);
+  expect(visibleFeed(meta, { config, review: [] })).toEqual([]);
+  expect(visibleFeed(meta, { config, review: [{ ...audit[0], state: 'approved' }] })).toEqual([comps[0]]);
   expect(() => reviewFeed(comps, comps.slice(3))).toThrow(/30%/);
 });
 it('keeps legacy and incompatible devices on the last eligible release', async () => {
