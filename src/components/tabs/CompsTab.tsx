@@ -16,9 +16,13 @@ import { useComps } from './useComps';
 export const CompsTab: React.FC<CompsTabProps> = (props) => {
   const model = useComps(props);
   const {
-    activeComp, data, filtered, hasUnreadNotice, latestNotice, lightboxImage, onOpenNotices, onToast,
-    setLightboxImage, setSelectedId, setShareComp, shareComp,
+    activeComp, curatedLoading, data, filter, filtered, hasUnreadNotice, latestNotice, lightboxImage,
+    onOpenNotices, onToast, search, setLightboxImage, setSelectedId, setShareComp, shareComp,
   } = model;
+  const emptyListText =
+    curatedLoading && filter === 'all' && !search.trim()
+      ? '正在同步最新严选阵容…'
+      : '没有符合条件的 S19 阵容';
 
   const desktopPaneHeight =
     latestNotice && onOpenNotices
@@ -131,7 +135,7 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
 
             {filtered.length === 0 && (
               <div className="py-10 text-center text-xs text-[var(--text-muted)]">
-                没有符合条件的 S19 阵容
+                {emptyListText}
               </div>
             )}
           </div>
@@ -156,7 +160,7 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
           {filtered.map((comp) => renderMobileCompCard(model, comp))}
           {filtered.length === 0 && (
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-10 text-center text-xs text-[var(--text-muted)]">
-              没有符合条件的 S19 阵容
+              {emptyListText}
             </div>
           )}
         </div>

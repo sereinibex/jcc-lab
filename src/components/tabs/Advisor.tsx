@@ -4,6 +4,8 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
+  Copy,
+  ExternalLink,
   Package,
   RefreshCw,
   RotateCcw,
@@ -13,8 +15,11 @@ import {
   X,
 } from 'lucide-react';
 import { recommendComps, situationKey, type Weights } from '../../engine/advisor';
+import { reconcileCompBoard } from '../../engine/boardPositioner';
+import { count } from '../../engine/operations';
 import type { MetaComp, S19Data, S19MetaData } from '../../types/s19';
 import { EquipIcon } from '../ui/EquipBadges';
+import { HexBoardView } from '../ui/HexBoardView';
 import { UnitAvatar, matchesUnitSearch } from '../ui/Common';
 import { tierBadgeStyle } from './CompsTypes';
 
@@ -24,6 +29,8 @@ interface Props {
   owned: string[];
   unlocked: string[];
   onTrial?: (comp: MetaComp) => void;
+  onViewComp?: (comp: MetaComp) => void;
+  onToast?: (msg: string) => void;
   onInspect: (name: string) => void;
   onEquip: (id: number) => void;
   weights?: Weights;
@@ -47,6 +54,8 @@ export default function Advisor({
   owned,
   unlocked,
   onTrial,
+  onViewComp,
+  onToast,
   onInspect,
   onEquip,
   weights,
@@ -69,6 +78,25 @@ export default function Advisor({
 
   const equipment = useMemo(() => new Map(data.equips.map((e) => [e.id, e])), [data]);
   const heroes = useMemo(() => new Map(data.units.map((u) => [u.name, u])), [data]);
+  const unitsByName = useMemo(
+    () => Object.fromEntries(data.units.map((u) => [u.name, u])),
+    [data.units],
+  );
+
+  const handleCopyCode = async (comp: MetaComp) => {
+    const code = (comp.jccCode || '').trim();
+    if (!code) {
+      onToast?.('该阵容暂无官方阵容码');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(code);
+      count('复制', comp.name);
+      onToast?.(`已复制「${comp.name}」金铲铲阵容码`);
+    } catch {
+      onToast?.(`阵容码：${code}`);
+    }
+  };
 
   const results = useMemo(
     () =>
@@ -603,17 +631,39 @@ export default function Advisor({
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-wrap shrink-0 items-center justify-end gap-1.5">
                       <div className="rounded-xl border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2.5 py-1 text-right">
                         <div className="text-xs font-bold tabular-nums text-[var(--accent-blue)]">
                           {score} 分
                         </div>
                       </div>
+                      {c.jccCode && (
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyCode(c)}
+                          className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                          title="一键复制金铲铲阵容码"
+                        >
+                          <Copy className="h-3 w-3" />
+                          <span>复制阵容码</span>
+                        </button>
+                      )}
+                      {onViewComp && (
+                        <button
+                          type="button"
+                          onClick={() => onViewComp(c)}
+                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+                          title="前往上分阵容查看完整站位与攻略"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>详情</span>
+                        </button>
+                      )}
                       {onTrial && (
                         <button
                           type="button"
                           onClick={() => onTrial(c)}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
                         >
                           <span>带入工坊</span>
                           <ArrowRight className="h-3 w-3" />
@@ -718,7 +768,7 @@ export default function Advisor({
                     </div>
                   )}
 
-                  {/* Expandable Gear & Strategy Notes */}
+                  {/* Expandable Board, Gear & Strategy Notes */}
                   <div className="border-t border-[var(--border-hairline)] pt-2.5">
                     <button
                       type="button"
@@ -730,46 +780,64 @@ export default function Advisor({
                       ) : (
                         <ChevronDown className="h-3.5 w-3.5" />
                       )}
-                      <span>核心装备与运营要点</span>
+                      <span>推荐站位、核心装备与运营要点</span>
                     </button>
 
-                    {openDetail && (
-                      <div className="mt-2.5 space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3">
-                        <div className="flex flex-wrap gap-2">
-                          {c.units
-                            .filter((u) => u.equipIds?.length)
-                            .map((u) => (
-                              <div
-                                key={u.name}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px]"
-                              >
-                                <span className="font-semibold text-[var(--text-primary)]">
-                                  {u.name}
-                                </span>
-                                <div className="flex items-center gap-1">
-                                  {u.equipIds?.map((id, idx) => (
-                                    <button
-                                      key={`${id}-${idx}`}
-                                      type="button"
-                                      title={equipment.get(id)?.name || String(id)}
-                                      onClick={() => onEquip(id)}
-                                      className="inline-flex items-center gap-0.5 rounded bg-[var(--bg-subtle)] px-1 py-0.5 hover:bg-[var(--bg-hover)]"
-                                    >
-                                      <EquipIcon size="xs" equip={equipment.get(id) || { id }} />
-                                      <span className="text-[10px] text-[var(--text-secondary)]">
-                                        {equipment.get(id)?.nickname || equipment.get(id)?.name || id}
-                                      </span>
-                                    </button>
-                                  ))}
+                    {openDetail && (() => {
+                      const board = reconcileCompBoard(c, unitsByName, equipment);
+                      const fallbackEquips = new Map(
+                        c.units
+                          .filter((u) => u.equipIds && u.equipIds.length > 0)
+                          .map((u) => [u.name, u.equipIds!]),
+                      );
+                      return (
+                        <div className="mt-2.5 space-y-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3">
+                          {board.units.length > 0 && (
+                            <HexBoardView
+                              units={board.units}
+                              unitsByName={unitsByName}
+                              equipsById={equipment}
+                              fallbackEquipsByUnit={fallbackEquips}
+                              onInspectUnit={onInspect}
+                              onInspectEquip={onEquip}
+                            />
+                          )}
+                          <div className="flex flex-wrap gap-2">
+                            {c.units
+                              .filter((u) => u.equipIds?.length)
+                              .map((u) => (
+                                <div
+                                  key={u.name}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px]"
+                                >
+                                  <span className="font-semibold text-[var(--text-primary)]">
+                                    {u.name}
+                                  </span>
+                                  <div className="flex items-center gap-1">
+                                    {u.equipIds?.map((id, idx) => (
+                                      <button
+                                        key={`${id}-${idx}`}
+                                        type="button"
+                                        title={equipment.get(id)?.name || String(id)}
+                                        onClick={() => onEquip(id)}
+                                        className="inline-flex items-center gap-0.5 rounded bg-[var(--bg-subtle)] px-1 py-0.5 hover:bg-[var(--bg-hover)]"
+                                      >
+                                        <EquipIcon size="xs" equip={equipment.get(id) || { id }} />
+                                        <span className="text-[10px] text-[var(--text-secondary)]">
+                                          {equipment.get(id)?.nickname || equipment.get(id)?.name || id}
+                                        </span>
+                                      </button>
+                                    ))}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              ))}
+                          </div>
+                          <p className="text-xs leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
+                            {c.strategy?.core || c.notes || c.playstyle || '暂无运营说明'}
+                          </p>
                         </div>
-                        <p className="text-xs leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
-                          {c.strategy?.core || c.notes || c.playstyle || '暂无运营说明'}
-                        </p>
-                      </div>
-                    )}
+                      );
+                    })()}
                   </div>
                 </article>
               );

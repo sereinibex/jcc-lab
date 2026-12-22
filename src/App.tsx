@@ -90,16 +90,16 @@ export const App: React.FC = () => {
     });
   }, [model.setAdminModalOpen]);
   const {
-    community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
-    effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
+    community,adminModalOpen, buildCompPivotStars, curatedLoading, curatedMetaComps, curatedStore, downloadModalOpen,
+    effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, focusedCompId, handleJumpToSandboxFromUnlocks,
+    handleLogoTap, handleOpenCompDetail, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
     handleQuickToggleRecommendComp, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
     noticesData, noticesOpen, openNotices, otaDismissed, otaUpdate, overlayMetaData, overlayMode,
     pendingAdminDraft, refreshingMeta, resetUnlocked, savedWorkshopMetaComps, setAdminModalOpen,
-    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setIsAdminAuthed,
+    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setFocusedCompId, setIsAdminAuthed,
     setNoticesOpen, setOtaDismissed, setPendingAdminDraft, setState, setTab, showToast, state,
     toastMsg, toggleTheme, toggleUnlocked,
   } = model;
@@ -108,7 +108,7 @@ export const App: React.FC = () => {
       <UnitDetailModal
         unit={inspectedUnit}
         data={s19Data}
-        metaData={effectiveMetaData}
+        metaData={overlayMetaData}
         onClose={() => setDetailModal(null)}
         onOpenTrait={inspectTrait}
         onOpenEquip={inspectEquip}
@@ -123,7 +123,7 @@ export const App: React.FC = () => {
       <EquipDetailModal
         equip={inspectedEquip}
         data={s19Data}
-        metaData={effectiveMetaData}
+        metaData={overlayMetaData}
         onClose={() => setDetailModal(null)}
         onOpenEquip={inspectEquip}
         onOpenUnit={inspectUnit}
@@ -174,7 +174,7 @@ export const App: React.FC = () => {
       <>
         <React.Suspense fallback={<div>正在加载悬浮窗…</div>}>
           <FloatingOverlayCard
-            solverMeta={effectiveMetaData}
+            solverMeta={overlayMetaData}
             data={s19Data}
             metaData={
               savedWorkshopMetaComps.length
@@ -414,11 +414,12 @@ export const App: React.FC = () => {
             <React.Suspense fallback={null}>
               {state.tab === 'advisor'&&<Advisor data={s19Data} meta={overlayMetaData} owned={state.owned} unlocked={state.unlocked}
                 weights={community.config.weights} limit={community.config.limit} onInspect={inspectUnit} onEquip={inspectEquip}
+                onViewComp={handleOpenCompDetail} onToast={showToast}
                 onTrial={community.config.hidden?.includes("sandbox")?undefined:c=>handleSendCompToSandbox([],c)}/>}
               {state.tab === 'smeech' && (
                 <SmeechTab
                   data={s19Data}
-                  metaData={effectiveMetaData}
+                  metaData={overlayMetaData}
                   state={state}
                   setState={setState}
                   isDesktop={isDesktop}
@@ -438,6 +439,9 @@ export const App: React.FC = () => {
                   data={s19Data}
                   metaData={effectiveMetaData}
                   curatedComps={curatedMetaComps}
+                  curatedLoading={curatedLoading}
+                  focusedCompId={focusedCompId}
+                  onConsumeFocusedComp={() => setFocusedCompId(null)}
                   isAdminAuthed={isAdminAuthed}
                   onOpenAdmin={openAdminSmooth}
                   onQuickTierChange={isAdminAuthed ? handleQuickTierOverride : undefined}
@@ -462,7 +466,7 @@ export const App: React.FC = () => {
               {state.tab === 'wiki' && (
                 <WikiTab
                   data={s19Data}
-                  metaData={effectiveMetaData}
+                  metaData={overlayMetaData}
                   unlocked={state.unlocked}
                   onInspectUnit={inspectUnit}
                   onInspectTrait={inspectTrait}

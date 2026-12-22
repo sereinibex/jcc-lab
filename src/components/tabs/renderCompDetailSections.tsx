@@ -2,6 +2,7 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  Gift,
   Image as ImageIcon,
   Lock,
   Shield,
@@ -11,6 +12,7 @@ import {
   classifyCompGear,
   computeCompActiveTraits,
   computeUnitsActiveTraits,
+  getCompRewardTables,
   hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
@@ -24,15 +26,17 @@ import {
 } from '../ui/Common';
 import { EquipIcon } from '../ui/DetailModals';
 import { HexBoardView } from '../ui/HexBoardView';
+import { RewardTableView } from '../ui/RewardTableView';
 import { CompAugments } from './CompAugments';
 import { type CompsModel } from './useComps';
 
 export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSplitDesktop: boolean) => {
   const {
-    boardStageMap, canShareCard, equipsById, expandedUnlockKey, handleSaveInfographic,
-    mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit, onSendCompToSandbox,
-    savingImageUrl, setBoardStageMap, setExpandedUnlockKey, setLightboxImage,
-    setMobileTransitionOpenId, traitsByName, unitsByName,
+    augmentsById, boardStageMap, canShareCard, data, equipsById, expandedRewardKey,
+    expandedUnlockKey, handleSaveInfographic, mobileTransitionOpenId, onInspectEquip,
+    onInspectTrait, onInspectUnit, onSendCompToSandbox, savingImageUrl, setBoardStageMap,
+    setExpandedRewardKey, setExpandedUnlockKey, setLightboxImage, setMobileTransitionOpenId,
+    traitsByName, unitsByName,
   } = model;
   const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName, equipsById);
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
@@ -71,6 +75,13 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
     ? expandedUnlockKey.slice(comp.id.length + 1)
     : null;
   const activeUnlockUnit = unlockInfoOpenKey ? unitsByName[unlockInfoOpenKey] : null;
+  const matchingRewardTables = getCompRewardTables(comp, compTraits, data.rewardTables, augmentsById);
+  const rewardOpenId = expandedRewardKey?.startsWith(`${comp.id}:`)
+    ? expandedRewardKey.slice(comp.id.length + 1)
+    : null;
+  const activeRewardTable = rewardOpenId
+    ? matchingRewardTables.find((rt) => rt.id === rewardOpenId) || null
+    : null;
   return (
     <>
       {/* 4-Column Tabular Stats */}
@@ -473,6 +484,49 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
       )}
 
       <CompAugments model={model} comp={comp} />
+
+      {/* Inline Stacked Reward Tables Helper */}
+      {matchingRewardTables.length > 0 && (
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5 space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              <Gift className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+              本阵层数奖励表：
+            </span>
+            {matchingRewardTables.map((rt) => {
+              const active = rewardOpenId === rt.id;
+              return (
+                <button
+                  key={rt.id}
+                  type="button"
+                  onClick={() =>
+                    setExpandedRewardKey(active ? null : `${comp.id}:${rt.id}`)
+                  }
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium transition ${
+                    active
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-amber)]'
+                  }`}
+                >
+                  <span>{rt.name}</span>
+                  <span className="opacity-70 text-[10px]">({rt.tiers.length}档)</span>
+                </button>
+              );
+            })}
+          </div>
+          {activeRewardTable && (
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+              <RewardTableView
+                table={activeRewardTable}
+                data={data}
+                compact
+                onOpenEquip={onInspectEquip}
+                onOpenUnit={onInspectUnit}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Unlockable Units Inline Helper */}
       {comp.unlockUnits.length > 0 && (

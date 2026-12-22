@@ -11,6 +11,9 @@ export interface CompsTabProps {
   data: S19Data;
   metaData: S19MetaData;
   curatedComps?: MetaComp[];
+  curatedLoading?: boolean;
+  focusedCompId?: string | null;
+  onConsumeFocusedComp?: () => void;
   isAdminAuthed?: boolean;
   onOpenAdmin?: () => void;
   onQuickTierChange?: (comp: MetaComp, tier: CompTier | null) => Promise<void> | void;

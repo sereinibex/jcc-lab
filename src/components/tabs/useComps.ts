@@ -16,6 +16,9 @@ export function useComps({
   data,
   metaData,
   curatedComps = [],
+  curatedLoading = false,
+  focusedCompId = null,
+  onConsumeFocusedComp,
   isAdminAuthed = false,
   onOpenAdmin,
   onQuickTierChange,
@@ -39,6 +42,7 @@ export function useComps({
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [expandedUnlockKey, setExpandedUnlockKey] = useState<string | null>(null);
+  const [expandedRewardKey, setExpandedRewardKey] = useState<string | null>(null);
   const [expandedAugmentKey, setExpandedAugmentKey] = useState<string | null>(null);
   const [expandedMobileCompId, setExpandedMobileCompId] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
@@ -132,6 +136,19 @@ export function useComps({
   }, [filtered, selectedId]);
 
   useEffect(() => {
+    if (!focusedCompId) return;
+    setFilter('all');
+    setSearch('');
+    setSelectedId(focusedCompId);
+    setExpandedMobileCompId(focusedCompId);
+    onConsumeFocusedComp?.();
+    const targetId = `mobile-comp-${focusedCompId}`;
+    window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [focusedCompId, onConsumeFocusedComp]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing =
@@ -219,16 +236,17 @@ export function useComps({
   };
 
   return {
-    activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, curatedTotalCount,
-    data, equipsById, expandedAugmentKey, expandedMobileCompId, expandedUnlockKey, filter, filtered,
-    handleCopyCode, handleSaveInfographic, hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice,
-    lightboxImage, metaData, mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit,
-    onOpenAdmin, onOpenNotices, onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot,
-    onSendCompToSandbox, onToast, onToggleHideComp, onToggleRecommendComp, refreshing, savingImageUrl,
-    savingTierCompId, search, searchInputRef, setBoardStageMap, setExpandedAugmentKey,
-    setExpandedMobileCompId, setExpandedUnlockKey, setFilter, setLightboxImage,
-    setMobileTransitionOpenId, setSavingTierCompId, setSearch, setSelectedId, setShareComp, shareComp,
-    traitsByName, unitsByName,
+    activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, curatedLoading,
+    curatedTotalCount, data, equipsById, expandedAugmentKey, expandedMobileCompId, expandedRewardKey,
+    expandedUnlockKey, filter, filtered, handleCopyCode, handleSaveInfographic, hasUnreadNotice,
+    isAdminAuthed, isDesktop, latestNotice, lightboxImage, metaData, mobileTransitionOpenId,
+    onInspectEquip, onInspectTrait, onInspectUnit, onOpenAdmin, onOpenNotices, onPinComp,
+    onQuickTierChange, onRefreshMeta, onSendCompToPivot, onSendCompToSandbox, onToast,
+    onToggleHideComp, onToggleRecommendComp, refreshing, savingImageUrl, savingTierCompId, search,
+    searchInputRef, setBoardStageMap, setExpandedAugmentKey, setExpandedMobileCompId,
+    setExpandedRewardKey, setExpandedUnlockKey, setFilter, setLightboxImage,
+    setMobileTransitionOpenId, setSavingTierCompId, setSearch, setSelectedId, setShareComp,
+    shareComp, traitsByName, unitsByName,
   };
 }
 

@@ -80,6 +80,34 @@ it('keeps legacy and incompatible devices on the last eligible release', async (
 });
 
 import { tabs, mobileEntries } from '../src/components/tabs/navigation';
+import { computeCompActiveTraits, getCompRewardTables } from '../src/engine/compAnalyzer';
+import s19Data from '../src/data/s19-data.json';
+
+it('matches comp-specific reward tables from active traits without false positives', () => {
+  const unitsByName = Object.fromEntries(s19Data.units.map((u) => [u.name, u]));
+  const traitsByName = Object.fromEntries(s19Data.traits.map((t) => [t.name, t]));
+  const equipsById = new Map(s19Data.equips.map((e) => [e.id, e]));
+  const sampleComp = {
+    id: 'test-tango-seraphine',
+    name: '测试双收菜',
+    tier: 'S+',
+    tierRank: 0,
+    unlockUnits: [],
+    units: [{ name: '崔斯特' }, { name: '萨勒芬妮' }, { name: '盖伦' }],
+  };
+  const activeTraits = computeCompActiveTraits(sampleComp, unitsByName, traitsByName, equipsById);
+  const tables = getCompRewardTables(sampleComp, activeTraits, s19Data.rewardTables);
+  expect(tables.map((t) => t.id).sort()).toEqual(['seraphine', 'tango']);
+
+  const plainComp = {
+    ...sampleComp,
+    id: 'test-plain',
+    units: [{ name: '盖伦' }, { name: '蕾欧娜' }],
+  };
+  const plainTraits = computeCompActiveTraits(plainComp, unitsByName, traitsByName, equipsById);
+  expect(getCompRewardTables(plainComp, plainTraits, s19Data.rewardTables)).toEqual([]);
+});
+
 it('groups unlocks under the mobile library without losing a standalone enabled feature', () => {
   expect(mobileEntries(tabs).map((t) => t.id)).toEqual(['comps', 'smeech', 'advisor', 'wiki', 'sandbox']);
   for (const hidden of ['wiki', 'unlocks']) {

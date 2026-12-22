@@ -1,7 +1,9 @@
 import type {
   MetaComp,
   MetaCompUnit,
+  S19Augment,
   S19Equip,
+  S19RewardTable,
   S19Trait,
   S19Unit,
 } from '../types/s19';
@@ -248,4 +250,41 @@ export function classifyCompGear(
       b.unit.cost - a.unit.cost
   );
   return result;
+}
+
+/**
+ * Find S19 stacked/tiered reward tables relevant to a specific comp:
+ * - trait tables whose trait is actively triggered by the comp
+ * - hero tables whose hero is in the comp
+ * - augment tables matching any recommended augment on the comp
+ */
+export function getCompRewardTables(
+  comp: MetaComp,
+  activeTraits: CompActiveTrait[],
+  rewardTables?: S19RewardTable[],
+  augmentsById?: Map<string, S19Augment>
+): S19RewardTable[] {
+  if (!rewardTables?.length) return [];
+  const activeTraitNames = new Set(activeTraits.map((ct) => ct.trait.name));
+  const unitNames = new Set((comp.units || []).map((u) => u.name));
+  const compAugNames = new Set<string>();
+  const compAugIds = comp.strategy?.recommendedAugments || [];
+  if (compAugIds.length && augmentsById) {
+    for (const id of compAugIds) {
+      const aug = augmentsById.get(id);
+      if (aug?.name) compAugNames.add(aug.name);
+    }
+  }
+
+  return rewardTables.filter((rt) => {
+    if (rt.traitName) return activeTraitNames.has(rt.traitName);
+    if (rt.heroName) return unitNames.has(rt.heroName);
+    if (rt.category === 'augment' && compAugNames.size > 0) {
+      const baseName = rt.name.replace(/[（(].*$/, '').trim();
+      for (const augName of compAugNames) {
+        if (augName === rt.name || (baseName && augName.includes(baseName))) return true;
+      }
+    }
+    return false;
+  });
 }

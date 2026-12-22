@@ -78,8 +78,8 @@ export const renderCompDetail = (model: CompsModel, comp: MetaComp, isSplitDeskt
             type="button"
             onClick={() => handleCopyCode(comp)}
             disabled={!comp.jccCode}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-45"
-            title={comp.jccCode ? '复制金铲铲大数据官方阵容码' : '该阵容暂无官方阵容码'}
+            className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90 disabled:opacity-45"
+            title={comp.jccCode ? '复制金铲铲阵容码' : '该阵容暂无官方阵容码'}
           >
             <Copy className="h-3.5 w-3.5" />
             {comp.jccCode ? '复制阵容码' : '暂无阵容码'}
@@ -105,7 +105,7 @@ export const renderCompDetail = (model: CompsModel, comp: MetaComp, isSplitDeskt
                     comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 改阵解锁史密奇

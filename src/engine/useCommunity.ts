@@ -6,7 +6,7 @@ import type { AppTab } from '../store/useAppStore';
 import { detectAnalyticsPlatform } from './analyticsPing';
 
 const key = 'jcc_public_17';
-const empty: PublicData = { config: {}, notices: [], review: [] };
+const empty: PublicData = { config: { reviewNew: true }, notices: [], review: [] };
 export function useCommunity(tab: AppTab, setTab: (t: AppTab) => void) {
   const [data, set] = useState<PublicData>(() => {
     try {

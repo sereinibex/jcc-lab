@@ -73,6 +73,10 @@ export function useApp() {
   const [curatedStore, setCuratedStore] = useState<CuratedCompsStore>(() =>
     getInitialCuratedStore()
   );
+  const [curatedLoading, setCuratedLoading] = useState<boolean>(() =>
+    getInitialCuratedStore().comps.length === 0
+  );
+  const [focusedCompId, setFocusedCompId] = useState<string | null>(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [pendingAdminDraft, setPendingAdminDraft] = useState<MetaComp | null>(null);
   const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
@@ -204,10 +208,19 @@ export function useApp() {
   );
 
   const overlayMetaData = useMemo<S19MetaData>(() => {
-    if (!curatedMetaComps.length) return effectiveMetaData;
-    const pinnedCurated = curatedMetaComps.filter((c) => c.pinned !== false);
+    const pinnedOfficial = effectiveMetaData.comps.filter((c) => c.curated && c.pinned !== false);
+    const normalOfficial = effectiveMetaData.comps.filter((c) => !(c.curated && c.pinned !== false));
+    const pinnedCurated = [
+      ...curatedMetaComps.filter((c) => c.pinned !== false),
+      ...pinnedOfficial,
+    ].sort(
+      (a, b) =>
+        a.tierRank - b.tierRank ||
+        (a.order ?? 100000) - (b.order ?? 100000) ||
+        (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9)
+    );
     const normalCurated = curatedMetaComps.filter((c) => c.pinned === false);
-    const blended = [...normalCurated, ...effectiveMetaData.comps].sort(
+    const blended = [...normalCurated, ...normalOfficial].sort(
       (a, b) =>
         a.tierRank - b.tierRank ||
         (a.avgRank ?? 9.9) - (b.avgRank ?? 9.9) ||
@@ -311,6 +324,9 @@ export function useApp() {
       refreshingRef.current = true;
       if (!silent) setRefreshingMeta(true);
       try {
+        if (!silent) {
+          window.dispatchEvent(new Event('jcc:refresh'));
+        }
         const [metaRes, noticeRes, curatedRes] = await Promise.all([
           fetchLatestMeta(state.customMetaUrl, metaData),
           fetchLatestNotices(noticesData),
@@ -328,11 +344,17 @@ export function useApp() {
         if (curatedRes.ok) {
           setCuratedStore(curatedRes.store);
         }
+        setCuratedLoading(false);
         if (metaRes.ok) {
           setMetaData(metaRes.data);
           if (!silent) {
-            const curatedCount = curatedRes.ok ? curatedRes.store.comps.length : curatedStore.comps.length;
-            const totalCount = metaRes.data.comps.length + curatedCount;
+            const nextCuratedStore = curatedRes.ok ? curatedRes.store : curatedStore;
+            const curatedCount = nextCuratedStore.comps.length;
+            const visibleOfficialCount = applyCompTierOverrides(
+              visibleFeed(metaRes.data, community),
+              nextCuratedStore.tierOverrides
+            ).length;
+            const totalCount = visibleOfficialCount + curatedCount;
             showToast(
               noticeRes.ok
                 ? `已同步最新阵容（${totalCount} 套）与更新公告`
@@ -340,7 +362,7 @@ export function useApp() {
             );
           }
         } else if (curatedRes.ok && !silent) {
-          showToast(`已同步版主推荐（${curatedRes.store.comps.length} 套）`);
+          showToast(`已同步最新阵容（${curatedRes.store.comps.length} 套）`);
         } else if (noticeRes.ok) {
           if (!silent) {
             showToast(`已同步最新公告（${noticeRes.data.notices.length} 条）`);
@@ -353,7 +375,7 @@ export function useApp() {
         if (!silent) setRefreshingMeta(false);
       }
     },
-    [state.customMetaUrl, metaData, noticesData, curatedStore.comps.length, showToast]
+    [state.customMetaUrl, metaData, noticesData, curatedStore, community, showToast]
   );
 
   useEffect(() => {
@@ -372,6 +394,8 @@ export function useApp() {
     } else if (!refreshingRef.current) {
       void fetchLatestCuratedComps().then((res) => {
         if (res.ok) setCuratedStore(res.store);
+      }).finally(() => {
+        setCuratedLoading(false);
       });
     }
   }, []);
@@ -485,6 +509,15 @@ export function useApp() {
     [setState, showToast]
   );
 
+  const handleOpenCompDetail = useCallback(
+    (comp: MetaComp) => {
+      setFocusedCompId(comp.id);
+      setTab('comps');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [setTab]
+  );
+
   const handlePublishWorkshopToAdmin = useCallback(
     (comp: MetaComp) => {
       setPendingAdminDraft(comp);
@@ -555,16 +588,16 @@ export function useApp() {
   );
 
   return {
-    community,adminModalOpen, buildCompPivotStars, curatedMetaComps, curatedStore, downloadModalOpen,
-    effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, handleJumpToSandboxFromUnlocks,
-    handleLogoTap, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
+    community,adminModalOpen, buildCompPivotStars, curatedLoading, curatedMetaComps, curatedStore, downloadModalOpen,
+    effectiveMetaData, ensureUnlocked, enterOverlay, exitOverlay, focusedCompId, handleJumpToSandboxFromUnlocks,
+    handleLogoTap, handleOpenCompDetail, handlePublishWorkshopToAdmin, handleQuickHideComp, handleQuickTierOverride,
     handleQuickToggleRecommendComp, handleRefreshMeta,
     handleSendCompToPivot, handleSendCompToSandbox, handleSendToSandbox, handleSendToSmeechFromSandbox,
     hasUnreadNotice, hiddenOfficialComps, inspectEquip, inspectTrait, inspectUnit, inspectedEquip,
     inspectedTrait, inspectedUnit, isAdminAuthed, isDesktop, isWebClient, latestNotice, metaData,
     noticesData, noticesOpen, openNotices, otaDismissed, otaUpdate, overlayMetaData, overlayMode,
     pendingAdminDraft, refreshingMeta, resetUnlocked, savedWorkshopMetaComps, setAdminModalOpen,
-    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setIsAdminAuthed,
+    setCuratedStore, setDetailModal, setDownloadModalOpen, setEnsemble, setFocusedCompId, setIsAdminAuthed,
     setNoticesOpen, setOtaDismissed, setPendingAdminDraft, setState, setTab, showToast, state,
     toastMsg, toggleTheme, toggleUnlocked,
   };
