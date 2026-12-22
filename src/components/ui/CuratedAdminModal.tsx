@@ -152,7 +152,13 @@ function Home({ ctx }: { ctx: Console }) {
             用户数据看板
           </button>
         </div>
-        <AdminPopularMetrics metrics={d.metrics} />
+        <AdminPopularMetrics
+          metrics={d.metrics}
+          liveCompNames={[
+            ...m.curatedComps.filter((c) => c.status !== 'draft' && c.status !== 'trash').map((c) => c.name),
+            ...m.officialComps.map((c) => c.name),
+          ]}
+        />
       </div>
     </>
   );
@@ -308,7 +314,17 @@ export function CuratedAdminModal(props: CuratedAdminModalProps) {
               ) : mode === 'stats' ? (
                 <>
                   <AdminStats model={m} />
-                  {dash && <AdminPopularMetrics metrics={dash.metrics} />}
+                  {dash && (
+                    <AdminPopularMetrics
+                      metrics={dash.metrics}
+                      liveCompNames={[
+                        ...m.curatedComps
+                          .filter((c) => c.status !== 'draft' && c.status !== 'trash')
+                          .map((c) => c.name),
+                        ...m.officialComps.map((c) => c.name),
+                      ]}
+                    />
+                  )}
                 </>
               ) : !dash ? null : mode === 'list' ? (
                 <AdminLineups ctx={ctx} />

@@ -18,22 +18,41 @@ const OTHER_CATEGORY_LABELS: Record<string, string> = {
   更新启用: '热更生效',
 };
 
-export function AdminPopularMetrics({ metrics }: { metrics: Dashboard['metrics'] }) {
+export function AdminPopularMetrics({
+  metrics,
+  liveCompNames = [],
+}: {
+  metrics: Dashboard['metrics'];
+  liveCompNames?: string[];
+}) {
   const [compSort, setCompSort] = useState<'views' | 'copies'>('views');
+  const [compScope, setCompScope] = useState<'all' | 'live'>('all');
   const [showAllComps, setShowAllComps] = useState(false);
   const [showOthers, setShowOthers] = useState(false);
 
-  const { sections, totalPageVisits, compRows, totalViews, totalCopies, otherRows } = useMemo(() => {
+  const liveSet = useMemo(() => new Set(liveCompNames), [liveCompNames]);
+
+  const { sections, totalPageVisits, compRows, otherRows } = useMemo(() => {
     const pageMap = new Map<string, number>();
-    const compMap = new Map<string, { name: string; views: number; copies: number }>();
+    const compMap = new Map<string, { name: string; views: number; copies: number; isLive: boolean }>();
     const others: Array<{ category: string; item: string; total: number }> = [];
+
+    // Seed all currently live comps so newly published comps appear even at 0 hits
+    for (const name of liveSet) {
+      if (name) compMap.set(name, { name, views: 0, copies: 0, isLive: true });
+    }
 
     for (const m of metrics || []) {
       const total = Number(m.total) || 0;
       if (m.category === '页面') {
         pageMap.set(m.item, (pageMap.get(m.item) || 0) + total);
       } else if (m.category === '详情' || m.category === '复制') {
-        const cur = compMap.get(m.item) || { name: m.item, views: 0, copies: 0 };
+        const cur = compMap.get(m.item) || {
+          name: m.item,
+          views: 0,
+          copies: 0,
+          isLive: liveSet.has(m.item),
+        };
         if (m.category === '详情') cur.views += total;
         else cur.copies += total;
         compMap.set(m.item, cur);
@@ -57,26 +76,30 @@ export function AdminPopularMetrics({ metrics }: { metrics: Dashboard['metrics']
 
     const totalVisits = sectionList.reduce((sum, s) => sum + s.total, 0);
     const comps = Array.from(compMap.values());
-    const viewsSum = comps.reduce((sum, c) => sum + c.views, 0);
-    const copiesSum = comps.reduce((sum, c) => sum + c.copies, 0);
 
     return {
       sections: sectionList,
       totalPageVisits: totalVisits,
       compRows: comps,
-      totalViews: viewsSum,
-      totalCopies: copiesSum,
       otherRows: others.sort((a, b) => b.total - a.total),
     };
-  }, [metrics]);
+  }, [metrics, liveSet]);
+
+  const liveCount = useMemo(() => compRows.filter((c) => c.isLive).length, [compRows]);
 
   const sortedComps = useMemo(() => {
-    return [...compRows].sort((a, b) =>
-      compSort === 'copies'
-        ? b.copies - a.copies || b.views - a.views
-        : b.views - a.views || b.copies - a.copies
-    );
-  }, [compRows, compSort]);
+    const base = compScope === 'live' ? compRows.filter((c) => c.isLive) : compRows;
+    return [...base].sort((a, b) => {
+      // Keep currently live comps pinned at the top
+      if (a.isLive !== b.isLive) return a.isLive ? -1 : 1;
+      return compSort === 'copies'
+        ? b.copies - a.copies || b.views - a.views || a.name.localeCompare(b.name, 'zh-CN')
+        : b.views - a.views || b.copies - a.copies || a.name.localeCompare(b.name, 'zh-CN');
+    });
+  }, [compRows, compScope, compSort]);
+
+  const totalViews = useMemo(() => sortedComps.reduce((sum, c) => sum + c.views, 0), [sortedComps]);
+  const totalCopies = useMemo(() => sortedComps.reduce((sum, c) => sum + c.copies, 0), [sortedComps]);
 
   const visibleComps = showAllComps ? sortedComps : sortedComps.slice(0, 12);
 
@@ -133,29 +156,57 @@ export function AdminPopularMetrics({ metrics }: { metrics: Dashboard['metrics']
               共 {sortedComps.length} 套阵容有互动 · 累计查看 {totalViews} 次 · 复制阵容码 {totalCopies} 次
             </small>
           </div>
-          <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setCompSort('views')}
-              className={`rounded-md px-2.5 py-1 font-medium transition ${
-                compSort === 'views'
-                  ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              按查看排序
-            </button>
-            <button
-              type="button"
-              onClick={() => setCompSort('copies')}
-              className={`rounded-md px-2.5 py-1 font-medium transition ${
-                compSort === 'copies'
-                  ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              按复制排序
-            </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {liveCount > 0 && (
+              <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setCompScope('all')}
+                  className={`rounded-md px-2.5 py-1 font-medium transition ${
+                    compScope === 'all'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  全部（在架置顶）
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCompScope('live')}
+                  className={`rounded-md px-2.5 py-1 font-medium transition ${
+                    compScope === 'live'
+                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  仅看在架 ({liveCount})
+                </button>
+              </div>
+            )}
+            <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setCompSort('views')}
+                className={`rounded-md px-2.5 py-1 font-medium transition ${
+                  compSort === 'views'
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                按查看排序
+              </button>
+              <button
+                type="button"
+                onClick={() => setCompSort('copies')}
+                className={`rounded-md px-2.5 py-1 font-medium transition ${
+                  compSort === 'copies'
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                按复制排序
+              </button>
+            </div>
           </div>
         </div>
 
@@ -177,6 +228,17 @@ export function AdminPopularMetrics({ metrics }: { metrics: Dashboard['metrics']
                     <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
                       {row.name}
                     </span>
+                    {liveCount > 0 && (
+                      <span
+                        className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          row.isLive
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-[var(--bg-subtle)] text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {row.isLive ? '在架' : '已下架'}
+                      </span>
+                    )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0 tabular-nums text-xs">
                     <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-purple-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-purple)]">
