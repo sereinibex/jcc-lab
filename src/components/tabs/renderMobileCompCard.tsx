@@ -6,7 +6,6 @@ import {
   FlaskConical,
   Image as ImageIcon,
   Share2,
-  Sparkles,
   Star
 } from 'lucide-react';
 import { COMP_TIERS } from '../../engine/curatedSync';
@@ -19,7 +18,7 @@ import { type CompsModel } from './useComps';
 export const renderMobileCompCard = (model: CompsModel, comp: MetaComp) => {
   const {
     canShareCard, expandedMobileCompId, handleCopyCode, isAdminAuthed, onQuickTierChange,
-    onSendCompToPivot, onSendCompToSandbox, onToggleHideComp, onToggleRecommendComp,
+    onSendCompToSandbox, onToggleHideComp, onToggleRecommendComp,
     savingTierCompId, setExpandedMobileCompId, setSavingTierCompId, setShareComp, unitsByName,
   } = model;
   const isExpanded = expandedMobileCompId === comp.id;
@@ -189,35 +188,20 @@ export const renderMobileCompCard = (model: CompsModel, comp: MetaComp) => {
               </button>
             )}
             {comp.units.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSendCompToPivot(
-                      comp.units.map((u) => u.name),
-                      comp.units.filter((u) => u.isThreeStar).map((u) => u.name)
-                    )
-                  }
-                  className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  改阵解锁史密奇
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSendCompToSandbox(
-                      comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 })),
-                      comp
-                    )
-                  }
-                  className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
-                  title="带入阵容工坊（继承站位与装备自由微调）"
-                >
-                  <FlaskConical className="h-3.5 w-3.5" />
-                  带入工坊
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={() =>
+                  onSendCompToSandbox(
+                    comp.units.map((u) => ({ name: u.name, star: u.isThreeStar ? 3 : 2 })),
+                    comp
+                  )
+                }
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                title="带入阵容工坊（继承站位与装备自由微调）"
+              >
+                <FlaskConical className="h-3.5 w-3.5" />
+                带入工坊
+              </button>
             )}
           </div>
 

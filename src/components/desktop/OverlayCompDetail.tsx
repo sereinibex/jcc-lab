@@ -2,8 +2,7 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
-  Shield,
-  Sparkles
+  Shield
 } from 'lucide-react';
 import type { S19Equip } from '../../types/s19';
 import { TraitIcon, UnitAvatar } from '../ui/Common';
@@ -14,7 +13,7 @@ import { type OverlayModel } from './useOverlay';
 export function OverlayCompDetail({ model }: { model: OverlayModel }) {
   const {
     activeBoardStage, boardOpen, copyCompJccCode, equipsById, onInspectEquip, onInspectTrait,
-    onInspectUnit, onSendCompToPivot, selectedComp, selectedCompBoardData, selectedCompEarlyTraits,
+    onInspectUnit, selectedComp, selectedCompBoardData, selectedCompEarlyTraits,
     selectedCompGearMap, selectedCompStrategy, selectedCompTraits, setBoardOpen, setBoardStage,
     setTransitionOpen, transitionOpen, unitsByName,
   } = model;
@@ -342,23 +341,10 @@ export function OverlayCompDetail({ model }: { model: OverlayModel }) {
               type="button"
               onClick={() => copyCompJccCode(selectedComp)}
               disabled={!selectedComp.jccCode}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-1.5 text-xs font-medium text-[var(--text-primary)] disabled:opacity-45"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[var(--accent-solid)] py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90 disabled:opacity-45"
             >
               <Copy className="h-3.5 w-3.5" />
               {selectedComp.jccCode ? '复制阵容码' : '暂无阵容码'}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                onSendCompToPivot(
-                  selectedComp.units.map((u) => u.name),
-                  selectedComp.units.filter((u) => u.isThreeStar).map((u) => u.name)
-                )
-              }
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[var(--accent-solid)] py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              改阵解锁史密奇
             </button>
           </div>
         </div>
