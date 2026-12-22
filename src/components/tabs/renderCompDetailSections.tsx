@@ -123,75 +123,6 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
         </div>
       )}
 
-      {/* Curated Infographic Showcase (独家一图流攻略) */}
-      {comp.imageUrl && (
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-amber-500 to-rose-500 text-white">
-                <ImageIcon className="h-3 w-3" />
-              </span>
-              <span className="text-xs font-semibold text-[var(--text-primary)]">
-                一图流攻略
-              </span>
-              <span className="rounded-md bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-amber)]">
-                一图看懂
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {canShareCard && (
-                <button
-                  type="button"
-                  disabled={savingImageUrl === comp.imageUrl}
-                  onClick={() => void handleSaveInfographic(comp.imageUrl!, comp.name)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-50"
-                >
-                  <Download className="h-3 w-3" />
-                  {savingImageUrl === comp.imageUrl ? '保存中…' : '保存原图'}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-solid)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-solid-fg)] hover:opacity-90"
-              >
-                <ZoomIn className="h-3 w-3" />
-                全屏看图
-              </button>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
-            className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#0f131a]"
-            title="点击全屏放大查看高清一图流"
-          >
-            <img
-              src={comp.imageUrl}
-              alt={`${comp.name} 独家一图流`}
-              loading="lazy"
-              className="max-h-[560px] w-full object-contain transition duration-200 group-hover:scale-[1.005]"
-            />
-            <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-black/65 px-2 py-1 text-[10px] font-medium text-white/95 backdrop-blur-xs opacity-90 transition group-hover:opacity-100">
-              <ZoomIn className="h-3 w-3" />
-              点击放大原图
-            </span>
-          </button>
-        </div>
-      )}
-
-      {/* Curated Notes */}
-      {comp.notes && (
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-1">
-          <div className="text-xs font-semibold text-[var(--text-primary)]">
-            {comp.author && comp.author !== '版主推荐' ? `${comp.author} · 攻略说明` : '版主攻略说明'}
-          </div>
-          <p className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
-            {comp.notes}
-          </p>
-        </div>
-      )}
-
       {/* Final Board Grid */}
       {comp.units.length > 0 && (
       <div>
@@ -324,6 +255,75 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
             onInspectUnit={onInspectUnit}
             onInspectEquip={onInspectEquip}
           />
+        </div>
+      )}
+
+      {/* Curated Notes */}
+      {comp.notes && (
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-1">
+          <div className="text-xs font-semibold text-[var(--text-primary)]">
+            {comp.author && comp.author !== '版主推荐' ? `${comp.author} · 攻略说明` : '版主攻略说明'}
+          </div>
+          <p className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)]">
+            {comp.notes}
+          </p>
+        </div>
+      )}
+
+      {/* Curated Infographic Showcase (一图流攻略) */}
+      {comp.imageUrl && (
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-amber-500 to-rose-500 text-white">
+                <ImageIcon className="h-3 w-3" />
+              </span>
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
+                一图流攻略
+              </span>
+              <span className="rounded-md bg-[var(--accent-amber-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-amber)]">
+                一图看懂
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {canShareCard && (
+                <button
+                  type="button"
+                  disabled={savingImageUrl === comp.imageUrl}
+                  onClick={() => void handleSaveInfographic(comp.imageUrl!, comp.name)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-50"
+                >
+                  <Download className="h-3 w-3" />
+                  {savingImageUrl === comp.imageUrl ? '保存中…' : '保存原图'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-solid)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-solid-fg)] hover:opacity-90"
+              >
+                <ZoomIn className="h-3 w-3" />
+                全屏看图
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
+            className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#0f131a]"
+            title="点击全屏放大查看高清一图流"
+          >
+            <img
+              src={comp.imageUrl}
+              alt={`${comp.name} 一图流攻略`}
+              loading="lazy"
+              className="max-h-[560px] w-full object-contain transition duration-200 group-hover:scale-[1.005]"
+            />
+            <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-black/65 px-2 py-1 text-[10px] font-medium text-white/95 backdrop-blur-xs opacity-90 transition group-hover:opacity-100">
+              <ZoomIn className="h-3 w-3" />
+              点击放大原图
+            </span>
+          </button>
         </div>
       )}
 
