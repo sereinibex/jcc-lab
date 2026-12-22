@@ -321,7 +321,7 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
           <button
             type="button"
             onClick={() => setLightboxImage({ url: comp.imageUrl!, title: comp.name })}
-            className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#0f131a]"
+            className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#0d0d0e]"
             title="点击全屏放大查看高清一图流"
           >
             <img

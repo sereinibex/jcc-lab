@@ -150,7 +150,7 @@ export function useAppStore() {
     document.documentElement.dataset.theme = state.theme;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', state.theme === 'dark' ? '#0f1115' : '#f6f7f9');
+      themeMeta.setAttribute('content', state.theme === 'dark' ? '#0d0d0e' : '#f6f7f9');
     }
     const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (statusMeta) {
@@ -160,7 +160,7 @@ export function useAppStore() {
       if (Capacitor.getPlatform() === 'android') {
         void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
         void StatusBar.setBackgroundColor({
-          color: state.theme === 'dark' ? '#17191f' : '#ffffff',
+          color: state.theme === 'dark' ? '#141416' : '#ffffff',
         }).catch(() => {});
       }
       void StatusBar.setStyle({

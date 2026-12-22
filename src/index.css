@@ -1,5 +1,6 @@
 @import "tailwindcss" source("./");
 @source "../index.html";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
   :root,
@@ -32,29 +33,29 @@
 
   html[data-theme="dark"] {
     color-scheme: dark;
-    --bg-canvas: #0f1115;
-    --bg-surface: #17191f;
-    --bg-subtle: #1f222a;
-    --bg-hover: #272b35;
-    --bg-glass: rgba(15, 17, 21, 0.88);
-    --border-hairline: #262a34;
-    --border-strong: #363b47;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
-    --accent-solid: #f3f4f6;
-    --accent-solid-fg: #0f1115;
+    --bg-canvas: #0d0d0e;
+    --bg-surface: #141416;
+    --bg-subtle: #1c1c1f;
+    --bg-hover: #252529;
+    --bg-glass: rgba(13, 13, 14, 0.88);
+    --border-hairline: #262629;
+    --border-strong: #38383d;
+    --text-primary: #f4f4f5;
+    --text-secondary: #b4b4bc;
+    --text-muted: #8a8a93;
+    --accent-solid: #f4f4f5;
+    --accent-solid-fg: #0d0d0e;
     --accent-blue: #60a5fa;
     --accent-blue-soft: rgba(96, 165, 250, 0.14);
     --accent-emerald: #34d399;
-    --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+    --accent-emerald-soft: rgba(52, 211, 153, 0.13);
     --accent-amber: #fbbf24;
-    --accent-amber-soft: rgba(251, 191, 36, 0.12);
-    --accent-rose: #f87171;
-    --accent-rose-soft: rgba(248, 113, 113, 0.12);
+    --accent-amber-soft: rgba(251, 191, 36, 0.13);
+    --accent-rose: #fb7185;
+    --accent-rose-soft: rgba(251, 113, 133, 0.13);
     --accent-purple: #c084fc;
     --accent-purple-soft: rgba(192, 132, 252, 0.14);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
   }
 
   html,
