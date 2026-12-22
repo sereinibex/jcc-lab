@@ -606,70 +606,75 @@ export default function Advisor({
                   className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition hover:border-[var(--border-strong)] flex flex-col gap-3"
                 >
                   {/* Card Header */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`inline-flex h-6 min-w-[28px] shrink-0 items-center justify-center rounded-lg px-1.5 text-xs font-bold ${tierBadgeStyle(
-                          c.tier,
-                        )}`}
-                      >
-                        {c.tier}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <span
+                          className={`inline-flex h-7 min-w-[28px] shrink-0 items-center justify-center rounded-lg px-1.5 text-xs font-bold ${tierBadgeStyle(
+                            c.tier,
+                          )}`}
+                        >
+                          {c.tier}
+                        </span>
+                        <div className="min-w-0 flex-1">
                           <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">
                             {c.name}
                           </h3>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[var(--text-muted)]">
+                            <span className="whitespace-nowrap">{pop} 人口</span>
+                            {c.playstyle && <span className="whitespace-nowrap">· {c.playstyle}</span>}
+                            {c.avgRank != null && (
+                              <span className="whitespace-nowrap tabular-nums">
+                                · 均名 {c.avgRank.toFixed(2)}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                          <span>{pop} 人口</span>
-                          {c.playstyle && <span>· {c.playstyle}</span>}
-                          {c.avgRank != null && (
-                            <span className="tabular-nums">· 均名 {c.avgRank.toFixed(2)}</span>
-                          )}
+                      </div>
+
+                      <div className="shrink-0 rounded-xl border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2.5 py-1 text-right">
+                        <div className="whitespace-nowrap text-xs font-bold tabular-nums text-[var(--accent-blue)]">
+                          {score} 分
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap shrink-0 items-center justify-end gap-1.5">
-                      <div className="rounded-xl border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2.5 py-1 text-right">
-                        <div className="text-xs font-bold tabular-nums text-[var(--accent-blue)]">
-                          {score} 分
-                        </div>
+                    {(c.jccCode || onViewComp || onTrial) && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {c.jccCode && (
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyCode(c)}
+                            className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                            title="一键复制金铲铲阵容码"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>复制阵容码</span>
+                          </button>
+                        )}
+                        {onViewComp && (
+                          <button
+                            type="button"
+                            onClick={() => onViewComp(c)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+                            title="前往上分阵容查看完整站位与攻略"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>详情</span>
+                          </button>
+                        )}
+                        {onTrial && (
+                          <button
+                            type="button"
+                            onClick={() => onTrial(c)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+                          >
+                            <span>带入工坊</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        )}
                       </div>
-                      {c.jccCode && (
-                        <button
-                          type="button"
-                          onClick={() => void handleCopyCode(c)}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
-                          title="一键复制金铲铲阵容码"
-                        >
-                          <Copy className="h-3 w-3" />
-                          <span>复制阵容码</span>
-                        </button>
-                      )}
-                      {onViewComp && (
-                        <button
-                          type="button"
-                          onClick={() => onViewComp(c)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
-                          title="前往上分阵容查看完整站位与攻略"
-                        >
-                          <ExternalLink className="h-3 w-3" />
-                          <span>详情</span>
-                        </button>
-                      )}
-                      {onTrial && (
-                        <button
-                          type="button"
-                          onClick={() => onTrial(c)}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
-                        >
-                          <span>带入工坊</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </button>
-                      )}
-                    </div>
+                    )}
                   </div>
 
                   {/* Unit Avatars */}
