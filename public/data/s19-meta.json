@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T03:01:17.160Z",
+    "updatedAt": "2026-12-22T17:20:14.468Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 42,
@@ -16,44 +16,11 @@
         ]
       },
       {
-        "id": "strategy:16398",
-        "signature": "内瑟斯|凯南|奎桑提|烈娜塔·戈拉斯克|盖伦|莉莉娅|萨勒芬妮|蕾欧娜|贾克斯",
-        "name": "6护卫萨勒芬妮",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16415",
-        "signature": "加里奥|史密奇|奎桑提|娑娜|斯维因|梅尔|盖伦|蒙多医生|蕾欧娜|阿狸",
-        "name": "合奏十七 娑娜",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16426",
-        "signature": "佛耶戈|卡尔萨斯|奈德丽|奥拉夫|梅尔|盖伦|约里克|芮尔|莫德凯撒",
-        "name": "五杀乐队莫德凯撒",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16428",
-        "signature": "俄洛伊|塔里克|巴德|布隆|艾希|萨勒芬妮|雷克顿",
-        "name": "海之歌 艾希 俄洛伊",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
         "id": "strategy:16435",
         "signature": "内瑟斯|凯南|奎桑提|芸阿娜|莉莉娅|萨勒芬妮|蕾欧娜|贾克斯",
         "name": "护卫 芸阿娜",
         "changes": [
-          "新增",
-          "装备变化"
+          "新增"
         ]
       },
       {
@@ -65,43 +32,11 @@
         ]
       },
       {
-        "id": "strategy:16396",
-        "signature": "伊莉丝|厄运小姐|安妮|希瓦娜|提伯斯|格温|蒙多医生|蕾欧娜|金克丝|阿萝拉",
-        "name": "7离子火花金克丝",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
         "id": "name:天才 · 拉克丝",
         "signature": "古拉加斯|妮蔻|拉克丝|拉露恩|玛尔扎哈|艾克|萨勒芬妮|蕾欧娜",
         "name": "天才 · 拉克丝",
         "changes": [
           "站位不完整"
-        ]
-      },
-      {
-        "id": "strategy:16365",
-        "signature": "奥拉夫|崔斯特|布隆|德莱文|扎克|约里克|纳尔|芮尔|薇恩",
-        "name": "主宰薇恩",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16377",
-        "signature": "加里奥|努努和威朗普|史密奇|奎桑提|巴德|泽丽|芮尔|蒙多医生|蕾欧娜",
-        "name": "爵士乐泽丽",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16418",
-        "signature": "佛耶戈|奎桑提|拉露恩|永恩|玛尔扎哈|盖伦|蒙多医生|蕾欧娜|阿狸",
-        "name": "天才 永恩阿狸",
-        "changes": [
-          "装备变化"
         ]
       },
       {
@@ -173,113 +108,9 @@
           "新增",
           "站位不完整"
         ]
-      },
-      {
-        "id": "strategy:16347",
-        "signature": "伊莉丝|凯隐|奎桑提|拉露恩|永恩|瑟提|蕾欧娜",
-        "name": "爆梗重拳瑟提",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16359",
-        "signature": "佛耶戈|凯尔|卡尔萨斯|古拉加斯|奥拉夫|安妮|约里克",
-        "name": "赌卡尔萨斯",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16413",
-        "signature": "加里奥|巴德|斯维因|梅尔|洛克|派克|阿利斯塔|阿萝拉",
-        "name": "牛头阿萝拉",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16356",
-        "signature": "伊莉丝|安妮|希瓦娜|提伯斯|格温|蕾欧娜|金克丝|阿萝拉",
-        "name": "安妮专属强化",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16414",
-        "signature": "加里奥|卡蜜尔|史密奇|弗拉基米尔|斯维因|派克|芮尔|莎弥拉|薇恩",
-        "name": "爵士乐薇恩",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16349",
-        "signature": "伊莉丝|俄洛伊|加里奥|安妮|希瓦娜|斯维因|格温|瑟提",
-        "name": "伊莉丝强化",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16412",
-        "signature": "亚索|凯南|厄运小姐|永恩|艾克|蒙多医生|蕾欧娜|赛娜|阿卡丽 (真实伤害)",
-        "name": "收菜真实伤害亚索",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16399",
-        "signature": "伊泽瑞尔|内瑟斯|加里奥|卢锡安|奎桑提|妮蔻|烬|瑟提",
-        "name": "4安可伊泽瑞尔",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16352",
-        "signature": "伊芙琳|古拉加斯|妮蔻|艾克|莉莉娅|萨勒芬妮|蕾欧娜|阿卡丽 (K/DA)",
-        "name": "kda萨勒芬妮",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16366",
-        "signature": "佛耶戈|卡蜜尔|奥拉夫|永恩|盖伦|约里克|贝蕾亚|阿木木",
-        "name": "舞者 佛耶戈",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16346",
-        "signature": "奥拉夫|安妮|布隆|扎克|约里克|纳尔|艾克",
-        "name": "狂斧渐强音 奥拉夫",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16348",
-        "signature": "伊芙琳|卡莎|古拉加斯|妮蔻|艾克|莉莉娅|蕾欧娜|阿卡丽 (K/DA)",
-        "name": "莉莉娅强化",
-        "changes": [
-          "装备变化"
-        ]
-      },
-      {
-        "id": "strategy:16353",
-        "signature": "佛耶戈|内瑟斯|凯隐|卡特琳娜|奎桑提|永恩|烈娜塔·戈拉斯克|锤石",
-        "name": "赌卡特琳娜",
-        "changes": [
-          "装备变化"
-        ]
       }
     ],
-    "unitEquipsUpdatedAt": "2026-12-22T03:01:17.167Z",
+    "unitEquipsUpdatedAt": "2026-12-22T17:20:14.475Z",
     "unitEquipsSource": "jcc.datatft.com"
   },
   "comps": [
@@ -8265,9 +8096,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.47,
-          "avgRank": 4.39,
-          "sampleCount": 71,
+          "delta": -0.48,
+          "avgRank": 4.37,
+          "sampleCount": 79,
           "source": "datatft"
         },
         {
@@ -8300,18 +8131,18 @@
           "equipId": 616,
           "category": "common",
           "tier": "S",
-          "delta": -0.9,
-          "avgRank": 4.21,
-          "sampleCount": 117,
+          "delta": -0.78,
+          "avgRank": 4.25,
+          "sampleCount": 130,
           "source": "datatft"
         },
         {
           "equipId": 31012,
           "category": "common",
           "tier": "S",
-          "delta": -0.22,
-          "avgRank": 4.62,
-          "sampleCount": 119,
+          "delta": -0.25,
+          "avgRank": 4.59,
+          "sampleCount": 134,
           "source": "datatft"
         }
       ],
@@ -8388,25 +8219,25 @@
           "tier": "S",
           "delta": -0.73,
           "avgRank": 3.22,
-          "sampleCount": 971,
+          "sampleCount": 1100,
           "source": "datatft"
         },
         {
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.31,
+          "delta": -0.3,
           "avgRank": 3.63,
-          "sampleCount": 1670,
+          "sampleCount": 1886,
           "source": "datatft"
         },
         {
           "equipId": 625,
           "category": "common",
           "tier": "S",
-          "delta": -0.26,
+          "delta": -0.25,
           "avgRank": 3.68,
-          "sampleCount": 1969,
+          "sampleCount": 2213,
           "source": "datatft"
         }
       ],
@@ -8415,49 +8246,39 @@
           "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.51,
-          "avgRank": 3.39,
-          "sampleCount": 111,
+          "delta": -0.5,
+          "avgRank": 3.4,
+          "sampleCount": 131,
           "source": "datatft"
         },
         {
           "equipId": 20017,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.07,
-          "avgRank": 3.83,
-          "sampleCount": 149,
+          "delta": -0.14,
+          "avgRank": 3.75,
+          "sampleCount": 163,
           "source": "datatft"
         }
       ],
-      "radiants": [
-        {
-          "equipId": 1577,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.08,
-          "avgRank": 3.82,
-          "sampleCount": 66,
-          "source": "datatft"
-        }
-      ],
+      "radiants": [],
       "emblems": [
-        {
-          "equipId": 33057,
-          "category": "emblem",
-          "tier": "A",
-          "delta": -0.04,
-          "avgRank": 3.86,
-          "sampleCount": 69,
-          "source": "datatft"
-        },
         {
           "equipId": 33056,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.03,
-          "avgRank": 3.87,
-          "sampleCount": 159,
+          "delta": -0.16,
+          "avgRank": 3.73,
+          "sampleCount": 178,
+          "source": "datatft"
+        },
+        {
+          "equipId": 33069,
+          "category": "emblem",
+          "tier": "A",
+          "delta": -0.08,
+          "avgRank": 3.81,
+          "sampleCount": 135,
           "source": "datatft"
         }
       ]
@@ -8576,30 +8397,30 @@
           "source": "datatft"
         },
         {
-          "equipId": 555,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.65,
-          "avgRank": 3.96,
-          "sampleCount": 503,
-          "source": "datatft"
-        },
-        {
           "equipId": 595,
           "category": "common",
           "tier": "A",
-          "delta": -0.62,
+          "delta": -0.64,
+          "avgRank": 3.97,
+          "sampleCount": 203,
+          "source": "datatft"
+        },
+        {
+          "equipId": 555,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.63,
           "avgRank": 3.99,
-          "sampleCount": 185,
+          "sampleCount": 554,
           "source": "datatft"
         },
         {
           "equipId": 610,
           "category": "common",
           "tier": "A",
-          "delta": -0.48,
-          "avgRank": 4.13,
-          "sampleCount": 674,
+          "delta": -0.47,
+          "avgRank": 4.14,
+          "sampleCount": 740,
           "source": "datatft"
         }
       ],
@@ -8608,18 +8429,18 @@
           "equipId": 31005,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.45,
-          "avgRank": 4.16,
-          "sampleCount": 114,
+          "delta": -0.52,
+          "avgRank": 4.08,
+          "sampleCount": 118,
           "source": "datatft"
         },
         {
           "equipId": 20101,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.4,
-          "avgRank": 4.21,
-          "sampleCount": 379,
+          "delta": -0.42,
+          "avgRank": 4.19,
+          "sampleCount": 426,
           "source": "datatft"
         }
       ],
@@ -8629,27 +8450,27 @@
           "equipId": 33070,
           "category": "emblem",
           "tier": "S",
-          "delta": -2.51,
-          "avgRank": 2.11,
-          "sampleCount": 188,
+          "delta": -2.53,
+          "avgRank": 2.09,
+          "sampleCount": 218,
           "source": "datatft"
         },
         {
           "equipId": 33074,
           "category": "emblem",
           "tier": "S",
-          "delta": -2.27,
-          "avgRank": 2.35,
-          "sampleCount": 249,
+          "delta": -2.31,
+          "avgRank": 2.32,
+          "sampleCount": 268,
           "source": "datatft"
         },
         {
           "equipId": 33075,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.65,
-          "avgRank": 3.96,
-          "sampleCount": 163,
+          "delta": -0.7,
+          "avgRank": 3.91,
+          "sampleCount": 175,
           "source": "datatft"
         }
       ]
@@ -8729,9 +8550,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.24,
-          "avgRank": 5.63,
-          "sampleCount": 209,
+          "delta": -0.25,
+          "avgRank": 5.65,
+          "sampleCount": 236,
           "source": "datatft"
         },
         {
@@ -8739,9 +8560,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.25,
-          "avgRank": 5.66,
-          "sampleCount": 300,
+          "delta": -0.21,
+          "avgRank": 5.95,
+          "sampleCount": 334,
           "source": "datatft"
         },
         {
@@ -8749,9 +8570,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.46,
-          "avgRank": 5.39,
-          "sampleCount": 67,
+          "delta": -0.42,
+          "avgRank": 5.45,
+          "sampleCount": 75,
           "source": "datatft"
         },
         {
@@ -8763,21 +8584,21 @@
           "source": "datatft"
         },
         {
-          "equipId": 553,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.84,
-          "avgRank": 5.06,
-          "sampleCount": 82,
-          "source": "datatft"
-        },
-        {
           "equipId": 521,
           "category": "common",
           "tier": "S",
-          "delta": -0.76,
-          "avgRank": 5.12,
-          "sampleCount": 75,
+          "delta": -0.81,
+          "avgRank": 5.1,
+          "sampleCount": 83,
+          "source": "datatft"
+        },
+        {
+          "equipId": 553,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.7,
+          "avgRank": 5.21,
+          "sampleCount": 92,
           "source": "datatft"
         }
       ],
@@ -8817,10 +8638,19 @@
         {
           "equipId": 535,
           "category": "common",
-          "tier": "S+",
-          "delta": -0.72,
-          "avgRank": 4.53,
-          "sampleCount": 78,
+          "tier": "S",
+          "delta": -0.25,
+          "avgRank": 4.45,
+          "sampleCount": 89,
+          "source": "datatft"
+        },
+        {
+          "equipId": 577,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.06,
+          "avgRank": 4.46,
+          "sampleCount": 70,
           "source": "datatft"
         }
       ],
@@ -8895,36 +8725,36 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.09,
+          "delta": -0.1,
           "avgRank": 4.34,
-          "sampleCount": 913,
+          "sampleCount": 1007,
           "source": "datatft"
         },
         {
           "equipId": 595,
           "category": "common",
           "tier": "A",
-          "delta": -0.76,
-          "avgRank": 3.66,
-          "sampleCount": 67,
+          "delta": -0.81,
+          "avgRank": 3.62,
+          "sampleCount": 73,
           "source": "datatft"
         },
         {
           "equipId": 577,
           "category": "common",
           "tier": "A",
-          "delta": -0.24,
-          "avgRank": 4.17,
-          "sampleCount": 52,
+          "delta": -0.28,
+          "avgRank": 4.13,
+          "sampleCount": 60,
           "source": "datatft"
         },
         {
           "equipId": 610,
           "category": "common",
           "tier": "A",
-          "delta": -0.15,
-          "avgRank": 4.26,
-          "sampleCount": 204,
+          "delta": -0.13,
+          "avgRank": 4.29,
+          "sampleCount": 227,
           "source": "datatft"
         }
       ],
@@ -8933,27 +8763,27 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.4,
-          "avgRank": 4.04,
-          "sampleCount": 273,
-          "source": "datatft"
-        },
-        {
-          "equipId": 31004,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.27,
-          "avgRank": 4.14,
-          "sampleCount": 64,
+          "delta": -0.41,
+          "avgRank": 4.03,
+          "sampleCount": 303,
           "source": "datatft"
         },
         {
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.17,
-          "avgRank": 4.24,
-          "sampleCount": 50,
+          "delta": -0.23,
+          "avgRank": 4.19,
+          "sampleCount": 54,
+          "source": "datatft"
+        },
+        {
+          "equipId": 31004,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.08,
+          "avgRank": 4.33,
+          "sampleCount": 76,
           "source": "datatft"
         }
       ],
@@ -8962,9 +8792,9 @@
           "equipId": 1539,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.22,
-          "avgRank": 4.19,
-          "sampleCount": 96,
+          "delta": -0.16,
+          "avgRank": 4.25,
+          "sampleCount": 104,
           "source": "datatft"
         }
       ],
@@ -9089,7 +8919,7 @@
           "tier": "S",
           "delta": -0.2,
           "avgRank": 4.02,
-          "sampleCount": 35432,
+          "sampleCount": 40718,
           "source": "datatft"
         },
         {
@@ -9097,9 +8927,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.57,
-          "avgRank": 3.97,
-          "sampleCount": 64545,
+          "delta": -0.56,
+          "avgRank": 3.98,
+          "sampleCount": 74175,
           "source": "datatft"
         },
         {
@@ -9107,9 +8937,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.27,
-          "avgRank": 3.94,
-          "sampleCount": 22587,
+          "delta": -0.26,
+          "avgRank": 3.95,
+          "sampleCount": 25977,
           "source": "datatft"
         },
         {
@@ -9118,7 +8948,7 @@
           "tier": "S",
           "delta": -0.21,
           "avgRank": 4.05,
-          "sampleCount": 49910,
+          "sampleCount": 57557,
           "source": "datatft"
         },
         {
@@ -9127,16 +8957,16 @@
           "tier": "A",
           "delta": -0.69,
           "avgRank": 3.49,
-          "sampleCount": 4259,
+          "sampleCount": 4755,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 3.85,
-          "sampleCount": 2529,
+          "delta": -0.33,
+          "avgRank": 3.83,
+          "sampleCount": 2898,
           "source": "datatft"
         }
       ],
@@ -9145,36 +8975,45 @@
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.39,
-          "avgRank": 3.76,
-          "sampleCount": 2304,
-          "source": "datatft"
-        },
-        {
-          "equipId": 20011,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.21,
-          "avgRank": 3.94,
-          "sampleCount": 687,
+          "delta": -0.41,
+          "avgRank": 3.75,
+          "sampleCount": 2709,
           "source": "datatft"
         },
         {
           "equipId": 32345,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.17,
-          "avgRank": 3.97,
-          "sampleCount": 346,
+          "delta": -0.25,
+          "avgRank": 3.9,
+          "sampleCount": 395,
+          "source": "datatft"
+        },
+        {
+          "equipId": 20011,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.24,
+          "avgRank": 3.91,
+          "sampleCount": 781,
           "source": "datatft"
         },
         {
           "equipId": 32346,
           "category": "aoen",
           "tier": "A",
+          "delta": -0.11,
+          "avgRank": 4.04,
+          "sampleCount": 690,
+          "source": "datatft"
+        },
+        {
+          "equipId": 30020,
+          "category": "aoen",
+          "tier": "A",
           "delta": -0.06,
-          "avgRank": 4.08,
-          "sampleCount": 568,
+          "avgRank": 4.09,
+          "sampleCount": 877,
           "source": "datatft"
         }
       ],
@@ -9183,18 +9022,18 @@
           "equipId": 31013,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.14,
-          "avgRank": 4,
-          "sampleCount": 781,
+          "delta": -0.12,
+          "avgRank": 4.03,
+          "sampleCount": 889,
           "source": "datatft"
         },
         {
           "equipId": 1581,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.05,
-          "avgRank": 4.1,
-          "sampleCount": 1342,
+          "delta": -0.07,
+          "avgRank": 4.08,
+          "sampleCount": 1558,
           "source": "datatft"
         }
       ],
@@ -9203,9 +9042,9 @@
           "equipId": 33071,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.73,
+          "delta": -0.74,
           "avgRank": 3.42,
-          "sampleCount": 571,
+          "sampleCount": 650,
           "source": "datatft"
         }
       ]
@@ -9217,9 +9056,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -1.09,
-          "avgRank": 4.07,
-          "sampleCount": 59305,
+          "delta": -1.1,
+          "avgRank": 4.06,
+          "sampleCount": 68299,
           "source": "datatft"
         },
         {
@@ -9227,9 +9066,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 4.16,
-          "sampleCount": 46877,
+          "delta": -0.45,
+          "avgRank": 4.15,
+          "sampleCount": 53925,
           "source": "datatft"
         },
         {
@@ -9239,7 +9078,7 @@
           "tier": "S+",
           "delta": -0.58,
           "avgRank": 4.11,
-          "sampleCount": 47506,
+          "sampleCount": 55278,
           "source": "datatft"
         },
         {
@@ -9254,47 +9093,38 @@
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.19,
-          "avgRank": 4.21,
-          "sampleCount": 19732,
+          "delta": -0.24,
+          "avgRank": 4.23,
+          "sampleCount": 22602,
           "source": "datatft"
         },
         {
           "equipId": 616,
           "category": "common",
           "tier": "A",
-          "delta": -0.34,
-          "avgRank": 4.08,
-          "sampleCount": 171,
+          "delta": -0.29,
+          "avgRank": 4.14,
+          "sampleCount": 189,
           "source": "datatft"
         }
       ],
       "artifacts": [
         {
-          "equipId": 30002,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.36,
-          "avgRank": 3.99,
-          "sampleCount": 918,
-          "source": "datatft"
-        },
-        {
           "equipId": 30021,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.34,
-          "avgRank": 4.01,
-          "sampleCount": 1100,
+          "delta": -0.51,
+          "avgRank": 3.9,
+          "sampleCount": 1256,
           "source": "datatft"
         },
         {
-          "equipId": 20002,
+          "equipId": 30002,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.07,
-          "avgRank": 3.83,
-          "sampleCount": 93,
+          "delta": -0.33,
+          "avgRank": 4.01,
+          "sampleCount": 1051,
           "source": "datatft"
         }
       ],
@@ -9303,27 +9133,27 @@
           "equipId": 1543,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.43,
-          "avgRank": 3.92,
-          "sampleCount": 921,
+          "delta": -0.44,
+          "avgRank": 3.9,
+          "sampleCount": 1089,
           "source": "datatft"
         },
         {
           "equipId": 1555,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.35,
-          "avgRank": 4,
-          "sampleCount": 664,
+          "delta": -0.33,
+          "avgRank": 4.02,
+          "sampleCount": 786,
           "source": "datatft"
         },
         {
           "equipId": 1529,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.25,
-          "avgRank": 4.1,
-          "sampleCount": 405,
+          "delta": -0.23,
+          "avgRank": 4.11,
+          "sampleCount": 476,
           "source": "datatft"
         }
       ],
@@ -9332,18 +9162,18 @@
           "equipId": 33056,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.44,
-          "avgRank": 3.91,
-          "sampleCount": 97,
+          "delta": -0.49,
+          "avgRank": 3.85,
+          "sampleCount": 114,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.09,
-          "avgRank": 4.25,
-          "sampleCount": 202,
+          "delta": -0.15,
+          "avgRank": 4.18,
+          "sampleCount": 227,
           "source": "datatft"
         }
       ]
@@ -9364,9 +9194,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.15,
-          "avgRank": 4.6,
-          "sampleCount": 714,
+          "delta": -0.12,
+          "avgRank": 4.63,
+          "sampleCount": 818,
           "source": "datatft"
         },
         {
@@ -9374,9 +9204,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.35,
+          "delta": -0.36,
           "avgRank": 4.41,
-          "sampleCount": 401,
+          "sampleCount": 443,
           "source": "datatft"
         },
         {
@@ -9385,25 +9215,25 @@
           "tier": "S",
           "delta": -0.05,
           "avgRank": 4.69,
-          "sampleCount": 1384,
+          "sampleCount": 1561,
           "source": "datatft"
         },
         {
           "equipId": 555,
           "category": "common",
           "tier": "S",
-          "delta": -0.3,
-          "avgRank": 4.48,
-          "sampleCount": 652,
+          "delta": -0.22,
+          "avgRank": 4.55,
+          "sampleCount": 744,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.44,
-          "avgRank": 4.31,
-          "sampleCount": 225,
+          "delta": -0.43,
+          "avgRank": 4.33,
+          "sampleCount": 259,
           "source": "datatft"
         }
       ],
@@ -9413,8 +9243,17 @@
           "category": "aoen",
           "tier": "S",
           "delta": -0.53,
-          "avgRank": 4.21,
-          "sampleCount": 150,
+          "avgRank": 4.22,
+          "sampleCount": 159,
+          "source": "datatft"
+        },
+        {
+          "equipId": 20003,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.17,
+          "avgRank": 4.56,
+          "sampleCount": 54,
           "source": "datatft"
         }
       ],
@@ -9423,18 +9262,18 @@
           "equipId": 1565,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.57,
-          "avgRank": 4.16,
-          "sampleCount": 87,
+          "delta": -0.69,
+          "avgRank": 4.05,
+          "sampleCount": 100,
           "source": "datatft"
         },
         {
           "equipId": 1567,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.47,
-          "avgRank": 4.26,
-          "sampleCount": 76,
+          "delta": -0.39,
+          "avgRank": 4.34,
+          "sampleCount": 86,
           "source": "datatft"
         },
         {
@@ -9442,8 +9281,8 @@
           "category": "guangming",
           "tier": "S",
           "delta": -0.23,
-          "avgRank": 4.49,
-          "sampleCount": 104,
+          "avgRank": 4.5,
+          "sampleCount": 111,
           "source": "datatft"
         }
       ],
@@ -9524,18 +9363,19 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -1.44,
-          "avgRank": 5,
-          "sampleCount": 516,
+          "delta": -1.45,
+          "avgRank": 5.05,
+          "sampleCount": 569,
           "source": "datatft"
         },
         {
           "equipId": 31012,
           "category": "common",
           "isCore": true,
-          "delta": null,
-          "avgRank": null,
-          "sampleCount": 0,
+          "tier": "A",
+          "delta": -0.02,
+          "avgRank": 5.69,
+          "sampleCount": 214,
           "source": "datatft"
         },
         {
@@ -9543,18 +9383,18 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.49,
-          "avgRank": 5.32,
-          "sampleCount": 220,
+          "delta": -0.47,
+          "avgRank": 5.35,
+          "sampleCount": 241,
           "source": "datatft"
         },
         {
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.41,
-          "avgRank": 5.36,
-          "sampleCount": 172,
+          "delta": -0.38,
+          "avgRank": 5.4,
+          "sampleCount": 188,
           "source": "datatft"
         },
         {
@@ -9562,8 +9402,17 @@
           "category": "common",
           "tier": "A",
           "delta": -0.17,
-          "avgRank": 5.53,
-          "sampleCount": 60,
+          "avgRank": 5.56,
+          "sampleCount": 72,
+          "source": "datatft"
+        },
+        {
+          "equipId": 609,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.06,
+          "avgRank": 5.65,
+          "sampleCount": 66,
           "source": "datatft"
         }
       ],
@@ -9603,9 +9452,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.47,
-          "avgRank": 4.57,
-          "sampleCount": 2002,
+          "delta": -0.45,
+          "avgRank": 4.58,
+          "sampleCount": 2242,
           "source": "datatft"
         },
         {
@@ -9615,7 +9464,7 @@
           "tier": "S",
           "delta": -0.19,
           "avgRank": 4.6,
-          "sampleCount": 1117,
+          "sampleCount": 1250,
           "source": "datatft"
         },
         {
@@ -9623,36 +9472,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.42,
-          "avgRank": 4.41,
-          "sampleCount": 726,
+          "delta": -0.39,
+          "avgRank": 4.43,
+          "sampleCount": 818,
           "source": "datatft"
         },
         {
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.44,
-          "avgRank": 4.38,
-          "sampleCount": 694,
+          "delta": -0.43,
+          "avgRank": 4.39,
+          "sampleCount": 785,
           "source": "datatft"
         },
         {
           "equipId": 525,
           "category": "common",
           "tier": "S",
-          "delta": -0.28,
+          "delta": -0.29,
           "avgRank": 4.05,
-          "sampleCount": 113,
+          "sampleCount": 124,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.81,
-          "avgRank": 3.95,
-          "sampleCount": 130,
+          "delta": -0.67,
+          "avgRank": 4.09,
+          "sampleCount": 153,
           "source": "datatft"
         }
       ],
@@ -9737,7 +9586,7 @@
           "tier": "S",
           "delta": -0.78,
           "avgRank": 3.83,
-          "sampleCount": 31606,
+          "sampleCount": 36608,
           "source": "datatft"
         },
         {
@@ -9745,9 +9594,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.41,
-          "avgRank": 3.96,
-          "sampleCount": 20300,
+          "delta": -0.42,
+          "avgRank": 3.95,
+          "sampleCount": 23374,
           "source": "datatft"
         },
         {
@@ -9756,35 +9605,35 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.68,
-          "avgRank": 3.7,
-          "sampleCount": 12301,
+          "avgRank": 3.69,
+          "sampleCount": 14215,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "tier": "S",
-          "delta": -0.59,
-          "avgRank": 3.71,
-          "sampleCount": 6015,
+          "delta": -0.6,
+          "avgRank": 3.7,
+          "sampleCount": 6941,
           "source": "datatft"
         },
         {
           "equipId": 525,
           "category": "common",
           "tier": "S",
-          "delta": -0.54,
-          "avgRank": 3.8,
-          "sampleCount": 11968,
+          "delta": -0.53,
+          "avgRank": 3.81,
+          "sampleCount": 13830,
           "source": "datatft"
         },
         {
           "equipId": 621,
           "category": "common",
           "tier": "S",
-          "delta": -0.54,
-          "avgRank": 3.76,
-          "sampleCount": 6217,
+          "delta": -0.52,
+          "avgRank": 3.77,
+          "sampleCount": 7245,
           "source": "datatft"
         }
       ],
@@ -9793,18 +9642,18 @@
           "equipId": 30002,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.42,
-          "avgRank": 3.83,
-          "sampleCount": 219,
+          "delta": -0.46,
+          "avgRank": 3.79,
+          "sampleCount": 242,
           "source": "datatft"
         },
         {
           "equipId": 20003,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.08,
-          "avgRank": 4.18,
-          "sampleCount": 531,
+          "delta": -0.02,
+          "avgRank": 4.22,
+          "sampleCount": 612,
           "source": "datatft"
         }
       ],
@@ -9813,27 +9662,27 @@
           "equipId": 1567,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.49,
-          "avgRank": 3.77,
-          "sampleCount": 858,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1621,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.23,
-          "avgRank": 4.03,
-          "sampleCount": 170,
+          "delta": -0.5,
+          "avgRank": 3.75,
+          "sampleCount": 1014,
           "source": "datatft"
         },
         {
           "equipId": 1555,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.18,
-          "avgRank": 4.08,
-          "sampleCount": 251,
+          "delta": -0.21,
+          "avgRank": 4.04,
+          "sampleCount": 288,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1621,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.12,
+          "avgRank": 4.12,
+          "sampleCount": 193,
           "source": "datatft"
         }
       ],
@@ -9842,27 +9691,36 @@
           "equipId": 33072,
           "category": "emblem",
           "tier": "A",
-          "delta": -1.44,
-          "avgRank": 2.82,
-          "sampleCount": 189,
+          "delta": -1.45,
+          "avgRank": 2.8,
+          "sampleCount": 207,
+          "source": "datatft"
+        },
+        {
+          "equipId": 33057,
+          "category": "emblem",
+          "tier": "A",
+          "delta": -0.62,
+          "avgRank": 3.63,
+          "sampleCount": 54,
           "source": "datatft"
         },
         {
           "equipId": 33056,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.6,
-          "avgRank": 3.66,
-          "sampleCount": 484,
+          "delta": -0.57,
+          "avgRank": 3.68,
+          "sampleCount": 565,
           "source": "datatft"
         },
         {
           "equipId": 33067,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.25,
-          "avgRank": 4,
-          "sampleCount": 145,
+          "delta": -0.22,
+          "avgRank": 4.02,
+          "sampleCount": 163,
           "source": "datatft"
         }
       ]
@@ -9917,9 +9775,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.38,
-          "avgRank": 3.9,
-          "sampleCount": 33030,
+          "delta": -0.37,
+          "avgRank": 3.91,
+          "sampleCount": 37792,
           "source": "datatft"
         },
         {
@@ -9928,8 +9786,8 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.22,
-          "avgRank": 3.99,
-          "sampleCount": 28501,
+          "avgRank": 4,
+          "sampleCount": 32706,
           "source": "datatft"
         },
         {
@@ -9947,17 +9805,17 @@
           "category": "aoen",
           "tier": "S",
           "delta": -0.6,
-          "avgRank": 3.59,
-          "sampleCount": 6908,
+          "avgRank": 3.6,
+          "sampleCount": 7939,
           "source": "datatft"
         },
         {
           "equipId": 30002,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.64,
-          "avgRank": 3.5,
-          "sampleCount": 125,
+          "delta": -0.77,
+          "avgRank": 3.38,
+          "sampleCount": 141,
           "source": "datatft"
         },
         {
@@ -9966,25 +9824,25 @@
           "tier": "A",
           "delta": -0.34,
           "avgRank": 3.81,
-          "sampleCount": 1735,
+          "sampleCount": 1987,
           "source": "datatft"
         },
         {
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.25,
-          "avgRank": 3.9,
-          "sampleCount": 1471,
+          "delta": -0.26,
+          "avgRank": 3.89,
+          "sampleCount": 1679,
           "source": "datatft"
         },
         {
           "equipId": 31006,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.21,
-          "avgRank": 3.94,
-          "sampleCount": 502,
+          "delta": -0.24,
+          "avgRank": 3.91,
+          "sampleCount": 585,
           "source": "datatft"
         }
       ],
@@ -9993,9 +9851,9 @@
           "equipId": 1535,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.64,
-          "avgRank": 3.51,
-          "sampleCount": 1132,
+          "delta": -0.62,
+          "avgRank": 3.54,
+          "sampleCount": 1307,
           "source": "datatft"
         },
         {
@@ -10003,35 +9861,35 @@
           "category": "guangming",
           "tier": "S",
           "delta": -0.6,
-          "avgRank": 3.55,
-          "sampleCount": 1764,
+          "avgRank": 3.56,
+          "sampleCount": 1981,
           "source": "datatft"
         },
         {
           "equipId": 1521,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.56,
-          "avgRank": 3.6,
-          "sampleCount": 1637,
+          "delta": -0.55,
+          "avgRank": 3.61,
+          "sampleCount": 1903,
           "source": "datatft"
         },
         {
           "equipId": 1519,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.43,
+          "delta": -0.42,
           "avgRank": 3.73,
-          "sampleCount": 1858,
+          "sampleCount": 2121,
           "source": "datatft"
         },
         {
           "equipId": 1539,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.31,
-          "avgRank": 3.84,
-          "sampleCount": 1837,
+          "delta": -0.29,
+          "avgRank": 3.86,
+          "sampleCount": 2115,
           "source": "datatft"
         }
       ],
@@ -10079,8 +9937,8 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.64,
-          "avgRank": 4.06,
-          "sampleCount": 43347,
+          "avgRank": 4.05,
+          "sampleCount": 49997,
           "source": "datatft"
         },
         {
@@ -10088,9 +9946,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.57,
+          "delta": -0.59,
           "avgRank": 4.4,
-          "sampleCount": 42995,
+          "sampleCount": 49401,
           "source": "datatft"
         },
         {
@@ -10098,36 +9956,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.42,
-          "avgRank": 4.4,
-          "sampleCount": 15975,
+          "delta": -0.45,
+          "avgRank": 4.38,
+          "sampleCount": 16981,
           "source": "datatft"
         },
         {
           "equipId": 567,
           "category": "common",
           "tier": "S",
-          "delta": -0.67,
-          "avgRank": 3.77,
-          "sampleCount": 11712,
+          "delta": -0.57,
+          "avgRank": 3.74,
+          "sampleCount": 16445,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "tier": "S",
-          "delta": -0.73,
-          "avgRank": 4.07,
-          "sampleCount": 7458,
+          "delta": -0.74,
+          "avgRank": 4.06,
+          "sampleCount": 8512,
           "source": "datatft"
         },
         {
           "equipId": 565,
           "category": "common",
           "tier": "S",
-          "delta": -0.61,
-          "avgRank": 3.72,
-          "sampleCount": 17576,
+          "delta": -0.6,
+          "avgRank": 3.73,
+          "sampleCount": 19989,
           "source": "datatft"
         }
       ],
@@ -10136,45 +9994,45 @@
           "equipId": 30016,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.53,
-          "avgRank": 4.08,
-          "sampleCount": 1487,
-          "source": "datatft"
-        },
-        {
-          "equipId": 30002,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.67,
-          "avgRank": 3.68,
-          "sampleCount": 183,
+          "delta": -0.58,
+          "avgRank": 4.03,
+          "sampleCount": 1710,
           "source": "datatft"
         },
         {
           "equipId": 30021,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.67,
-          "avgRank": 3.93,
-          "sampleCount": 170,
+          "delta": -0.61,
+          "avgRank": 4,
+          "sampleCount": 203,
+          "source": "datatft"
+        },
+        {
+          "equipId": 30002,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.57,
+          "avgRank": 3.77,
+          "sampleCount": 218,
           "source": "datatft"
         },
         {
           "equipId": 32351,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.31,
-          "avgRank": 3.89,
-          "sampleCount": 377,
+          "delta": -0.33,
+          "avgRank": 3.88,
+          "sampleCount": 436,
           "source": "datatft"
         },
         {
-          "equipId": 20003,
+          "equipId": 20101,
           "category": "aoen",
           "tier": "A",
           "delta": -0.29,
-          "avgRank": 3.91,
-          "sampleCount": 654,
+          "avgRank": 3.92,
+          "sampleCount": 671,
           "source": "datatft"
         }
       ],
@@ -10185,34 +10043,34 @@
           "tier": "S",
           "delta": -0.74,
           "avgRank": 3.87,
-          "sampleCount": 683,
+          "sampleCount": 782,
           "source": "datatft"
         },
         {
           "equipId": 1624,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.64,
-          "avgRank": 3.96,
-          "sampleCount": 139,
+          "delta": -0.59,
+          "avgRank": 4.02,
+          "sampleCount": 156,
           "source": "datatft"
         },
         {
           "equipId": 31009,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.45,
-          "avgRank": 4.16,
-          "sampleCount": 876,
+          "delta": -0.5,
+          "avgRank": 4.11,
+          "sampleCount": 1007,
           "source": "datatft"
         },
         {
-          "equipId": 1553,
+          "equipId": 1525,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 4.3,
-          "sampleCount": 392,
+          "delta": -0.26,
+          "avgRank": 4.08,
+          "sampleCount": 157,
           "source": "datatft"
         },
         {
@@ -10220,8 +10078,8 @@
           "category": "guangming",
           "tier": "A",
           "delta": -0.23,
-          "avgRank": 4.12,
-          "sampleCount": 170,
+          "avgRank": 4.11,
+          "sampleCount": 194,
           "source": "datatft"
         }
       ],
@@ -10230,36 +10088,36 @@
           "equipId": 33069,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.71,
-          "avgRank": 3.64,
-          "sampleCount": 793,
+          "delta": -0.69,
+          "avgRank": 3.65,
+          "sampleCount": 920,
           "source": "datatft"
         },
         {
           "equipId": 33056,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.62,
-          "avgRank": 3.73,
-          "sampleCount": 670,
+          "delta": -0.64,
+          "avgRank": 3.71,
+          "sampleCount": 777,
           "source": "datatft"
         },
         {
           "equipId": 33063,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.39,
-          "avgRank": 3.83,
-          "sampleCount": 1742,
+          "delta": -0.37,
+          "avgRank": 3.85,
+          "sampleCount": 1963,
           "source": "datatft"
         },
         {
           "equipId": 33067,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.17,
-          "avgRank": 4.24,
-          "sampleCount": 1797,
+          "delta": -0.27,
+          "avgRank": 4.15,
+          "sampleCount": 2077,
           "source": "datatft"
         }
       ]
@@ -10291,15 +10149,6 @@
           "delta": null,
           "avgRank": null,
           "sampleCount": 0,
-          "source": "datatft"
-        },
-        {
-          "equipId": 595,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.42,
-          "avgRank": 3.48,
-          "sampleCount": 105,
           "source": "datatft"
         }
       ],
@@ -10416,9 +10265,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.41,
-          "avgRank": 5.92,
-          "sampleCount": 652,
+          "delta": -0.42,
+          "avgRank": 5.91,
+          "sampleCount": 731,
           "source": "datatft"
         },
         {
@@ -10426,9 +10275,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.56,
-          "avgRank": 5.73,
-          "sampleCount": 187,
+          "delta": -0.57,
+          "avgRank": 5.71,
+          "sampleCount": 204,
           "source": "datatft"
         },
         {
@@ -10436,36 +10285,36 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.32,
-          "avgRank": 5.96,
-          "sampleCount": 156,
+          "delta": -0.22,
+          "avgRank": 6.04,
+          "sampleCount": 174,
           "source": "datatft"
         },
         {
           "equipId": 610,
           "category": "common",
           "tier": "A",
-          "delta": -0.72,
+          "delta": -0.71,
           "avgRank": 5.55,
-          "sampleCount": 67,
+          "sampleCount": 74,
           "source": "datatft"
         },
         {
           "equipId": 31010,
           "category": "common",
           "tier": "A",
-          "delta": -0.6,
+          "delta": -0.59,
           "avgRank": 5.7,
-          "sampleCount": 194,
+          "sampleCount": 225,
           "source": "datatft"
         },
         {
           "equipId": 519,
           "category": "common",
           "tier": "A",
-          "delta": -0.53,
-          "avgRank": 5.75,
-          "sampleCount": 169,
+          "delta": -0.48,
+          "avgRank": 5.79,
+          "sampleCount": 199,
           "source": "datatft"
         }
       ],
@@ -10473,10 +10322,10 @@
         {
           "equipId": 20101,
           "category": "aoen",
-          "tier": "A",
-          "delta": -0.41,
-          "avgRank": 5.86,
-          "sampleCount": 69,
+          "tier": "S",
+          "delta": -0.52,
+          "avgRank": 5.74,
+          "sampleCount": 82,
           "source": "datatft"
         }
       ],
@@ -10486,9 +10335,9 @@
           "equipId": 33060,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 5.81,
-          "sampleCount": 135,
+          "delta": -0.52,
+          "avgRank": 5.76,
+          "sampleCount": 158,
           "source": "datatft"
         }
       ]
@@ -10568,9 +10417,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.2,
-          "avgRank": 6.08,
-          "sampleCount": 482,
+          "delta": -0.24,
+          "avgRank": 6.04,
+          "sampleCount": 533,
           "source": "datatft"
         },
         {
@@ -10578,9 +10427,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.39,
-          "avgRank": 5.9,
-          "sampleCount": 332,
+          "delta": -0.41,
+          "avgRank": 5.88,
+          "sampleCount": 369,
           "source": "datatft"
         },
         {
@@ -10588,16 +10437,16 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.43,
-          "avgRank": 5.86,
-          "sampleCount": 237,
+          "delta": -0.47,
+          "avgRank": 5.81,
+          "sampleCount": 262,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.71,
+          "delta": -0.7,
           "avgRank": 5.56,
           "sampleCount": 62,
           "source": "datatft"
@@ -10606,18 +10455,18 @@
           "equipId": 609,
           "category": "common",
           "tier": "A",
-          "delta": -0.56,
-          "avgRank": 5.71,
-          "sampleCount": 84,
+          "delta": -0.54,
+          "avgRank": 5.73,
+          "sampleCount": 91,
           "source": "datatft"
         },
         {
-          "equipId": 625,
+          "equipId": 618,
           "category": "common",
           "tier": "A",
-          "delta": -0.54,
-          "avgRank": 5.73,
-          "sampleCount": 89,
+          "delta": -0.52,
+          "avgRank": 5.75,
+          "sampleCount": 123,
           "source": "datatft"
         }
       ],
@@ -10632,9 +10481,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.44,
-          "avgRank": 5.94,
-          "sampleCount": 1026,
+          "delta": -0.45,
+          "avgRank": 5.93,
+          "sampleCount": 1147,
           "source": "datatft"
         },
         {
@@ -10642,9 +10491,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.51,
-          "avgRank": 5.85,
-          "sampleCount": 712,
+          "delta": -0.47,
+          "avgRank": 5.88,
+          "sampleCount": 799,
           "source": "datatft"
         },
         {
@@ -10652,18 +10501,18 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.58,
-          "avgRank": 5.73,
-          "sampleCount": 357,
+          "delta": -0.53,
+          "avgRank": 5.77,
+          "sampleCount": 396,
           "source": "datatft"
         },
         {
           "equipId": 551,
           "category": "common",
           "tier": "S",
-          "delta": -0.24,
-          "avgRank": 6.09,
-          "sampleCount": 1022,
+          "delta": -0.29,
+          "avgRank": 6.04,
+          "sampleCount": 1130,
           "source": "datatft"
         },
         {
@@ -10672,16 +10521,16 @@
           "tier": "S",
           "delta": -0.34,
           "avgRank": 5.96,
-          "sampleCount": 500,
+          "sampleCount": 541,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.49,
-          "avgRank": 5.79,
-          "sampleCount": 154,
+          "delta": -0.46,
+          "avgRank": 5.82,
+          "sampleCount": 170,
           "source": "datatft"
         }
       ],
@@ -10692,18 +10541,18 @@
           "equipId": 33071,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.16,
-          "avgRank": 6.11,
-          "sampleCount": 56,
+          "delta": -0.21,
+          "avgRank": 6.05,
+          "sampleCount": 60,
           "source": "datatft"
         },
         {
           "equipId": 33062,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.12,
-          "avgRank": 6.14,
-          "sampleCount": 69,
+          "delta": -0.15,
+          "avgRank": 6.11,
+          "sampleCount": 74,
           "source": "datatft"
         }
       ]
@@ -10723,29 +10572,29 @@
           "equipId": 31012,
           "category": "common",
           "isCore": true,
-          "tier": "S",
-          "delta": -0.21,
-          "avgRank": 4.08,
-          "sampleCount": 76,
+          "tier": "A",
+          "delta": -0.15,
+          "avgRank": 4.13,
+          "sampleCount": 83,
           "source": "datatft"
         },
         {
           "equipId": 597,
           "category": "common",
           "isCore": true,
-          "tier": "S",
-          "delta": -0.12,
-          "avgRank": 4.16,
-          "sampleCount": 99,
+          "tier": "A",
+          "delta": -0.1,
+          "avgRank": 4.17,
+          "sampleCount": 110,
           "source": "datatft"
         },
         {
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.68,
-          "avgRank": 3.67,
-          "sampleCount": 54,
+          "delta": -0.57,
+          "avgRank": 3.76,
+          "sampleCount": 63,
           "source": "datatft"
         }
       ],
@@ -10794,9 +10643,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.08,
-          "avgRank": 5.04,
-          "sampleCount": 2308,
+          "delta": -0.1,
+          "avgRank": 5.03,
+          "sampleCount": 2525,
           "source": "datatft"
         },
         {
@@ -10804,9 +10653,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.24,
-          "avgRank": 4.9,
-          "sampleCount": 1126,
+          "delta": -0.22,
+          "avgRank": 4.91,
+          "sampleCount": 1237,
           "source": "datatft"
         },
         {
@@ -10814,36 +10663,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.25,
-          "avgRank": 4.85,
-          "sampleCount": 604,
+          "delta": -0.21,
+          "avgRank": 4.89,
+          "sampleCount": 661,
           "source": "datatft"
         },
         {
           "equipId": 521,
           "category": "common",
           "tier": "S",
-          "delta": -0.19,
-          "avgRank": 4.94,
-          "sampleCount": 1143,
+          "delta": -0.23,
+          "avgRank": 4.91,
+          "sampleCount": 1245,
           "source": "datatft"
         },
         {
           "equipId": 555,
           "category": "common",
           "tier": "S",
-          "delta": -0.1,
-          "avgRank": 4.99,
-          "sampleCount": 902,
+          "delta": -0.12,
+          "avgRank": 4.97,
+          "sampleCount": 972,
           "source": "datatft"
         },
         {
           "equipId": 577,
           "category": "common",
           "tier": "A",
-          "delta": -0.43,
-          "avgRank": 4.64,
-          "sampleCount": 50,
+          "delta": -0.41,
+          "avgRank": 4.65,
+          "sampleCount": 54,
           "source": "datatft"
         }
       ],
@@ -10853,9 +10702,18 @@
           "equipId": 1553,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 4.61,
-          "sampleCount": 80,
+          "delta": -0.43,
+          "avgRank": 4.63,
+          "sampleCount": 90,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1565,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.22,
+          "avgRank": 4.84,
+          "sampleCount": 50,
           "source": "datatft"
         }
       ],
@@ -10936,9 +10794,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.04,
-          "avgRank": 5.8,
-          "sampleCount": 279,
+          "delta": -0.09,
+          "avgRank": 5.85,
+          "sampleCount": 305,
           "source": "datatft"
         },
         {
@@ -10946,9 +10804,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.43,
-          "avgRank": 5.46,
-          "sampleCount": 204,
+          "delta": -0.54,
+          "avgRank": 5.45,
+          "sampleCount": 218,
           "source": "datatft"
         },
         {
@@ -10956,9 +10814,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.23,
-          "avgRank": 5.62,
-          "sampleCount": 165,
+          "delta": -0.32,
+          "avgRank": 5.63,
+          "sampleCount": 178,
           "source": "datatft"
         },
         {
@@ -10973,18 +10831,18 @@
           "equipId": 519,
           "category": "common",
           "tier": "A",
-          "delta": -0.54,
-          "avgRank": 5.33,
-          "sampleCount": 111,
+          "delta": -0.6,
+          "avgRank": 5.36,
+          "sampleCount": 119,
           "source": "datatft"
         },
         {
           "equipId": 521,
           "category": "common",
           "tier": "A",
-          "delta": -0.47,
-          "avgRank": 5.38,
-          "sampleCount": 58,
+          "delta": -0.43,
+          "avgRank": 5.51,
+          "sampleCount": 65,
           "source": "datatft"
         }
       ],
@@ -11033,9 +10891,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.21,
-          "avgRank": 5.01,
-          "sampleCount": 2409,
+          "delta": -0.23,
+          "avgRank": 5,
+          "sampleCount": 2634,
           "source": "datatft"
         },
         {
@@ -11045,7 +10903,7 @@
           "tier": "S",
           "delta": -0.1,
           "avgRank": 4.99,
-          "sampleCount": 983,
+          "sampleCount": 1068,
           "source": "datatft"
         },
         {
@@ -11053,47 +10911,56 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.36,
-          "avgRank": 4.83,
-          "sampleCount": 1120,
+          "delta": -0.34,
+          "avgRank": 4.84,
+          "sampleCount": 1224,
           "source": "datatft"
         },
         {
           "equipId": 620,
           "category": "common",
           "tier": "S",
-          "delta": -0.28,
-          "avgRank": 4.83,
-          "sampleCount": 517,
+          "delta": -0.24,
+          "avgRank": 4.85,
+          "sampleCount": 572,
           "source": "datatft"
         },
         {
           "equipId": 616,
           "category": "common",
           "tier": "S",
-          "delta": -0.52,
-          "avgRank": 4.6,
-          "sampleCount": 373,
+          "delta": -0.57,
+          "avgRank": 4.55,
+          "sampleCount": 403,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.71,
-          "avgRank": 4.37,
-          "sampleCount": 89,
+          "delta": -0.69,
+          "avgRank": 4.38,
+          "sampleCount": 99,
           "source": "datatft"
         }
       ],
       "artifacts": [
         {
+          "equipId": 30006,
+          "category": "aoen",
+          "tier": "S",
+          "delta": -1.05,
+          "avgRank": 4.02,
+          "sampleCount": 51,
+          "source": "datatft"
+        },
+        {
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 4.61,
-          "sampleCount": 96,
+          "delta": -0.52,
+          "avgRank": 4.55,
+          "sampleCount": 105,
           "source": "datatft"
         }
       ],
@@ -11102,9 +10969,9 @@
           "equipId": 1581,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.38,
-          "avgRank": 4.69,
-          "sampleCount": 51,
+          "delta": -0.39,
+          "avgRank": 4.67,
+          "sampleCount": 52,
           "source": "datatft"
         }
       ],
@@ -11113,9 +10980,9 @@
           "equipId": 33071,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.12,
-          "avgRank": 3.96,
-          "sampleCount": 51,
+          "delta": -1.02,
+          "avgRank": 4.05,
+          "sampleCount": 57,
           "source": "datatft"
         }
       ]
@@ -11129,7 +10996,7 @@
           "tier": "S",
           "delta": -0.35,
           "avgRank": 4.47,
-          "sampleCount": 8813,
+          "sampleCount": 9878,
           "source": "datatft"
         },
         {
@@ -11139,7 +11006,7 @@
           "tier": "S+",
           "delta": -0.55,
           "avgRank": 4.55,
-          "sampleCount": 19993,
+          "sampleCount": 22446,
           "source": "datatft"
         },
         {
@@ -11149,7 +11016,7 @@
           "tier": "S",
           "delta": -0.26,
           "avgRank": 4.56,
-          "sampleCount": 11976,
+          "sampleCount": 13442,
           "source": "datatft"
         },
         {
@@ -11157,8 +11024,8 @@
           "category": "common",
           "tier": "S",
           "delta": -0.17,
-          "avgRank": 4.57,
-          "sampleCount": 5929,
+          "avgRank": 4.58,
+          "sampleCount": 6643,
           "source": "datatft"
         },
         {
@@ -11167,16 +11034,16 @@
           "tier": "S",
           "delta": -0.16,
           "avgRank": 4.59,
-          "sampleCount": 7119,
+          "sampleCount": 7994,
           "source": "datatft"
         },
         {
-          "equipId": 565,
+          "equipId": 610,
           "category": "common",
           "tier": "A",
-          "delta": -3.03,
+          "delta": -3.04,
           "avgRank": 1.46,
-          "sampleCount": 71,
+          "sampleCount": 63,
           "source": "datatft"
         }
       ],
@@ -11185,83 +11052,83 @@
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.71,
-          "avgRank": 4.01,
-          "sampleCount": 574,
+          "delta": -0.69,
+          "avgRank": 4.04,
+          "sampleCount": 640,
           "source": "datatft"
         },
         {
           "equipId": 30018,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.87,
-          "avgRank": 3.85,
-          "sampleCount": 267,
+          "delta": -0.8,
+          "avgRank": 3.91,
+          "sampleCount": 313,
           "source": "datatft"
         },
         {
           "equipId": 32346,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.37,
-          "avgRank": 4.34,
-          "sampleCount": 168,
+          "delta": -0.4,
+          "avgRank": 4.31,
+          "sampleCount": 177,
           "source": "datatft"
         },
         {
           "equipId": 32349,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.35,
-          "avgRank": 4.36,
-          "sampleCount": 83,
+          "delta": -0.3,
+          "avgRank": 4.41,
+          "sampleCount": 92,
           "source": "datatft"
         },
         {
-          "equipId": 20011,
+          "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.23,
-          "avgRank": 4.48,
-          "sampleCount": 149,
+          "delta": -0.29,
+          "avgRank": 4.42,
+          "sampleCount": 260,
           "source": "datatft"
         }
       ],
       "radiants": [
         {
-          "equipId": 1581,
-          "category": "guangming",
-          "tier": "S",
-          "delta": -0.52,
-          "avgRank": 3.92,
-          "sampleCount": 330,
-          "source": "datatft"
-        },
-        {
           "equipId": 31013,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.69,
-          "avgRank": 3.81,
-          "sampleCount": 220,
+          "delta": -0.64,
+          "avgRank": 3.86,
+          "sampleCount": 234,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1581,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.47,
+          "avgRank": 3.96,
+          "sampleCount": 363,
           "source": "datatft"
         },
         {
           "equipId": 1616,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.35,
-          "avgRank": 4.14,
-          "sampleCount": 70,
+          "delta": -0.3,
+          "avgRank": 4.19,
+          "sampleCount": 79,
           "source": "datatft"
         },
         {
           "equipId": 1597,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.33,
-          "avgRank": 4.38,
-          "sampleCount": 269,
+          "delta": -0.28,
+          "avgRank": 4.43,
+          "sampleCount": 309,
           "source": "datatft"
         }
       ],
@@ -11270,36 +11137,36 @@
           "equipId": 33071,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.9,
-          "avgRank": 3.54,
-          "sampleCount": 349,
+          "delta": -0.94,
+          "avgRank": 3.5,
+          "sampleCount": 398,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.76,
-          "avgRank": 3.73,
-          "sampleCount": 59,
+          "delta": -0.62,
+          "avgRank": 3.88,
+          "sampleCount": 65,
           "source": "datatft"
         },
         {
           "equipId": 33057,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 4.41,
-          "sampleCount": 51,
+          "delta": -0.4,
+          "avgRank": 4.31,
+          "sampleCount": 62,
           "source": "datatft"
         },
         {
           "equipId": 33077,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.28,
-          "avgRank": 4.22,
-          "sampleCount": 65,
+          "delta": -0.21,
+          "avgRank": 4.28,
+          "sampleCount": 75,
           "source": "datatft"
         }
       ]
@@ -11345,9 +11212,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.24,
-          "avgRank": 4.98,
-          "sampleCount": 522,
+          "delta": -0.27,
+          "avgRank": 4.97,
+          "sampleCount": 577,
           "source": "datatft"
         },
         {
@@ -11356,8 +11223,8 @@
           "isCore": true,
           "tier": "A",
           "delta": -0.06,
-          "avgRank": 4.99,
-          "sampleCount": 220,
+          "avgRank": 4.98,
+          "sampleCount": 237,
           "source": "datatft"
         },
         {
@@ -11365,42 +11232,52 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.09,
-          "avgRank": 4.95,
-          "sampleCount": 174,
+          "delta": -0.25,
+          "avgRank": 4.98,
+          "sampleCount": 208,
           "source": "datatft"
         },
         {
           "equipId": 31008,
           "category": "common",
           "tier": "A",
-          "delta": -0.18,
-          "avgRank": 5.04,
-          "sampleCount": 394,
+          "delta": -0.2,
+          "avgRank": 5.03,
+          "sampleCount": 430,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "tier": "A",
-          "delta": -0.7,
-          "avgRank": 4.36,
-          "sampleCount": 77,
+          "delta": -0.79,
+          "avgRank": 4.27,
+          "sampleCount": 85,
           "source": "datatft"
         },
         {
           "equipId": 624,
           "category": "common",
           "tier": "A",
-          "delta": -0.62,
-          "avgRank": 4.62,
-          "sampleCount": 446,
+          "delta": -0.65,
+          "avgRank": 4.61,
+          "sampleCount": 480,
           "source": "datatft"
         }
       ],
       "artifacts": [],
       "radiants": [],
-      "emblems": []
+      "emblems": [
+        {
+          "equipId": 33056,
+          "category": "emblem",
+          "tier": "A",
+          "delta": -0.08,
+          "avgRank": 5.14,
+          "sampleCount": 85,
+          "source": "datatft"
+        }
+      ]
     },
     "格雷福斯": {
       "common": [
@@ -11445,7 +11322,7 @@
           "tier": "S+",
           "delta": -0.73,
           "avgRank": 4.05,
-          "sampleCount": 46474,
+          "sampleCount": 52590,
           "source": "datatft"
         },
         {
@@ -11455,7 +11332,7 @@
           "tier": "S",
           "delta": -0.39,
           "avgRank": 4.12,
-          "sampleCount": 30926,
+          "sampleCount": 35149,
           "source": "datatft"
         },
         {
@@ -11463,18 +11340,18 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.35,
-          "avgRank": 4.38,
-          "sampleCount": 16321,
+          "delta": -0.36,
+          "avgRank": 4.37,
+          "sampleCount": 18510,
           "source": "datatft"
         },
         {
           "equipId": 624,
           "category": "common",
           "tier": "S",
-          "delta": -0.43,
-          "avgRank": 4.01,
-          "sampleCount": 14963,
+          "delta": -0.41,
+          "avgRank": 4.02,
+          "sampleCount": 16931,
           "source": "datatft"
         },
         {
@@ -11483,7 +11360,7 @@
           "tier": "S",
           "delta": -0.32,
           "avgRank": 4.41,
-          "sampleCount": 11022,
+          "sampleCount": 12422,
           "source": "datatft"
         },
         {
@@ -11492,7 +11369,7 @@
           "tier": "S",
           "delta": -0.27,
           "avgRank": 4.14,
-          "sampleCount": 14549,
+          "sampleCount": 16437,
           "source": "datatft"
         }
       ],
@@ -11501,36 +11378,36 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.7,
+          "delta": -0.69,
           "avgRank": 3.67,
-          "sampleCount": 619,
+          "sampleCount": 699,
           "source": "datatft"
         },
         {
           "equipId": 20003,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.5,
-          "avgRank": 4.18,
-          "sampleCount": 597,
+          "delta": -0.54,
+          "avgRank": 4.13,
+          "sampleCount": 674,
           "source": "datatft"
         },
         {
           "equipId": 32351,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.32,
-          "avgRank": 4.04,
-          "sampleCount": 429,
+          "delta": -0.3,
+          "avgRank": 4.06,
+          "sampleCount": 473,
           "source": "datatft"
         },
         {
           "equipId": 30016,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.18,
-          "avgRank": 4.18,
-          "sampleCount": 1393,
+          "delta": -0.2,
+          "avgRank": 4.16,
+          "sampleCount": 1573,
           "source": "datatft"
         },
         {
@@ -11539,7 +11416,7 @@
           "tier": "A",
           "delta": -0.12,
           "avgRank": 4.24,
-          "sampleCount": 533,
+          "sampleCount": 607,
           "source": "datatft"
         }
       ],
@@ -11551,34 +11428,34 @@
           "tier": "S",
           "delta": -1.67,
           "avgRank": 3.01,
-          "sampleCount": 780,
+          "sampleCount": 886,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.52,
-          "avgRank": 2.85,
-          "sampleCount": 514,
+          "delta": -1.48,
+          "avgRank": 2.89,
+          "sampleCount": 601,
           "source": "datatft"
         },
         {
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.48,
-          "avgRank": 3.22,
-          "sampleCount": 787,
+          "delta": -1.44,
+          "avgRank": 3.26,
+          "sampleCount": 916,
           "source": "datatft"
         },
         {
-          "equipId": 33064,
+          "equipId": 33072,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.4,
-          "avgRank": 3.29,
-          "sampleCount": 94,
+          "delta": -1.42,
+          "avgRank": 3.27,
+          "sampleCount": 638,
           "source": "datatft"
         }
       ]
@@ -11590,9 +11467,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.04,
-          "avgRank": 4.08,
-          "sampleCount": 7381,
+          "delta": -0.03,
+          "avgRank": 4.1,
+          "sampleCount": 8726,
           "source": "datatft"
         },
         {
@@ -11609,36 +11486,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.4,
-          "avgRank": 3.94,
-          "sampleCount": 19530,
+          "delta": -0.38,
+          "avgRank": 3.96,
+          "sampleCount": 24335,
           "source": "datatft"
         },
         {
           "equipId": 519,
           "category": "common",
           "tier": "S",
-          "delta": -0.58,
-          "avgRank": 3.6,
-          "sampleCount": 4309,
+          "delta": -0.55,
+          "avgRank": 3.64,
+          "sampleCount": 5485,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.35,
+          "delta": -0.36,
           "avgRank": 3.78,
-          "sampleCount": 1918,
+          "sampleCount": 2388,
           "source": "datatft"
         },
         {
           "equipId": 521,
           "category": "common",
           "tier": "A",
-          "delta": -0.24,
-          "avgRank": 3.91,
-          "sampleCount": 4746,
+          "delta": -0.23,
+          "avgRank": 3.92,
+          "sampleCount": 5800,
           "source": "datatft"
         }
       ],
@@ -11647,45 +11524,45 @@
           "equipId": 20009,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.49,
-          "avgRank": 3.63,
-          "sampleCount": 842,
-          "source": "datatft"
-        },
-        {
-          "equipId": 30004,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.27,
-          "avgRank": 3.85,
-          "sampleCount": 312,
-          "source": "datatft"
-        },
-        {
-          "equipId": 30009,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.2,
-          "avgRank": 3.91,
-          "sampleCount": 739,
+          "delta": -0.5,
+          "avgRank": 3.64,
+          "sampleCount": 1046,
           "source": "datatft"
         },
         {
           "equipId": 20002,
           "category": "aoen",
           "tier": "A",
+          "delta": -0.19,
+          "avgRank": 3.93,
+          "sampleCount": 463,
+          "source": "datatft"
+        },
+        {
+          "equipId": 30004,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.18,
+          "avgRank": 3.95,
+          "sampleCount": 382,
+          "source": "datatft"
+        },
+        {
+          "equipId": 30009,
+          "category": "aoen",
+          "tier": "A",
           "delta": -0.17,
-          "avgRank": 3.94,
-          "sampleCount": 381,
+          "avgRank": 3.96,
+          "sampleCount": 899,
           "source": "datatft"
         },
         {
           "equipId": 30007,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.1,
-          "avgRank": 4.01,
-          "sampleCount": 431,
+          "delta": -0.12,
+          "avgRank": 4,
+          "sampleCount": 511,
           "source": "datatft"
         }
       ],
@@ -11694,45 +11571,45 @@
           "equipId": 1521,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.64,
-          "avgRank": 3.48,
-          "sampleCount": 426,
+          "delta": -0.68,
+          "avgRank": 3.45,
+          "sampleCount": 563,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1535,
+          "category": "guangming",
+          "tier": "S",
+          "delta": -0.48,
+          "avgRank": 3.65,
+          "sampleCount": 446,
           "source": "datatft"
         },
         {
           "equipId": 1577,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.2,
-          "avgRank": 3.92,
-          "sampleCount": 724,
+          "delta": -0.22,
+          "avgRank": 3.91,
+          "sampleCount": 910,
           "source": "datatft"
         },
         {
           "equipId": 1551,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.63,
-          "avgRank": 3.49,
-          "sampleCount": 146,
+          "delta": -0.61,
+          "avgRank": 3.52,
+          "sampleCount": 190,
           "source": "datatft"
         },
         {
           "equipId": 1618,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.47,
-          "avgRank": 3.65,
-          "sampleCount": 274,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1535,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.43,
-          "avgRank": 3.68,
-          "sampleCount": 354,
+          "delta": -0.56,
+          "avgRank": 3.57,
+          "sampleCount": 327,
           "source": "datatft"
         }
       ],
@@ -11788,9 +11665,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.14,
-          "avgRank": 5.03,
-          "sampleCount": 607,
+          "delta": -0.21,
+          "avgRank": 5.02,
+          "sampleCount": 695,
           "source": "datatft"
         },
         {
@@ -11806,9 +11683,9 @@
           "equipId": 539,
           "category": "common",
           "tier": "S",
-          "delta": -0.28,
-          "avgRank": 4.9,
-          "sampleCount": 388,
+          "delta": -0.27,
+          "avgRank": 4.94,
+          "sampleCount": 460,
           "source": "datatft"
         },
         {
@@ -11816,8 +11693,8 @@
           "category": "common",
           "tier": "A",
           "delta": -0.24,
-          "avgRank": 4.9,
-          "sampleCount": 154,
+          "avgRank": 4.93,
+          "sampleCount": 175,
           "source": "datatft"
         }
       ],
@@ -11825,10 +11702,10 @@
         {
           "equipId": 20009,
           "category": "aoen",
-          "tier": "S",
-          "delta": -0.22,
-          "avgRank": 4.91,
-          "sampleCount": 64,
+          "tier": "A",
+          "delta": -0.13,
+          "avgRank": 5.03,
+          "sampleCount": 78,
           "source": "datatft"
         }
       ],
@@ -11838,9 +11715,9 @@
           "equipId": 33074,
           "category": "emblem",
           "tier": "S+",
-          "delta": -0.63,
-          "avgRank": 4.54,
-          "sampleCount": 114,
+          "delta": -0.58,
+          "avgRank": 4.61,
+          "sampleCount": 132,
           "source": "datatft"
         }
       ]
@@ -11854,7 +11731,7 @@
           "tier": "S+",
           "delta": -0.76,
           "avgRank": 4.44,
-          "sampleCount": 26636,
+          "sampleCount": 31766,
           "source": "datatft"
         },
         {
@@ -11862,9 +11739,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.83,
-          "avgRank": 4.33,
-          "sampleCount": 23507,
+          "delta": -0.82,
+          "avgRank": 4.34,
+          "sampleCount": 28891,
           "source": "datatft"
         },
         {
@@ -11872,9 +11749,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.44,
-          "avgRank": 4.54,
-          "sampleCount": 24618,
+          "delta": -0.43,
+          "avgRank": 4.53,
+          "sampleCount": 29122,
           "source": "datatft"
         },
         {
@@ -11891,16 +11768,16 @@
           "tier": "S",
           "delta": -0.17,
           "avgRank": 4.42,
-          "sampleCount": 7871,
+          "sampleCount": 9219,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.6,
+          "delta": -0.61,
           "avgRank": 3.61,
-          "sampleCount": 779,
+          "sampleCount": 851,
           "source": "datatft"
         }
       ],
@@ -11909,36 +11786,36 @@
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.62,
-          "avgRank": 3.94,
-          "sampleCount": 593,
+          "delta": -0.6,
+          "avgRank": 3.97,
+          "sampleCount": 685,
           "source": "datatft"
         },
         {
           "equipId": 20011,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.32,
-          "avgRank": 3.88,
-          "sampleCount": 169,
+          "delta": -0.23,
+          "avgRank": 4.49,
+          "sampleCount": 241,
           "source": "datatft"
         },
         {
           "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.27,
-          "avgRank": 4.29,
-          "sampleCount": 118,
+          "delta": -0.19,
+          "avgRank": 4.37,
+          "sampleCount": 141,
           "source": "datatft"
         },
         {
           "equipId": 31007,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.17,
-          "avgRank": 4.04,
-          "sampleCount": 205,
+          "delta": -0.18,
+          "avgRank": 4.03,
+          "sampleCount": 233,
           "source": "datatft"
         }
       ],
@@ -11947,9 +11824,9 @@
           "equipId": 1597,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.65,
-          "avgRank": 3.9,
-          "sampleCount": 186,
+          "delta": -0.66,
+          "avgRank": 3.91,
+          "sampleCount": 212,
           "source": "datatft"
         },
         {
@@ -11957,26 +11834,26 @@
           "category": "guangming",
           "tier": "A",
           "delta": -0.31,
-          "avgRank": 4.24,
-          "sampleCount": 108,
+          "avgRank": 4.25,
+          "sampleCount": 120,
           "source": "datatft"
         },
         {
           "equipId": 1618,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.19,
-          "avgRank": 4.53,
-          "sampleCount": 424,
+          "delta": -0.12,
+          "avgRank": 4.59,
+          "sampleCount": 477,
           "source": "datatft"
         },
         {
           "equipId": 1581,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.15,
-          "avgRank": 4.05,
-          "sampleCount": 306,
+          "delta": -0.09,
+          "avgRank": 4.47,
+          "sampleCount": 386,
           "source": "datatft"
         },
         {
@@ -11994,18 +11871,18 @@
           "equipId": 33071,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.84,
-          "avgRank": 3.37,
-          "sampleCount": 280,
+          "delta": -0.86,
+          "avgRank": 3.36,
+          "sampleCount": 319,
           "source": "datatft"
         },
         {
           "equipId": 33075,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.41,
-          "avgRank": 3.8,
-          "sampleCount": 85,
+          "delta": -0.39,
+          "avgRank": 3.83,
+          "sampleCount": 98,
           "source": "datatft"
         }
       ]
@@ -12019,7 +11896,7 @@
           "tier": "S",
           "delta": -0.41,
           "avgRank": 4.12,
-          "sampleCount": 27647,
+          "sampleCount": 31467,
           "source": "datatft"
         },
         {
@@ -12028,8 +11905,8 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.52,
-          "avgRank": 4.05,
-          "sampleCount": 26814,
+          "avgRank": 4.04,
+          "sampleCount": 30373,
           "source": "datatft"
         },
         {
@@ -12037,27 +11914,18 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.66,
-          "avgRank": 4.17,
-          "sampleCount": 55704,
+          "delta": -0.67,
+          "avgRank": 4.16,
+          "sampleCount": 63284,
           "source": "datatft"
         },
         {
           "equipId": 611,
           "category": "common",
           "tier": "A",
-          "delta": -0.41,
+          "delta": -0.4,
           "avgRank": 4.02,
-          "sampleCount": 3782,
-          "source": "datatft"
-        },
-        {
-          "equipId": 620,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.46,
-          "avgRank": 4.03,
-          "sampleCount": 14764,
+          "sampleCount": 4295,
           "source": "datatft"
         },
         {
@@ -12066,7 +11934,16 @@
           "tier": "S",
           "delta": -0.46,
           "avgRank": 4.02,
-          "sampleCount": 14095,
+          "sampleCount": 16000,
+          "source": "datatft"
+        },
+        {
+          "equipId": 620,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.45,
+          "avgRank": 4.03,
+          "sampleCount": 16867,
           "source": "datatft"
         }
       ],
@@ -12075,45 +11952,45 @@
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.88,
-          "avgRank": 3.55,
-          "sampleCount": 2034,
-          "source": "datatft"
-        },
-        {
-          "equipId": 20011,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.5,
-          "avgRank": 3.9,
-          "sampleCount": 266,
+          "delta": -0.89,
+          "avgRank": 3.54,
+          "sampleCount": 2350,
           "source": "datatft"
         },
         {
           "equipId": 32346,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.47,
+          "delta": -0.46,
           "avgRank": 3.94,
-          "sampleCount": 253,
+          "sampleCount": 285,
+          "source": "datatft"
+        },
+        {
+          "equipId": 20011,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.45,
+          "avgRank": 3.96,
+          "sampleCount": 291,
           "source": "datatft"
         },
         {
           "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.37,
-          "avgRank": 4.04,
-          "sampleCount": 534,
+          "delta": -0.4,
+          "avgRank": 4.01,
+          "sampleCount": 625,
           "source": "datatft"
         },
         {
           "equipId": 32349,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.35,
-          "avgRank": 4.05,
-          "sampleCount": 303,
+          "delta": -0.38,
+          "avgRank": 4.02,
+          "sampleCount": 347,
           "source": "datatft"
         }
       ],
@@ -12122,27 +11999,18 @@
           "equipId": 1597,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.31,
-          "avgRank": 4.1,
-          "sampleCount": 530,
+          "delta": -0.32,
+          "avgRank": 4.09,
+          "sampleCount": 608,
           "source": "datatft"
         },
         {
           "equipId": 31013,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.13,
-          "avgRank": 4.27,
-          "sampleCount": 364,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1581,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.01,
-          "avgRank": 4.39,
-          "sampleCount": 603,
+          "delta": -0.23,
+          "avgRank": 4.18,
+          "sampleCount": 427,
           "source": "datatft"
         }
       ],
@@ -12151,18 +12019,18 @@
           "equipId": 33056,
           "category": "emblem",
           "tier": "A",
-          "delta": -1.8,
-          "avgRank": 2.61,
-          "sampleCount": 54,
+          "delta": -1.72,
+          "avgRank": 2.69,
+          "sampleCount": 64,
           "source": "datatft"
         },
         {
           "equipId": 33060,
           "category": "emblem",
           "tier": "A",
-          "delta": -1.51,
+          "delta": -1.5,
           "avgRank": 2.9,
-          "sampleCount": 126,
+          "sampleCount": 143,
           "source": "datatft"
         },
         {
@@ -12170,17 +12038,17 @@
           "category": "emblem",
           "tier": "A",
           "delta": -1.43,
-          "avgRank": 2.97,
-          "sampleCount": 78,
+          "avgRank": 2.98,
+          "sampleCount": 90,
           "source": "datatft"
         },
         {
           "equipId": 33072,
           "category": "emblem",
           "tier": "A",
-          "delta": -1.42,
-          "avgRank": 2.99,
-          "sampleCount": 90,
+          "delta": -1.39,
+          "avgRank": 3.02,
+          "sampleCount": 109,
           "source": "datatft"
         }
       ]
@@ -12225,9 +12093,10 @@
           "equipId": 616,
           "category": "common",
           "isCore": true,
-          "delta": null,
-          "avgRank": null,
-          "sampleCount": 0,
+          "tier": "S",
+          "delta": -0.13,
+          "avgRank": 5.88,
+          "sampleCount": 188,
           "source": "datatft"
         },
         {
@@ -12235,9 +12104,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.29,
-          "avgRank": 5.87,
-          "sampleCount": 130,
+          "delta": -0.16,
+          "avgRank": 5.85,
+          "sampleCount": 145,
           "source": "datatft"
         },
         {
@@ -12252,10 +12121,10 @@
         {
           "equipId": 597,
           "category": "common",
-          "tier": "S",
-          "delta": -0.12,
-          "avgRank": 5.93,
-          "sampleCount": 67,
+          "tier": "A",
+          "delta": -0.04,
+          "avgRank": 5.9,
+          "sampleCount": 70,
           "source": "datatft"
         }
       ],
@@ -12270,9 +12139,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.19,
-          "avgRank": 4.54,
-          "sampleCount": 3262,
+          "delta": -0.2,
+          "avgRank": 4.52,
+          "sampleCount": 3608,
           "source": "datatft"
         },
         {
@@ -12280,9 +12149,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.46,
-          "avgRank": 4.28,
-          "sampleCount": 2340,
+          "delta": -0.47,
+          "avgRank": 4.27,
+          "sampleCount": 2624,
           "source": "datatft"
         },
         {
@@ -12292,7 +12161,7 @@
           "tier": "A",
           "delta": -0.67,
           "avgRank": 4.06,
-          "sampleCount": 504,
+          "sampleCount": 562,
           "source": "datatft"
         },
         {
@@ -12301,25 +12170,25 @@
           "tier": "S",
           "delta": -0.42,
           "avgRank": 4.35,
-          "sampleCount": 5702,
-          "source": "datatft"
-        },
-        {
-          "equipId": 619,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.68,
-          "avgRank": 4.05,
-          "sampleCount": 1006,
+          "sampleCount": 6608,
           "source": "datatft"
         },
         {
           "equipId": 610,
           "category": "common",
           "tier": "A",
-          "delta": -0.64,
-          "avgRank": 4.09,
-          "sampleCount": 666,
+          "delta": -0.63,
+          "avgRank": 4.1,
+          "sampleCount": 756,
+          "source": "datatft"
+        },
+        {
+          "equipId": 619,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.62,
+          "avgRank": 4.11,
+          "sampleCount": 1134,
           "source": "datatft"
         }
       ],
@@ -12327,12 +12196,21 @@
       "radiants": [],
       "emblems": [
         {
+          "equipId": 33064,
+          "category": "emblem",
+          "tier": "A",
+          "delta": -0.44,
+          "avgRank": 4.27,
+          "sampleCount": 51,
+          "source": "datatft"
+        },
+        {
           "equipId": 33072,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 4.42,
-          "sampleCount": 409,
+          "delta": -0.28,
+          "avgRank": 4.44,
+          "sampleCount": 479,
           "source": "datatft"
         }
       ]
@@ -12344,9 +12222,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.17,
-          "avgRank": 5.91,
-          "sampleCount": 101,
+          "delta": -0.19,
+          "avgRank": 5.81,
+          "sampleCount": 117,
           "source": "datatft"
         },
         {
@@ -12354,18 +12232,19 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 5.8,
-          "sampleCount": 142,
+          "delta": -0.39,
+          "avgRank": 5.75,
+          "sampleCount": 161,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "isCore": true,
-          "delta": null,
-          "avgRank": null,
-          "sampleCount": 0,
+          "tier": "A",
+          "delta": -0.05,
+          "avgRank": 5.9,
+          "sampleCount": 98,
           "source": "datatft"
         },
         {
@@ -12380,18 +12259,18 @@
           "equipId": 567,
           "category": "common",
           "tier": "S",
-          "delta": -0.73,
-          "avgRank": 5.43,
-          "sampleCount": 53,
+          "delta": -0.58,
+          "avgRank": 5.47,
+          "sampleCount": 62,
           "source": "datatft"
         },
         {
           "equipId": 619,
           "category": "common",
           "tier": "S",
-          "delta": -0.35,
-          "avgRank": 5.76,
-          "sampleCount": 71,
+          "delta": -0.45,
+          "avgRank": 5.6,
+          "sampleCount": 80,
           "source": "datatft"
         }
       ],
@@ -12406,9 +12285,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.58,
-          "avgRank": 4.05,
-          "sampleCount": 6856,
+          "delta": -0.56,
+          "avgRank": 4.07,
+          "sampleCount": 7646,
           "source": "datatft"
         },
         {
@@ -12416,9 +12295,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.38,
-          "avgRank": 4.15,
-          "sampleCount": 4977,
+          "delta": -0.35,
+          "avgRank": 4.17,
+          "sampleCount": 5540,
           "source": "datatft"
         },
         {
@@ -12426,18 +12305,18 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.55,
+          "delta": -0.54,
           "avgRank": 3.92,
-          "sampleCount": 1068,
+          "sampleCount": 1187,
           "source": "datatft"
         },
         {
           "equipId": 551,
           "category": "common",
           "tier": "S",
-          "delta": -0.35,
-          "avgRank": 4.15,
-          "sampleCount": 3711,
+          "delta": -0.33,
+          "avgRank": 4.16,
+          "sampleCount": 4111,
           "source": "datatft"
         },
         {
@@ -12445,17 +12324,17 @@
           "category": "common",
           "tier": "S",
           "delta": -0.56,
-          "avgRank": 3.93,
-          "sampleCount": 2115,
+          "avgRank": 3.94,
+          "sampleCount": 2349,
           "source": "datatft"
         },
         {
           "equipId": 519,
           "category": "common",
           "tier": "S",
-          "delta": -0.53,
-          "avgRank": 3.97,
-          "sampleCount": 2649,
+          "delta": -0.52,
+          "avgRank": 3.98,
+          "sampleCount": 2915,
           "source": "datatft"
         }
       ],
@@ -12464,38 +12343,29 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.75,
-          "avgRank": 3.69,
-          "sampleCount": 189,
+          "delta": -0.67,
+          "avgRank": 3.77,
+          "sampleCount": 218,
           "source": "datatft"
         },
         {
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.16,
-          "avgRank": 4.28,
-          "sampleCount": 101,
+          "delta": -0.22,
+          "avgRank": 4.21,
+          "sampleCount": 109,
           "source": "datatft"
         }
       ],
       "radiants": [
         {
-          "equipId": 1535,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.25,
-          "avgRank": 4.19,
-          "sampleCount": 54,
-          "source": "datatft"
-        },
-        {
           "equipId": 1521,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.18,
-          "avgRank": 4.26,
-          "sampleCount": 58,
+          "delta": -0.31,
+          "avgRank": 4.12,
+          "sampleCount": 66,
           "source": "datatft"
         }
       ],
@@ -12504,36 +12374,27 @@
           "equipId": 33061,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.07,
-          "avgRank": 4.38,
-          "sampleCount": 3220,
+          "delta": -0.08,
+          "avgRank": 4.37,
+          "sampleCount": 3572,
           "source": "datatft"
         },
         {
           "equipId": 33067,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.56,
-          "avgRank": 3.87,
-          "sampleCount": 78,
+          "delta": -0.65,
+          "avgRank": 3.79,
+          "sampleCount": 84,
           "source": "datatft"
         },
         {
           "equipId": 33068,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.36,
-          "avgRank": 4.08,
-          "sampleCount": 197,
-          "source": "datatft"
-        },
-        {
-          "equipId": 33073,
-          "category": "emblem",
-          "tier": "A",
-          "delta": -0.14,
-          "avgRank": 4.29,
-          "sampleCount": 58,
+          "delta": -0.34,
+          "avgRank": 4.09,
+          "sampleCount": 213,
           "source": "datatft"
         }
       ]
@@ -12732,9 +12593,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.05,
-          "avgRank": 4.61,
-          "sampleCount": 919,
+          "delta": -0.04,
+          "avgRank": 4.58,
+          "sampleCount": 1048,
           "source": "datatft"
         },
         {
@@ -12742,36 +12603,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.23,
-          "avgRank": 4.48,
-          "sampleCount": 632,
-          "source": "datatft"
-        },
-        {
-          "equipId": 31010,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.46,
-          "avgRank": 4.2,
-          "sampleCount": 66,
-          "source": "datatft"
-        },
-        {
-          "equipId": 624,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.33,
-          "avgRank": 4.34,
-          "sampleCount": 204,
+          "delta": -0.15,
+          "avgRank": 4.5,
+          "sampleCount": 713,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.32,
-          "avgRank": 4.34,
-          "sampleCount": 117,
+          "delta": -0.45,
+          "avgRank": 4.18,
+          "sampleCount": 140,
+          "source": "datatft"
+        },
+        {
+          "equipId": 624,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.44,
+          "avgRank": 4.2,
+          "sampleCount": 235,
+          "source": "datatft"
+        },
+        {
+          "equipId": 31010,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.33,
+          "avgRank": 4.29,
+          "sampleCount": 77,
           "source": "datatft"
         }
       ],
@@ -12780,9 +12641,9 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.86,
-          "avgRank": 3.82,
-          "sampleCount": 91,
+          "delta": -0.85,
+          "avgRank": 3.79,
+          "sampleCount": 111,
           "source": "datatft"
         }
       ],
@@ -12792,9 +12653,9 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.92,
-          "avgRank": 3.75,
-          "sampleCount": 52,
+          "delta": -1.1,
+          "avgRank": 3.53,
+          "sampleCount": 64,
           "source": "datatft"
         }
       ]
@@ -12848,9 +12709,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -1.19,
-          "avgRank": 3.88,
-          "sampleCount": 1673,
+          "delta": -1.09,
+          "avgRank": 3.91,
+          "sampleCount": 1898,
           "source": "datatft"
         },
         {
@@ -12858,9 +12719,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -1.18,
-          "avgRank": 3.71,
-          "sampleCount": 1133,
+          "delta": -1.16,
+          "avgRank": 3.69,
+          "sampleCount": 1287,
           "source": "datatft"
         },
         {
@@ -12868,36 +12729,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -1.02,
+          "delta": -1.05,
           "avgRank": 2.04,
-          "sampleCount": 704,
+          "sampleCount": 807,
           "source": "datatft"
         },
         {
           "equipId": 31012,
           "category": "common",
           "tier": "S",
-          "delta": -1.46,
-          "avgRank": 2.86,
-          "sampleCount": 3812,
+          "delta": -1.45,
+          "avgRank": 2.87,
+          "sampleCount": 4497,
           "source": "datatft"
         },
         {
           "equipId": 609,
           "category": "common",
           "tier": "S",
-          "delta": -1.65,
-          "avgRank": 2.52,
-          "sampleCount": 1114,
+          "delta": -1.64,
+          "avgRank": 2.54,
+          "sampleCount": 1302,
           "source": "datatft"
         },
         {
           "equipId": 625,
           "category": "common",
           "tier": "S",
-          "delta": -1.64,
-          "avgRank": 2.53,
-          "sampleCount": 1122,
+          "delta": -1.61,
+          "avgRank": 2.57,
+          "sampleCount": 1305,
           "source": "datatft"
         }
       ],
@@ -12906,57 +12767,76 @@
           "equipId": 20017,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.77,
-          "avgRank": 2.18,
-          "sampleCount": 106,
+          "delta": -0.85,
+          "avgRank": 2.13,
+          "sampleCount": 131,
+          "source": "datatft"
+        },
+        {
+          "equipId": 30020,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -1.81,
+          "avgRank": 2.3,
+          "sampleCount": 50,
           "source": "datatft"
         },
         {
           "equipId": 31007,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.39,
-          "avgRank": 3.72,
-          "sampleCount": 53,
+          "delta": -0.43,
+          "avgRank": 3.68,
+          "sampleCount": 60,
           "source": "datatft"
         }
       ],
-      "radiants": [],
+      "radiants": [
+        {
+          "equipId": 1597,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -1.17,
+          "avgRank": 2.94,
+          "sampleCount": 50,
+          "source": "datatft"
+        }
+      ],
       "emblems": [
         {
           "equipId": 33071,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.27,
-          "avgRank": 1.69,
-          "sampleCount": 113,
+          "delta": -1.29,
+          "avgRank": 1.7,
+          "sampleCount": 129,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.15,
-          "avgRank": 1.8,
-          "sampleCount": 70,
-          "source": "datatft"
-        },
-        {
-          "equipId": 33075,
-          "category": "emblem",
-          "tier": "S",
-          "delta": -1.08,
-          "avgRank": 1.89,
-          "sampleCount": 177,
+          "delta": -1.19,
+          "avgRank": 1.78,
+          "sampleCount": 82,
           "source": "datatft"
         },
         {
           "equipId": 33060,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.06,
-          "avgRank": 1.89,
-          "sampleCount": 63,
+          "delta": -1.17,
+          "avgRank": 1.8,
+          "sampleCount": 81,
+          "source": "datatft"
+        },
+        {
+          "equipId": 33075,
+          "category": "emblem",
+          "tier": "S",
+          "delta": -1.04,
+          "avgRank": 1.95,
+          "sampleCount": 199,
           "source": "datatft"
         }
       ]
@@ -13002,9 +12882,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.28,
+          "delta": -0.27,
           "avgRank": 4.56,
-          "sampleCount": 21219,
+          "sampleCount": 23716,
           "source": "datatft"
         },
         {
@@ -13014,7 +12894,7 @@
           "tier": "S",
           "delta": -0.18,
           "avgRank": 4.49,
-          "sampleCount": 8856,
+          "sampleCount": 9896,
           "source": "datatft"
         },
         {
@@ -13022,36 +12902,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.09,
+          "delta": -0.1,
           "avgRank": 4.55,
-          "sampleCount": 10498,
+          "sampleCount": 11691,
           "source": "datatft"
         },
         {
           "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.48,
-          "avgRank": 4.15,
-          "sampleCount": 1071,
-          "source": "datatft"
-        },
-        {
-          "equipId": 613,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.31,
-          "avgRank": 4.3,
-          "sampleCount": 555,
+          "delta": -0.45,
+          "avgRank": 4.17,
+          "sampleCount": 1206,
           "source": "datatft"
         },
         {
           "equipId": 609,
           "category": "common",
           "tier": "A",
+          "delta": -0.28,
+          "avgRank": 4.34,
+          "sampleCount": 2113,
+          "source": "datatft"
+        },
+        {
+          "equipId": 613,
+          "category": "common",
+          "tier": "A",
           "delta": -0.26,
-          "avgRank": 4.36,
-          "sampleCount": 1910,
+          "avgRank": 4.35,
+          "sampleCount": 637,
           "source": "datatft"
         }
       ],
@@ -13060,36 +12940,36 @@
           "equipId": 32345,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.54,
-          "avgRank": 4.07,
-          "sampleCount": 189,
+          "delta": -0.45,
+          "avgRank": 4.16,
+          "sampleCount": 217,
           "source": "datatft"
         },
         {
           "equipId": 32346,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.34,
-          "avgRank": 4.26,
-          "sampleCount": 114,
+          "delta": -0.28,
+          "avgRank": 4.32,
+          "sampleCount": 124,
           "source": "datatft"
         },
         {
           "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.2,
-          "avgRank": 4.41,
-          "sampleCount": 209,
+          "delta": -0.19,
+          "avgRank": 4.42,
+          "sampleCount": 227,
           "source": "datatft"
         },
         {
           "equipId": 32349,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.17,
-          "avgRank": 4.44,
-          "sampleCount": 124,
+          "delta": -0.19,
+          "avgRank": 4.42,
+          "sampleCount": 134,
           "source": "datatft"
         }
       ],
@@ -13098,9 +12978,9 @@
           "equipId": 1581,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.09,
+          "delta": -0.1,
           "avgRank": 4.51,
-          "sampleCount": 476,
+          "sampleCount": 522,
           "source": "datatft"
         }
       ],
@@ -13108,10 +12988,10 @@
         {
           "equipId": 33070,
           "category": "emblem",
-          "tier": "S",
-          "delta": -1.61,
-          "avgRank": 3,
-          "sampleCount": 82,
+          "tier": "A",
+          "delta": -1.57,
+          "avgRank": 3.04,
+          "sampleCount": 90,
           "source": "datatft"
         }
       ]
@@ -13157,9 +13037,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.42,
-          "avgRank": 5.54,
-          "sampleCount": 8391,
+          "delta": -0.51,
+          "avgRank": 5.56,
+          "sampleCount": 9921,
           "source": "datatft"
         },
         {
@@ -13167,9 +13047,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.23,
-          "avgRank": 3.98,
-          "sampleCount": 13924,
+          "delta": -0.28,
+          "avgRank": 5.73,
+          "sampleCount": 16808,
           "source": "datatft"
         },
         {
@@ -13177,36 +13057,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.62,
-          "avgRank": 5.57,
-          "sampleCount": 22417,
+          "delta": -0.67,
+          "avgRank": 5.63,
+          "sampleCount": 27015,
           "source": "datatft"
         },
         {
           "equipId": 519,
           "category": "common",
           "tier": "S",
-          "delta": -0.51,
-          "avgRank": 3.66,
-          "sampleCount": 4171,
+          "delta": -0.52,
+          "avgRank": 3.67,
+          "sampleCount": 5230,
           "source": "datatft"
         },
         {
           "equipId": 618,
           "category": "common",
           "tier": "S",
-          "delta": -0.33,
-          "avgRank": 3.85,
-          "sampleCount": 6785,
+          "delta": -0.35,
+          "avgRank": 3.84,
+          "sampleCount": 8258,
           "source": "datatft"
         },
         {
           "equipId": 595,
           "category": "common",
           "tier": "A",
-          "delta": -0.58,
-          "avgRank": 5.27,
-          "sampleCount": 1870,
+          "delta": -0.71,
+          "avgRank": 5.24,
+          "sampleCount": 2267,
           "source": "datatft"
         }
       ],
@@ -13215,92 +13095,92 @@
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.28,
-          "avgRank": 3.84,
-          "sampleCount": 967,
-          "source": "datatft"
-        },
-        {
-          "equipId": 20002,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.17,
-          "avgRank": 3.94,
-          "sampleCount": 492,
+          "delta": -0.25,
+          "avgRank": 3.89,
+          "sampleCount": 1151,
           "source": "datatft"
         },
         {
           "equipId": 30004,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.15,
-          "avgRank": 3.97,
-          "sampleCount": 208,
+          "delta": -0.14,
+          "avgRank": 3.98,
+          "sampleCount": 266,
+          "source": "datatft"
+        },
+        {
+          "equipId": 20002,
+          "category": "aoen",
+          "tier": "A",
+          "delta": -0.13,
+          "avgRank": 3.99,
+          "sampleCount": 578,
           "source": "datatft"
         },
         {
           "equipId": 20004,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.1,
-          "avgRank": 4.01,
-          "sampleCount": 1139,
+          "delta": -0.08,
+          "avgRank": 4.05,
+          "sampleCount": 1390,
           "source": "datatft"
         },
         {
           "equipId": 30007,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.04,
-          "avgRank": 4.07,
-          "sampleCount": 370,
+          "delta": -0.08,
+          "avgRank": 4.04,
+          "sampleCount": 432,
           "source": "datatft"
         }
       ],
       "radiants": [
         {
-          "equipId": 1521,
+          "equipId": 1577,
           "category": "guangming",
-          "tier": "A",
-          "delta": -0.57,
-          "avgRank": 3.54,
-          "sampleCount": 243,
+          "tier": "S+",
+          "delta": -1.93,
+          "avgRank": 4.06,
+          "sampleCount": 588,
           "source": "datatft"
         },
         {
           "equipId": 1551,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.55,
+          "delta": -0.57,
           "avgRank": 3.56,
-          "sampleCount": 91,
+          "sampleCount": 102,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1521,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.54,
+          "avgRank": 3.58,
+          "sampleCount": 286,
           "source": "datatft"
         },
         {
           "equipId": 1519,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.43,
-          "avgRank": 3.68,
-          "sampleCount": 133,
+          "delta": -0.5,
+          "avgRank": 3.63,
+          "sampleCount": 148,
           "source": "datatft"
         },
         {
-          "equipId": 1535,
+          "equipId": 1617,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.34,
-          "avgRank": 3.77,
-          "sampleCount": 282,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1577,
-          "category": "guangming",
-          "tier": "A",
-          "delta": -0.17,
-          "avgRank": 3.94,
-          "sampleCount": 489,
+          "delta": -0.44,
+          "avgRank": 3.69,
+          "sampleCount": 54,
           "source": "datatft"
         }
       ],
@@ -13309,9 +13189,9 @@
           "equipId": 33074,
           "category": "emblem",
           "tier": "S+",
-          "delta": -0.66,
-          "avgRank": 5.21,
-          "sampleCount": 89,
+          "delta": -0.72,
+          "avgRank": 5.24,
+          "sampleCount": 97,
           "source": "datatft"
         }
       ]
@@ -13334,7 +13214,7 @@
           "tier": "S",
           "delta": -0.33,
           "avgRank": 4.31,
-          "sampleCount": 61767,
+          "sampleCount": 70011,
           "source": "datatft"
         },
         {
@@ -13344,7 +13224,7 @@
           "tier": "A",
           "delta": -0.13,
           "avgRank": 4.3,
-          "sampleCount": 20337,
+          "sampleCount": 22971,
           "source": "datatft"
         },
         {
@@ -13352,17 +13232,17 @@
           "category": "common",
           "tier": "S",
           "delta": -0.39,
-          "avgRank": 4.09,
-          "sampleCount": 15776,
+          "avgRank": 4.08,
+          "sampleCount": 17837,
           "source": "datatft"
         },
         {
           "equipId": 555,
           "category": "common",
           "tier": "A",
-          "delta": -0.27,
+          "delta": -0.26,
           "avgRank": 4.15,
-          "sampleCount": 3703,
+          "sampleCount": 4165,
           "source": "datatft"
         },
         {
@@ -13371,7 +13251,7 @@
           "tier": "A",
           "delta": -0.2,
           "avgRank": 4.23,
-          "sampleCount": 11688,
+          "sampleCount": 13263,
           "source": "datatft"
         }
       ],
@@ -13382,43 +13262,43 @@
           "tier": "S+",
           "delta": -0.92,
           "avgRank": 3.58,
-          "sampleCount": 9146,
+          "sampleCount": 10407,
           "source": "datatft"
         },
         {
           "equipId": 31005,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.4,
-          "avgRank": 4.01,
-          "sampleCount": 2148,
+          "delta": -0.41,
+          "avgRank": 4,
+          "sampleCount": 2432,
           "source": "datatft"
         },
         {
           "equipId": 30002,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.68,
-          "avgRank": 3.73,
-          "sampleCount": 207,
+          "delta": -0.66,
+          "avgRank": 3.75,
+          "sampleCount": 235,
           "source": "datatft"
         },
         {
           "equipId": 31004,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.2,
-          "avgRank": 4.21,
-          "sampleCount": 1898,
+          "delta": -0.18,
+          "avgRank": 4.22,
+          "sampleCount": 2133,
           "source": "datatft"
         },
         {
           "equipId": 30021,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.11,
-          "avgRank": 4.3,
-          "sampleCount": 672,
+          "delta": -0.14,
+          "avgRank": 4.27,
+          "sampleCount": 742,
           "source": "datatft"
         }
       ],
@@ -13427,9 +13307,9 @@
           "equipId": 1521,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.56,
-          "avgRank": 3.85,
-          "sampleCount": 1483,
+          "delta": -0.52,
+          "avgRank": 3.89,
+          "sampleCount": 1671,
           "source": "datatft"
         },
         {
@@ -13438,34 +13318,34 @@
           "tier": "S",
           "delta": -0.43,
           "avgRank": 3.99,
-          "sampleCount": 1737,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1553,
-          "category": "guangming",
-          "tier": "S",
-          "delta": -0.41,
-          "avgRank": 4,
-          "sampleCount": 1716,
+          "sampleCount": 1981,
           "source": "datatft"
         },
         {
           "equipId": 1565,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.39,
-          "avgRank": 4.02,
-          "sampleCount": 1692,
+          "delta": -0.41,
+          "avgRank": 4,
+          "sampleCount": 1908,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1553,
+          "category": "guangming",
+          "tier": "S",
+          "delta": -0.4,
+          "avgRank": 4.01,
+          "sampleCount": 1954,
           "source": "datatft"
         },
         {
           "equipId": 1555,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.21,
-          "avgRank": 4.2,
-          "sampleCount": 260,
+          "delta": -0.25,
+          "avgRank": 4.15,
+          "sampleCount": 299,
           "source": "datatft"
         }
       ],
@@ -13474,36 +13354,36 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.29,
-          "avgRank": 3.13,
-          "sampleCount": 736,
+          "delta": -1.28,
+          "avgRank": 3.14,
+          "sampleCount": 829,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.52,
-          "avgRank": 3.89,
-          "sampleCount": 99,
+          "delta": -0.6,
+          "avgRank": 3.81,
+          "sampleCount": 115,
           "source": "datatft"
         },
         {
           "equipId": 33068,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.5,
-          "avgRank": 3.9,
-          "sampleCount": 297,
+          "delta": -0.52,
+          "avgRank": 3.88,
+          "sampleCount": 333,
           "source": "datatft"
         },
         {
           "equipId": 33065,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.06,
+          "delta": -0.05,
           "avgRank": 4.35,
-          "sampleCount": 511,
+          "sampleCount": 576,
           "source": "datatft"
         }
       ]
@@ -13551,7 +13431,7 @@
           "tier": "S",
           "delta": -0.11,
           "avgRank": 4.78,
-          "sampleCount": 14218,
+          "sampleCount": 15485,
           "source": "datatft"
         },
         {
@@ -13560,8 +13440,8 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.08,
-          "avgRank": 4.77,
-          "sampleCount": 9694,
+          "avgRank": 4.78,
+          "sampleCount": 10583,
           "source": "datatft"
         },
         {
@@ -13570,64 +13450,55 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.3,
-          "avgRank": 4.61,
-          "sampleCount": 7104,
+          "avgRank": 4.62,
+          "sampleCount": 7705,
           "source": "datatft"
         },
         {
           "equipId": 616,
           "category": "common",
           "tier": "S",
-          "delta": -0.14,
+          "delta": -0.15,
           "avgRank": 4.72,
-          "sampleCount": 7160,
+          "sampleCount": 7823,
           "source": "datatft"
         },
         {
           "equipId": 611,
           "category": "common",
           "tier": "A",
-          "delta": -1.11,
-          "avgRank": 3.72,
-          "sampleCount": 201,
+          "delta": -1.04,
+          "avgRank": 3.79,
+          "sampleCount": 214,
           "source": "datatft"
         },
         {
-          "equipId": 609,
+          "equipId": 579,
           "category": "common",
           "tier": "A",
-          "delta": -0.57,
-          "avgRank": 4.27,
-          "sampleCount": 1151,
+          "delta": -0.56,
+          "avgRank": 4.29,
+          "sampleCount": 953,
           "source": "datatft"
         }
       ],
       "artifacts": [
         {
-          "equipId": 20017,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.38,
-          "avgRank": 4.44,
-          "sampleCount": 460,
-          "source": "datatft"
-        },
-        {
           "equipId": 30020,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.38,
-          "avgRank": 4.44,
-          "sampleCount": 184,
+          "delta": -0.42,
+          "avgRank": 4.41,
+          "sampleCount": 200,
           "source": "datatft"
         },
         {
-          "equipId": 31007,
+          "equipId": 20017,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.07,
-          "avgRank": 4.75,
-          "sampleCount": 208,
+          "delta": -0.4,
+          "avgRank": 4.43,
+          "sampleCount": 503,
           "source": "datatft"
         }
       ],
@@ -13637,17 +13508,17 @@
           "category": "guangming",
           "tier": "A",
           "delta": -0.2,
-          "avgRank": 4.62,
-          "sampleCount": 69,
+          "avgRank": 4.63,
+          "sampleCount": 76,
           "source": "datatft"
         },
         {
           "equipId": 1597,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.16,
-          "avgRank": 4.66,
-          "sampleCount": 206,
+          "delta": -0.17,
+          "avgRank": 4.65,
+          "sampleCount": 228,
           "source": "datatft"
         }
       ],
@@ -13659,9 +13530,10 @@
           "equipId": 539,
           "category": "common",
           "isCore": true,
-          "delta": null,
-          "avgRank": null,
-          "sampleCount": 0,
+          "tier": "S",
+          "delta": -0.01,
+          "avgRank": 4.83,
+          "sampleCount": 22835,
           "source": "datatft"
         },
         {
@@ -13669,9 +13541,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.12,
-          "avgRank": 4.74,
-          "sampleCount": 6669,
+          "delta": -0.11,
+          "avgRank": 4.75,
+          "sampleCount": 7269,
           "source": "datatft"
         },
         {
@@ -13679,9 +13551,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.02,
-          "avgRank": 4.81,
-          "sampleCount": 16226,
+          "delta": -0.01,
+          "avgRank": 4.82,
+          "sampleCount": 17670,
           "source": "datatft"
         },
         {
@@ -13696,18 +13568,18 @@
           "equipId": 519,
           "category": "common",
           "tier": "S",
-          "delta": -0.22,
+          "delta": -0.23,
           "avgRank": 4.67,
-          "sampleCount": 7298,
+          "sampleCount": 7945,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.06,
-          "avgRank": 4.76,
-          "sampleCount": 879,
+          "delta": -0.08,
+          "avgRank": 4.75,
+          "sampleCount": 970,
           "source": "datatft"
         }
       ],
@@ -13717,17 +13589,17 @@
           "category": "aoen",
           "tier": "S",
           "delta": -0.34,
-          "avgRank": 4.49,
-          "sampleCount": 834,
+          "avgRank": 4.5,
+          "sampleCount": 906,
           "source": "datatft"
         },
         {
           "equipId": 32350,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.38,
-          "avgRank": 4.44,
-          "sampleCount": 61,
+          "delta": -0.29,
+          "avgRank": 4.54,
+          "sampleCount": 67,
           "source": "datatft"
         },
         {
@@ -13735,8 +13607,8 @@
           "category": "aoen",
           "tier": "A",
           "delta": -0.06,
-          "avgRank": 4.76,
-          "sampleCount": 543,
+          "avgRank": 4.77,
+          "sampleCount": 584,
           "source": "datatft"
         }
       ],
@@ -13745,9 +13617,9 @@
           "equipId": 1521,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.64,
-          "avgRank": 4.19,
-          "sampleCount": 434,
+          "delta": -0.63,
+          "avgRank": 4.21,
+          "sampleCount": 470,
           "source": "datatft"
         },
         {
@@ -13755,26 +13627,26 @@
           "category": "guangming",
           "tier": "S",
           "delta": -0.58,
-          "avgRank": 4.25,
-          "sampleCount": 540,
+          "avgRank": 4.26,
+          "sampleCount": 577,
           "source": "datatft"
         },
         {
           "equipId": 1535,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.44,
-          "avgRank": 4.38,
-          "sampleCount": 329,
+          "delta": -0.42,
+          "avgRank": 4.41,
+          "sampleCount": 355,
           "source": "datatft"
         },
         {
           "equipId": 31011,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.35,
-          "avgRank": 4.47,
-          "sampleCount": 383,
+          "delta": -0.38,
+          "avgRank": 4.45,
+          "sampleCount": 416,
           "source": "datatft"
         }
       ],
@@ -13783,9 +13655,9 @@
           "equipId": 33067,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.56,
-          "avgRank": 4.27,
-          "sampleCount": 147,
+          "delta": -0.51,
+          "avgRank": 4.31,
+          "sampleCount": 159,
           "source": "datatft"
         }
       ]
@@ -13799,7 +13671,7 @@
           "tier": "S",
           "delta": -0.06,
           "avgRank": 4.48,
-          "sampleCount": 28339,
+          "sampleCount": 31947,
           "source": "datatft"
         },
         {
@@ -13809,7 +13681,7 @@
           "tier": "S",
           "delta": -0.12,
           "avgRank": 4.48,
-          "sampleCount": 32302,
+          "sampleCount": 36492,
           "source": "datatft"
         },
         {
@@ -13817,9 +13689,9 @@
           "category": "common",
           "isCore": true,
           "tier": "A",
-          "delta": -0.04,
+          "delta": -0.05,
           "avgRank": 4.68,
-          "sampleCount": 9960,
+          "sampleCount": 11200,
           "source": "datatft"
         },
         {
@@ -13828,7 +13700,7 @@
           "tier": "S",
           "delta": -0.18,
           "avgRank": 4.35,
-          "sampleCount": 8241,
+          "sampleCount": 9287,
           "source": "datatft"
         },
         {
@@ -13836,17 +13708,17 @@
           "category": "common",
           "tier": "A",
           "delta": -1.42,
-          "avgRank": 3.02,
-          "sampleCount": 60,
+          "avgRank": 3.01,
+          "sampleCount": 69,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.27,
-          "avgRank": 4.18,
-          "sampleCount": 2281,
+          "delta": -0.26,
+          "avgRank": 4.19,
+          "sampleCount": 2573,
           "source": "datatft"
         }
       ],
@@ -13855,18 +13727,18 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.77,
-          "avgRank": 3.97,
-          "sampleCount": 1187,
+          "delta": -0.78,
+          "avgRank": 3.96,
+          "sampleCount": 1320,
           "source": "datatft"
         },
         {
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.23,
-          "avgRank": 4.48,
-          "sampleCount": 669,
+          "delta": -0.22,
+          "avgRank": 4.5,
+          "sampleCount": 753,
           "source": "datatft"
         }
       ],
@@ -13875,45 +13747,45 @@
           "equipId": 1539,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.68,
-          "avgRank": 4.04,
-          "sampleCount": 578,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1521,
-          "category": "guangming",
-          "tier": "S",
-          "delta": -0.3,
-          "avgRank": 4.41,
-          "sampleCount": 404,
+          "delta": -0.62,
+          "avgRank": 4.1,
+          "sampleCount": 649,
           "source": "datatft"
         },
         {
           "equipId": 1624,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.52,
-          "avgRank": 4.19,
-          "sampleCount": 83,
+          "delta": -0.58,
+          "avgRank": 4.13,
+          "sampleCount": 91,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1521,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.29,
+          "avgRank": 4.42,
+          "sampleCount": 448,
           "source": "datatft"
         },
         {
           "equipId": 1535,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.2,
-          "avgRank": 4.24,
-          "sampleCount": 425,
+          "delta": -0.15,
+          "avgRank": 4.28,
+          "sampleCount": 482,
           "source": "datatft"
         },
         {
-          "equipId": 1551,
+          "equipId": 31011,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.17,
-          "avgRank": 4.54,
-          "sampleCount": 254,
+          "delta": -0.12,
+          "avgRank": 4.59,
+          "sampleCount": 288,
           "source": "datatft"
         }
       ],
@@ -13922,27 +13794,27 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.53,
-          "avgRank": 3.2,
-          "sampleCount": 296,
+          "delta": -1.6,
+          "avgRank": 3.12,
+          "sampleCount": 337,
           "source": "datatft"
         },
         {
           "equipId": 33067,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.8,
-          "avgRank": 3.92,
-          "sampleCount": 96,
+          "delta": -0.88,
+          "avgRank": 3.84,
+          "sampleCount": 104,
           "source": "datatft"
         },
         {
           "equipId": 33068,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.24,
-          "avgRank": 4.19,
-          "sampleCount": 399,
+          "delta": -0.29,
+          "avgRank": 4.15,
+          "sampleCount": 452,
           "source": "datatft"
         }
       ]
@@ -13980,27 +13852,27 @@
           "equipId": 616,
           "category": "common",
           "tier": "S",
-          "delta": -0.22,
-          "avgRank": 4.94,
-          "sampleCount": 296,
+          "delta": -0.3,
+          "avgRank": 4.9,
+          "sampleCount": 343,
           "source": "datatft"
         },
         {
           "equipId": 597,
           "category": "common",
           "tier": "S",
-          "delta": -0.18,
-          "avgRank": 4.99,
-          "sampleCount": 460,
+          "delta": -0.14,
+          "avgRank": 5.04,
+          "sampleCount": 539,
           "source": "datatft"
         },
         {
           "equipId": 609,
           "category": "common",
           "tier": "A",
-          "delta": -0.16,
-          "avgRank": 4.96,
-          "sampleCount": 82,
+          "delta": -0.06,
+          "avgRank": 5.08,
+          "sampleCount": 95,
           "source": "datatft"
         }
       ],
@@ -14011,9 +13883,9 @@
           "equipId": 33059,
           "category": "emblem",
           "tier": "S+",
-          "delta": -1.16,
-          "avgRank": 4,
-          "sampleCount": 52,
+          "delta": -1.17,
+          "avgRank": 4.02,
+          "sampleCount": 62,
           "source": "datatft"
         }
       ]
@@ -14025,9 +13897,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.07,
+          "delta": -0.04,
           "avgRank": 4.55,
-          "sampleCount": 33560,
+          "sampleCount": 39424,
           "source": "datatft"
         },
         {
@@ -14037,7 +13909,7 @@
           "tier": "S",
           "delta": -0.23,
           "avgRank": 4.5,
-          "sampleCount": 27720,
+          "sampleCount": 32585,
           "source": "datatft"
         },
         {
@@ -14054,17 +13926,17 @@
           "category": "common",
           "tier": "S",
           "delta": -0.26,
-          "avgRank": 4.37,
-          "sampleCount": 11148,
+          "avgRank": 4.38,
+          "sampleCount": 13086,
           "source": "datatft"
         },
         {
           "equipId": 519,
           "category": "common",
           "tier": "S",
-          "delta": -0.39,
-          "avgRank": 4.22,
-          "sampleCount": 5625,
+          "delta": -0.37,
+          "avgRank": 4.24,
+          "sampleCount": 6564,
           "source": "datatft"
         },
         {
@@ -14073,7 +13945,7 @@
           "tier": "A",
           "delta": -0.1,
           "avgRank": 4.46,
-          "sampleCount": 1321,
+          "sampleCount": 1562,
           "source": "datatft"
         }
       ],
@@ -14082,36 +13954,36 @@
           "equipId": 20101,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.38,
-          "avgRank": 4.19,
-          "sampleCount": 1932,
+          "delta": -0.41,
+          "avgRank": 4.17,
+          "sampleCount": 2289,
           "source": "datatft"
         },
         {
           "equipId": 20009,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.23,
-          "avgRank": 4.33,
-          "sampleCount": 528,
+          "delta": -0.3,
+          "avgRank": 4.26,
+          "sampleCount": 618,
           "source": "datatft"
         },
         {
           "equipId": 31004,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.12,
-          "avgRank": 4.44,
-          "sampleCount": 553,
+          "delta": -0.15,
+          "avgRank": 4.41,
+          "sampleCount": 651,
           "source": "datatft"
         },
         {
           "equipId": 30004,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.1,
-          "avgRank": 4.45,
-          "sampleCount": 284,
+          "delta": -0.12,
+          "avgRank": 4.44,
+          "sampleCount": 335,
           "source": "datatft"
         }
       ],
@@ -14120,45 +13992,45 @@
           "equipId": 1539,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.71,
-          "avgRank": 3.86,
-          "sampleCount": 760,
+          "delta": -0.77,
+          "avgRank": 3.81,
+          "sampleCount": 883,
           "source": "datatft"
         },
         {
           "equipId": 1521,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.63,
-          "avgRank": 3.93,
-          "sampleCount": 476,
+          "delta": -0.54,
+          "avgRank": 4.02,
+          "sampleCount": 557,
           "source": "datatft"
         },
         {
           "equipId": 31011,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.53,
-          "avgRank": 4.03,
-          "sampleCount": 400,
-          "source": "datatft"
-        },
-        {
-          "equipId": 1535,
-          "category": "guangming",
-          "tier": "S",
-          "delta": -0.34,
-          "avgRank": 4.22,
-          "sampleCount": 489,
+          "delta": -0.43,
+          "avgRank": 4.13,
+          "sampleCount": 483,
           "source": "datatft"
         },
         {
           "equipId": 1551,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.58,
-          "avgRank": 3.98,
-          "sampleCount": 212,
+          "delta": -0.63,
+          "avgRank": 3.93,
+          "sampleCount": 237,
+          "source": "datatft"
+        },
+        {
+          "equipId": 1617,
+          "category": "guangming",
+          "tier": "A",
+          "delta": -0.31,
+          "avgRank": 4.25,
+          "sampleCount": 133,
           "source": "datatft"
         }
       ],
@@ -14167,9 +14039,9 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.26,
-          "avgRank": 4.3,
-          "sampleCount": 584,
+          "delta": -0.29,
+          "avgRank": 4.27,
+          "sampleCount": 692,
           "source": "datatft"
         }
       ]
@@ -14224,9 +14096,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.56,
-          "avgRank": 4.71,
-          "sampleCount": 321,
+          "delta": -0.5,
+          "avgRank": 4.79,
+          "sampleCount": 376,
           "source": "datatft"
         },
         {
@@ -14234,36 +14106,36 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.46,
-          "avgRank": 4.78,
-          "sampleCount": 288,
+          "delta": -0.35,
+          "avgRank": 4.9,
+          "sampleCount": 330,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "tier": "S",
-          "delta": -0.76,
-          "avgRank": 4.44,
-          "sampleCount": 95,
+          "delta": -0.73,
+          "avgRank": 4.49,
+          "sampleCount": 110,
           "source": "datatft"
         },
         {
           "equipId": 525,
           "category": "common",
           "tier": "S",
-          "delta": -0.61,
-          "avgRank": 4.6,
-          "sampleCount": 154,
+          "delta": -0.68,
+          "avgRank": 4.57,
+          "sampleCount": 174,
           "source": "datatft"
         },
         {
           "equipId": 577,
           "category": "common",
           "tier": "A",
-          "delta": -1.1,
-          "avgRank": 4.09,
-          "sampleCount": 54,
+          "delta": -1.07,
+          "avgRank": 4.15,
+          "sampleCount": 62,
           "source": "datatft"
         }
       ],
@@ -14274,9 +14146,9 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S+",
-          "delta": -1.68,
-          "avgRank": 3.56,
-          "sampleCount": 85,
+          "delta": -1.82,
+          "avgRank": 3.47,
+          "sampleCount": 102,
           "source": "datatft"
         }
       ]
@@ -14313,9 +14185,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.4,
-          "avgRank": 4.03,
-          "sampleCount": 4838,
+          "delta": -0.39,
+          "avgRank": 4.04,
+          "sampleCount": 5439,
           "source": "datatft"
         },
         {
@@ -14324,8 +14196,8 @@
           "isCore": true,
           "tier": "A",
           "delta": -0.46,
-          "avgRank": 3.95,
-          "sampleCount": 2461,
+          "avgRank": 3.96,
+          "sampleCount": 2752,
           "source": "datatft"
         },
         {
@@ -14335,34 +14207,34 @@
           "tier": "A",
           "delta": -0.48,
           "avgRank": 3.92,
-          "sampleCount": 1422,
+          "sampleCount": 1603,
           "source": "datatft"
         },
         {
           "equipId": 31008,
           "category": "common",
-          "tier": "A",
-          "delta": -0.47,
-          "avgRank": 3.95,
-          "sampleCount": 2879,
+          "tier": "S",
+          "delta": -0.38,
+          "avgRank": 3.89,
+          "sampleCount": 3262,
           "source": "datatft"
         },
         {
           "equipId": 619,
           "category": "common",
           "tier": "A",
-          "delta": -0.9,
-          "avgRank": 3.5,
-          "sampleCount": 804,
+          "delta": -0.88,
+          "avgRank": 3.52,
+          "sampleCount": 903,
           "source": "datatft"
         },
         {
           "equipId": 617,
           "category": "common",
           "tier": "A",
-          "delta": -0.75,
-          "avgRank": 3.64,
-          "sampleCount": 598,
+          "delta": -0.79,
+          "avgRank": 3.61,
+          "sampleCount": 668,
           "source": "datatft"
         }
       ],
@@ -14373,36 +14245,36 @@
           "equipId": 33075,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.8,
-          "avgRank": 3.59,
-          "sampleCount": 240,
+          "delta": -0.77,
+          "avgRank": 3.61,
+          "sampleCount": 269,
           "source": "datatft"
         },
         {
           "equipId": 33071,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.6,
+          "delta": -0.61,
           "avgRank": 3.78,
-          "sampleCount": 106,
+          "sampleCount": 120,
           "source": "datatft"
         },
         {
           "equipId": 33060,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.54,
-          "avgRank": 3.84,
-          "sampleCount": 61,
+          "delta": -0.58,
+          "avgRank": 3.8,
+          "sampleCount": 70,
           "source": "datatft"
         },
         {
-          "equipId": 33070,
+          "equipId": 33059,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.54,
-          "avgRank": 3.84,
-          "sampleCount": 56,
+          "delta": -0.53,
+          "avgRank": 3.85,
+          "sampleCount": 133,
           "source": "datatft"
         }
       ]
@@ -14456,9 +14328,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.52,
-          "avgRank": 4.14,
-          "sampleCount": 37785,
+          "delta": -0.53,
+          "avgRank": 4.15,
+          "sampleCount": 42420,
           "source": "datatft"
         },
         {
@@ -14466,19 +14338,19 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.38,
-          "avgRank": 3.99,
-          "sampleCount": 19016,
+          "delta": -0.39,
+          "avgRank": 4,
+          "sampleCount": 21495,
           "source": "datatft"
         },
         {
           "equipId": 529,
           "category": "common",
           "isCore": true,
-          "tier": "A",
-          "delta": -0.19,
+          "tier": "S",
+          "delta": -0.2,
           "avgRank": 4.05,
-          "sampleCount": 7806,
+          "sampleCount": 8807,
           "source": "datatft"
         },
         {
@@ -14494,17 +14366,17 @@
           "category": "common",
           "tier": "S",
           "delta": -0.14,
-          "avgRank": 4.1,
-          "sampleCount": 11013,
+          "avgRank": 4.11,
+          "sampleCount": 12287,
           "source": "datatft"
         },
         {
           "equipId": 521,
           "category": "common",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 3.91,
-          "sampleCount": 800,
+          "delta": -0.29,
+          "avgRank": 3.93,
+          "sampleCount": 907,
           "source": "datatft"
         }
       ],
@@ -14515,25 +14387,25 @@
           "tier": "S",
           "delta": -0.54,
           "avgRank": 3.69,
-          "sampleCount": 1470,
+          "sampleCount": 1635,
           "source": "datatft"
         },
         {
           "equipId": 30009,
           "category": "aoen",
           "tier": "S",
-          "delta": -0.45,
-          "avgRank": 3.78,
-          "sampleCount": 1754,
+          "delta": -0.42,
+          "avgRank": 3.81,
+          "sampleCount": 1981,
           "source": "datatft"
         },
         {
           "equipId": 20101,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.45,
-          "avgRank": 3.76,
-          "sampleCount": 417,
+          "delta": -0.48,
+          "avgRank": 3.74,
+          "sampleCount": 467,
           "source": "datatft"
         },
         {
@@ -14541,17 +14413,17 @@
           "category": "aoen",
           "tier": "A",
           "delta": -0.26,
-          "avgRank": 3.95,
-          "sampleCount": 991,
+          "avgRank": 3.96,
+          "sampleCount": 1108,
           "source": "datatft"
         },
         {
           "equipId": 20010,
           "category": "aoen",
           "tier": "A",
-          "delta": -0.21,
-          "avgRank": 4,
-          "sampleCount": 851,
+          "delta": -0.18,
+          "avgRank": 4.03,
+          "sampleCount": 961,
           "source": "datatft"
         }
       ],
@@ -14560,36 +14432,36 @@
           "equipId": 1539,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.95,
-          "avgRank": 3.27,
-          "sampleCount": 815,
+          "delta": -0.93,
+          "avgRank": 3.3,
+          "sampleCount": 921,
           "source": "datatft"
         },
         {
           "equipId": 1521,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.24,
-          "avgRank": 3.97,
-          "sampleCount": 205,
+          "delta": -0.29,
+          "avgRank": 3.92,
+          "sampleCount": 230,
           "source": "datatft"
         },
         {
           "equipId": 1565,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.22,
-          "avgRank": 3.99,
-          "sampleCount": 246,
+          "delta": -0.21,
+          "avgRank": 4,
+          "sampleCount": 270,
           "source": "datatft"
         },
         {
           "equipId": 1553,
           "category": "guangming",
           "tier": "A",
-          "delta": -0.14,
-          "avgRank": 4.06,
-          "sampleCount": 130,
+          "delta": -0.21,
+          "avgRank": 4.01,
+          "sampleCount": 151,
           "source": "datatft"
         }
       ],
@@ -14598,36 +14470,36 @@
           "equipId": 33073,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.55,
-          "avgRank": 3.67,
-          "sampleCount": 1276,
+          "delta": -0.54,
+          "avgRank": 3.68,
+          "sampleCount": 1463,
           "source": "datatft"
         },
         {
           "equipId": 33071,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.45,
-          "avgRank": 3.77,
-          "sampleCount": 498,
+          "delta": -0.4,
+          "avgRank": 3.82,
+          "sampleCount": 562,
           "source": "datatft"
         },
         {
           "equipId": 33067,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.29,
-          "avgRank": 3.92,
-          "sampleCount": 677,
+          "delta": -0.33,
+          "avgRank": 3.89,
+          "sampleCount": 751,
           "source": "datatft"
         },
         {
           "equipId": 33070,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.2,
-          "avgRank": 4.01,
-          "sampleCount": 471,
+          "delta": -0.24,
+          "avgRank": 3.97,
+          "sampleCount": 542,
           "source": "datatft"
         }
       ]
@@ -14707,9 +14579,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -1.04,
-          "avgRank": 4.28,
-          "sampleCount": 142,
+          "delta": -0.95,
+          "avgRank": 4.38,
+          "sampleCount": 159,
           "source": "datatft"
         },
         {
@@ -14717,9 +14589,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.53,
-          "avgRank": 4.75,
-          "sampleCount": 205,
+          "delta": -0.66,
+          "avgRank": 4.68,
+          "sampleCount": 234,
           "source": "datatft"
         },
         {
@@ -14728,35 +14600,35 @@
           "isCore": true,
           "tier": "S",
           "delta": -1.16,
-          "avgRank": 4.13,
-          "sampleCount": 106,
+          "avgRank": 4.14,
+          "sampleCount": 112,
           "source": "datatft"
         },
         {
           "equipId": 31008,
           "category": "common",
           "tier": "S",
-          "delta": -0.91,
-          "avgRank": 4.29,
-          "sampleCount": 51,
-          "source": "datatft"
-        },
-        {
-          "equipId": 553,
-          "category": "common",
-          "tier": "S",
-          "delta": -0.83,
-          "avgRank": 4.41,
-          "sampleCount": 95,
+          "delta": -0.86,
+          "avgRank": 4.35,
+          "sampleCount": 54,
           "source": "datatft"
         },
         {
           "equipId": 529,
           "category": "common",
           "tier": "S",
-          "delta": -0.81,
-          "avgRank": 4.4,
-          "sampleCount": 70,
+          "delta": -0.76,
+          "avgRank": 4.47,
+          "sampleCount": 81,
+          "source": "datatft"
+        },
+        {
+          "equipId": 553,
+          "category": "common",
+          "tier": "S",
+          "delta": -0.69,
+          "avgRank": 4.55,
+          "sampleCount": 102,
           "source": "datatft"
         }
       ],
@@ -14771,9 +14643,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.81,
-          "avgRank": 3.41,
-          "sampleCount": 1622,
+          "delta": -0.87,
+          "avgRank": 3.34,
+          "sampleCount": 1854,
           "source": "datatft"
         },
         {
@@ -14781,9 +14653,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.58,
-          "avgRank": 2.48,
-          "sampleCount": 1181,
+          "delta": -0.6,
+          "avgRank": 2.49,
+          "sampleCount": 1353,
           "source": "datatft"
         },
         {
@@ -14791,86 +14663,76 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.6,
-          "avgRank": 3.47,
-          "sampleCount": 805,
+          "delta": -0.7,
+          "avgRank": 2.36,
+          "sampleCount": 921,
           "source": "datatft"
         },
         {
           "equipId": 535,
           "category": "common",
           "tier": "S",
-          "delta": -0.43,
-          "avgRank": 2.63,
-          "sampleCount": 1544,
+          "delta": -0.47,
+          "avgRank": 2.62,
+          "sampleCount": 1814,
           "source": "datatft"
         },
         {
           "equipId": 615,
           "category": "common",
           "tier": "S",
-          "delta": -1.25,
-          "avgRank": 2.94,
-          "sampleCount": 1086,
+          "delta": -1.19,
+          "avgRank": 2.98,
+          "sampleCount": 1248,
           "source": "datatft"
         },
         {
-          "equipId": 577,
+          "equipId": 521,
           "category": "common",
           "tier": "S",
-          "delta": -0.68,
+          "delta": -0.7,
           "avgRank": 2.32,
-          "sampleCount": 525,
+          "sampleCount": 499,
           "source": "datatft"
         }
       ],
-      "artifacts": [
-        {
-          "equipId": 20101,
-          "category": "aoen",
-          "tier": "A",
-          "delta": -0.03,
-          "avgRank": 2.9,
-          "sampleCount": 131,
-          "source": "datatft"
-        }
-      ],
+      "artifacts": [],
       "radiants": [],
       "emblems": [
         {
-          "equipId": 33067,
-          "category": "emblem",
-          "tier": "S+",
-          "delta": -0.66,
-          "avgRank": 3.36,
-          "sampleCount": 195,
-          "source": "datatft"
-        },
-        {
-          "equipId": 33071,
+          "equipId": 33069,
           "category": "emblem",
           "tier": "S",
-          "delta": -1.03,
+          "delta": -1.04,
           "avgRank": 1.93,
-          "sampleCount": 163,
+          "sampleCount": 56,
           "source": "datatft"
         },
         {
           "equipId": 33068,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.98,
+          "delta": -1,
           "avgRank": 1.97,
-          "sampleCount": 60,
+          "sampleCount": 67,
+          "source": "datatft"
+        },
+        {
+          "equipId": 33071,
+          "category": "emblem",
+          "tier": "S",
+          "delta": -0.96,
+          "avgRank": 2.03,
+          "sampleCount": 186,
           "source": "datatft"
         },
         {
           "equipId": 33074,
           "category": "emblem",
           "tier": "S",
-          "delta": -0.8,
-          "avgRank": 2.15,
-          "sampleCount": 143,
+          "delta": -0.78,
+          "avgRank": 2.2,
+          "sampleCount": 167,
           "source": "datatft"
         }
       ]
@@ -14882,9 +14744,9 @@
           "category": "common",
           "isCore": true,
           "tier": "S+",
-          "delta": -0.72,
-          "avgRank": 2.67,
-          "sampleCount": 3448,
+          "delta": -0.7,
+          "avgRank": 2.7,
+          "sampleCount": 3939,
           "source": "datatft"
         },
         {
@@ -14893,8 +14755,8 @@
           "isCore": true,
           "tier": "S",
           "delta": -0.23,
-          "avgRank": 2.85,
-          "sampleCount": 3426,
+          "avgRank": 2.87,
+          "sampleCount": 3961,
           "source": "datatft"
         },
         {
@@ -14902,68 +14764,86 @@
           "category": "common",
           "isCore": true,
           "tier": "S",
-          "delta": -0.15,
+          "delta": -0.2,
           "avgRank": 2.87,
-          "sampleCount": 3001,
+          "sampleCount": 3435,
+          "source": "datatft"
+        },
+        {
+          "equipId": 577,
+          "category": "common",
+          "tier": "A",
+          "delta": -0.81,
+          "avgRank": 2.16,
+          "sampleCount": 51,
           "source": "datatft"
         },
         {
           "equipId": 553,
           "category": "common",
           "tier": "A",
-          "delta": -0.34,
+          "delta": -0.37,
           "avgRank": 2.62,
-          "sampleCount": 458,
+          "sampleCount": 520,
           "source": "datatft"
         },
         {
           "equipId": 555,
           "category": "common",
           "tier": "A",
-          "delta": -0.3,
-          "avgRank": 2.65,
-          "sampleCount": 315,
-          "source": "datatft"
-        },
-        {
-          "equipId": 610,
-          "category": "common",
-          "tier": "A",
-          "delta": -0.22,
-          "avgRank": 2.71,
-          "sampleCount": 87,
+          "delta": -0.37,
+          "avgRank": 2.61,
+          "sampleCount": 364,
           "source": "datatft"
         }
       ],
       "artifacts": [],
       "radiants": [
         {
+          "equipId": 1621,
+          "category": "guangming",
+          "tier": "S",
+          "delta": -0.93,
+          "avgRank": 2.04,
+          "sampleCount": 56,
+          "source": "datatft"
+        },
+        {
           "equipId": 1567,
           "category": "guangming",
           "tier": "S",
-          "delta": -0.6,
-          "avgRank": 2.34,
-          "sampleCount": 87,
+          "delta": -0.65,
+          "avgRank": 2.32,
+          "sampleCount": 95,
           "source": "datatft"
         }
       ],
       "emblems": [
         {
+          "equipId": 33073,
+          "category": "emblem",
+          "tier": "S",
+          "delta": -0.84,
+          "avgRank": 2.13,
+          "sampleCount": 55,
+          "source": "datatft"
+        },
+        {
           "equipId": 33058,
           "category": "emblem",
           "tier": "S",
           "delta": -0.54,
-          "avgRank": 2.4,
-          "sampleCount": 62,
+          "avgRank": 2.42,
+          "sampleCount": 71,
           "source": "datatft"
         },
         {
           "equipId": 33072,
           "category": "emblem",
           "tier": "A",
-          "delta": -0.22,
-          "avgRank": 2.71,
-          "sampleCount": 59,
+          "delta": -0.39,
+          "avgRank": 2.57,
+          "sampleCount": 68,
           "source": "datatft"
         }
       ]
