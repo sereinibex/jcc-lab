@@ -46,15 +46,15 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs pt-12 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md md:max-w-2xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="flex max-h-full sm:max-h-[88dvh] w-full max-w-md md:max-w-2xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-5 py-3.5">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 sm:px-5 py-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
               <Download className="h-4 w-4" />
@@ -71,7 +71,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             aria-label="关闭"
           >
             <X className="h-4 w-4" />
@@ -79,7 +79,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto p-4 sm:p-5 space-y-3">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-5 space-y-3">
           {/* Row 1: Android & Windows side by side (naturally equal compact height) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Android APK */}
