@@ -1,11 +1,26 @@
-import React from 'react';
-import { Download, ExternalLink, Monitor, Smartphone, X } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Copy,
+  Download,
+  ExternalLink,
+  Monitor,
+  PlusSquare,
+  Share,
+  Smartphone,
+  X,
+} from 'lucide-react';
 
 interface ClientDownloadModalProps {
   open: boolean;
   onClose: () => void;
 }
 
+const SITE_URL = 'https://jcc.74759809.xyz';
 const RELEASE_LATEST_URL = 'https://github.com/sereinibex/jcc-lab/releases/latest';
 const APK_DOWNLOAD_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Android.apk';
@@ -17,7 +32,20 @@ const WIN_EXE_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.7.0.exe';
 
 export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, onClose }) => {
+  const [pwaGuideOpen, setPwaGuideOpen] = useState(true);
+  const [copiedUrl, setCopiedUrl] = useState(false);
+
   if (!open) return null;
+
+  const handleCopySiteUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_URL);
+      setCopiedUrl(true);
+      window.setTimeout(() => setCopiedUrl(false), 2000);
+    } catch {
+      /* ignore clipboard error */
+    }
+  };
 
   return (
     <div
@@ -25,11 +53,11 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="flex max-h-[88vh] w-full max-w-md flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
               <Download className="h-4 w-4" />
@@ -54,7 +82,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
         </div>
 
         {/* Body */}
-        <div className="p-4 space-y-3">
+        <div className="overflow-y-auto p-4 space-y-3">
           {/* Android APK */}
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2.5">
             <div className="flex items-center gap-2">
@@ -81,47 +109,127 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
             </a>
           </div>
 
-          {/* iOS Options: PWA + Unsigned IPA */}
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2.5">
+          {/* iOS Options: Step-by-step PWA Guide + Gated Unsigned IPA */}
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-3">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)]">
                 <Smartphone className="h-4 w-4" />
               </span>
               <div className="min-w-0">
                 <div className="text-xs font-bold text-[var(--text-primary)]">
-                  iOS / iPadOS（两种安装方式）
+                  iOS / iPadOS（两种方式）
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  不会签名推荐「添加到主屏幕」，会自签/巨魔可装无签 IPA
+                  普通用户直接按方式一添加到桌面，仅懂自签再选方式二
                 </div>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-primary)]">
-                <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400">
-                  免签名 · 永不掉签
-                </span>
-                <span>Safari 添加到主屏幕</span>
+            {/* Method 1: Safari Add to Home Screen with visual steps */}
+            <div className="rounded-xl border border-emerald-500/30 bg-[var(--bg-surface)] p-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    推荐 · 免签名
+                  </span>
+                  <span className="text-xs font-bold text-[var(--text-primary)]">
+                    方式一：Safari 添加到主屏幕
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPwaGuideOpen((v) => !v)}
+                  className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-[var(--accent-blue)] hover:underline"
+                >
+                  {pwaGuideOpen ? '收起指引' : '操作指引'}
+                  {pwaGuideOpen ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                </button>
               </div>
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
-                用 iPhone 自带 <b className="text-[var(--text-primary)]">Safari</b> 打开本站 → 点底部中间「分享」→ 选择「<b className="text-[var(--text-primary)]">添加到主屏幕</b>」，生成独立桌面图标、全屏离线秒开且自动保持最新。
-              </p>
+
+              {pwaGuideOpen && (
+                <ol className="space-y-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-solid)] text-[10px] font-bold text-[var(--accent-solid-fg)]">
+                      1
+                    </span>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div>
+                        用 iPhone 自带 <b className="inline-flex items-center gap-0.5 text-[var(--text-primary)]"><Compass className="inline h-3 w-3 text-[var(--accent-blue)]" />Safari 浏览器</b> 打开本站（如果在微信/小红书内，请先点右上角「···」选「在默认浏览器打开」或复制下方网址）。
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handleCopySiteUrl()}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                      >
+                        {copiedUrl ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-500" />
+                            已复制网址，去 Safari 粘贴打开
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            复制网址：jcc.74759809.xyz
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-solid)] text-[10px] font-bold text-[var(--accent-solid-fg)]">
+                      2
+                    </span>
+                    <span>
+                      点击 Safari 底部正中间的 <b className="inline-flex items-center gap-0.5 rounded bg-[var(--bg-subtle)] px-1 py-0.5 text-[var(--text-primary)]"><Share className="inline h-3 w-3 text-[var(--accent-blue)]" />分享</b> 按钮。
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-solid)] text-[10px] font-bold text-[var(--accent-solid-fg)]">
+                      3
+                    </span>
+                    <span>
+                      菜单向下滑，点击 <b className="inline-flex items-center gap-0.5 rounded bg-[var(--bg-subtle)] px-1 py-0.5 text-[var(--text-primary)]"><PlusSquare className="inline h-3 w-3 text-emerald-500" />添加到主屏幕</b> → 点右上角「添加」，即可像独立 App 一样全屏秒开、永不掉签。
+                    </span>
+                  </li>
+                </ol>
+              )}
             </div>
 
-            <div className="space-y-1.5">
+            {/* Method 2: Unsigned IPA with clear warning */}
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-2">
+              <div className="flex items-center gap-1.5">
+                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  进阶 · 需自签
+                </span>
+                <span className="text-xs font-bold text-[var(--text-primary)]">
+                  方式二：无签 IPA 客户端（原生最流畅）
+                </span>
+              </div>
+
+              <div className="flex items-start gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <div>
+                  <b>手机没有签名工具请勿下载！</b>iPhone 无法直接安装 <code className="font-mono">.ipa</code> 文件，必须先装有以下工具之一才能导入签名：
+                  <div className="mt-1 text-[10.5px] text-[var(--text-secondary)]">
+                    • 手机端：<b>巨魔商店（TrollStore）</b>、<b>SideStore / LiveContainer</b>、<b>轻松签 / 全能签</b>（需配证书）<br />
+                    • 电脑端：<b>爱思助手</b>、<b>Sideloadly</b>、<b>AltStore</b>（数据线连电脑签名）
+                  </div>
+                </div>
+              </div>
+
               <a
                 href={IPA_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
               >
                 <Download className="h-3.5 w-3.5" />
-                下载无签 IPA（约 8.7 MB · 原生最流畅）
+                我已有签名工具，下载 JccLab-unsigned.ipa（约 8.7 MB）
               </a>
-              <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
-                进阶推荐：支持 <b className="text-[var(--text-primary)]">巨魔商店（TrollStore）</b> 永久安装，或配合 <b className="text-[var(--text-primary)]">SideStore + LiveContainer / 轻松签 / 个人自签证书</b> 安装使用。
-              </p>
             </div>
           </div>
 
