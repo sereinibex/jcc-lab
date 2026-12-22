@@ -136,7 +136,7 @@ async function checkDesktopOtaUpdate(device='') {
   otaCheckInFlight = (async () => {
     try {
       const bust = Math.floor(Date.now() / 60000);
-      const clientVersion = typeof app.getVersion === 'function' ? app.getVersion() : '1.7.0';
+      const clientVersion = typeof app.getVersion === 'function' ? app.getVersion() : '1.7.2';
       const manifestBuf = await fetchBufferWithTimeout(`${OTA_MANIFEST_URL}?t=${bust}&platform=windows&device=${encodeURIComponent(device)}&client=${encodeURIComponent(clientVersion)}`, 10000);
       const remote = JSON.parse(manifestBuf.toString('utf-8'));
       const version = typeof remote?.version === 'string' ? remote.version.trim() : '';

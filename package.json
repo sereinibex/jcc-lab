@@ -1,7 +1,7 @@
 {
   "name": "jcc-lab",
   "private": true,
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "铲研所 · JCC Lab",
   "type": "module",
   "scripts": {

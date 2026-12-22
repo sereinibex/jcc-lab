@@ -29,7 +29,7 @@ const IPA_DOWNLOAD_URL =
 const WIN_ZIP_URL =
   'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Win64.zip';
 const WIN_EXE_URL =
-  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.7.0.exe';
+  'https://github.com/sereinibex/jcc-lab/releases/latest/download/JccLab-Setup-1.7.2.exe';
 
 export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, onClose }) => {
   const [pwaGuideOpen, setPwaGuideOpen] = useState(true);
@@ -241,7 +241,7 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
               </span>
               <div className="min-w-0">
                 <div className="text-xs font-bold text-[var(--text-primary)]">
-                  Windows 桌面端（游戏悬浮窗 · v1.7.0）
+                  Windows 桌面端（游戏悬浮窗 · v1.7.2）
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)]">
                   内置半透明游戏悬浮置顶卡，Alt + Q 一键显隐

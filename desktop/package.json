@@ -1,6 +1,6 @@
 {
   "name": "jcc-lab-desktop",
-  "version": "1.7.0",
+  "version": "1.7.2",
   "private": true,
   "description": "铲研所 · JCC Lab Windows 桌面端",
   "main": "main.cjs",

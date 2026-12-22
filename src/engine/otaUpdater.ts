@@ -89,7 +89,7 @@ async function getNativeClientVersion(): Promise<string> {
   } catch {
     // fallback if native plugin doesn't return shell version
   }
-  return '1.7.0';
+  return '1.7.2';
 }
 
 export function checkForOtaUpdate(): Promise<OtaCheckResult> {

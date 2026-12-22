@@ -4,7 +4,7 @@ import { CURATED_API_ORIGIN } from './curatedSync';
 const DEVICE_ID_KEY = 'jcc_s19_anon_device_v1';
 const LAST_PING_KEY = 'jcc_s19_last_ping_v1';
 const PING_INTERVAL_MS = 30 * 60 * 1000; // 30 min throttle within same Beijing day
-const APP_VERSION = '1.7.1';
+const APP_VERSION = '1.7.2';
 
 export type AnalyticsPlatform = 'web' | 'pwa' | 'ios' | 'android' | 'windows';
 
