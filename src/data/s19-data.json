@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": "s19-master-6",
-    "updatedAt": "2026-12-22T00:49:49.144Z",
+    "updatedAt": "2026-12-23T14:03:50.740Z",
     "targetTraits": 9,
-    "datatftFile": "h5-data-cn-19-Bq3XPH-_.json",
-    "datatftUpdateTime": "1797873324326"
+    "datatftFile": "h5-data-cn-19-DB2po1yC.json",
+    "datatftUpdateTime": "1798024876722"
   },
   "units": [
     {
@@ -24,9 +24,9 @@
       ],
       "aliases": [
         "蜘蛛",
-        "Elise",
         "蜘蛛女皇",
-        "yilisi"
+        "yilisi",
+        "Elise"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -80,9 +80,9 @@
         "法师"
       ],
       "aliases": [
-        "Zoe",
         "暮光星灵",
-        "zuoyi"
+        "zuoyi",
+        "Zoe"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -130,9 +130,9 @@
       ],
       "aliases": [
         "电耗子",
-        "Kennen",
         "狂暴之心",
-        "kainan"
+        "kainan",
+        "Kennen"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -187,9 +187,9 @@
       ],
       "aliases": [
         "凯影",
-        "Kayn",
         "影流之镰",
-        "kaiyin"
+        "kaiyin",
+        "Kayn"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -237,9 +237,9 @@
       ],
       "aliases": [
         "卡特",
-        "Katarina",
         "不祥之刃",
-        "katelinnuo"
+        "katelinnuo",
+        "Katarina"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -289,9 +289,9 @@
       ],
       "aliases": [
         "炸弹人",
-        "Ziggs",
         "爆破鬼才",
-        "jigesi"
+        "jigesi",
+        "Ziggs"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -339,9 +339,9 @@
       ],
       "aliases": [
         "宝石",
-        "Taric",
         "瓦洛兰之盾",
-        "talike"
+        "talike",
+        "Taric"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -391,9 +391,9 @@
       ],
       "aliases": [
         "拉夫",
-        "Olaf",
         "狂战士",
-        "aolafu"
+        "aolafu",
+        "Olaf"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -449,9 +449,9 @@
         "安可"
       ],
       "aliases": [
-        "Neeko",
         "万花通灵",
-        "nikou"
+        "nikou",
+        "Neeko"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -501,8 +501,8 @@
         "腕豪",
         "万豪",
         "劲夫",
-        "Sett",
-        "seti"
+        "seti",
+        "Sett"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -556,9 +556,9 @@
         "花式射手"
       ],
       "aliases": [
-        "Gnar",
         "迷失之牙",
-        "naer"
+        "naer",
+        "Gnar"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -604,9 +604,9 @@
       ],
       "classes": [],
       "aliases": [
-        "Yunara",
         "不破之誓",
-        "yunanna"
+        "yunanna",
+        "Yunara"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -654,9 +654,9 @@
       ],
       "aliases": [
         "小鹿",
-        "Lillia",
         "含羞蓓蕾",
-        "liliya"
+        "liliya",
+        "Lillia"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -711,9 +711,9 @@
       ],
       "aliases": [
         "维鲁斯",
-        "Varus",
         "惩戒之箭",
-        "weilusi"
+        "weilusi",
+        "Varus"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -762,9 +762,9 @@
       "aliases": [
         "伊泽",
         "EZ",
-        "Ezreal",
         "探险家",
-        "yizeruier"
+        "yizeruier",
+        "Ezreal"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -813,9 +813,9 @@
       "aliases": [
         "章鱼妈",
         "触手妈",
-        "Illaoi",
         "海兽祭司",
-        "eluoyi"
+        "eluoyi",
+        "Illaoi"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -863,9 +863,9 @@
       ],
       "aliases": [
         "狗头",
-        "Nasus",
         "沙漠死神",
-        "neisesi"
+        "neisesi",
+        "Nasus"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -913,9 +913,9 @@
       ],
       "aliases": [
         "死歌",
-        "Karthus",
         "死亡颂唱者",
-        "kaersasi"
+        "kaersasi",
+        "Karthus"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -924,7 +924,7 @@
       "plannerDecimal": 1035,
       "jccCode": "Ue",
       "abilityName": "安魂曲",
-      "abilityDesc": "短暂延迟后，对当前目标造成440/660/1000/1700 (法强)魔法伤害。如果目标阵亡，则以70%效能重新施放该技能(最低为40%)。\n\n伤害：660 (法强) [440/660/1000/1700]",
+      "abilityDesc": "短暂延迟后，对当前目标造成440/660/1000/1700 (法强)魔法伤害。如果目标阵亡，则以70%效能重新施放该技能。\n\n伤害：660 (法强) [440/660/1000/1700]",
       "icon": "./assets/units/Karthus.jpg",
       "chessId": 919030,
       "title": "死亡颂唱者",
@@ -964,8 +964,8 @@
       "aliases": [
         "剪刀脚",
         "青钢影",
-        "Camille",
-        "kamier"
+        "kamier",
+        "Camille"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1016,9 +1016,10 @@
       "aliases": [
         "卢娜",
         "奥巴马",
-        "Lucian",
+        "马可波罗",
         "圣枪游侠",
-        "luxian"
+        "luxian",
+        "Lucian"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1066,8 +1067,8 @@
       ],
       "aliases": [
         "酒桶",
-        "Gragas",
-        "gulajiasi"
+        "gulajiasi",
+        "Gragas"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1115,9 +1116,9 @@
       ],
       "aliases": [
         "琪亚娜",
-        "Qiyana",
         "元素女皇",
-        "qiyanuo"
+        "qiyanuo",
+        "Qiyana"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1167,9 +1168,9 @@
       ],
       "aliases": [
         "火女",
-        "Annie",
         "黑暗之女",
-        "anni"
+        "anni",
+        "Annie"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1224,9 +1225,9 @@
       ],
       "aliases": [
         "小炮",
-        "Tristana",
         "麦林炮手",
-        "cuisitanuo"
+        "cuisitanuo",
+        "Tristana"
       ],
       "needUnlock": true,
       "unlockDesc": "在激活【高能流行】的情况下达成5次击杀。",
@@ -1273,9 +1274,9 @@
       "classes": [],
       "aliases": [
         "光辉",
-        "Lux",
         "光辉女郎",
-        "lakesi"
+        "lakesi",
+        "Lux"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1323,8 +1324,6 @@
       ],
       "aliases": [
         "烈娜塔",
-        "烈娜塔戈拉斯克",
-        "Renata",
         "炼金男爵",
         "lienatagelasike",
         "Renata Glasc"
@@ -1374,9 +1373,9 @@
         "编舞师"
       ],
       "aliases": [
-        "Lulu",
         "仙灵女巫",
-        "lulu"
+        "lulu",
+        "Lulu"
       ],
       "needUnlock": true,
       "unlockDesc": "使你的【高能流行】弈子在该羁绊激活时施放10次技能。",
@@ -1423,9 +1422,9 @@
       "classes": [],
       "aliases": [
         "寒冰",
-        "Ashe",
         "寒冰射手",
-        "aixi"
+        "aixi",
+        "Ashe"
       ],
       "needUnlock": true,
       "unlockDesc": "1个【海之歌】弈子携带着2件装备。",
@@ -1475,9 +1474,9 @@
       ],
       "aliases": [
         "萨米拉",
-        "Samira",
         "沙漠玫瑰",
-        "shamila"
+        "shamila",
+        "Samira"
       ],
       "needUnlock": true,
       "unlockDesc": "2件装备配备在1个【古典乐】、【非主流】或【花式射手】弈子身上。",
@@ -1523,10 +1522,10 @@
       "aliases": [
         "芬妮",
         "歌姬",
-        "Seraphine",
         "酸辣粉",
         "星籁歌姬",
-        "salefenni"
+        "salefenni",
+        "Seraphine"
       ],
       "needUnlock": true,
       "unlockDesc": "在第2阶段选秀前刷新4次。",
@@ -1576,9 +1575,9 @@
       ],
       "aliases": [
         "武器",
-        "Jax",
         "武器大师",
-        "jiakesi"
+        "jiakesi",
+        "Jax"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1587,7 +1586,7 @@
       "plannerDecimal": 1031,
       "jccCode": "UY",
       "abilityName": "瞬间上头",
-      "abilityDesc": "猛击当前目标，造成190/285/450/765 (法强)魔法伤害，并治疗相当于20%造成伤害的生命值。获得持续到战斗环节结束的15%/15%/15%/30%攻击速度。\n【电子舞曲】升级：向距离最近的2个敌人发射光束，造成42/63/100/170 (法强)魔法伤害，每穿过一个敌人则伤害降低40%。\n\n伤害：285 (法强) [190/285/450/765]\n激光伤害：63 (法强) [42/63/100/170]",
+      "abilityDesc": "猛击当前目标，造成190/285/450/816 (法强)魔法伤害，并治疗相当于20%造成伤害的生命值。获得持续到战斗环节结束的15%/15%/15%/30%攻击速度。\n【电子舞曲】升级：向距离最近的2个敌人发射光束，造成42/63/100/170 (法强)魔法伤害，每穿过一个敌人则伤害降低40%。\n\n伤害：285 (法强) [190/285/450/816]\n激光伤害：63 (法强) [42/63/100/170]",
       "icon": "./assets/units/Jax.jpg",
       "chessId": 919024,
       "title": "武器大师",
@@ -1626,9 +1625,9 @@
       ],
       "aliases": [
         "鳄鱼",
-        "Renekton",
         "荒漠屠夫",
-        "leikedun"
+        "leikedun",
+        "Renekton"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1683,9 +1682,9 @@
       ],
       "aliases": [
         "寡妇",
-        "Evelynn",
         "痛苦之拥",
-        "yifulin"
+        "yifulin",
+        "Evelynn"
       ],
       "needUnlock": true,
       "unlockDesc": "3个不同的【K/DA】或【非主流】弈子。",
@@ -1736,9 +1735,9 @@
       "aliases": [
         "破败王",
         "佛爷",
-        "Viego",
         "破败之王",
-        "foyege"
+        "foyege",
+        "Viego"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1785,7 +1784,6 @@
         "花式射手"
       ],
       "aliases": [
-        "Kaisa",
         "虚空之女",
         "kasa",
         "Kai'Sa"
@@ -1835,7 +1833,6 @@
         "护卫"
       ],
       "aliases": [
-        "KSante",
         "纳祖芒荣耀",
         "kuisangti",
         "K'Sante"
@@ -1884,9 +1881,9 @@
       ],
       "classes": [],
       "aliases": [
-        "Bard",
         "星界游神",
-        "bade"
+        "bade",
+        "Bard"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1939,9 +1936,9 @@
         "主宰"
       ],
       "aliases": [
-        "Braum",
         "弗雷尔卓德之心",
-        "bulong"
+        "bulong",
+        "Braum"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -1989,9 +1986,9 @@
       ],
       "aliases": [
         "德子",
-        "Draven",
         "荣耀行刑官",
-        "delaiwen"
+        "delaiwen",
+        "Draven"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2090,9 +2087,9 @@
       ],
       "aliases": [
         "乌鸦",
-        "Swain",
         "诺克萨斯统领",
-        "siweiyin"
+        "siweiyin",
+        "Swain"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2140,9 +2137,9 @@
       ],
       "aliases": [
         "蚂蚱",
-        "Malzahar",
         "虚空先知",
-        "maerzaha"
+        "maerzaha",
+        "Malzahar"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2191,9 +2188,9 @@
         "主宰"
       ],
       "aliases": [
-        "Ekko",
         "时间刺客",
-        "aike"
+        "aike",
+        "Ekko"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2241,9 +2238,9 @@
       ],
       "aliases": [
         "玉足",
-        "Briar",
         "狂厄蔷薇",
-        "beileiya"
+        "beileiya",
+        "Briar"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2292,9 +2289,9 @@
       "aliases": [
         "卢娜",
         "塞纳",
-        "Senna",
         "涤魂圣枪",
-        "sainuo"
+        "sainuo",
+        "Senna"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2342,9 +2339,9 @@
       ],
       "aliases": [
         "球女",
-        "Syndra",
         "暗黑元首",
-        "xindela"
+        "xindela",
+        "Syndra"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2389,9 +2386,9 @@
       ],
       "aliases": [
         "木木",
-        "Amumu",
         "殇之木乃伊",
-        "amumu"
+        "amumu",
+        "Amumu"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2439,9 +2436,9 @@
       ],
       "aliases": [
         "龙女",
-        "Shyvana",
         "龙血武姬",
-        "xiwanuo"
+        "xiwanuo",
+        "Shyvana"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2489,9 +2486,9 @@
       ],
       "aliases": [
         "猫咪",
-        "Yuumi",
         "魔法猫咪",
-        "youmi"
+        "youmi",
+        "Yuumi"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2545,7 +2542,7 @@
         "laluen"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，4个不同的【心之钢】或【天才】弈子。",
+      "unlockDesc": "需求等级：7\n4个不同的【心之钢】或【天才】弈子。",
       "slots": 1,
       "tftCode": "3ee",
       "plannerDecimal": 1006,
@@ -2590,9 +2587,9 @@
       "aliases": [
         "男枪",
         "刘备",
-        "Graves",
         "法外狂徒",
-        "geleifusi"
+        "geleifusi",
+        "Graves"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2639,9 +2636,9 @@
         "法师"
       ],
       "aliases": [
-        "Mel",
         "流光镜影",
-        "meier"
+        "meier",
+        "Mel"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2688,9 +2685,9 @@
         "舞者"
       ],
       "aliases": [
-        "Yone",
         "封魔剑魂",
-        "yongen"
+        "yongen",
+        "Yone"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2746,7 +2743,7 @@
       "plannerDecimal": 1044,
       "jccCode": "jZ",
       "abilityName": "逐罪 (驱魔大钉之歌)",
-      "abilityDesc": "被动：攻击造成50/75/500 (法强)额外魔法伤害。敌人身上的每个标记都会使【洛克】对其造成的所有伤害提高15%。\n主动：治疗100/100/600 (法强)生命值，以及向4格内相距最远的敌人投掷3枚驱魔大钉，每枚造成15/22/400 (法强)魔法伤害，并标记所有命中的敌人。然后，传送到该敌人身边，造成125/185/2500 (法强)魔法伤害。\n\n攻击附加的伤害：75 (法强) [50/75/500]\n治疗量：100 (法强) [100/100/600]\n大钉伤害：22 (法强) [15/22/400]\n最终伤害：185 (法强) [125/185/2500]",
+      "abilityDesc": "被动：攻击造成50/75/500 (法强)额外魔法伤害。敌人身上的每个标记都会使【洛克】对其造成的所有伤害提高15%。\n主动：向4格内相距最远的敌人投掷3枚驱魔大钉，每枚造成15/22/400 (法强)魔法伤害，并标记所有命中的敌人。然后，传送到该敌人身边，造成125/185/2500 (法强)魔法伤害。\n\n攻击附加的伤害：75 (法强) [50/75/500]\n大钉伤害：22 (法强) [15/22/400]\n最终伤害：185 (法强) [125/185/2500]",
       "icon": "./assets/units/Locke.jpg",
       "chessId": 919805,
       "role": "魔法刺客",
@@ -2783,9 +2780,9 @@
         "安可"
       ],
       "aliases": [
-        "Jhin",
         "戏命师",
-        "jin"
+        "jin",
+        "Jhin"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2832,9 +2829,10 @@
       ],
       "aliases": [
         "大宝剑",
-        "Garen",
+        "亚瑟",
         "德玛西亚之力",
-        "gailun"
+        "gailun",
+        "Garen"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2882,9 +2880,9 @@
       ],
       "aliases": [
         "掘墓",
-        "Yorick",
         "牧魂人",
-        "yuelike"
+        "yuelike",
+        "Yorick"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2935,9 +2933,9 @@
       "aliases": [
         "女坦",
         "日女",
-        "Leona",
         "曙光女神",
-        "leiouna"
+        "leiouna",
+        "Leona"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -2984,12 +2982,13 @@
         "牛头",
         "牛头人",
         "牛牛",
-        "Alistar",
+        "牛魔",
         "牛头酋长",
-        "alisita"
+        "alisita",
+        "Alistar"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，1件【锁子甲】配备给1个术师或射手弈子。",
+      "unlockDesc": "需求等级：7\n1件【锁子甲】配备给1个术师或射手弈子。",
       "slots": 1,
       "tftCode": "3ed",
       "plannerDecimal": 1005,
@@ -3034,9 +3033,10 @@
       ],
       "aliases": [
         "狐狸",
-        "Ahri",
+        "妲己",
         "九尾妖狐",
-        "ali"
+        "ali",
+        "Ahri"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3085,9 +3085,9 @@
       "aliases": [
         "兔子",
         "阿罗拉",
-        "Aurora",
         "双界灵兔",
-        "ailuola"
+        "ailuola",
+        "Aurora"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3134,9 +3134,9 @@
         "音乐制作人"
       ],
       "aliases": [
-        "Xayah",
         "逆羽",
-        "xia"
+        "xia",
+        "Xayah"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3184,7 +3184,6 @@
       "aliases": [
         "努努",
         "雪人",
-        "Nunu",
         "雪原双子",
         "nunuheweilangpu",
         "Nunu & Willump"
@@ -3196,7 +3195,7 @@
       "plannerDecimal": 1054,
       "jccCode": "UU",
       "abilityName": "迪斯科时间到！",
-      "abilityDesc": "被动：获得10/10/40法力回复。在四周缓慢滚动一颗迪斯科球，对它途经的所有敌人造成【战斗中计算】魔法伤害。\n主动：获得移动速度，并使迪斯科球的体型和伤害提升30%/30%/200%，持续到本场战斗结束。\n\n法力值：10 [10/10/40]\n伤害：30% [30%/30%/200%]",
+      "abilityDesc": "被动：获得10/10/40法力回复。在四周缓慢滚动一颗迪斯科球，对它途经的所有敌人造成【战斗中计算】魔法伤害。\n主动：获得移动速度，并使迪斯科球的体型和伤害提升30%/30%/200%，持续到本场战斗结束。\n\n法力回复：10 [10/10/40]\n伤害：30% [30%/30%/200%]",
       "icon": "./assets/units/NunuAndWillump.jpg",
       "chessId": 919020,
       "title": "雪原双子",
@@ -3236,7 +3235,6 @@
         "女枪",
         "好运姐",
         "赏金",
-        "MissFortune",
         "赏金猎人",
         "eyunxiaojie",
         "Miss Fortune"
@@ -3287,9 +3285,9 @@
       "aliases": [
         "豹女",
         "豹子",
-        "Nidalee",
         "狂野女猎手",
-        "naideli"
+        "naideli",
+        "Nidalee"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3336,7 +3334,7 @@
       ],
       "aliases": [
         "卡牌",
-        "TwistedFate",
+        "狄仁杰",
         "卡牌大师",
         "cuisite",
         "Twisted Fate"
@@ -3387,12 +3385,12 @@
       ],
       "aliases": [
         "蘑菇",
-        "Teemo",
         "迅捷斥候",
-        "timo"
+        "timo",
+        "Teemo"
       ],
       "needUnlock": true,
-      "unlockDesc": "通过【高能流行】收集900点【热度】。",
+      "unlockDesc": "收集900 来自【高能流行】的【热度】。",
       "slots": 1,
       "tftCode": "431",
       "plannerDecimal": 1073,
@@ -3436,9 +3434,9 @@
         "哥特"
       ],
       "aliases": [
-        "Zeri",
         "祖安花火",
-        "zeli"
+        "zeli",
+        "Zeri"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3485,9 +3483,9 @@
         "节奏大师"
       ],
       "aliases": [
-        "Rell",
         "镕铁少女",
-        "ruier"
+        "ruier",
+        "Rell"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3534,7 +3532,6 @@
       ],
       "aliases": [
         "蒙多",
-        "DrMundo",
         "祖安狂人",
         "mengduoyisheng",
         "Dr. Mundo"
@@ -3585,9 +3582,9 @@
       ],
       "aliases": [
         "楚雨荨",
-        "Vi",
         "皮城执法官",
-        "wei"
+        "wei",
+        "Vi"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3637,7 +3634,6 @@
         "老头",
         "老登",
         "胖猫",
-        "kobuko",
         "kekubo",
         "Kobuko"
       ],
@@ -3687,9 +3683,9 @@
       "aliases": [
         "石像鬼",
         "faker",
-        "Galio",
         "正义巨像",
-        "jialiao"
+        "jialiao",
+        "Galio"
       ],
       "needUnlock": false,
       "unlockDesc": "",
@@ -3737,12 +3733,12 @@
       ],
       "aliases": [
         "风男",
-        "Yasuo",
         "疾风剑豪",
-        "yasuo"
+        "yasuo",
+        "Yasuo"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，不同的【真实伤害】或【舞者】弈子的星级总和达到6星。",
+      "unlockDesc": "需求等级：7\n6独特星级总数的【真实伤害】或【舞者】弈子。",
       "slots": 1,
       "tftCode": "43d",
       "plannerDecimal": 1085,
@@ -3786,12 +3782,12 @@
       "classes": [],
       "aliases": [
         "天使",
-        "Kayle",
         "正义天使",
-        "kaier"
+        "kaier",
+        "Kayle"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，4个不同的【五杀乐队】或【迅击鼓手】弈子。",
+      "unlockDesc": "需求等级：7\n4个不同的【五杀乐队】或【迅击鼓手】弈子。",
       "slots": 1,
       "tftCode": "40d",
       "plannerDecimal": 1037,
@@ -3834,9 +3830,9 @@
       "aliases": [
         "猴子",
         "悟空",
-        "Wukong",
         "齐天大圣",
-        "sunwukong"
+        "sunwukong",
+        "Wukong"
       ],
       "needUnlock": true,
       "unlockDesc": "在登场了【霞】的状态下，友军们造成25000伤害。",
@@ -3883,12 +3879,12 @@
         "主宰"
       ],
       "aliases": [
-        "Zac",
         "生化魔人",
-        "zake"
+        "zake",
+        "Zac"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，5个不同的【海之歌】或【主宰】弈子。",
+      "unlockDesc": "需求等级：7\n5个不同的【海之歌】或【主宰】弈子。",
       "slots": 1,
       "tftCode": "442",
       "plannerDecimal": 1090,
@@ -3934,12 +3930,12 @@
       "aliases": [
         "VN",
         "乌兹",
-        "Vayne",
         "暗夜猎手",
-        "weien"
+        "weien",
+        "Vayne"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，不同的【摇滚恶魔】或【花式射手】弈子的星级总和达到5星。",
+      "unlockDesc": "需求等级：7\n5独特星级总数的【摇滚恶魔】或【花式射手】。",
       "slots": 1,
       "tftCode": "437",
       "plannerDecimal": 1079,
@@ -3985,12 +3981,12 @@
       "aliases": [
         "金克斯",
         "爆爆",
-        "Jinx",
         "暴走萝莉",
-        "jinkesi"
+        "jinkesi",
+        "Jinx"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，3件装备配备在1个【离子火花】或【音乐制作人】弈子身上。",
+      "unlockDesc": "需求等级：7\n3件装备配备在1个【离子火花】或【音乐制作人】弈子身上。",
       "slots": 1,
       "tftCode": "409",
       "plannerDecimal": 1033,
@@ -4034,9 +4030,9 @@
         "主唱"
       ],
       "aliases": [
-        "Thresh",
         "魂锁典狱长",
-        "chuishi"
+        "chuishi",
+        "Thresh"
       ],
       "needUnlock": true,
       "unlockDesc": "敌人因【古典乐】而【沉醉】275秒。",
@@ -4084,12 +4080,12 @@
         "亚飞",
         "琉斯",
         "刘思",
-        "Aphelios",
         "残月之肃",
-        "efeiliusi"
+        "efeiliusi",
+        "Aphelios"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到8级后，上阵2星【拉露恩】或【永恩】。",
+      "unlockDesc": "需求等级：8\n2星【拉露恩】或【永恩】。",
       "slots": 1,
       "tftCode": "3f1",
       "plannerDecimal": 1009,
@@ -4135,12 +4131,11 @@
       "aliases": [
         "岩雀",
         "塔莉亚",
-        "塔莉娅",
-        "Taliyah",
-        "taliya"
+        "taliya",
+        "Taliyah"
       ],
       "needUnlock": true,
-      "unlockDesc": "战斗开始时，5种不同费用的弈子各有至少1名位于【海之歌】格子上。",
+      "unlockDesc": "每个费用的1个弈子在开战时位于【海之歌】格子内。",
       "slots": 1,
       "tftCode": "42f",
       "plannerDecimal": 1071,
@@ -4185,12 +4180,12 @@
       ],
       "aliases": [
         "吸血鬼",
-        "Vladimir",
         "猩红收割者",
-        "fulajimier"
+        "fulajimier",
+        "Vladimir"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到8级后，仅1个弈子处在战场的前两排。",
+      "unlockDesc": "需求等级：8\n仅1个弈子处在战场的前两排。",
       "slots": 1,
       "tftCode": "43a",
       "plannerDecimal": 1082,
@@ -4233,7 +4228,7 @@
       "aliases": [
         "盲僧",
         "瞎子",
-        "LeeSin",
+        "达摩",
         "liqing",
         "Lee Sin"
       ],
@@ -4282,9 +4277,9 @@
         "灵罗吉他"
       ],
       "aliases": [
-        "Gwen",
         "灵罗娃娃",
-        "gewen"
+        "gewen",
+        "Gwen"
       ],
       "needUnlock": true,
       "unlockDesc": "【离子火花粉丝】热情应援250次。",
@@ -4332,12 +4327,12 @@
       ],
       "aliases": [
         "水鬼",
-        "Pyke",
         "血港鬼影",
-        "paike"
+        "paike",
+        "Pyke"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到7级后，战斗结束时拥有85或更多金币。",
+      "unlockDesc": "需求等级：7\n战斗结束时拥有85或更多金币。",
       "slots": 1,
       "tftCode": "420",
       "plannerDecimal": 1056,
@@ -4379,12 +4374,12 @@
       "classes": [],
       "aliases": [
         "铁男",
-        "Mordekaiser",
         "铁铠冥魂",
-        "modekaisa"
+        "modekaisa",
+        "Mordekaiser"
       ],
       "needUnlock": true,
-      "unlockDesc": "不同的【五杀乐队】弈子的星级总和达到9星。",
+      "unlockDesc": "9独特星级总数的【五杀乐队】。",
       "slots": 1,
       "tftCode": "44b",
       "plannerDecimal": 1099,
@@ -4431,9 +4426,9 @@
       ],
       "aliases": [
         "风女",
-        "Janna",
         "风暴之怒",
-        "jianuo"
+        "jianuo",
+        "Janna"
       ],
       "needUnlock": true,
       "unlockDesc": "在登场了【霞】的状态下赚取25利息。",
@@ -4480,13 +4475,13 @@
         "阿卡丽",
         "卡丽",
         "KDA阿卡丽",
-        "Akali",
         "AKL",
         "离群之刺",
-        "akali"
+        "akali",
+        "Akali"
       ],
       "needUnlock": true,
-      "unlockDesc": "尚未解锁阿卡丽（真实伤害）时，不同的【K/DA】弈子的总星级达到12星。",
+      "unlockDesc": "12独特星级总数的【K/DA】，且未解锁【阿卡丽(真实伤害)】。",
       "slots": 1,
       "tftCode": "3ec",
       "plannerDecimal": 1004,
@@ -4533,13 +4528,13 @@
         "阿卡丽",
         "卡丽",
         "真伤阿卡丽",
-        "Akali",
         "AKL",
         "离群之刺",
-        "akali"
+        "akali",
+        "Akali"
       ],
       "needUnlock": true,
-      "unlockDesc": "尚未解锁阿卡丽（K/DA）时，通过【真实伤害】获得320点【珠光贵气】。",
+      "unlockDesc": "赚取320 来自【真实伤害】的【珠光贵气】，且未解锁【阿卡丽(K/DA)】。",
       "slots": 1,
       "tftCode": "3ea",
       "plannerDecimal": 1002,
@@ -4587,7 +4582,7 @@
         "Smeech"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到9级后，激活至少9个非专属羁绊。",
+      "unlockDesc": "需求等级：9\n激活9个及以上的非单人羁绊。",
       "slots": 1,
       "tftCode": "42a",
       "plannerDecimal": 1066,
@@ -4630,12 +4625,12 @@
       ],
       "aliases": [
         "琴女",
-        "Sona",
         "琴瑟仙女",
-        "suona"
+        "suona",
+        "Sona"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到10级后，【合奏】弈子在玩家对战期间【灵光一闪】20次。",
+      "unlockDesc": "需求等级：10\n【合奏】弈子在玩家对战期间【灵光一闪】20次。",
       "slots": 1,
       "tftCode": "42c",
       "plannerDecimal": 1068,
@@ -4700,12 +4695,12 @@
         "编舞师"
       ],
       "aliases": [
-        "Rakan",
         "幻翎",
-        "luo"
+        "luo",
+        "Rakan"
       ],
       "needUnlock": true,
-      "unlockDesc": "达到8级后，连续获胜4场，并连续落败3场。",
+      "unlockDesc": "在8级及以上连续赢得4场战斗，并且在8级及以上连续输掉3场战斗。",
       "slots": 1,
       "tftCode": "448",
       "plannerDecimal": 1096,
@@ -4748,12 +4743,11 @@
       "aliases": [
         "大龙",
         "男爵",
-        "BaronNashor",
         "nashinanjue",
         "Baron Nashor"
       ],
       "needUnlock": true,
-      "unlockDesc": "集齐男爵乐团的5名成员，并使用你最强大的那个【玛尔扎哈】造成60000伤害。",
+      "unlockDesc": "集齐全部5个男爵乐团成员，并且使用你最强大的那个【玛尔扎哈】造成60000伤害。",
       "slots": 2,
       "tftCode": "3f5",
       "plannerDecimal": 1013,
@@ -4903,12 +4897,12 @@
       ],
       "breakpointsRaw": "2/3/4/5",
       "min": 2,
-      "desc": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时，每个【高能流行】弈子根据星级生成3/6/12/40【热度】，每次参与击杀额外获得1【热度】。\n每达到一个新的【热度】等级，就会获得特殊奖励。羁绊层级越高，获得的【热度】越多。",
+      "desc": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时：每个【高能流行】弈子基于其星级生成3/6/12/40【热度】，以及每次参与击杀+1【热度】。\n你每次到达1个新的【热度】等级，就会获得特殊的奖励！羁绊层级越高，获得【热度】越多！",
       "isUnique": false,
       "isExcludedFromSmeech": false,
       "isStarTrait": false,
       "icon": "./assets/traits/GlitterBomb.png",
-      "introduce": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时，每个【高能流行】弈子根据星级生成3/6/12/40【热度】，每次参与击杀额外获得1【热度】。\n每达到一个新的【热度】等级，就会获得特殊奖励。羁绊层级越高，获得的【热度】越多。",
+      "introduce": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时：每个【高能流行】弈子基于其星级生成3/6/12/40【热度】，以及每次参与击杀+1【热度】。\n你每次到达1个新的【热度】等级，就会获得特殊的奖励！羁绊层级越高，获得【热度】越多！",
       "levels": [
         {
           "level": 2,
@@ -5423,7 +5417,7 @@
         {
           "level": 2,
           "style": 1,
-          "desc": "获得6%攻击力法强物理加成和法术加成。"
+          "desc": "6%攻击力法强"
         },
         {
           "level": 3,
@@ -5681,17 +5675,17 @@
         {
           "level": 2,
           "style": 1,
-          "desc": "【护卫】额外获得22护甲魔抗护甲和魔抗。"
+          "desc": "22护甲魔抗"
         },
         {
           "level": 4,
           "style": 2,
-          "desc": "【护卫】额外获得55护甲魔抗护甲和魔抗。"
+          "desc": "55护甲魔抗"
         },
         {
           "level": 6,
           "style": 3,
-          "desc": "【护卫】额外获得105护甲魔抗护甲和魔抗。"
+          "desc": "105护甲魔抗"
         }
       ],
       "unitNames": [
@@ -5906,12 +5900,12 @@
         {
           "level": 3,
           "style": 1,
-          "desc": "获得12%攻击力法强物理加成和法术加成。"
+          "desc": "12%攻击力法强"
         },
         {
           "level": 5,
           "style": 3,
-          "desc": "获得25%攻击力法强物理加成和法术加成。"
+          "desc": "25%攻击力法强"
         }
       ],
       "unitNames": [
@@ -6077,7 +6071,7 @@
         {
           "level": 1,
           "style": 3,
-          "desc": "立即获得一份唱片合约，此后每4回合再获得一份。签约弈子获得5%伤害增幅，他们每次击杀还会为蒙多医生提供25永久生命值。签约弈子出售或移到备战席时，返还唱片合约。\n累计获得生命值：【战斗中计算】。距离下一份合约：【战斗中计算】/4回合。"
+          "desc": "现在以及每4回合获得一份【唱片合约】。签约的弈子获得5%伤害增幅，并且其在击杀时会为【蒙多医生】永久提升25生命值。\n总生命值：【战斗中计算】\n下一个合约：【战斗中计算】/4\n当【录音艺人】被出售或移至备战席时，【唱片合约】会返还。"
         }
       ],
       "unitNames": [
@@ -8552,21 +8546,6 @@
       "icon": "./assets/equips/30012.png"
     },
     {
-      "id": 30013,
-      "name": "暗行者之爪",
-      "tftName": "暗行者之爪",
-      "nickname": "",
-      "aliases": [
-        "暗爪",
-        "跳刀"
-      ],
-      "category": "aoen",
-      "formula": [],
-      "effectAttr": "攻击力+35%距离暴击率+45%距离生命值+300",
-      "effect": "在击杀一个目标后，摆脱负面效果并冲刺到4格内相距最远的那个目标处。下两次暴击攻击造成50%额外暴击伤害。\n该装备云顶已移除，金铲铲正常。",
-      "icon": "./assets/equips/30013.png"
-    },
-    {
       "id": 30016,
       "name": "枯萎珠宝",
       "tftName": "枯萎珠宝",
@@ -8629,7 +8608,7 @@
       "category": "aoen",
       "formula": [],
       "effectAttr": "护甲+55距离魔抗+55",
-      "effect": "每3秒，为生命值百分比最低的友军提供持续5秒的护盾，护盾值相当于携带者70%的护甲与魔法抗性总和。\n阵亡时，为你的队伍提供该护盾。",
+      "effect": "每3秒，为生命值百分比最低的友军提供持续5秒的护盾，护盾值相当于携带者70%的护甲与魔法抗性总和。\n阵亡时，为所有友军提供该护盾。",
       "icon": "./assets/equips/30020.png"
     },
     {
@@ -10438,10 +10417,10 @@
       ],
       "desc": "获得1个【窃贼手套】。",
       "aliases": [
+        "偷偷",
         "Band of Thieves",
         "bot",
-        "神偷軍團",
-        "偷偷"
+        "神偷軍團"
       ]
     },
     {
@@ -10766,10 +10745,10 @@
       ],
       "desc": "获得1个【反曲之弓】。在你的弈子们攻击1000次后，额外获得2个。",
       "aliases": [
+        "反曲弓",
         "Backup Bows",
         "bb",
-        "備用弓箭",
-        "反曲弓"
+        "備用弓箭"
       ]
     },
     {
@@ -10795,11 +10774,11 @@
       ],
       "desc": "获得1个【女神之泪】。在你的弈子消耗7000法力值后，额外获得2个。",
       "aliases": [
+        "眼泪",
+        "水滴",
         "Flowing Tears",
         "ft",
-        "淚光閃閃",
-        "眼泪",
-        "水滴"
+        "淚光閃閃"
       ]
     },
     {
@@ -11102,10 +11081,10 @@
       ],
       "desc": "获得1个【奥拉夫】。你最强大的那个【奥拉夫】成为一个远程物理射手。他的技能现在是单体目标技能，每次施放都会使该技能变得更强。",
       "aliases": [
+        "狂战士",
         "Axe Crescendo",
         "ac",
-        "斧勢漸強",
-        "狂战士"
+        "斧勢漸強"
       ]
     },
     {
@@ -11117,11 +11096,11 @@
       ],
       "desc": "获得1个【瑟提】。你最强大的那个【瑟提】成为一个物理战士。他现在可以出拳处决敌人，并将其揍飞。",
       "aliases": [
+        "腕豪",
+        "劲夫",
         "Punch Line",
         "pl",
-        "關鍵句",
-        "腕豪",
-        "劲夫"
+        "關鍵句"
       ]
     },
     {
@@ -11133,10 +11112,10 @@
       ],
       "desc": "获得1个【莉莉娅】。你最强大的那个【莉莉娅】成为一个魔法战士，围绕着棋盘蹦蹦跳跳，并造成可叠加的持续魔法伤害。",
       "aliases": [
+        "含羞蓓蕾",
         "Dancin' n' Prancin'",
         "dnp",
-        "舞動炫步",
-        "含羞蓓蕾"
+        "舞動炫步"
       ]
     },
     {
@@ -11246,11 +11225,11 @@
       ],
       "desc": "获得1个【伊莉丝】。你最强大的那个【伊莉丝】成为一个魔法刺客，且可以噬咬敌人1次。她在获得击杀后，可以再次噬咬低生命值的敌人。",
       "aliases": [
+        "蜘蛛女皇",
+        "蜘蛛",
         "Bite Marks",
         "bm",
-        "咬痕",
-        "蜘蛛女皇",
-        "蜘蛛"
+        "咬痕"
       ]
     },
     {
@@ -11317,10 +11296,10 @@
       ],
       "desc": "获得1个【反曲之弓】。在3个玩家对战回合后，获得1个【暴风大剑】。",
       "aliases": [
+        "反曲弓",
         "Marksman Apprentice",
         "ma",
-        "射手弟子",
-        "反曲弓"
+        "射手弟子"
       ]
     },
     {
@@ -11332,11 +11311,11 @@
       ],
       "desc": "获得1个【女神之泪】。在3个玩家对战回合后，获得1个【无用大棒】。",
       "aliases": [
+        "眼泪",
+        "水滴",
         "Caster Apprentice",
         "ca",
-        "法師弟子",
-        "眼泪",
-        "水滴"
+        "法師弟子"
       ]
     },
     {
@@ -11362,10 +11341,10 @@
       ],
       "desc": "获得1个【凯南】。你最强大的那个【凯南】成为一个魔法刺客。他在获得击杀后，会永久增加其技能的真实伤害。",
       "aliases": [
+        "狂暴之心",
         "He's Electric",
         "he",
-        "他是閃電使者",
-        "狂暴之心"
+        "他是閃電使者"
       ]
     },
     {
@@ -11523,10 +11502,10 @@
       ],
       "desc": "获得1个【圣盾使的誓约】。【圣盾使的誓约】为其携带者提供自所有来源的15%额外法力值和175最大生命值。",
       "aliases": [
+        "冰甲",
         "Promised Protection",
         "pp",
-        "誓言守護",
-        "冰甲"
+        "誓言守護"
       ]
     },
     {
@@ -11909,7 +11888,7 @@
       "rounds": [
         "2-1"
       ],
-      "desc": "携带【金锅锅】或【金铲铲】系装备的友军，每回合都会为相距最近的弈子提供70永久生命值。获得1个【金锅锅】。",
+      "desc": "在每回合开始时，所有携带【金锅锅】或【金铲铲】系装备的友军都会为相距最近的弈子提供70永久生命值。获得1个【金锅锅】。",
       "aliases": [
         "Cooking Pot",
         "cp",
@@ -11926,10 +11905,10 @@
       ],
       "desc": "获得1个【振奋盔甲】。每5秒，【振奋盔甲】会为1格内的友军治疗8%已损失生命值。",
       "aliases": [
+        "绿甲",
         "Spirit Of Redemption",
         "sor",
-        "靈魂救贖",
-        "绿甲"
+        "靈魂救贖"
       ]
     },
     {
@@ -11998,11 +11977,11 @@
       ],
       "desc": "获得1个【女神之泪】。你的队伍获得1法力回复。战斗开始12秒后，该加成提升至3。",
       "aliases": [
+        "眼泪",
+        "水滴",
         "Cry Me A River",
         "cmar",
-        "淚如泉湧",
-        "眼泪",
-        "水滴"
+        "淚如泉湧"
       ]
     },
     {
@@ -12068,14 +12047,14 @@
       "rounds": [
         "2-1"
       ],
-      "desc": "【迅捷攻手】的攻击次数达到250次和1000次时，各获得1个【成装锻造器】和7金币。获得1个【吉格斯】和1个【芸阿娜】。",
+      "desc": "在【迅击鼓手】攻击250次和1000次后，都会获得1个【成装锻造器】和7金币。获得1个【吉格斯】和1个【芸阿娜】。",
       "aliases": [
-        "Death by a Thousand Cuts",
-        "dbatc",
-        "千刀萬剮",
         "迅击鼓手",
         "鼓手",
-        "迅击"
+        "迅击",
+        "Death by a Thousand Cuts",
+        "dbatc",
+        "千刀萬剮"
       ]
     },
     {
@@ -12127,7 +12106,7 @@
       "rounds": [
         "2-1"
       ],
-      "desc": "获得1个随机纹章。你的3费弈子和携带着纹章的友军获得150生命值和12%攻击速度。\n2021【光明与黑暗】全球总决赛",
+      "desc": "获得1个随机纹章。你的3费弈子们和携带着纹章的友军获得150生命值和12%攻击速度。\n2021【光明与黑暗】全球总决赛",
       "aliases": [
         "Legion Of Threes",
         "lot",
@@ -12200,9 +12179,9 @@
       ],
       "desc": "每阶段开始时(以及当前阶段)，获得2次免费刷新，你每拥有250来自【高能流行】的【热度】，还会再获得1次。获得1个2星【吉格斯】。",
       "aliases": [
+        "流行乐",
         "reroll.exe",
-        "re",
-        "流行乐"
+        "re"
       ]
     },
     {
@@ -12365,10 +12344,10 @@
       ],
       "desc": "获得1个【坚定之心】。【坚定之心】的携带者每存活10秒，【坚定之心】就会额外获得18永久最大生命值。",
       "aliases": [
+        "心之刚",
         "Heart of Steel",
         "hos",
-        "心之抗防",
-        "心之刚"
+        "心之抗防"
       ]
     },
     {
@@ -12421,10 +12400,10 @@
       ],
       "desc": "获得1个【鬼索的狂暴之刃】。当2名玩家淘汰后，获得40金币。\n2021【命运之轮】全球总决赛",
       "aliases": [
+        "羊刀",
         "Speedy Double Kill",
         "sdk",
-        "疾速雙殺",
-        "羊刀"
+        "疾速雙殺"
       ]
     },
     {
@@ -12852,10 +12831,10 @@
       ],
       "desc": "获得1个【训练假人】，其携带着1个总能刷新出坦克装备的【窃贼手套】。",
       "aliases": [
+        "偷偷",
         "Armor Stand",
         "as",
-        "護甲立架",
-        "偷偷"
+        "護甲立架"
       ]
     },
     {
@@ -12987,11 +12966,11 @@
       ],
       "desc": "最先阵亡的3名友军会变为雕像。当雕像阵亡时，其会使邻格的敌人陷入【沉醉】4秒。获得1个【卡特琳娜】和1个【烈娜塔·戈拉斯克】。",
       "aliases": [
+        "古典乐",
+        "古典",
         "Immortalized in Theater",
         "iit",
-        "劇場傳奇",
-        "古典乐",
-        "古典"
+        "劇場傳奇"
       ]
     },
     {
@@ -13051,9 +13030,9 @@
       ],
       "desc": "获得1个【反曲之弓】。你的队伍获得10%攻击速度。战斗开始12秒后，该加成提升至30%。",
       "aliases": [
+        "反曲弓",
         "Espresso",
-        "濃縮咖啡",
-        "反曲弓"
+        "濃縮咖啡"
       ]
     },
     {
@@ -13080,11 +13059,11 @@
       ],
       "desc": "获得1个【雷克顿】。你最强大的那个【雷克顿】成为一个物理战士。他在战斗开始时会惬意地晒着日光浴，但当1名友军陷入危险时会跳入战场。",
       "aliases": [
+        "荒漠屠夫",
+        "鳄鱼",
         "Lifeguard on Duty",
         "lod",
-        "救生員值勤中",
-        "荒漠屠夫",
-        "鳄鱼"
+        "救生員值勤中"
       ]
     },
     {
@@ -13109,10 +13088,10 @@
       "rounds": [
         "2-1"
       ],
-      "desc": "你接下来10次将1个【K/DA】弈子升至2星时，免费获得1个【K/DA】弈子。获得1个【莉莉娅】和1个【妮蔻】。",
+      "desc": "当你将1个【K/DA】弈子升至2星时，免费获得1个【K/DA】弈子。获得1个【莉莉娅】和1个【妮蔻】。",
       "aliases": [
-        "Star Power",
         "KDA",
+        "Star Power",
         "sp",
         "星光力量"
       ]
@@ -13127,8 +13106,8 @@
       ],
       "desc": "战斗开始时，你最强大的2个且身上的装备件数未达到3的【K/DA】弈子获得1件临时的推荐装备和30生命值。获得1个【妮蔻】和1个【莉莉娅】。",
       "aliases": [
-        "Running Wild",
         "KDA",
+        "Running Wild",
         "rw",
         "猛禽走獸"
       ]
@@ -13224,12 +13203,12 @@
       ],
       "desc": "获得1个【安妮】并解锁【提伯斯】。你最强大的那个【安妮】成为一个魔法术师，在战斗开始时会跳到你最强大的那个【提伯斯】身上。",
       "aliases": [
-        "Tibbers! I Can't See the Stage",
-        "ticsts",
-        "泰貝爾！我看不到舞台",
         "黑暗之女",
         "火女",
-        "熊"
+        "熊",
+        "Tibbers! I Can't See the Stage",
+        "ticsts",
+        "泰貝爾！我看不到舞台"
       ]
     },
     {
@@ -13258,11 +13237,11 @@
       ],
       "desc": "【非主流】击杀敌人时有几率掉落战利品，且该几率会基于暴击几率提升。战利品的价值也可以触发暴击，从而提供更多的奖励。获得1个【奇亚娜】。",
       "aliases": [
+        "掷骰狂人",
+        "混沌",
         "High Rolling",
         "hr",
-        "豪賭一把",
-        "掷骰狂人",
-        "混沌"
+        "豪賭一把"
       ]
     },
     {
@@ -13507,11 +13486,11 @@
       ],
       "desc": "获得1个【红霸符】、1个【蓝霸符】和1个【英雄复制器】。",
       "aliases": [
+        "红BUFF",
+        "蓝BUFF",
         "One Buff Two Buff",
         "obtb",
-        "一個Buff，兩個Buff",
-        "红BUFF",
-        "蓝BUFF"
+        "一個Buff，兩個Buff"
       ]
     },
     {
@@ -13697,10 +13676,10 @@
       ],
       "desc": "获得1个【死亡之刃】。【死亡之刃】的携带者每参与击杀一次，【死亡之刃】就会永久获得1%物理加成。",
       "aliases": [
+        "杀人剑",
         "Deadlier Blades",
         "db",
-        "更致命之刃",
-        "杀人剑"
+        "更致命之刃"
       ]
     },
     {
@@ -13786,10 +13765,10 @@
       ],
       "desc": "处于A面时，你每收集30【珠光贵气】，【真实伤害】弈子就会获得1%攻击速度和10生命值。处于B面时，输掉战斗后获得3金币。\n获得1个【凯南】、1个【奇亚娜】和1个【赛娜】。",
       "aliases": [
+        "真伤",
         "Pain into Passion",
         "pip",
-        "化苦痛為熱情",
-        "真伤"
+        "化苦痛為熱情"
       ]
     },
     {
@@ -14171,10 +14150,10 @@
       ],
       "desc": "获得2个【窃贼手套】。在5场玩家对战回合后，获得另一个。",
       "aliases": [
+        "偷偷",
         "Band of Thieves II",
         "boti",
-        "神偷軍團II",
-        "偷偷"
+        "神偷軍團II"
       ]
     },
     {
@@ -14186,10 +14165,10 @@
       ],
       "desc": "获得2个【窃贼手套】。在5场玩家对战回合后，获得另一个。",
       "aliases": [
+        "偷偷",
         "Band of Thieves II+",
         "boti",
-        "神偷軍團II+",
-        "偷偷"
+        "神偷軍團II+"
       ]
     },
     {
@@ -14201,10 +14180,10 @@
       ],
       "desc": "获得2个【窃贼手套】。在3场玩家对战回合后，获得另一个。",
       "aliases": [
+        "偷偷",
         "Band of Thieves II++",
         "boti",
-        "神偷軍團II++",
-        "偷偷"
+        "神偷軍團II++"
       ]
     },
     {
@@ -14399,10 +14378,10 @@
       ],
       "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。获得2个【拳套】和4金币。",
       "aliases": [
+        "偷偷",
         "Lucky Gloves",
         "lg",
-        "好運手套",
-        "偷偷"
+        "好運手套"
       ]
     },
     {
@@ -14415,10 +14394,10 @@
       ],
       "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。立刻获得2个【拳套】，然后在4场玩家对战后获得另一个。",
       "aliases": [
+        "偷偷",
         "Lucky Gloves+",
         "lg",
-        "好運手套+",
-        "偷偷"
+        "好運手套+"
       ]
     },
     {
@@ -14473,10 +14452,10 @@
       ],
       "desc": "获得1个【霞】、1个【朔极之矛】和10金币。",
       "aliases": [
+        "国风",
         "The Immortal Journey",
         "tij",
-        "無盡旅程",
-        "国风"
+        "無盡旅程"
       ]
     },
     {
@@ -14503,10 +14482,10 @@
       ],
       "desc": "获得1个【真实伤害纹章】、1个【巨人腰带】、1个【艾克】和1个【奇亚娜】。",
       "aliases": [
+        "真伤",
         "True Damage Circlet",
         "tdc",
-        "True Damage之環",
-        "真伤"
+        "True Damage之環"
       ]
     },
     {
@@ -14518,10 +14497,10 @@
       ],
       "desc": "获得1个【真实伤害纹章】、1个【无尽之刃】和1个【赛娜】。",
       "aliases": [
+        "真伤",
         "True Damage Crown",
         "tdc",
-        "True Damage之冠",
-        "真伤"
+        "True Damage之冠"
       ]
     },
     {
@@ -14619,10 +14598,10 @@
       ],
       "desc": "获得1个【大触打击乐纹章】、1个【暴风大剑】和1个【德莱文】。",
       "aliases": [
+        "节拍",
         "Illbeats Crown",
         "ic",
-        "Illbeats之冠",
-        "节拍"
+        "Illbeats之冠"
       ]
     },
     {
@@ -14634,8 +14613,8 @@
       ],
       "desc": "获得1个【K/DA纹章】、1个【无用大棒】、1个【妮蔻】和1个【古拉加斯】。",
       "aliases": [
-        "K/DA Crown",
         "KDA",
+        "K/DA Crown",
         "kdc",
         "K/DA之冠"
       ]
@@ -14649,10 +14628,10 @@
       ],
       "desc": "获得1个【舞者纹章】、1个【泰坦的坚决】和1个【卡蜜尔】。",
       "aliases": [
+        "裁决",
         "Slayer Crown",
         "sc",
-        "殺戮者之冠",
-        "裁决"
+        "殺戮者之冠"
       ]
     },
     {
@@ -14692,10 +14671,10 @@
       ],
       "desc": "获得1个【非主流纹章】、1个【正义之手】和2个【奇亚娜】。",
       "aliases": [
+        "混沌",
         "Renegade Crown",
         "rc",
-        "叛徒之冠",
-        "混沌"
+        "叛徒之冠"
       ]
     },
     {
@@ -14767,10 +14746,10 @@
       ],
       "desc": "获得1个【大触打击乐纹章】、1个【女神之泪】和1个【德莱文】。",
       "aliases": [
+        "节拍",
         "Illbeats Circlet",
         "ic",
-        "Illbeats之環",
-        "节拍"
+        "Illbeats之環"
       ]
     },
     {
@@ -14783,8 +14762,8 @@
       ],
       "desc": "获得1个【K/DA纹章】、1个【无用大棒】和1个【卡莎】。",
       "aliases": [
-        "K/DA Circlet",
         "KDA",
+        "K/DA Circlet",
         "kdc",
         "K/DA之環"
       ]
@@ -14799,10 +14778,10 @@
       ],
       "desc": "获得1个【舞者纹章】、1个【锁子甲】和1个【贝蕾亚】。",
       "aliases": [
+        "裁决",
         "Slayer Circlet",
         "sc",
-        "殺戮者之環",
-        "裁决"
+        "殺戮者之環"
       ]
     },
     {
@@ -14845,10 +14824,10 @@
       ],
       "desc": "获得1个【非主流纹章】、1个【拳套】和1个2星【奇亚娜】。",
       "aliases": [
+        "混沌",
         "Renegade Circlet",
         "rc",
-        "叛徒之環",
-        "混沌"
+        "叛徒之環"
       ]
     },
     {
@@ -14976,8 +14955,8 @@
       ],
       "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、2个【微型英雄复制器】、1个【次级英雄复制器】和10金币。\n【K/DA】的弈子总星级达到21！",
       "aliases": [
-        "K/DA Prismatic Tour",
         "KDA",
+        "K/DA Prismatic Tour",
         "kdpt",
         "K/DA 稜鏡巡演"
       ]
@@ -14991,8 +14970,8 @@
       ],
       "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、1个【次级英雄复制器】和8次免费刷新。\n【K/DA】的弈子总星级达到21！",
       "aliases": [
-        "K/DA Prismatic Tour+",
         "KDA",
+        "K/DA Prismatic Tour+",
         "kdpt",
         "K/DA稜鏡巡演+"
       ]
@@ -15035,10 +15014,10 @@
       ],
       "desc": "获得【真实伤害】棱彩任务、3个【真实伤害】弈子、3件基础装备和2金币。\n在激活【(5)真实伤害】的情况下，完成正确的胜负序列！",
       "aliases": [
+        "真伤",
         "True Damage Prismatic Tour",
         "tdpt",
-        "True Damage稜鏡巡演",
-        "真伤"
+        "True Damage稜鏡巡演"
       ]
     },
     {
@@ -15105,9 +15084,9 @@
       ],
       "desc": "获得1个【金铲铲冠冕】和2金币。在剩余游戏时间内，每回合获得2金币。",
       "aliases": [
+        "自然之力",
         "Royalties",
-        "版稅",
-        "自然之力"
+        "版稅"
       ]
     },
     {
