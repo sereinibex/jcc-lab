@@ -1,5 +1,5 @@
 import { corsPreflight, jsonResponse, digest } from './_shared.js';
-import { authorized, bad, stale, config, notice, batchComps, put, uid, cut, unpack, dashboard } from './_ops.js';
+import { authorized, bad, stale, config, notice, batchComps, put, uid, cut, unpack, dashboard, now } from './_ops.js';
 import { change, records } from './_records.js';
 import { backup, restore } from './_backup.js';
 import { releaseAction } from './_release.js';
@@ -92,11 +92,21 @@ export async function onRequestPost(ctx) {
       const row = await db.prepare("SELECT * FROM operations WHERE kind='feedback' AND id=?").bind(id).first();
       if (!row || !['待处理', '处理中', '已解决', '已合并'].includes(v.status)) return bad('反馈不存在或状态错误');
       const old = unpack(row);
+      const nextReply = cut(v.reply, 800);
+      const nextStatus = v.status;
+      const nextMerged = cut(v.merged);
+      const changedForUser =
+        nextReply !== String(old.reply || '') ||
+        (nextStatus !== old.status && nextStatus !== '待处理');
+      const replyUpdatedAt = changedForUser ? now() : old.replyUpdatedAt || '';
+      const userReadAt = changedForUser ? '' : old.userReadAt || '';
       ok = await put(db, 'feedback', id, revision, {
         ...old,
-        status: v.status,
-        reply: cut(v.reply, 800),
-        merged: cut(v.merged),
+        status: nextStatus,
+        reply: nextReply,
+        merged: nextMerged,
+        ...(replyUpdatedAt ? { replyUpdatedAt } : {}),
+        ...(userReadAt ? { userReadAt } : { userReadAt: '' }),
       });
       break;
     }

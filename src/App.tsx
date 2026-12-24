@@ -53,7 +53,8 @@ const NoticesSheet = React.lazy(loadNoticesSheet);
 
 export const App: React.FC = () => {
   const model = useApp();
-  const [feedback,showFeedback]=React.useState(false);
+  const [feedback, showFeedback] = React.useState(false);
+  const [unreadFeedbackCount, setUnreadFeedbackCount] = React.useState(0);
   const main = React.useRef<HTMLElement>(null);
   React.useLayoutEffect(() => { main.current?.scrollTo(0, 0); }, [model.state.tab]);
   const [adminLoaded, setAdminLoaded] = React.useState(false);
@@ -293,12 +294,21 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => showFeedback(true)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
-              title="提交意见反馈或查询回复进度"
+              className="relative inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:scale-95"
+              title={
+                unreadFeedbackCount > 0
+                  ? `收到 ${unreadFeedbackCount} 条版主反馈回复`
+                  : '提交意见反馈或查询回复进度'
+              }
               aria-label="意见反馈"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">意见反馈</span>
+              {unreadFeedbackCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9.5px] font-bold text-white shadow-xs">
+                  {unreadFeedbackCount}
+                </span>
+              )}
             </button>
 
             <button
@@ -369,7 +379,13 @@ export const App: React.FC = () => {
           </div>
         </div>
       </header>
-      <CommunityBar feedback={feedback} show={showFeedback} data={community} toast={showToast}/>
+      <CommunityBar
+        feedback={feedback}
+        show={showFeedback}
+        data={community}
+        toast={showToast}
+        onUnreadFeedbackChange={setUnreadFeedbackCount}
+      />
 
       {/* Body: Left Sidebar (Desktop lg+) + Full-Width Workspace */}
       <div className="flex flex-1 min-h-0">

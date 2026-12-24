@@ -21,6 +21,7 @@ import { copyTextToClipboard } from '../../engine/clipboard';
 const CATEGORIES = ['功能建议', '阵容错误', '数据错误', '软件异常', '其他'] as const;
 const MAX_IMAGES = 3;
 const MY_FEEDBACK_IDS_KEY = 'jcc_my_feedback_ids_v1';
+const MY_FEEDBACK_ACK_KEY = 'jcc_my_feedback_ack_v1';
 
 interface FeedbackHistoryItem {
   id: string;
@@ -29,8 +30,49 @@ interface FeedbackHistoryItem {
   status: string;
   reply: string;
   created: string;
+  replyUpdatedAt?: string;
+  userReadAt?: string;
   image: boolean;
   imageCount: number;
+}
+
+function loadAckMap(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(MY_FEEDBACK_ACK_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function feedbackReplyFingerprint(item: FeedbackHistoryItem): string {
+  return `${item.status}|${item.replyUpdatedAt || ''}|${(item.reply || '').slice(0, 40)}`;
+}
+
+function saveLocalAcks(items: FeedbackHistoryItem[]) {
+  if (!items.length) return;
+  try {
+    const map = loadAckMap();
+    for (const item of items) {
+      map[item.id] = feedbackReplyFingerprint(item);
+    }
+    localStorage.setItem(MY_FEEDBACK_ACK_KEY, JSON.stringify(map));
+  } catch {
+    /* private mode */
+  }
+}
+
+function isItemUnread(item: FeedbackHistoryItem, localAckMap: Record<string, string>): boolean {
+  const hasUpdate = Boolean((item.reply && item.reply.trim()) || (item.status && item.status !== '待处理'));
+  if (!hasUpdate) return false;
+  if (item.userReadAt) {
+    const readTs = Date.parse(item.userReadAt) || 0;
+    const replyTs = Date.parse(item.replyUpdatedAt || '') || 0;
+    if (readTs > 0 && (!replyTs || readTs >= replyTs)) return false;
+  }
+  if (localAckMap[item.id] === feedbackReplyFingerprint(item)) return false;
+  return true;
 }
 
 function loadMyFeedbackIds(): string[] {
@@ -69,11 +111,13 @@ export function CommunityBar({
   toast,
   feedback,
   show,
+  onUnreadFeedbackChange,
 }: {
   feedback: boolean;
   show: (open: boolean) => void;
   data: PublicData;
   toast: (s: string) => void;
+  onUnreadFeedbackChange?: (count: number) => void;
 }) {
   const [view, setView] = useState<'form' | 'history'>('form');
   const [text, set] = useState('');
@@ -87,9 +131,13 @@ export function CommunityBar({
   const [historyError, setHistoryError] = useState('');
   const [closed, hide] = useState<string[]>([]);
   const [activeNoticeId, setActiveNoticeId] = useState<string | null>(null);
+  const [unreadItems, setUnreadItems] = useState<FeedbackHistoryItem[]>([]);
+  const [replyPopupDismissed, setReplyPopupDismissed] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
   const [time, setTime] = useState(Date.now);
   const fileRef = useRef<HTMLInputElement>(null);
+  const lastCheckAtRef = useRef(0);
+  const ackingIdsRef = useRef(new Set<string>());
 
   useEffect(() => {
     const timer = setInterval(() => setTime(Date.now()), 30000);
@@ -146,31 +194,103 @@ export function CommunityBar({
     return () => window.removeEventListener('paste', onPaste);
   }, [feedback, view, appendFiles, toast]);
 
-  const loadHistory = useCallback(async (idsToLoad?: string[]) => {
+  const acknowledgeItems = useCallback(async (items: FeedbackHistoryItem[]) => {
+    const fresh = items.filter((item) => !ackingIdsRef.current.has(item.id));
+    if (!fresh.length) return;
+    fresh.forEach((item) => ackingIdsRef.current.add(item.id));
+    saveLocalAcks(fresh);
+    const ackedIds = new Set(fresh.map((x) => x.id));
+    const readNow = new Date().toISOString();
+    setUnreadItems((prev) => prev.filter((x) => !ackedIds.has(x.id)));
+    setHistory((prev) =>
+      prev.map((x) => (ackedIds.has(x.id) ? { ...x, userReadAt: x.userReadAt || readNow } : x)),
+    );
+    try {
+      await call('', { action: 'ackFeedback', ids: fresh.map((x) => x.id) });
+    } catch {
+      /* local ack still prevents duplicate popup */
+    } finally {
+      fresh.forEach((item) => ackingIdsRef.current.delete(item.id));
+    }
+  }, []);
+
+  const loadHistory = useCallback(async (idsToLoad?: string[], silent = false) => {
     const ids = idsToLoad ?? loadMyFeedbackIds();
     setMyIds(ids);
     if (!ids.length) {
       setHistory([]);
+      setUnreadItems([]);
       setHistoryError('');
       return;
     }
-    setLoadingHistory(true);
-    setHistoryError('');
+    lastCheckAtRef.current = Date.now();
+    if (!silent) {
+      setLoadingHistory(true);
+      setHistoryError('');
+    }
     try {
       const r = await call<{ items?: FeedbackHistoryItem[] }>('', { action: 'status', ids });
-      setHistory(Array.isArray(r.items) ? r.items : []);
+      const items = Array.isArray(r.items) ? r.items : [];
+      setHistory(items);
+      const localAcks = loadAckMap();
+      const nextUnread = items.filter((it) => isItemUnread(it, localAcks));
+      setUnreadItems(nextUnread);
+      if (nextUnread.length > 0) {
+        setReplyPopupDismissed(false);
+      }
     } catch (e) {
-      setHistoryError((e as Error).message || '查询失败');
+      if (!silent) setHistoryError((e as Error).message || '查询失败');
     } finally {
-      setLoadingHistory(false);
+      if (!silent) setLoadingHistory(false);
     }
   }, []);
+
+  useEffect(() => {
+    onUnreadFeedbackChange?.(unreadItems.length);
+  }, [unreadItems.length, onUnreadFeedbackChange]);
+
+  // Silently check if admin replied to any feedback submitted from this device (0 requests if user never submitted)
+  useEffect(() => {
+    const ids = loadMyFeedbackIds();
+    if (!ids.length) return;
+    void loadHistory(ids, true);
+    const onResume = () => {
+      if (document.hidden) return;
+      if (Date.now() - lastCheckAtRef.current < 2 * 60 * 1000) return;
+      const latestIds = loadMyFeedbackIds();
+      if (latestIds.length) void loadHistory(latestIds, true);
+    };
+    const onForceRefresh = () => {
+      const latestIds = loadMyFeedbackIds();
+      if (latestIds.length) void loadHistory(latestIds, true);
+    };
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('jcc:refresh', onForceRefresh);
+    return () => {
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('jcc:refresh', onForceRefresh);
+    };
+  }, [loadHistory]);
+
+  // Opening feedback modal when there are unread replies automatically switches to "我的反馈"
+  useEffect(() => {
+    if (feedback && unreadItems.length > 0) {
+      setView('history');
+    }
+  }, [feedback, unreadItems.length]);
 
   useEffect(() => {
     if (feedback && view === 'history') {
       void loadHistory();
     }
   }, [feedback, view, loadHistory]);
+
+  // Auto-mark unread items as read once the user is viewing "我的反馈"
+  useEffect(() => {
+    if (feedback && view === 'history' && unreadItems.length > 0) {
+      void acknowledgeItems(unreadItems);
+    }
+  }, [feedback, view, unreadItems, acknowledgeItems]);
 
   const curPlatform = platform();
   const notice = data.notices.find((n) => {
@@ -268,6 +388,20 @@ export function CommunityBar({
     });
   };
 
+  const dismissReplyPopup = (openHistory = false) => {
+    setReplyPopupDismissed(true);
+    const snapshot = unreadItems;
+    if (snapshot.length > 0) {
+      void acknowledgeItems(snapshot);
+    }
+    if (openHistory) {
+      setView('history');
+      show(true);
+    }
+  };
+
+  const showReplyPopup = !notice && !feedback && !replyPopupDismissed && unreadItems.length > 0;
+
   return (
     <>
       {data.config.message && (
@@ -347,6 +481,101 @@ export function CommunityBar({
             </button>
           </div>
         ))}
+
+      {showReplyPopup && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs pt-12 sm:p-4"
+          onClick={() => dismissReplyPopup(false)}
+        >
+          <div
+            className="flex max-h-full sm:max-h-[85dvh] w-full max-w-md flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
+                  <MessageSquare className="h-3.5 w-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">
+                    {unreadItems.length > 1
+                      ? `收到 ${unreadItems.length} 条版主回复`
+                      : '版主回复了你的反馈'}
+                  </h3>
+                  <p className="text-[11px] text-[var(--text-muted)]">感谢你的反馈，处理进度已更新</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => dismissReplyPopup(false)}
+                aria-label="关闭提醒"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-2.5">
+              {unreadItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-primary)]">
+                        {item.category}
+                      </span>
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold ${statusBadgeClass(
+                          item.status,
+                        )}`}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+                    <span className="text-[10.5px] tabular-nums text-[var(--text-muted)]">
+                      {dateText(item.replyUpdatedAt || item.created).slice(5, 16)}
+                    </span>
+                  </div>
+                  <p className="line-clamp-2 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                    「{item.text}」
+                  </p>
+                  {item.reply ? (
+                    <div className="rounded-lg border border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] px-2.5 py-2 space-y-0.5">
+                      <div className="text-[10.5px] font-semibold text-[var(--accent-blue)]">版主回复</div>
+                      <p className="text-xs leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap break-words">
+                        {item.reply}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="text-xs font-medium text-[var(--accent-emerald)]">
+                      该反馈状态已更新为「{item.status}」
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 border-t border-[var(--border-hairline)] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shrink-0">
+              <button
+                type="button"
+                onClick={() => dismissReplyPopup(true)}
+                className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+              >
+                查看全部反馈
+              </button>
+              <button
+                type="button"
+                onClick={() => dismissReplyPopup(false)}
+                className="rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+              >
+                我知道了
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {feedback && (
         <div

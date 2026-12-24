@@ -56,6 +56,8 @@ export interface Feedback extends Doc {
   reply: string;
   status: string;
   created: string;
+  replyUpdatedAt?: string;
+  userReadAt?: string;
   image: boolean;
   imageCount?: number;
   merged: string;

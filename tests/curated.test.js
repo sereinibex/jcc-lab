@@ -386,3 +386,119 @@ it('handles player comp submissions, Bark push, status lookup and admin adoption
     globalThis.fetch = origFetch;
   }
 });
+
+it('tracks feedback reply read receipts and resets unread when admin sends a new reply', async () => {
+  const fbEnv = {
+    ...env,
+    JCC_CURATED_KV: { get: async () => null, put: async () => {} },
+  };
+  const submitRes = await communityPost({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'submit',
+        category: '软件异常',
+        text: '安卓端点击复制阵容码没反应',
+        platform: 'android',
+        version: '1.7.2',
+      }),
+    }),
+  });
+  expect(submitRes.status).toBe(200);
+  const { id } = await submitRes.json();
+  expect(id).toBeTruthy();
+
+  // Admin replies & marks resolved
+  const dash1 = await (await operations({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({ action: 'read' }),
+    }),
+  })).json();
+  const ticket1 = dash1.groups.feedback.find((f) => f.id === id);
+  expect(ticket1).toBeTruthy();
+
+  const replyRes = await operations({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({
+        action: 'feedback',
+        id,
+        revision: ticket1.revision,
+        value: { status: '已解决', reply: '已热更新修复，刷新或重启 App 即可！', merged: '' },
+      }),
+    }),
+  });
+  expect(replyRes.status).toBe(200);
+
+  // User queries status -> sees replyUpdatedAt and empty userReadAt
+  const status1 = await (await communityPost({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'status', ids: [id] }),
+    }),
+  })).json();
+  expect(status1.items[0].reply).toContain('已热更新修复');
+  expect(status1.items[0].replyUpdatedAt).toBeTruthy();
+  expect(status1.items[0].userReadAt).toBe('');
+
+  // User acknowledges reply -> userReadAt recorded without bumping revision
+  const ackRes = await communityPost({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'ackFeedback', ids: [id] }),
+    }),
+  });
+  const ackBody = await ackRes.json();
+  expect(ackBody.ok).toBe(true);
+  expect(ackBody.updatedCount).toBe(1);
+  expect(ackBody.readAt).toBeTruthy();
+
+  // Admin dashboard now sees userReadAt
+  const dash2 = await (await operations({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({ action: 'read' }),
+    }),
+  })).json();
+  const ticket2 = dash2.groups.feedback.find((f) => f.id === id);
+  expect(ticket2.userReadAt).toBeTruthy();
+
+  // Admin appends a follow-up reply -> userReadAt resets so user gets notified again
+  const replyRes2 = await operations({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({
+        action: 'feedback',
+        id,
+        revision: ticket2.revision,
+        value: { status: '已解决', reply: '补充：如果还不行请告知手机型号', merged: '' },
+      }),
+    }),
+  });
+  expect(replyRes2.status).toBe(200);
+
+  const status2 = await (await communityPost({
+    env: fbEnv,
+    request: new Request('https://example.org/api/curated/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'status', ids: [id] }),
+    }),
+  })).json();
+  expect(status2.items[0].userReadAt).toBe('');
+});

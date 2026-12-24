@@ -250,17 +250,47 @@ function Notices({ ctx }: { ctx: Console }) {
     </div>
   );
 }
+function isFeedbackReadByUser(f: Feedback): boolean {
+  if (!f.userReadAt) return false;
+  const readTs = Date.parse(f.userReadAt) || 0;
+  if (!readTs) return false;
+  const replyTs = Date.parse(f.replyUpdatedAt || '') || 0;
+  return !replyTs || readTs >= replyTs;
+}
+
+function hasAdminHandled(f: Feedback): boolean {
+  return Boolean((f.reply && f.reply.trim()) || (f.status && f.status !== '待处理'));
+}
+
 function Ticket({ f, ctx }: { f: Feedback; ctx: Console }) {
   const [reply, set] = useState(f.reply || '');
   const [status, change] = useState(f.status);
   const [images, showImages] = useState<string[]>([]);
   const [merged, merge] = useState(f.merged || '');
+  const handled = hasAdminHandled(f);
+  const userRead = handled && isFeedbackReadByUser(f);
   return (
     <article className="work-line">
       <div className="work-row">
         <b>
           {f.category} · {f.status}
         </b>
+        {handled &&
+          (userRead ? (
+            <span
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-emerald-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-emerald)]"
+              title={`用户已于 ${dateText(f.userReadAt)} 查看回复`}
+            >
+              ✓ 用户已读 · {dateText(f.userReadAt).slice(5, 16)}
+            </span>
+          ) : (
+            <span
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-amber)]"
+              title="用户尚未打开查看本次最新回复"
+            >
+              ● 用户未读
+            </span>
+          ))}
         <small>
           {f.platform} · {f.version} · {dateText(f.created)}
         </small>
@@ -331,19 +361,32 @@ export function Management({ ctx }: { ctx: Console }) {
   const [filter, set] = useState('全部');
   if (ctx.model.mode === 'config') return <Settings ctx={ctx} key={ctx.dash?.groups.config?.[0]?.revision} />;
   if (ctx.model.mode === 'notice') return <Notices ctx={ctx} />;
-  const list = ctx.dash?.groups.feedback?.filter((f) => filter === '全部' || filter === f.status) || [];
+  const allFeedback = ctx.dash?.groups.feedback || [];
+  const handledList = allFeedback.filter(hasAdminHandled);
+  const readCount = handledList.filter(isFeedbackReadByUser).length;
+  const unreadCount = handledList.length - readCount;
+  const list = allFeedback.filter((f) => filter === '全部' || filter === f.status);
   return (
     <div className="work-panel">
-      <div className="work-row mb-3">
-        {['全部', '待处理', '处理中', '已解决', '已合并'].map((x) => (
-          <button className="action" key={x} aria-pressed={filter === x} onClick={() => set(x)}>
-            {x}
-          </button>
-        ))}
+      <div className="work-row mb-3 justify-between">
+        <div className="work-row">
+          {['全部', '待处理', '处理中', '已解决', '已合并'].map((x) => (
+            <button className="action" key={x} aria-pressed={filter === x} onClick={() => set(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+        {handledList.length > 0 && (
+          <small className="tabular-nums">
+            已处理 {handledList.length} 条 ·{' '}
+            <span className="text-[var(--accent-emerald)] font-semibold">已读 {readCount}</span> /{' '}
+            <span className="text-[var(--accent-amber)] font-semibold">未读 {unreadCount}</span>
+          </small>
+        )}
       </div>
       {!list.length && '暂无反馈'}
       {list.map((f) => (
-        <Ticket key={f.revision} f={f} ctx={ctx} />
+        <Ticket key={`${f.revision}:${f.userReadAt || ''}`} f={f} ctx={ctx} />
       ))}
     </div>
   );

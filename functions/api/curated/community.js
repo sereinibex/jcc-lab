@@ -78,6 +78,7 @@ export async function onRequestPost(context) {
       const map = new Map();
       for (const r of res.results || []) {
         const p = JSON.parse(r.payload);
+        const hasUpdate = Boolean(p.reply || (p.status && p.status !== '待处理'));
         map.set(r.id, {
           id: r.id,
           category: p.category || '反馈',
@@ -85,6 +86,8 @@ export async function onRequestPost(context) {
           status: p.status || '待处理',
           reply: p.reply || '',
           created: p.created || '',
+          replyUpdatedAt: p.replyUpdatedAt || (hasUpdate ? p.updatedAt || p.created || '' : ''),
+          userReadAt: p.userReadAt || '',
           image: !!p.image,
           imageCount: Number(p.imageCount) || (p.image ? 1 : 0),
         });
@@ -98,6 +101,7 @@ export async function onRequestPost(context) {
       .first();
     if (!row) return bad('未找到反馈');
     const p = JSON.parse(row.payload);
+    const hasUpdate = Boolean(p.reply || (p.status && p.status !== '待处理'));
     return jsonResponse({
       ok: true,
       id: row.id,
@@ -106,9 +110,51 @@ export async function onRequestPost(context) {
       reply: p.reply || '',
       status: p.status || '待处理',
       created: p.created || '',
+      replyUpdatedAt: p.replyUpdatedAt || (hasUpdate ? p.updatedAt || p.created || '' : ''),
+      userReadAt: p.userReadAt || '',
       image: !!p.image,
       imageCount: Number(p.imageCount) || (p.image ? 1 : 0),
     });
+  }
+  if (b.action === 'ackFeedback') {
+    const ids = Array.isArray(b.ids)
+      ? b.ids
+          .map((x) => cut(x, 64))
+          .filter(Boolean)
+          .slice(0, 20)
+      : b.id
+        ? [cut(b.id, 64)].filter(Boolean)
+        : [];
+    if (!ids.length) return jsonResponse({ ok: true, updatedCount: 0, readAt: '' });
+    const placeholders = ids.map(() => '?').join(',');
+    const res = await db
+      .prepare(`SELECT id, payload FROM operations WHERE kind='feedback' AND id IN (${placeholders})`)
+      .bind(...ids)
+      .all();
+    const readAt = now();
+    const updates = [];
+    for (const r of res.results || []) {
+      let p = null;
+      try {
+        p = JSON.parse(r.payload);
+      } catch {
+        continue;
+      }
+      if (!p || typeof p !== 'object') continue;
+      const hasUpdate = Boolean(p.reply || (p.status && p.status !== '待处理'));
+      if (!hasUpdate) continue;
+      const replyTs = Date.parse(p.replyUpdatedAt || p.updatedAt || p.created || '') || 0;
+      const readTs = Date.parse(p.userReadAt || '') || 0;
+      if (readTs > 0 && readTs >= replyTs) continue;
+      const nextPayload = { ...p, userReadAt: readAt };
+      updates.push(
+        db
+          .prepare("UPDATE operations SET payload=? WHERE kind='feedback' AND id=?")
+          .bind(JSON.stringify(nextPayload), r.id),
+      );
+    }
+    if (updates.length) await db.batch(updates);
+    return jsonResponse({ ok: true, updatedCount: updates.length, readAt });
   }
   if (b.action === 'submissionStatus') {
     const ids = Array.isArray(b.ids)
