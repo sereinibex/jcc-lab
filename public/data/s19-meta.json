@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24T02:16:08.920Z",
+    "updatedAt": "2026-12-24T04:46:35.466Z",
     "source": "jcc.datatft.com",
     "version": "19.1",
     "compCount": 42,
@@ -15032,7 +15032,7 @@
     "纳什男爵": {
       "common": [
         {
-          "equipId": 565,
+          "equipId": 529,
           "category": "common",
           "isCore": true,
           "delta": null,
@@ -15041,7 +15041,7 @@
           "source": "datatft"
         },
         {
-          "equipId": 525,
+          "equipId": 618,
           "category": "common",
           "isCore": true,
           "delta": null,
@@ -15050,7 +15050,7 @@
           "source": "datatft"
         },
         {
-          "equipId": 617,
+          "equipId": 613,
           "category": "common",
           "isCore": true,
           "delta": null,

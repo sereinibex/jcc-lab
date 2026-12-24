@@ -690,12 +690,17 @@ async function main() {
     const abilityName = String((dt && dt.skillName) || u.abilityName || u.skill_name || '');
     const abilityDesc = cleanRichText((dt && dt.skillDetail2) || u.abilityDesc || u.skill_desc || '');
 
-    const recEquips = dt && dt.recEquip
-      ? String(dt.recEquip)
-          .split(',')
-          .map((x) => Number(x.trim()))
-          .filter((n) => Number.isFinite(n) && n > 0)
-      : [];
+    const REC_EQUIP_OVERRIDES = {
+      纳什男爵: [529, 618, 613], // 汲取剑、斯特拉克的挑战护手、泰坦的坚决
+    };
+    const recEquips = REC_EQUIP_OVERRIDES[name]
+      ? REC_EQUIP_OVERRIDES[name]
+      : dt && dt.recEquip
+        ? String(dt.recEquip)
+            .split(',')
+            .map((x) => Number(x.trim()))
+            .filter((n) => Number.isFinite(n) && n > 0)
+        : [];
 
     const specialSkills =
       dt && Array.isArray(dt.specialSkills) && dt.specialSkills.length > 0

@@ -15,6 +15,11 @@ const AP_ONLY_EQUIPS = new Set([
   '珠光护手',
 ]);
 const AD_ONLY_EQUIPS = new Set(['无尽之刃', '锐利之刃', '最后的轻语', '海妖之怒']);
+// Fallback overrides for units whose official h5 recEquip table is role-mismatched
+// (e.g. Baron Nashor is ADFighter but official recEquip lists 珠光护手/朔极之矛/强袭者的链枷)
+const UNIT_REC_EQUIP_FALLBACKS = {
+  纳什男爵: [529, 618, 613], // 汲取剑、斯特拉克的挑战护手、泰坦的坚决
+};
 
 function isRoleMismatchEquip(unitMeta, eqMeta) {
   if (!unitMeta?.role || !eqMeta?.name) return false;
@@ -263,14 +268,16 @@ export function buildDatatftUnitEquipProfiles(s19Data, datatftMap = new Map(), c
     for (const id of compRankedIds) {
       if (coreIds.length < 3 && !coreIds.includes(id)) coreIds.push(id);
     }
-    for (const id of unit.recEquips || []) {
+    const fallbackRecIds = UNIT_REC_EQUIP_FALLBACKS[unit.name] || unit.recEquips || [];
+    for (const id of fallbackRecIds) {
       const eq = byId.get(id);
       if (
         coreIds.length < 3 &&
         !coreIds.includes(id) &&
         eq &&
         eq.category === 'common' &&
-        !EXCLUDED_EQUIP_IDS.has(id)
+        !EXCLUDED_EQUIP_IDS.has(id) &&
+        !isRoleMismatchEquip(unit, eq)
       ) {
         coreIds.push(id);
       }
