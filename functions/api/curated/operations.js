@@ -110,6 +110,30 @@ export async function onRequestPost(ctx) {
       });
       break;
     }
+    case 'deleteFeedback': {
+      const row = await db.prepare("SELECT * FROM operations WHERE kind='feedback' AND id=?").bind(id).first();
+      if (!row) return bad('反馈不存在或已删除', 404);
+      if (revision && row.revision !== revision) return stale();
+      const del = await db
+        .prepare("DELETE FROM operations WHERE kind='feedback' AND id=? AND revision=?")
+        .bind(id, row.revision)
+        .run();
+      ok = (del.meta?.changes || 0) > 0;
+      if (ok) {
+        await db
+          .prepare('INSERT INTO activity(kind,id,action,previous) VALUES(?,?,?,?)')
+          .bind('feedback', id, 'delete', row.payload)
+          .run();
+        if (env.JCC_CURATED_KV) {
+          try {
+            await env.JCC_CURATED_KV.delete('feedback:' + id);
+          } catch {
+            /* ignore KV cleanup errors */
+          }
+        }
+      }
+      break;
+    }
     case 'submission': {
       const row = await db.prepare("SELECT * FROM operations WHERE kind='submission' AND id=?").bind(id).first();
       if (!row || !['待审核', '已采纳', '未采纳'].includes(v.status)) return bad('投稿不存在或状态错误');

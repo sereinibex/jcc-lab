@@ -501,4 +501,46 @@ it('tracks feedback reply read receipts and resets unread when admin sends a new
     }),
   })).json();
   expect(status2.items[0].userReadAt).toBe('');
+
+  // Admin deletes feedback -> removed from D1 and KV cleanup invoked
+  const deletedKvKeys = [];
+  const delEnv = {
+    ...fbEnv,
+    JCC_CURATED_KV: {
+      get: async () => null,
+      put: async () => {},
+      delete: async (k) => {
+        deletedKvKeys.push(k);
+      },
+    },
+  };
+  const dash3 = await (await operations({
+    env: delEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({ action: 'read' }),
+    }),
+  })).json();
+  const ticket3 = dash3.groups.feedback.find((f) => f.id === id);
+  const delRes = await operations({
+    env: delEnv,
+    request: new Request('https://example.org/api/curated/operations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': env.ADMIN_PASSCODE },
+      body: JSON.stringify({ action: 'deleteFeedback', id, revision: ticket3.revision }),
+    }),
+  });
+  expect(delRes.status).toBe(200);
+  expect(deletedKvKeys).toContain(`feedback:${id}`);
+
+  const statusAfterDel = await (await communityPost({
+    env: delEnv,
+    request: new Request('https://example.org/api/curated/community', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'status', ids: [id] }),
+    }),
+  })).json();
+  expect(statusAfterDel.items).toHaveLength(0);
 });

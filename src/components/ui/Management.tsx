@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { defaultWeights } from '../../engine/advisor';
-import { call, iso, localDate, dateText, type Feedback, type Notice, type Config } from '../../engine/operations';
+import { iso, localDate, dateText, type Notice, type Config } from '../../engine/operations';
 import type { AppTab } from '../../store/useAppStore';
 import type { Console } from './useConsole';
+import { AdminFeedback } from './AdminFeedback';
 
 const tabs: Record<AppTab, string> = {
   comps: '上分阵容',
@@ -250,144 +251,8 @@ function Notices({ ctx }: { ctx: Console }) {
     </div>
   );
 }
-function isFeedbackReadByUser(f: Feedback): boolean {
-  if (!f.userReadAt) return false;
-  const readTs = Date.parse(f.userReadAt) || 0;
-  if (!readTs) return false;
-  const replyTs = Date.parse(f.replyUpdatedAt || '') || 0;
-  return !replyTs || readTs >= replyTs;
-}
-
-function hasAdminHandled(f: Feedback): boolean {
-  return Boolean((f.reply && f.reply.trim()) || (f.status && f.status !== '待处理'));
-}
-
-function Ticket({ f, ctx }: { f: Feedback; ctx: Console }) {
-  const [reply, set] = useState(f.reply || '');
-  const [status, change] = useState(f.status);
-  const [images, showImages] = useState<string[]>([]);
-  const [merged, merge] = useState(f.merged || '');
-  const handled = hasAdminHandled(f);
-  const userRead = handled && isFeedbackReadByUser(f);
-  return (
-    <article className="work-line">
-      <div className="work-row">
-        <b>
-          {f.category} · {f.status}
-        </b>
-        {handled &&
-          (userRead ? (
-            <span
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-emerald-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-emerald)]"
-              title={`用户已于 ${dateText(f.userReadAt)} 查看回复`}
-            >
-              ✓ 用户已读 · {dateText(f.userReadAt).slice(5, 16)}
-            </span>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-amber)]"
-              title="用户尚未打开查看本次最新回复"
-            >
-              ● 用户未读
-            </span>
-          ))}
-        <small>
-          {f.platform} · {f.version} · {dateText(f.created)}
-        </small>
-      </div>
-      <p className="my-2 whitespace-pre-wrap">{f.text}</p>
-      {f.image && !images.length && (
-        <button
-          className="action mb-2"
-          onClick={() =>
-            call<{ image?: string; images?: string[] }>(ctx.model.token, { action: 'image', id: f.id })
-              .then((x) => showImages(x.images?.length ? x.images : x.image ? [x.image] : []))
-              .catch(ctx.fail)
-          }
-        >
-          {f.imageCount && f.imageCount > 1 ? `查看 ${f.imageCount} 张截图` : '查看截图'}
-        </button>
-      )}
-      {images.length > 0 && (
-        <div className="mb-2.5 flex flex-wrap gap-2">
-          {images.map((src, idx) => (
-            <a key={idx} href={src} target="_blank" rel="noopener noreferrer" title="点击查看大图">
-              <img
-                src={src}
-                className="max-h-72 rounded-xl border border-[var(--border-hairline)] object-contain bg-[var(--bg-subtle)]"
-                alt={`反馈截图 ${idx + 1}`}
-              />
-            </a>
-          ))}
-        </div>
-      )}
-      <textarea rows={2} value={reply} onChange={(e) => set(e.target.value)} placeholder="回复用户" />
-      <div className="work-row mt-2">
-        <label>
-          <select value={status} onChange={(e) => change(e.target.value)}>
-            {['待处理', '处理中', '已解决', '已合并'].map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-        </label>
-        {status === '已合并' && (
-          <label>
-            <select value={merged} onChange={(e) => merge(e.target.value)}>
-              <option value="">选择原反馈</option>
-              {ctx.dash?.groups.feedback
-                ?.filter((x) => x.id !== f.id && x.status !== '已合并')
-                .map((x) => (
-                  <option value={x.id} key={x.id}>
-                    {x.text.slice(0, 20)}
-                  </option>
-                ))}
-            </select>
-          </label>
-        )}
-        <button
-          disabled={ctx.busy || (status === '已合并' && !merged)}
-          className="action primary"
-          onClick={() =>
-            ctx.run({ action: 'feedback', id: f.id, revision: f.revision, value: { reply, status, merged } })
-          }
-        >
-          保存处理结果
-        </button>
-      </div>
-    </article>
-  );
-}
 export function Management({ ctx }: { ctx: Console }) {
-  const [filter, set] = useState('全部');
   if (ctx.model.mode === 'config') return <Settings ctx={ctx} key={ctx.dash?.groups.config?.[0]?.revision} />;
   if (ctx.model.mode === 'notice') return <Notices ctx={ctx} />;
-  const allFeedback = ctx.dash?.groups.feedback || [];
-  const handledList = allFeedback.filter(hasAdminHandled);
-  const readCount = handledList.filter(isFeedbackReadByUser).length;
-  const unreadCount = handledList.length - readCount;
-  const list = allFeedback.filter((f) => filter === '全部' || filter === f.status);
-  return (
-    <div className="work-panel">
-      <div className="work-row mb-3 justify-between">
-        <div className="work-row">
-          {['全部', '待处理', '处理中', '已解决', '已合并'].map((x) => (
-            <button className="action" key={x} aria-pressed={filter === x} onClick={() => set(x)}>
-              {x}
-            </button>
-          ))}
-        </div>
-        {handledList.length > 0 && (
-          <small className="tabular-nums">
-            已处理 {handledList.length} 条 ·{' '}
-            <span className="text-[var(--accent-emerald)] font-semibold">已读 {readCount}</span> /{' '}
-            <span className="text-[var(--accent-amber)] font-semibold">未读 {unreadCount}</span>
-          </small>
-        )}
-      </div>
-      {!list.length && '暂无反馈'}
-      {list.map((f) => (
-        <Ticket key={`${f.revision}:${f.userReadAt || ''}`} f={f} ctx={ctx} />
-      ))}
-    </div>
-  );
+  return <AdminFeedback ctx={ctx} />;
 }

@@ -280,14 +280,14 @@ export function CommunityBar({
   }, [feedback, unreadItems.length]);
 
   useEffect(() => {
-    if (feedback && view === 'history') {
+    if (feedback && (view === 'history' || window.innerWidth >= 768)) {
       void loadHistory();
     }
   }, [feedback, view, loadHistory]);
 
-  // Auto-mark unread items as read once the user is viewing "我的反馈"
+  // Auto-mark unread items as read once the user is viewing "我的反馈" (or desktop side-by-side modal)
   useEffect(() => {
-    if (feedback && view === 'history' && unreadItems.length > 0) {
+    if (feedback && unreadItems.length > 0 && (view === 'history' || window.innerWidth >= 768)) {
       void acknowledgeItems(unreadItems);
     }
   }, [feedback, view, unreadItems, acknowledgeItems]);
@@ -579,15 +579,15 @@ export function CommunityBar({
 
       {feedback && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs pt-12 sm:p-4"
           onClick={() => show(false)}
         >
           <div
-            className="w-full max-w-md max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+            className="w-full max-w-md md:max-w-4xl max-h-full sm:max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3 shrink-0">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 md:px-6 py-3.5 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)]">
                   <MessageSquare className="h-4 w-4" />
@@ -595,7 +595,7 @@ export function CommunityBar({
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold text-[var(--text-primary)]">意见反馈</h2>
                   <p className="text-[11px] text-[var(--text-muted)]">
-                    功能建议、阵容或数据勘误，提交后可查回复进度
+                    功能建议、阵容或数据勘误，版主回复后将自动弹窗提醒
                   </p>
                 </div>
               </div>
@@ -603,14 +603,14 @@ export function CommunityBar({
                 type="button"
                 aria-label="关闭反馈"
                 onClick={() => show(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-xl text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Mode Switch */}
-            <div className="px-4 pt-3 shrink-0">
+            {/* Mobile Mode Switch (Desktop shows both panes side-by-side) */}
+            <div className="px-4 pt-3 shrink-0 md:hidden">
               <div className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1">
                 <button
                   type="button"
@@ -637,10 +637,13 @@ export function CommunityBar({
               </div>
             </div>
 
-            {/* Body */}
-            {view === 'form' ? (
+            {/* Body: Responsive 2-column workspace on md+, tab-switched on mobile */}
+            <div className="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[1.1fr_0.9fr] md:divide-x md:divide-[var(--border-hairline)] overflow-hidden">
+              {/* Left Pane: Feedback Form */}
               <form
-                className="p-4 space-y-4 overflow-y-auto"
+                className={`${
+                  view === 'form' ? 'flex' : 'hidden md:flex'
+                } flex-1 min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain p-4 md:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-6`}
                 onSubmit={(e) => {
                   e.preventDefault();
                   void submit();
@@ -688,9 +691,9 @@ export function CommunityBar({
                     maxLength={1500}
                     value={text}
                     onChange={(e) => set(e.target.value)}
-                    rows={4}
+                    rows={5}
                     placeholder="说说你遇到的问题、数据有误的地方，或者想要的新功能…"
-                    className="w-full resize-none rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2.5 text-xs leading-relaxed text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:bg-[var(--bg-surface)]"
+                    className="w-full resize-none rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs md:text-[13px] leading-relaxed text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:bg-[var(--bg-surface)]"
                   />
                 </div>
 
@@ -780,7 +783,7 @@ export function CommunityBar({
                 </button>
 
                 {/* Subtle Footer Meta */}
-                <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2.5 text-[10.5px] text-[var(--text-muted)]">
+                <div className="mt-auto flex items-center justify-between border-t border-[var(--border-hairline)] pt-2.5 text-[10.5px] text-[var(--text-muted)]">
                   <span>自动附带平台与版本号 · 截图保留 30 天</span>
                   <button
                     type="button"
@@ -802,17 +805,27 @@ export function CommunityBar({
                   </button>
                 </div>
               </form>
-            ) : (
-              <div className="p-4 space-y-3 overflow-y-auto">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-[var(--text-muted)]">
-                    仅展示本机提交的反馈记录与最新回复
-                  </span>
+
+              {/* Right Pane: My Feedback History */}
+              <div
+                className={`${
+                  view === 'history' ? 'flex' : 'hidden md:flex'
+                } flex-1 min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain bg-[var(--bg-canvas)]/45 p-4 md:p-5 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-5`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">
+                      我的反馈{myIds.length > 0 ? ` (${myIds.length})` : ''}
+                    </div>
+                    <span className="text-[10.5px] text-[var(--text-muted)]">
+                      展示本机提交记录与版主回复进度
+                    </span>
+                  </div>
                   <button
                     type="button"
                     disabled={loadingHistory}
                     onClick={() => void loadHistory()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-50"
                   >
                     <RefreshCw className={`h-3 w-3 ${loadingHistory ? 'animate-spin' : ''}`} />
                     刷新
@@ -826,18 +839,21 @@ export function CommunityBar({
                 )}
 
                 {loadingHistory && !history.length ? (
-                  <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+                  <div className="py-12 text-center text-xs text-[var(--text-muted)]">
                     <Loader2 className="mx-auto mb-2 h-4 w-4 animate-spin" />
                     正在查询反馈进度…
                   </div>
                 ) : !history.length ? (
-                  <div className="rounded-xl border border-dashed border-[var(--border-strong)] py-10 text-center space-y-2">
+                  <div className="my-auto rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/50 py-10 px-4 text-center space-y-2">
                     <Clock className="mx-auto h-5 w-5 text-[var(--text-muted)]" />
-                    <p className="text-xs text-[var(--text-muted)]">本机暂未提交过反馈</p>
+                    <p className="text-xs font-medium text-[var(--text-secondary)]">本机暂未提交过反馈</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">
+                      提交后可在这里实时查看处理状态与版主回复
+                    </p>
                     <button
                       type="button"
                       onClick={() => setView('form')}
-                      className="rounded-lg bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
+                      className="md:hidden rounded-lg bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)]"
                     >
                       去提一条
                     </button>
@@ -847,11 +863,11 @@ export function CommunityBar({
                     {history.map((item) => (
                       <article
                         key={item.id}
-                        className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3 space-y-2"
+                        className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-2 shadow-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-primary)]">
+                            <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-primary)]">
                               {item.category}
                             </span>
                             <span
@@ -863,7 +879,7 @@ export function CommunityBar({
                             </span>
                           </div>
                           <span className="text-[10.5px] tabular-nums text-[var(--text-muted)]">
-                            {dateText(item.created)}
+                            {dateText(item.created).slice(5, 16)}
                           </span>
                         </div>
 
@@ -872,7 +888,7 @@ export function CommunityBar({
                         </p>
 
                         {item.image && (
-                          <div className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted)] border border-[var(--border-hairline)]">
+                          <div className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted)] border border-[var(--border-hairline)]">
                             <ImageIcon className="h-3 w-3" />
                             <span>已附带 {item.imageCount || 1} 张截图</span>
                           </div>
@@ -897,7 +913,7 @@ export function CommunityBar({
                   </div>
                 )}
               </div>
-            )}
+            </div>
           </div>
         </div>
       )}
