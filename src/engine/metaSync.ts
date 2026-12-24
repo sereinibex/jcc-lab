@@ -126,7 +126,8 @@ async function fetchJsonText(url: string): Promise<unknown> {
 
 export async function fetchLatestMeta(
   customUrl?: string,
-  currentMeta?: S19MetaData
+  currentMeta?: S19MetaData,
+  forceFresh = false
 ): Promise<{ ok: true; data: S19MetaData; sourceUrl: string } | { ok: false; error: string }> {
   try {
     localStorage.setItem(LAST_FETCH_TS_KEY, String(Date.now()));
@@ -134,10 +135,13 @@ export async function fetchLatestMeta(
     // ignore
   }
 
-  const bust = Math.floor(Date.now() / 60000);
+  const bust = Date.now();
+  const edgeUrl = forceFresh
+    ? `${DEFAULT_EDGE_URL}?fresh=1&t=${bust}`
+    : `${DEFAULT_EDGE_URL}?t=${bust}`;
   const candidates = [
     customUrl && customUrl.trim() ? customUrl.trim() : '',
-    `${DEFAULT_EDGE_URL}?t=${bust}`,
+    edgeUrl,
     `${DEFAULT_CDN_URL}?t=${bust}`,
     `${DEFAULT_RAW_URL}?t=${bust}`,
   ].filter(Boolean);

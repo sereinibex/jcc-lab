@@ -16,7 +16,6 @@ import {
 import {
   fetchLatestMeta,
   getInitialMetaData,
-  shouldAutoRefresh,
 } from './engine/metaSync';
 import {
   fetchLatestNotices,
@@ -82,6 +81,7 @@ export function useApp() {
   const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => Boolean(getSavedAdminToken()));
   const logoTapRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
   const refreshingRef = useRef(false);
+  const lastRefreshAtRef = useRef(0);
   const [refreshingMeta, setRefreshingMeta] = useState(false);
   const [otaUpdate, setOtaUpdate] = useState<OtaUpdateReady | null>(null);
   const [otaDismissed, setOtaDismissed] = useState(false);
@@ -322,14 +322,16 @@ export function useApp() {
     async (silent = false) => {
       if (refreshingRef.current) return;
       refreshingRef.current = true;
+      lastRefreshAtRef.current = Date.now();
       if (!silent) setRefreshingMeta(true);
       try {
+        const forceFresh = !silent;
         if (!silent) {
           window.dispatchEvent(new Event('jcc:refresh'));
         }
         const [metaRes, noticeRes, curatedRes] = await Promise.all([
-          fetchLatestMeta(state.customMetaUrl, metaData),
-          fetchLatestNotices(noticesData),
+          fetchLatestMeta(state.customMetaUrl, metaData, forceFresh),
+          fetchLatestNotices(noticesData, forceFresh),
           fetchLatestCuratedComps(),
         ]);
         void checkForOtaUpdate().then((otaRes) => {
@@ -389,16 +391,24 @@ export function useApp() {
     } catch {
       // ignore
     }
-    if (shouldAutoRefresh()) {
-      void handleRefreshMeta(true);
-    } else if (!refreshingRef.current) {
-      void fetchLatestCuratedComps().then((res) => {
-        if (res.ok) setCuratedStore(res.store);
-      }).finally(() => {
-        setCuratedLoading(false);
-      });
-    }
+    // Always fetch latest notices, curated comps & meta in background on launch (instant local render + live revalidate)
+    void handleRefreshMeta(true);
   }, []);
+
+  useEffect(() => {
+    const resumeRefresh = () => {
+      if (document.hidden) return;
+      if (Date.now() - lastRefreshAtRef.current < 2 * 60 * 1000) return;
+      window.dispatchEvent(new Event('jcc:refresh'));
+      void handleRefreshMeta(true);
+    };
+    document.addEventListener('visibilitychange', resumeRefresh);
+    window.addEventListener('pageshow', resumeRefresh);
+    return () => {
+      document.removeEventListener('visibilitychange', resumeRefresh);
+      window.removeEventListener('pageshow', resumeRefresh);
+    };
+  }, [handleRefreshMeta]);
 
   useEffect(()=>{
     const interval=window.setInterval(()=>{if(!document.hidden)void handleRefreshMeta(true)},(community.config.refresh||30)*60000);

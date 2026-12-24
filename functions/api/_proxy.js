@@ -32,14 +32,18 @@ export async function handleCachedJsonProxy(context, { cacheKeyUrl, upstreamUrls
   let lastError = 'Upstream fetch failed';
   for (const upstream of upstreamUrls) {
     try {
-      const res = await fetch(upstream, {
+      const targetUrl = bypassCache
+        ? `${upstream}${upstream.includes('?') ? '&' : '?'}t=${Date.now()}`
+        : upstream;
+      const res = await fetch(targetUrl, {
         headers: {
           'User-Agent': 'JccLab-EdgeProxy/1.0',
           Accept: 'application/json',
+          ...(bypassCache ? { 'Cache-Control': 'no-cache' } : {}),
         },
         cf: {
-          cacheTtl: ttlSeconds,
-          cacheEverything: true,
+          cacheTtl: bypassCache ? 0 : ttlSeconds,
+          cacheEverything: !bypassCache,
         },
       });
       if (!res.ok) {
@@ -55,8 +59,8 @@ export async function handleCachedJsonProxy(context, { cacheKeyUrl, upstreamUrls
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': `public, max-age=180, s-maxage=${ttlSeconds}`,
-          'X-Cache-Status': 'MISS',
+          'Cache-Control': `public, max-age=0, s-maxage=${ttlSeconds}, must-revalidate`,
+          'X-Cache-Status': bypassCache ? 'BYPASS' : 'MISS',
           ...CORS_HEADERS,
         },
       });

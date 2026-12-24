@@ -37,6 +37,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         cleanupOutdatedCaches: true,
         globPatterns: ['**/*.{js,css,html,ico,svg}', 'icons/*.png'],
         globIgnores: ['ota/**', 'guides/**', 'data/s19-meta.json', 'data/jcc-notices.json'],

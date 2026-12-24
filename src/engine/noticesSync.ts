@@ -92,11 +92,15 @@ async function fetchJsonText(url: string): Promise<unknown> {
 }
 
 export async function fetchLatestNotices(
-  currentNotices?: JccNoticesData
+  currentNotices?: JccNoticesData,
+  forceFresh = false
 ): Promise<{ ok: true; data: JccNoticesData; sourceUrl: string } | { ok: false; error: string }> {
-  const bust = Math.floor(Date.now() / 60000);
+  const bust = Date.now();
+  const edgeUrl = forceFresh
+    ? `${DEFAULT_NOTICES_EDGE_URL}?fresh=1&t=${bust}`
+    : `${DEFAULT_NOTICES_EDGE_URL}?t=${bust}`;
   const candidates = [
-    `${DEFAULT_NOTICES_EDGE_URL}?t=${bust}`,
+    edgeUrl,
     `${DEFAULT_NOTICES_CDN_URL}?t=${bust}`,
     `${DEFAULT_NOTICES_RAW_URL}?t=${bust}`,
   ];
