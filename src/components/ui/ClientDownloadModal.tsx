@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import {
   AlertTriangle,
   Check,
@@ -35,12 +36,10 @@ export const ClientDownloadModal: React.FC<ClientDownloadModalProps> = ({ open, 
   if (!open) return null;
 
   const handleCopySiteUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_URL);
+    const ok = await copyTextToClipboard(SITE_URL);
+    if (ok) {
       setCopiedUrl(true);
       window.setTimeout(() => setCopiedUrl(false), 2000);
-    } catch {
-      /* ignore clipboard error */
     }
   };
 

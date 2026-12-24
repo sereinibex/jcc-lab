@@ -1,6 +1,7 @@
 import { count } from '../../engine/operations';
 import { Capacitor } from '@capacitor/core';
 import { Media } from '@capacitor-community/media';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   MetaComp,
@@ -188,13 +189,18 @@ export function useComps({
       onToast('该阵容暂无官方阵容码');
       return;
     }
-    try {
-      await navigator.clipboard.writeText(code);
-      count('复制',comp.name);
+    const ok = await copyTextToClipboard(code);
+    if (ok) {
+      count('复制', comp.name);
       onToast(`已复制「${comp.name}」金铲铲阵容码`);
-    } catch {
-      onToast(`阵容码：${code}`);
+      return;
     }
+    try {
+      window.prompt('当前设备限制了自动写入剪贴板，请长按全选复制阵容码：', code);
+    } catch {
+      // ignore
+    }
+    onToast(`阵容码：${code}`);
   };
 
   const handleSaveInfographic = async (url: string, title: string) => {

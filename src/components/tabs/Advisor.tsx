@@ -17,6 +17,7 @@ import {
 import { recommendComps, situationKey, type Weights } from '../../engine/advisor';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
 import { count } from '../../engine/operations';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import type { MetaComp, S19Data, S19MetaData } from '../../types/s19';
 import { EquipIcon } from '../ui/EquipBadges';
 import { HexBoardView } from '../ui/HexBoardView';
@@ -89,13 +90,18 @@ export default function Advisor({
       onToast?.('该阵容暂无官方阵容码');
       return;
     }
-    try {
-      await navigator.clipboard.writeText(code);
+    const ok = await copyTextToClipboard(code);
+    if (ok) {
       count('复制', comp.name);
       onToast?.(`已复制「${comp.name}」金铲铲阵容码`);
-    } catch {
-      onToast?.(`阵容码：${code}`);
+      return;
     }
+    try {
+      window.prompt('当前设备限制了自动写入剪贴板，请长按全选复制阵容码：', code);
+    } catch {
+      // ignore
+    }
+    onToast?.(`阵容码：${code}`);
   };
 
   const results = useMemo(

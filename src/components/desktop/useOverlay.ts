@@ -6,6 +6,7 @@ import {
   hasOfficialStrategy,
 } from '../../engine/compAnalyzer';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import { getUnlockMetaList } from '../../engine/unlockEvaluator';
 import type {
   MetaComp,
@@ -286,10 +287,10 @@ export function useOverlay(props: FloatingOverlayCardProps) {
       onToast('该阵容暂无官方阵容码');
       return;
     }
-    try {
-      await navigator.clipboard.writeText(code);
+    const ok = await copyTextToClipboard(code);
+    if (ok) {
       onToast(`已复制「${comp.name}」金铲铲阵容码`);
-    } catch {
+    } else {
       onToast(`阵容码：${code}`);
     }
   };

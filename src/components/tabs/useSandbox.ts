@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { reconcileCompBoard } from '../../engine/boardPositioner';
 import { resolveEmblemTraitName } from '../../engine/compAnalyzer';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import { call } from '../../engine/operations';
 import { evaluateBoardUnlocks } from '../../engine/unlockEvaluator';
 import { platform } from '../../engine/useCommunity';
@@ -479,20 +480,17 @@ export function useSandbox({
   };
 
   const copyText = async (text: string, okMsg: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
       onToast(okMsg);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      onToast(okMsg);
+      return;
     }
+    try {
+      window.prompt('当前设备限制了自动写入剪贴板，请长按全选复制：', text);
+    } catch {
+      // ignore
+    }
+    onToast('自动复制失败，请长按手动复制');
   };
 
   const handleCopyWorkshopCode = (target?: SavedWorkshopComp) => {

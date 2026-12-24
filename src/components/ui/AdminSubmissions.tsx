@@ -8,6 +8,7 @@ import type { S19Trait } from '../../types/s19';
 import { TraitIcon, UnitAvatar } from './Common';
 import { EquipIcon } from './DetailModals';
 import { HexBoardView } from './HexBoardView';
+import { copyTextToClipboard } from '../../engine/clipboard';
 import type { Console } from './useConsole';
 
 const STATUS_FILTERS = ['全部', '待审核', '已采纳', '未采纳'] as const;
@@ -250,8 +251,9 @@ export function AdminSubmissions({ ctx }: { ctx: Console }) {
                         <button
                           type="button"
                           onClick={() => {
-                            void navigator.clipboard?.writeText(sub.jccCode);
-                            m.onToast('已复制投稿附带的游戏阵容码');
+                            void copyTextToClipboard(sub.jccCode).then((ok) => {
+                              m.onToast(ok ? '已复制投稿附带的游戏阵容码' : `游戏码：${sub.jccCode}`);
+                            });
                           }}
                           className="inline-flex shrink-0 items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-primary)]"
                         >

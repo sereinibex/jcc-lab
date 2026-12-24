@@ -16,6 +16,7 @@ import { compressFeedbackImage } from '../../engine/curatedSync';
 import { call, count, dateText, type PublicData } from '../../engine/operations';
 import { platform } from '../../engine/useCommunity';
 import { getOrCreateAnonDeviceId } from '../../engine/analyticsPing';
+import { copyTextToClipboard } from '../../engine/clipboard';
 
 const CATEGORIES = ['功能建议', '阵容错误', '数据错误', '软件异常', '其他'] as const;
 const MAX_IMAGES = 3;
@@ -260,7 +261,8 @@ export function CommunityBar({
   const deviceId = getOrCreateAnonDeviceId();
 
   const copyDeviceId = () => {
-    void navigator.clipboard?.writeText(deviceId).then(() => {
+    void copyTextToClipboard(deviceId).then((ok) => {
+      if (!ok) return;
       setCopiedId(true);
       setTimeout(() => setCopiedId(false), 1800);
     });
