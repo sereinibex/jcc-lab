@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { compressFeedbackImage } from '../../engine/curatedSync';
-import { call, count, dateText, type PublicData } from '../../engine/operations';
+import { call, count, dateText, type Notice, type PublicData } from '../../engine/operations';
 import { platform } from '../../engine/useCommunity';
 import { getOrCreateAnonDeviceId } from '../../engine/analyticsPing';
 import { copyTextToClipboard } from '../../engine/clipboard';
@@ -112,12 +112,16 @@ export function CommunityBar({
   feedback,
   show,
   onUnreadFeedbackChange,
+  manualNotice,
+  onCloseManualNotice,
 }: {
   feedback: boolean;
   show: (open: boolean) => void;
   data: PublicData;
   toast: (s: string) => void;
   onUnreadFeedbackChange?: (count: number) => void;
+  manualNotice?: Notice | null;
+  onCloseManualNotice?: () => void;
 }) {
   const [view, setView] = useState<'form' | 'history'>('form');
   const [text, set] = useState('');
@@ -329,7 +333,20 @@ export function CommunityBar({
     }
   }, [notice, activeNoticeId]);
 
+  const displayedNotice = manualNotice || notice;
+  const isPopupNotice = Boolean(manualNotice || displayedNotice?.popup);
+
   function dismiss() {
+    if (manualNotice) {
+      onCloseManualNotice?.();
+      try {
+        localStorage.setItem('notice-seen:' + manualNotice.id, '1');
+        localStorage.setItem('notice:' + manualNotice.revision, '1');
+      } catch {
+        /* private mode */
+      }
+      return;
+    }
     if (!notice) return;
     hide((prev) => [...prev, notice.id, notice.revision]);
     setActiveNoticeId(null);
@@ -400,7 +417,7 @@ export function CommunityBar({
     }
   };
 
-  const showReplyPopup = !notice && !feedback && !replyPopupDismissed && unreadItems.length > 0;
+  const showReplyPopup = !displayedNotice && !feedback && !replyPopupDismissed && unreadItems.length > 0;
 
   return (
     <>
@@ -410,57 +427,57 @@ export function CommunityBar({
         </div>
       )}
 
-      {notice &&
-        (notice.popup ? (
+      {displayedNotice &&
+        (isPopupNotice ? (
           <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs pt-12 sm:p-4"
             onClick={dismiss}
           >
             <div
-              className="w-full max-w-md sm:max-w-[580px] rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+              className="flex max-h-full sm:max-h-[92dvh] w-full max-w-md sm:max-w-2xl md:max-w-3xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 sm:px-6 py-3 sm:py-3.5 shrink-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]">
                     <Megaphone className="h-3.5 w-3.5" />
                   </span>
-                  <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">{notice.title}</h3>
+                  <h3 className="truncate text-sm sm:text-[15px] font-bold text-[var(--text-primary)]">{displayedNotice.title}</h3>
                 </div>
                 <button
                   type="button"
                   onClick={dismiss}
                   aria-label="关闭公告"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="p-4 sm:p-5 space-y-4">
-                <p className="max-h-[62vh] sm:max-h-[75vh] overflow-y-auto whitespace-pre-wrap text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                  {notice.text}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:px-6 sm:py-5">
+                <p className="whitespace-pre-wrap text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {displayedNotice.text}
                 </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      dismiss();
-                      setView('form');
-                      show(true);
-                    }}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    去提意见
-                  </button>
-                  <button
-                    type="button"
-                    onClick={dismiss}
-                    className="rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
-                  >
-                    我知道了
-                  </button>
-                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 border-t border-[var(--border-hairline)] px-4 sm:px-6 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-3.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismiss();
+                    setView('form');
+                    show(true);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] py-2 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)]"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  去提意见
+                </button>
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  className="rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+                >
+                  我知道了
+                </button>
               </div>
             </div>
           </div>
@@ -468,8 +485,8 @@ export function CommunityBar({
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--accent-blue-soft)] px-4 py-2 text-xs">
             <div className="flex min-w-0 items-center gap-2">
               <Megaphone className="h-3.5 w-3.5 shrink-0 text-[var(--accent-blue)]" />
-              <span className="font-semibold text-[var(--text-primary)] shrink-0">{notice.title}</span>
-              <span className="truncate text-[var(--text-secondary)]">{notice.text}</span>
+              <span className="font-semibold text-[var(--text-primary)] shrink-0">{displayedNotice.title}</span>
+              <span className="truncate text-[var(--text-secondary)]">{displayedNotice.text}</span>
             </div>
             <button
               type="button"

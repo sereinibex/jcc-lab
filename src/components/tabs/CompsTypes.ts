@@ -1,3 +1,4 @@
+import type { Notice } from '../../engine/operations';
 import type { SandboxEntry } from '../../store/useAppStore';
 import type {
   CompTier,
@@ -24,6 +25,8 @@ export interface CompsTabProps {
   latestNotice?: JccNotice | null;
   hasUnreadNotice?: boolean;
   onOpenNotices?: () => void;
+  communityNotice?: Notice | null;
+  onOpenCommunityNotice?: () => void;
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;

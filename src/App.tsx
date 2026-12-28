@@ -21,6 +21,8 @@ import './types/desktop';
 import { s19Data } from './bundledData';
 import './work.css';
 import {CommunityBar} from './components/ui/CommunityBar';
+import { platform } from './engine/useCommunity';
+import type { Notice } from './engine/operations';
 import { useApp } from './useApp';
 
 import { OtaReady } from './components/ui/OtaReady';
@@ -55,6 +57,7 @@ export const App: React.FC = () => {
   const model = useApp();
   const [feedback, showFeedback] = React.useState(false);
   const [unreadFeedbackCount, setUnreadFeedbackCount] = React.useState(0);
+  const [manualCommunityNotice, setManualCommunityNotice] = React.useState<Notice | null>(null);
   const main = React.useRef<HTMLElement>(null);
   React.useLayoutEffect(() => { main.current?.scrollTo(0, 0); }, [model.state.tab]);
   const [adminLoaded, setAdminLoaded] = React.useState(false);
@@ -104,6 +107,19 @@ export const App: React.FC = () => {
     setNoticesOpen, setOtaDismissed, setPendingAdminDraft, setState, setTab, showToast, state,
     toastMsg, toggleTheme, toggleUnlocked,
   } = model;
+  const activeCommunityNotice = React.useMemo(() => {
+    const curPlatform = platform();
+    const nowTs = Date.now();
+    return (
+      community.notices.find((n) => {
+        const platMatches =
+          n.platform === 'all' ||
+          n.platform === curPlatform ||
+          (n.platform === 'web' && curPlatform === 'pwa');
+        return platMatches && (!n.end || Date.parse(n.end) > nowTs);
+      }) || null
+    );
+  }, [community.notices]);
   const renderDetailModals = () => (
     <>
       <UnitDetailModal
@@ -385,6 +401,8 @@ export const App: React.FC = () => {
         data={community}
         toast={showToast}
         onUnreadFeedbackChange={setUnreadFeedbackCount}
+        manualNotice={manualCommunityNotice}
+        onCloseManualNotice={() => setManualCommunityNotice(null)}
       />
 
       {/* Body: Left Sidebar (Desktop lg+) + Full-Width Workspace */}
@@ -468,6 +486,10 @@ export const App: React.FC = () => {
                   latestNotice={latestNotice}
                   hasUnreadNotice={hasUnreadNotice}
                   onOpenNotices={openNotices}
+                  communityNotice={activeCommunityNotice}
+                  onOpenCommunityNotice={() =>
+                    activeCommunityNotice && setManualCommunityNotice(activeCommunityNotice)
+                  }
                   onPinComp={(compId) => void enterOverlay('comps', { compId })}
                   onRefreshMeta={() => void handleRefreshMeta(false)}
                   onSendCompToPivot={handleSendCompToPivot}
