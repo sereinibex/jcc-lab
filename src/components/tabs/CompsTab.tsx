@@ -30,18 +30,15 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
   const hasCommunityBanner = Boolean(props.communityNotice && props.onOpenCommunityNotice);
   const latestDeepGuide = props.deepGuides?.[0] || null;
   const hasGuideBanner = Boolean(latestDeepGuide && props.onOpenDeepGuide);
-  const bannerCount =
-    Number(hasOfficialBanner) + Number(hasCommunityBanner) + Number(hasGuideBanner);
+  const hasTopRow = hasOfficialBanner || hasCommunityBanner;
+  const rowCount = Number(hasTopRow) + Number(hasGuideBanner);
 
-  // Desktop renders all active banners in a SINGLE horizontal row (saving vertical space!)
   const desktopPaneHeight =
-    bannerCount > 0 ? 'lg:h-[calc(100vh-132px)]' : 'lg:h-[calc(100vh-84px)]';
-  const desktopBannerCols =
-    bannerCount >= 3
-      ? 'lg:grid-cols-3'
-      : bannerCount === 2
-        ? 'lg:grid-cols-2'
-        : 'lg:grid-cols-1';
+    rowCount >= 2
+      ? 'lg:h-[calc(100vh-176px)]'
+      : rowCount === 1
+        ? 'lg:h-[calc(100vh-132px)]'
+        : 'lg:h-[calc(100vh-84px)]';
 
   const communityDate = (() => {
     const raw = props.communityNotice?.updatedAt || props.communityNotice?.start || '';
@@ -55,175 +52,111 @@ export const CompsTab: React.FC<CompsTabProps> = (props) => {
 
   return (
     <div className="pb-6 lg:pb-0 space-y-2.5 lg:space-y-3">
-      {bannerCount > 0 && (
-        <>
-          {/* DESKTOP: Single-row 3-column balanced banner strip */}
-          <div className={`hidden lg:grid ${desktopBannerCols} gap-2.5`}>
-            {hasOfficialBanner && latestNotice && onOpenNotices && (
-              <button
-                type="button"
-                onClick={onOpenNotices}
-                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-blue)] hover:bg-[var(--bg-subtle)]"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
-                      latestNotice.kind === 'hotfix'
-                        ? 'bg-[var(--accent-rose-soft)] text-[var(--accent-rose)]'
-                        : 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
-                    }`}
-                  >
-                    {latestNotice.kind === 'hotfix' ? '热修' : '版本'}
-                  </span>
-                  <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                    {latestNotice.shortTitle}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 shrink-0 text-[11px] text-[var(--text-muted)]">
-                  <span className="tabular-nums hidden xl:inline">{latestNotice.date.slice(5)}</span>
-                  <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-blue)]">
-                    <Bell className="h-3 w-3" />
-                    公告
-                    {hasUnreadNotice && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-rose)]" />
-                    )}
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {hasCommunityBanner && props.communityNotice && props.onOpenCommunityNotice && (
-              <button
-                type="button"
-                onClick={props.onOpenCommunityNotice}
-                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-purple)] hover:bg-[var(--bg-subtle)]"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="shrink-0 rounded-md bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-purple)]">
-                    版主
-                  </span>
-                  <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                    {props.communityNotice.title}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 shrink-0 text-[11px] text-[var(--text-muted)]">
-                  {communityDate && <span className="tabular-nums hidden xl:inline">{communityDate}</span>}
-                  <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-purple)]">
-                    <Megaphone className="h-3 w-3" />
-                    详情
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </button>
-            )}
-
-            {hasGuideBanner && latestDeepGuide && props.onOpenDeepGuide && (
-              <button
-                type="button"
-                onClick={() => props.onOpenDeepGuide?.(latestDeepGuide.id)}
-                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-emerald)] hover:bg-[var(--bg-subtle)]"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="shrink-0 rounded-md bg-[var(--accent-emerald-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-emerald)]">
-                    攻略
-                  </span>
-                  <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                    {latestDeepGuide.shortTitle}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 shrink-0 text-[11px] text-[var(--text-muted)]">
-                  <span className="tabular-nums hidden xl:inline">{latestDeepGuide.date}</span>
-                  <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-emerald)]">
-                    <BookOpen className="h-3 w-3" />
-                    变阵图
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </button>
-            )}
-          </div>
-
-          {/* MOBILE (< lg): Always max 2 compact rows — Top paired pills (Version + Mod) + Bottom featured Deep Guide */}
-          <div className="lg:hidden space-y-1.5">
-            {(hasOfficialBanner || hasCommunityBanner) && (
-              <div
-                className={`grid gap-1.5 ${
-                  hasOfficialBanner && hasCommunityBanner ? 'grid-cols-2' : 'grid-cols-1'
-                }`}
-              >
-                {hasOfficialBanner && latestNotice && onOpenNotices && (
-                  <button
-                    type="button"
-                    onClick={onOpenNotices}
-                    className="flex min-w-0 items-center justify-between gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-left shadow-[var(--shadow-card)] active:scale-[0.99]"
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
-                          latestNotice.kind === 'hotfix'
-                            ? 'bg-[var(--accent-rose-soft)] text-[var(--accent-rose)]'
-                            : 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
-                        }`}
-                      >
-                        {latestNotice.kind === 'hotfix' ? '热修' : '版本'}
-                      </span>
-                      <span className="truncate text-[11.5px] font-medium text-[var(--text-primary)]">
+      {rowCount > 0 && (
+        <div className="space-y-1.5">
+          {/* Row 1 (Desktop & Mobile unified): Official Version + Moderator Notice side-by-side */}
+          {hasTopRow && (
+            <div
+              className={`grid gap-1.5 lg:gap-2.5 ${
+                hasOfficialBanner && hasCommunityBanner ? 'grid-cols-2' : 'grid-cols-1'
+              }`}
+            >
+              {hasOfficialBanner && latestNotice && onOpenNotices && (
+                <button
+                  type="button"
+                  onClick={onOpenNotices}
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 lg:px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-blue)] hover:bg-[var(--bg-subtle)] active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-1.5 lg:gap-2 min-w-0">
+                    <span
+                      className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                        latestNotice.kind === 'hotfix'
+                          ? 'bg-[var(--accent-rose-soft)] text-[var(--accent-rose)]'
+                          : 'bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]'
+                      }`}
+                    >
+                      {latestNotice.kind === 'hotfix' ? '热修' : '版本'}
+                    </span>
+                    <span className="truncate text-[11.5px] lg:text-xs font-medium text-[var(--text-primary)]">
+                      <span className="lg:hidden">
                         {latestNotice.versionTag ? `${latestNotice.versionTag} 更新` : latestNotice.shortTitle}
                       </span>
-                    </div>
-                    <span className="flex shrink-0 items-center gap-0.5 text-[var(--accent-blue)]">
+                      <span className="hidden lg:inline">{latestNotice.shortTitle}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0 text-[11px] text-[var(--text-muted)]">
+                    <span className="hidden lg:inline tabular-nums">{latestNotice.date.slice(5)}</span>
+                    <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-blue)]">
+                      <Bell className="hidden lg:inline h-3 w-3" />
+                      <span className="hidden lg:inline">全部公告</span>
                       {hasUnreadNotice && (
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-rose)]" />
                       )}
                       <ChevronRight className="h-3.5 w-3.5" />
                     </span>
-                  </button>
-                )}
+                  </div>
+                </button>
+              )}
 
-                {hasCommunityBanner && props.communityNotice && props.onOpenCommunityNotice && (
-                  <button
-                    type="button"
-                    onClick={props.onOpenCommunityNotice}
-                    className="flex min-w-0 items-center justify-between gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-left shadow-[var(--shadow-card)] active:scale-[0.99]"
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="shrink-0 rounded-md bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-purple)]">
-                        版主
-                      </span>
-                      <span className="truncate text-[11.5px] font-medium text-[var(--text-primary)]">
-                        {props.communityNotice.title}
-                      </span>
-                    </div>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--accent-purple)]" />
-                  </button>
-                )}
+              {hasCommunityBanner && props.communityNotice && props.onOpenCommunityNotice && (
+                <button
+                  type="button"
+                  onClick={props.onOpenCommunityNotice}
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 lg:px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-purple)] hover:bg-[var(--bg-subtle)] active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-1.5 lg:gap-2 min-w-0">
+                    <span className="shrink-0 rounded-md bg-[var(--accent-purple-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-purple)]">
+                      版主
+                    </span>
+                    <span className="truncate text-[11.5px] lg:text-xs font-medium text-[var(--text-primary)]">
+                      {props.communityNotice.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0 text-[11px] text-[var(--text-muted)]">
+                    {communityDate && (
+                      <span className="hidden lg:inline tabular-nums">{communityDate}</span>
+                    )}
+                    <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-purple)]">
+                      <Megaphone className="hidden lg:inline h-3 w-3" />
+                      <span className="hidden lg:inline">查看详情</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Row 2 (Desktop & Mobile unified): Full-width Deep Guide Featured Strip */}
+          {hasGuideBanner && latestDeepGuide && props.onOpenDeepGuide && (
+            <button
+              type="button"
+              onClick={() => props.onOpenDeepGuide?.(latestDeepGuide.id)}
+              className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--accent-emerald)]/30 bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] transition hover:border-[var(--accent-emerald)] hover:bg-[var(--bg-subtle)] active:scale-[0.99]"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="shrink-0 rounded-md bg-[var(--accent-emerald-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-emerald)]">
+                  深度攻略
+                </span>
+                <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                  <span className="lg:hidden">{latestDeepGuide.shortTitle}</span>
+                  <span className="hidden lg:inline">{latestDeepGuide.title}</span>
+                </span>
+                <span className="hidden xl:inline truncate text-[11.5px] text-[var(--text-muted)]">
+                  — {latestDeepGuide.subtitle}
+                </span>
               </div>
-            )}
-
-            {hasGuideBanner && latestDeepGuide && props.onOpenDeepGuide && (
-              <button
-                type="button"
-                onClick={() => props.onOpenDeepGuide?.(latestDeepGuide.id)}
-                className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--accent-emerald)]/30 bg-[var(--bg-surface)] px-3 py-2 text-left shadow-[var(--shadow-card)] active:scale-[0.99]"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="shrink-0 rounded-md bg-[var(--accent-emerald-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-emerald)]">
-                    深度攻略
-                  </span>
-                  <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                    {latestDeepGuide.shortTitle}
-                  </span>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-[var(--accent-emerald)]">
+              <div className="flex items-center gap-1.5 shrink-0 text-[11px] text-[var(--text-muted)]">
+                <span className="hidden lg:inline tabular-nums">{latestDeepGuide.date}</span>
+                <span className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-emerald)]">
                   <BookOpen className="h-3 w-3" />
-                  看变阵
+                  <span>看变阵</span>
                   <ChevronRight className="h-3.5 w-3.5" />
                 </span>
-              </button>
-            )}
-          </div>
-        </>
+              </div>
+            </button>
+          )}
+        </div>
       )}
 
       {/* DESKTOP MASTER-DETAIL WORKSPACE (lg+) */}

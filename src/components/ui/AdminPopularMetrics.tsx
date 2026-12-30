@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Copy, Eye, LayoutGrid } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronUp, Copy, Eye, LayoutGrid } from 'lucide-react';
+import { DEEP_GUIDES } from '../../data/deepGuides';
 import type { Dashboard } from '../../engine/operations';
 
 const SECTION_ORDER = [
@@ -32,10 +33,17 @@ export function AdminPopularMetrics({
 
   const liveSet = useMemo(() => new Set(liveCompNames), [liveCompNames]);
 
-  const { sections, totalPageVisits, compRows, otherRows } = useMemo(() => {
+  const { sections, totalPageVisits, guideRows, totalGuideViews, compRows, otherRows } = useMemo(() => {
     const pageMap = new Map<string, number>();
+    const guideMap = new Map<string, { title: string; views: number; isLive: boolean }>();
     const compMap = new Map<string, { name: string; views: number; copies: number; isLive: boolean }>();
     const others: Array<{ category: string; item: string; total: number }> = [];
+
+    // Seed all active deep guides so newly published guides appear immediately
+    for (const g of DEEP_GUIDES) {
+      const label = g.shortTitle || g.title;
+      guideMap.set(label, { title: label, views: 0, isLive: true });
+    }
 
     // Seed all currently live comps so newly published comps appear even at 0 hits
     for (const name of liveSet) {
@@ -46,6 +54,10 @@ export function AdminPopularMetrics({
       const total = Number(m.total) || 0;
       if (m.category === '页面') {
         pageMap.set(m.item, (pageMap.get(m.item) || 0) + total);
+      } else if (m.category === '攻略') {
+        const cur = guideMap.get(m.item) || { title: m.item, views: 0, isLive: false };
+        cur.views += total;
+        guideMap.set(m.item, cur);
       } else if (m.category === '详情' || m.category === '复制') {
         const cur = compMap.get(m.item) || {
           name: m.item,
@@ -75,11 +87,17 @@ export function AdminPopularMetrics({
     }
 
     const totalVisits = sectionList.reduce((sum, s) => sum + s.total, 0);
+    const guides = Array.from(guideMap.values()).sort(
+      (a, b) => Number(b.isLive) - Number(a.isLive) || b.views - a.views || a.title.localeCompare(b.title, 'zh-CN'),
+    );
+    const guideTotal = guides.reduce((sum, g) => sum + g.views, 0);
     const comps = Array.from(compMap.values());
 
     return {
       sections: sectionList,
       totalPageVisits: totalVisits,
+      guideRows: guides,
+      totalGuideViews: guideTotal,
       compRows: comps,
       otherRows: others.sort((a, b) => b.total - a.total),
     };
@@ -146,6 +164,58 @@ export function AdminPopularMetrics({
           })}
         </div>
       </div>
+
+      {/* Section 1.5: Deep Guides views */}
+      {guideRows.length > 0 && (
+        <div className="work-panel space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <BookOpen className="h-4 w-4 text-[var(--accent-emerald)]" />
+              <h3>深度攻略 · 近七天浏览量</h3>
+            </div>
+            <small className="tabular-nums">
+              共 {guideRows.length} 篇攻略 · 累计浏览 {totalGuideViews} 次
+            </small>
+          </div>
+          <div className="space-y-1.5">
+            {guideRows.map((g) => {
+              const pct = totalGuideViews > 0 ? Math.round((g.views / totalGuideViews) * 100) : 0;
+              return (
+                <div
+                  key={g.title}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                        g.isLive
+                          ? 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]'
+                          : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                      }`}
+                    >
+                      {g.isLive ? '在架' : '历史'}
+                    </span>
+                    <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      {g.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0 text-xs tabular-nums">
+                    <span className="inline-flex items-center gap-1 font-bold text-[var(--text-primary)]">
+                      <Eye className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                      {g.views} 次
+                    </span>
+                    {totalGuideViews > 0 && (
+                      <span className="w-9 text-right text-[11px] text-[var(--text-muted)]">
+                        {pct}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Section 2: Comps views & code copies breakdown */}
       <div className="work-panel space-y-3">

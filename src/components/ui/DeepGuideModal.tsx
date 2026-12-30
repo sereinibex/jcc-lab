@@ -3,13 +3,10 @@ import {
   ArrowUpRight,
   BookOpen,
   Copy,
-  Layers,
-  Shield,
-  Sparkles,
   X,
   Zap,
 } from 'lucide-react';
-import type { DeepGuide } from '../../data/deepGuides';
+import type { DeepGuide, DeepGuideStage } from '../../data/deepGuides';
 import { copyTextToClipboard } from '../../engine/clipboard';
 import { computeUnitsActiveTraits } from '../../engine/compAnalyzer';
 import { count } from '../../engine/operations';
@@ -32,6 +29,144 @@ interface DeepGuideModalProps {
   onToast: (msg: string) => void;
 }
 
+interface StageCardProps {
+  stage: DeepGuideStage;
+  unitsByName: Record<string, S19Unit>;
+  traitsByName: Record<string, S19Trait>;
+  equipsById: Map<number, S19Equip>;
+  onInspectUnit?: (name: string) => void;
+  onInspectTrait?: (name: string) => void;
+  onInspectEquip?: (id: number) => void;
+}
+
+const StageBoardCard: React.FC<StageCardProps> = ({
+  stage,
+  unitsByName,
+  traitsByName,
+  equipsById,
+  onInspectUnit,
+  onInspectTrait,
+  onInspectEquip,
+}) => {
+  const { active, inactive, nonUniqueCount } = useMemo(() => {
+    const act = computeUnitsActiveTraits(stage.units, unitsByName, traitsByName, equipsById);
+    const nonUniq = act.filter((t) => !t.trait.isUnique).length;
+    const counts: Record<string, number> = {};
+    for (const cu of stage.units) {
+      const u = unitsByName[cu.name];
+      if (!u) continue;
+      for (const tr of u.traits) counts[tr] = (counts[tr] || 0) + 1;
+    }
+    const inact: Array<{ trait: S19Trait; count: number }> = [];
+    for (const [name, cnt] of Object.entries(counts)) {
+      const tr = traitsByName[name];
+      if (tr && !tr.isUnique && cnt < tr.min) {
+        inact.push({ trait: tr, count: cnt });
+      }
+    }
+    return { active: act, inactive: inact, nonUniqueCount: nonUniq };
+  }, [stage.units, unitsByName, traitsByName, equipsById]);
+
+  return (
+    <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 sm:p-5 space-y-3">
+      {/* Compact Header: Title + Population pill on one clean row */}
+      <div className="space-y-1">
+        <div className="flex items-start justify-between gap-2">
+          <h4 className="text-[13px] sm:text-[15px] font-bold leading-snug text-[var(--text-primary)]">
+            {stage.title}
+          </h4>
+          <span className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[var(--text-secondary)]">
+            {stage.units.length}人口 · {nonUniqueCount}羁绊
+          </span>
+        </div>
+        <p className="text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-secondary)]">
+          {stage.subtitle}
+        </p>
+      </div>
+
+      {/* Full-width 4x7 Hex Board (minimal wrapper padding on mobile so hexes stay big & legible) */}
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2.5 sm:px-5 sm:py-4">
+        <HexBoardView
+          units={stage.units}
+          unitsByName={unitsByName}
+          equipsById={equipsById}
+          onInspectUnit={onInspectUnit}
+          onInspectEquip={onInspectEquip}
+        />
+      </div>
+
+      {/* Active Trait Badges */}
+      {active.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {active.map(({ trait, displayCount }) => (
+            <button
+              key={trait.id}
+              type="button"
+              onClick={() => onInspectTrait?.(trait.name)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 sm:px-2 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
+            >
+              <TraitIcon trait={trait} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <span>
+                {displayCount} {trait.name}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Emblem Control Rule Callout */}
+      {stage.showInactiveEmblemRule && inactive.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] px-3 py-2 text-[11.5px] sm:text-xs font-semibold text-[var(--accent-emerald)]">
+          <Zap className="h-3.5 w-3.5 shrink-0" />
+          <span>未激活非单人羁绊仅剩 {inactive.length} 个（史密奇必发其一）：</span>
+          {inactive.map(({ trait, count: cnt }) => (
+            <button
+              key={trait.id}
+              type="button"
+              onClick={() => onInspectTrait?.(trait.name)}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-emerald)]/40 bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-emerald)]"
+            >
+              <TraitIcon trait={trait} className="h-3 w-3" />
+              <span>
+                {cnt} {trait.name}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Key Add / Replacement Units */}
+      {stage.addSuggestions && stage.addSuggestions.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-semibold text-[var(--text-muted)]">补位卡：</span>
+          {stage.addSuggestions.map((uName) => {
+            const u = unitsByName[uName];
+            if (!u) return null;
+            return (
+              <button
+                key={uName}
+                type="button"
+                onClick={() => onInspectUnit?.(uName)}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] pl-1 pr-2 py-0.5 text-[11px] sm:text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+              >
+                <UnitAvatar unit={u} size="xs" />
+                <span>{u.name}</span>
+                <span className="text-[10px] text-[var(--text-muted)]">{u.cost}费</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Clean Operational Tip */}
+      <p className="border-t border-[var(--border-hairline)] pt-2.5 text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-secondary)]">
+        <span className="font-semibold text-[var(--text-primary)]">要点：</span>
+        {stage.tip}
+      </p>
+    </div>
+  );
+};
+
 export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
   open,
   guides,
@@ -47,7 +182,9 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
   const [selectedGuideId, setSelectedGuideId] = useState<string>(
     initialGuideId || guides[0]?.id || '',
   );
-  const [activeStageId, setActiveStageId] = useState<string>('');
+  const [earlyTab, setEarlyTab] = useState(0);
+  const [unlockTab, setUnlockTab] = useState(0);
+  const [activeNavId, setActiveNavId] = useState('dg-sec-equip');
 
   useEffect(() => {
     if (!open) return;
@@ -56,6 +193,9 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
     } else if (!guides.some((g) => g.id === selectedGuideId) && guides[0]) {
       setSelectedGuideId(guides[0].id);
     }
+    setEarlyTab(0);
+    setUnlockTab(0);
+    setActiveNavId('dg-sec-equip');
   }, [open, initialGuideId, guides, selectedGuideId]);
 
   const guide = useMemo(
@@ -64,12 +204,9 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
   );
 
   useEffect(() => {
-    if (!guide) return;
-    // Default to the first stage when switching guides (or keep valid selection)
-    if (!guide.stages.some((s) => s.id === activeStageId)) {
-      setActiveStageId(guide.stages[0]?.id || '');
-    }
-  }, [guide, activeStageId]);
+    if (!open || !guide) return;
+    count('攻略', guide.shortTitle || guide.title);
+  }, [open, guide?.id]);
 
   const unitsByName = useMemo<Record<string, S19Unit>>(
     () => Object.fromEntries(data.units.map((u) => [u.name, u])),
@@ -84,32 +221,32 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
     [data.equips],
   );
 
-  const stage = useMemo(
-    () => guide?.stages.find((s) => s.id === activeStageId) || guide?.stages[0] || null,
-    [guide, activeStageId],
+  if (!open || !guide) return null;
+
+  const earlyStages = guide.stages.filter((s) => s.id.startsWith('early-'));
+  const unlockStages = guide.stages.filter((s) => s.id.startsWith('unlock-'));
+  const lateStages = guide.stages.filter(
+    (s) => !s.id.startsWith('early-') && !s.id.startsWith('unlock-'),
   );
 
-  const stageTraitInfo = useMemo(() => {
-    if (!stage) return { active: [], inactive: [], nonUniqueCount: 0 };
-    const active = computeUnitsActiveTraits(stage.units, unitsByName, traitsByName, equipsById);
-    const nonUniqueCount = active.filter((t) => !t.trait.isUnique).length;
-    const counts: Record<string, number> = {};
-    for (const cu of stage.units) {
-      const u = unitsByName[cu.name];
-      if (!u) continue;
-      for (const tr of u.traits) counts[tr] = (counts[tr] || 0) + 1;
-    }
-    const inactive: Array<{ trait: S19Trait; count: number }> = [];
-    for (const [name, cnt] of Object.entries(counts)) {
-      const tr = traitsByName[name];
-      if (tr && !tr.isUnique && cnt < tr.min) {
-        inactive.push({ trait: tr, count: cnt });
-      }
-    }
-    return { active, inactive, nonUniqueCount };
-  }, [stage, unitsByName, traitsByName, equipsById]);
+  const activeEarly = earlyStages[earlyTab] || earlyStages[0] || null;
+  const activeUnlock = unlockStages[unlockTab] || unlockStages[0] || null;
 
-  if (!open || !guide || !stage) return null;
+  const navItems = [
+    { id: 'dg-sec-equip', short: '装备海克斯', full: '一、装备与海克斯' },
+    ...(activeEarly ? [{ id: 'dg-sec-early', short: '前期打工', full: '二、前期打工过渡' }] : []),
+    ...(activeUnlock ? [{ id: 'dg-sec-unlock', short: '8级解锁', full: '三、8级解锁公式' }] : []),
+    ...lateStages.map((st, idx) => ({
+      id: `dg-sec-${st.id}`,
+      short: st.tabLabel,
+      full: `${['四', '五', '六', '七'][idx] || idx + 4}、${st.tabLabel}`,
+    })),
+  ];
+
+  const scrollToSection = (id: string) => {
+    setActiveNavId(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const handleCopyCode = async () => {
     const ok = await copyTextToClipboard(guide.jccCode);
@@ -123,30 +260,31 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs pt-12 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs pt-10 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="flex max-h-full sm:max-h-[90dvh] w-full max-w-md sm:max-w-3xl lg:max-w-5xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="flex max-h-full sm:max-h-[92dvh] w-full sm:max-w-3xl lg:max-w-5xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Fixed Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-4 sm:px-6 py-3 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
+        <div className="flex items-center justify-between gap-2.5 border-b border-[var(--border-hairline)] px-4 sm:px-6 py-3 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
               <BookOpen className="h-4 w-4" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className={`rounded-md px-1.5 py-0.5 text-[10px] leading-none ${tierBadgeStyle(guide.tier)}`}>
+                <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] leading-none ${tierBadgeStyle(guide.tier)}`}>
                   {guide.tier}
                 </span>
                 <h2 className="truncate text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                  {guide.title}
+                  <span className="sm:hidden">{guide.compName} · 变阵攻略</span>
+                  <span className="hidden sm:inline">{guide.title}</span>
                 </h2>
               </div>
-              <p className="truncate text-[11px] text-[var(--text-muted)] mt-0.5">
-                适配 {guide.patch} 版本 · 更新于 {guide.date} · 点击任意棋子/装备/羁绊可查看详情
+              <p className="hidden sm:block truncate text-[11px] text-[var(--text-muted)] mt-0.5">
+                适配 {guide.patch} · 更新于 {guide.date} · 点击任意棋子/装备可查详情
               </p>
             </div>
           </div>
@@ -155,10 +293,10 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
             <button
               type="button"
               onClick={() => void handleCopyCode()}
-              className="hidden sm:inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
+              className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-solid)] px-2.5 sm:px-3 py-1.5 text-[11.5px] sm:text-xs font-semibold text-[var(--accent-solid-fg)] transition hover:opacity-90"
             >
               <Copy className="h-3.5 w-3.5" />
-              复制阵容码
+              <span>复制码</span>
             </button>
             {onJumpToComp && (
               <button
@@ -207,313 +345,348 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
           </div>
         )}
 
-        {/* Scrollable Content */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-5">
-          {/* Mobile Quick Actions */}
-          <div className="flex sm:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleCopyCode()}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-solid)] py-2 text-xs font-semibold text-[var(--accent-solid-fg)]"
-            >
-              <Copy className="h-3.5 w-3.5" />
-              复制阵容码
-            </button>
-            {onJumpToComp && (
+        {/* MOBILE Sticky Quick-Jump Chapter Bar (instant 1-tap jump to any phase!) */}
+        <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-3 py-2 shrink-0">
+          {navItems.map((nav) => {
+            const active = activeNavId === nav.id;
+            return (
               <button
+                key={nav.id}
                 type="button"
-                onClick={() => {
-                  onJumpToComp(guide.compName);
-                  onClose();
-                }}
-                className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)]"
+                onClick={() => scrollToSection(nav.id)}
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                  active
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                }`}
               >
-                去阵容页
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                {nav.short}
               </button>
-            )}
-          </div>
+            );
+          })}
+        </div>
 
-          {/* Core Summary & Highlights */}
-          <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-4 space-y-2.5">
-            <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--text-primary)]">
-              {guide.summary}
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 pt-1">
-              {guide.highlights.map((hl, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--text-secondary)]"
+        {/* Body: Desktop Left TOC + Centered Article Flow */}
+        <div className="flex-1 min-h-0 flex overflow-hidden">
+          <aside className="hidden lg:flex w-44 shrink-0 flex-col gap-1 border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 p-3.5 overflow-y-auto">
+            <div className="px-2 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              攻略目录
+            </div>
+            {navItems.map((nav) => {
+              const active = activeNavId === nav.id;
+              return (
+                <button
+                  key={nav.id}
+                  type="button"
+                  onClick={() => scrollToSection(nav.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    active
+                      ? 'bg-[var(--bg-subtle)] font-semibold text-[var(--text-primary)]'
+                      : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+                  }`}
                 >
-                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-emerald-soft)] text-[10px] font-bold text-[var(--accent-emerald)]">
-                    {idx + 1}
-                  </span>
-                  <span>{hl}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+                  {nav.full}
+                </button>
+              );
+            })}
+          </aside>
 
-          {/* Interactive Stage-by-Stage 4x7 Hex Board Section */}
-          <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-5 space-y-3.5 shadow-[var(--shadow-card)]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[var(--accent-emerald)]" />
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">分阶段变阵与实战站位</h3>
-              </div>
-              <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]">
-                {stage.units.length} 人口 · {stageTraitInfo.nonUniqueCount} 非单人羁绊
-              </span>
-            </div>
-
-            {/* Stage Selector Pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {guide.stages.map((s) => {
-                const active = s.id === stage.id;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActiveStageId(s.id)}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                      active
-                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)] shadow-xs'
-                        : 'border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {s.tabLabel}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Stage Board + Context */}
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-4 items-start pt-1">
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3 sm:p-4">
-                <HexBoardView
-                  units={stage.units}
-                  unitsByName={unitsByName}
-                  equipsById={equipsById}
-                  onInspectUnit={onInspectUnit}
-                  onInspectEquip={onInspectEquip}
-                />
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-8 py-4 sm:py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+            <article className="mx-auto max-w-3xl space-y-6 sm:space-y-7">
+              {/* Lead Summary Callout */}
+              <div className="rounded-2xl border-l-4 border-[var(--accent-emerald)] border-y border-r border-y-[var(--border-hairline)] border-r-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5 sm:p-4 space-y-2">
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-primary)]">
+                  {guide.summary}
+                </p>
               </div>
 
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <span className="inline-block rounded-full bg-[var(--accent-blue-soft)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--accent-blue)]">
-                    {stage.phaseBadge}
-                  </span>
-                  <h4 className="text-sm font-bold text-[var(--text-primary)]">{stage.title}</h4>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {stage.subtitle}
-                  </p>
-                </div>
+              {/* Chapter 1: Equips & Augments */}
+              <section id="dg-sec-equip" className="scroll-mt-3 space-y-3.5">
+                <h3 className="border-b border-[var(--border-hairline)] pb-1.5 text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                  一、核心装备与海克斯优先级
+                </h3>
 
-                {/* Active Traits for this Stage */}
-                {stageTraitInfo.active.length > 0 && (
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">当前激活羁绊</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {stageTraitInfo.active.map(({ trait, displayCount }) => (
-                        <button
-                          key={trait.id}
-                          type="button"
-                          onClick={() => onInspectTrait?.(trait.name)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
-                        >
-                          <TraitIcon trait={trait} className="h-3.5 w-3.5" />
-                          <span>
-                            {displayCount} {trait.name}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Emblem Control Highlight */}
-                {stage.showInactiveEmblemRule && stageTraitInfo.inactive.length > 0 && (
-                  <div className="rounded-xl border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] p-3 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-emerald)]">
-                      <Zap className="h-3.5 w-3.5" />
-                      <span>
-                        未激活非单人羁绊仅剩 {stageTraitInfo.inactive.length} 个（史密奇必发其一）
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {stageTraitInfo.inactive.map(({ trait, count: cnt }) => (
-                        <button
-                          key={trait.id}
-                          type="button"
-                          onClick={() => onInspectTrait?.(trait.name)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-emerald)] border border-[var(--accent-emerald)]/35"
-                        >
-                          <TraitIcon trait={trait} className="h-3.5 w-3.5" />
-                          <span>
-                            {cnt} {trait.name}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Add / Replacement Unit Suggestions */}
-                {stage.addSuggestions && stage.addSuggestions.length > 0 && (
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">关键补位 / 替换弈子</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {stage.addSuggestions.map((uName) => {
-                        const u = unitsByName[uName];
-                        if (!u) return null;
-                        return (
-                          <button
-                            key={uName}
-                            type="button"
-                            onClick={() => onInspectUnit?.(uName)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] pl-1 pr-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
-                          >
-                            <UnitAvatar unit={u} size="xs" />
-                            <span>{u.name}</span>
-                            <span className="text-[10px] text-[var(--text-muted)]">{u.cost}费</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Stage Operational Tip */}
-                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/80 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
-                  <span className="font-semibold text-[var(--accent-amber)]">本阶段要点：</span>
-                  {stage.tip}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Bottom 2-Column Details: Equips + Augments */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Equip Plans */}
-            <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-[var(--accent-amber)]" />
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">核心装备与备选替换</h3>
-              </div>
-              <div className="space-y-2.5">
-                {guide.equipPlans.map((plan) => {
-                  const u = unitsByName[plan.unitName];
-                  return (
-                    <div
-                      key={plan.unitName}
-                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
+                {/* MOBILE (< sm): Zero-horizontal-scroll clean equip cards */}
+                <div className="sm:hidden space-y-2">
+                  {guide.equipPlans.map((plan) => {
+                    const u = unitsByName[plan.unitName];
+                    return (
+                      <div
+                        key={plan.unitName}
+                        className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 p-3 space-y-2"
+                      >
                         <button
                           type="button"
                           onClick={() => u && onInspectUnit?.(u.name)}
-                          className="flex items-center gap-2 text-left hover:text-[var(--accent-blue)]"
+                          className="flex items-center gap-2 text-left"
                         >
                           {u && <UnitAvatar unit={u} size="xs" />}
-                          <div>
-                            <div className="text-xs font-bold text-[var(--text-primary)]">{plan.unitName}</div>
-                            <div className="text-[10.5px] text-[var(--text-muted)]">{plan.role}</div>
-                          </div>
+                          <span className="text-xs font-bold text-[var(--text-primary)]">{plan.unitName}</span>
+                          <span className="text-[11px] text-[var(--text-muted)]">{plan.role}</span>
                         </button>
-                        <div className="flex items-center gap-1.5">
-                          <div className="flex items-center gap-1">
-                            {plan.primaryIds.map((id) => {
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10.5px] font-semibold text-[var(--text-muted)]">核心：</span>
+                          {plan.primaryIds.map((id) => {
+                            const eq = equipsById.get(id);
+                            return eq ? (
+                              <button
+                                key={id}
+                                type="button"
+                                onClick={() => onInspectEquip?.(eq.id)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] pl-1 pr-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
+                              >
+                                <EquipIcon equip={eq} size="xs" />
+                                <span>{eq.name}</span>
+                              </button>
+                            ) : null;
+                          })}
+                        </div>
+
+                        {plan.altIds.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[10.5px] text-[var(--text-muted)]">备选：</span>
+                            {plan.altIds.map((id) => {
                               const eq = equipsById.get(id);
                               return eq ? (
-                                <EquipIcon
+                                <button
                                   key={id}
-                                  equip={eq}
-                                  size="sm"
+                                  type="button"
                                   onClick={() => onInspectEquip?.(eq.id)}
-                                />
+                                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)]/70 pl-1 pr-1.5 py-0.5 text-[10.5px] text-[var(--text-secondary)]"
+                                >
+                                  <EquipIcon equip={eq} size="xs" />
+                                  <span>{eq.name}</span>
+                                </button>
                               ) : null;
                             })}
                           </div>
-                          {plan.altIds.length > 0 && (
-                            <>
-                              <span className="text-[10px] text-[var(--text-muted)]">备选</span>
-                              <div className="flex items-center gap-1 opacity-85">
-                                {plan.altIds.map((id) => {
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* DESKTOP (sm+): Clean tabular equip overview */}
+                <div className="hidden sm:block overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[11px] text-[var(--text-muted)]">
+                        <th className="py-2.5 px-3.5 font-semibold">弈子 / 定位</th>
+                        <th className="py-2.5 px-3 font-semibold">推荐三件套（BiS）</th>
+                        <th className="py-2.5 px-3 font-semibold">备选装备</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-hairline)]">
+                      {guide.equipPlans.map((plan) => {
+                        const u = unitsByName[plan.unitName];
+                        return (
+                          <tr key={plan.unitName} className="align-middle">
+                            <td className="py-2.5 px-3.5">
+                              <button
+                                type="button"
+                                onClick={() => u && onInspectUnit?.(u.name)}
+                                className="flex items-center gap-2 text-left hover:text-[var(--accent-blue)]"
+                              >
+                                {u && <UnitAvatar unit={u} size="xs" />}
+                                <div>
+                                  <div className="font-bold text-[var(--text-primary)] whitespace-nowrap">
+                                    {plan.unitName}
+                                  </div>
+                                  <div className="text-[10.5px] text-[var(--text-muted)] whitespace-nowrap">
+                                    {plan.role}
+                                  </div>
+                                </div>
+                              </button>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {plan.primaryIds.map((id) => {
                                   const eq = equipsById.get(id);
                                   return eq ? (
-                                    <EquipIcon
+                                    <button
                                       key={id}
-                                      equip={eq}
-                                      size="xs"
+                                      type="button"
                                       onClick={() => onInspectEquip?.(eq.id)}
-                                    />
+                                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] pr-2 pl-1 py-0.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+                                    >
+                                      <EquipIcon equip={eq} size="xs" />
+                                      <span>{eq.name}</span>
+                                    </button>
                                   ) : null;
                                 })}
                               </div>
-                            </>
-                          )}
-                        </div>
-                      </div>
-                      {plan.note && (
-                        <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                          {plan.note}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <div className="flex flex-wrap items-center gap-1">
+                                {plan.altIds.map((id) => {
+                                  const eq = equipsById.get(id);
+                                  return eq ? (
+                                    <button
+                                      key={id}
+                                      type="button"
+                                      onClick={() => onInspectEquip?.(eq.id)}
+                                      title={eq.name}
+                                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 px-1.5 py-0.5 text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--accent-blue)] hover:text-[var(--text-primary)]"
+                                    >
+                                      <EquipIcon equip={eq} size="xs" />
+                                      <span>{eq.name}</span>
+                                    </button>
+                                  ) : null;
+                                })}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
 
-            {/* Augment Recommendations */}
-            <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[var(--accent-purple)]" />
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">海克斯强化推荐</h3>
-              </div>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                {guide.augments.tip}
-              </p>
-              <div className="space-y-2.5">
-                {[
-                  {
-                    label: '银色海克斯',
-                    items: guide.augments.silver,
-                    cls: 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]',
-                  },
-                  {
-                    label: '金色海克斯',
-                    items: guide.augments.gold,
-                    cls: 'border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]',
-                  },
-                  {
-                    label: '彩色海克斯',
-                    items: guide.augments.prismatic,
-                    cls: 'border-[var(--accent-purple)]/35 bg-[var(--accent-purple-soft)] text-[var(--accent-purple)]',
-                  },
-                ].map((tierGroup) => (
-                  <div
-                    key={tierGroup.label}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-1.5"
-                  >
-                    <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                      {tierGroup.label}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {tierGroup.items.map((name) => (
-                        <span
-                          key={name}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${tierGroup.cls}`}
-                        >
-                          {name}
-                        </span>
-                      ))}
-                    </div>
+                {/* Augments List */}
+                <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3.5 sm:p-4 space-y-2">
+                  <div className="text-xs font-bold text-[var(--text-primary)]">
+                    海克斯强化推荐（双经济起步）
                   </div>
-                ))}
-              </div>
-            </section>
+                  <p className="text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {guide.augments.tip}
+                  </p>
+                  <div className="space-y-1.5 text-xs pt-0.5">
+                    {[
+                      {
+                        label: '银色',
+                        items: guide.augments.silver,
+                        cls: 'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)]',
+                      },
+                      {
+                        label: '金色',
+                        items: guide.augments.gold,
+                        cls: 'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] border-[var(--accent-amber)]/35',
+                      },
+                      {
+                        label: '彩色',
+                        items: guide.augments.prismatic,
+                        cls: 'bg-[var(--accent-purple-soft)] text-[var(--accent-purple)] border-[var(--accent-purple)]/35',
+                      },
+                    ].map((row) => (
+                      <div key={row.label} className="flex flex-wrap items-center gap-1.5">
+                        <span className="w-8 shrink-0 text-[11px] font-semibold text-[var(--text-muted)]">
+                          {row.label}
+                        </span>
+                        {row.items.map((name) => (
+                          <span
+                            key={name}
+                            className={`rounded-md border px-2 py-0.5 text-[11px] sm:text-[11.5px] font-semibold ${row.cls}`}
+                          >
+                            {name}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Chapter 2: Stage 1 Early Game */}
+              {activeEarly && (
+                <section id="dg-sec-early" className="scroll-mt-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      二、前期连胜保血打工（2~3 阶段）
+                    </h3>
+                    {earlyStages.length > 1 && (
+                      <div className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+                        {earlyStages.map((s, idx) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setEarlyTab(idx)}
+                            className={`rounded-lg px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
+                              earlyTab === idx
+                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {s.tabLabel}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <StageBoardCard
+                    stage={activeEarly}
+                    unitsByName={unitsByName}
+                    traitsByName={traitsByName}
+                    equipsById={equipsById}
+                    onInspectUnit={onInspectUnit}
+                    onInspectTrait={onInspectTrait}
+                    onInspectEquip={onInspectEquip}
+                  />
+                </section>
+              )}
+
+              {/* Chapter 3: Stage 2 8-slot Smeech Unlock Formulas */}
+              {activeUnlock && (
+                <section id="dg-sec-unlock" className="scroll-mt-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      三、8 人口解锁史密奇公式（3 选 1）
+                    </h3>
+                    {unlockStages.length > 1 && (
+                      <div className="inline-flex flex-wrap rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+                        {unlockStages.map((s, idx) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setUnlockTab(idx)}
+                            className={`rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
+                              unlockTab === idx
+                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {s.tabLabel}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="rounded-xl border border-[var(--accent-blue)]/30 bg-[var(--accent-blue-soft)] px-3 py-2 text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-primary)]">
+                    <b>4-2 左右拉 8 不 D 牌</b>扛血量，双经济最快 <b>4-5 直接上 9</b>；血量告急时果断迫降「爵士天使」或「薇恩」吃分。
+                  </div>
+                  <StageBoardCard
+                    stage={activeUnlock}
+                    unitsByName={unitsByName}
+                    traitsByName={traitsByName}
+                    equipsById={equipsById}
+                    onInspectUnit={onInspectUnit}
+                    onInspectTrait={onInspectTrait}
+                    onInspectEquip={onInspectEquip}
+                  />
+                </section>
+              )}
+
+              {/* Chapters 4 & 5: Lv9 Emblem Control + Final Board */}
+              {lateStages.map((st, idx) => {
+                const cnNum = ['四', '五', '六', '七'][idx] || `${idx + 4}`;
+                return (
+                  <section id={`dg-sec-${st.id}`} key={st.id} className="scroll-mt-3 space-y-2.5">
+                    <h3 className="border-b border-[var(--border-hairline)] pb-1.5 text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      {cnNum}、{st.phaseBadge}
+                    </h3>
+                    <StageBoardCard
+                      stage={st}
+                      unitsByName={unitsByName}
+                      traitsByName={traitsByName}
+                      equipsById={equipsById}
+                      onInspectUnit={onInspectUnit}
+                      onInspectTrait={onInspectTrait}
+                      onInspectEquip={onInspectEquip}
+                    />
+                  </section>
+                );
+              })}
+            </article>
           </div>
         </div>
       </div>

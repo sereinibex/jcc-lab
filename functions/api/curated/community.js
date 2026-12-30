@@ -254,7 +254,7 @@ export async function onRequestPost(context) {
       .flatMap(([key, count]) => {
         const [category, item] = key.split('|');
         if (
-          !['页面', '详情', '复制', '分享', '更新下载', '更新启用', '公告已读'].includes(category) ||
+          !['页面', '详情', '复制', '分享', '更新下载', '更新启用', '公告已读', '攻略'].includes(category) ||
           !item ||
           !Number.isInteger(count) ||
           count < 1
