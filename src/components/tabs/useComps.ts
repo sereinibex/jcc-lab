@@ -30,6 +30,7 @@ export function useComps({
   latestNotice,
   hasUnreadNotice = false,
   onOpenNotices,
+  onOpenDeepGuide,
   onPinComp,
   onRefreshMeta,
   onSendCompToPivot,
@@ -48,6 +49,7 @@ export function useComps({
   const [expandedMobileCompId, setExpandedMobileCompId] = useState<string | null>(null);
   const [mobileTransitionOpenId, setMobileTransitionOpenId] = useState<string | null>(null);
   const [boardStageMap, setBoardStageMap] = useState<Record<string, 'final' | 'early'>>({});
+  const [guideStageMap, setGuideStageMap] = useState<Record<string, string>>({});
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const [shareComp, setShareComp] = useState<MetaComp | null>(null);
   const [savingImageUrl, setSavingImageUrl] = useState<string | null>(null);
@@ -244,15 +246,15 @@ export function useComps({
   return {
     activeComp, allComps, augmentsById, boardStageMap, canShareCard, curatedComps, curatedLoading,
     curatedTotalCount, data, equipsById, expandedAugmentKey, expandedMobileCompId, expandedRewardKey,
-    expandedUnlockKey, filter, filtered, handleCopyCode, handleSaveInfographic, hasUnreadNotice,
-    isAdminAuthed, isDesktop, latestNotice, lightboxImage, metaData, mobileTransitionOpenId,
-    onInspectEquip, onInspectTrait, onInspectUnit, onOpenAdmin, onOpenNotices, onPinComp,
-    onQuickTierChange, onRefreshMeta, onSendCompToPivot, onSendCompToSandbox, onToast,
-    onToggleHideComp, onToggleRecommendComp, refreshing, savingImageUrl, savingTierCompId, search,
-    searchInputRef, setBoardStageMap, setExpandedAugmentKey, setExpandedMobileCompId,
-    setExpandedRewardKey, setExpandedUnlockKey, setFilter, setLightboxImage,
-    setMobileTransitionOpenId, setSavingTierCompId, setSearch, setSelectedId, setShareComp,
-    shareComp, traitsByName, unitsByName,
+    expandedUnlockKey, filter, filtered, guideStageMap, handleCopyCode, handleSaveInfographic,
+    hasUnreadNotice, isAdminAuthed, isDesktop, latestNotice, lightboxImage, metaData,
+    mobileTransitionOpenId, onInspectEquip, onInspectTrait, onInspectUnit, onOpenAdmin,
+    onOpenDeepGuide, onOpenNotices, onPinComp, onQuickTierChange, onRefreshMeta, onSendCompToPivot,
+    onSendCompToSandbox, onToast, onToggleHideComp, onToggleRecommendComp, refreshing,
+    savingImageUrl, savingTierCompId, search, searchInputRef, setBoardStageMap,
+    setExpandedAugmentKey, setExpandedMobileCompId, setExpandedRewardKey, setExpandedUnlockKey,
+    setFilter, setGuideStageMap, setLightboxImage, setMobileTransitionOpenId, setSavingTierCompId,
+    setSearch, setSelectedId, setShareComp, shareComp, traitsByName, unitsByName,
   };
 }
 

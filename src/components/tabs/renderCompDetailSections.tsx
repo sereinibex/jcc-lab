@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ChevronDown,
   ChevronUp,
   Download,
@@ -6,8 +7,10 @@ import {
   Image as ImageIcon,
   Lock,
   Shield,
+  Zap,
   ZoomIn
 } from 'lucide-react';
+import { findDeepGuideForComp } from '../../data/deepGuides';
 import {
   classifyCompGear,
   computeCompActiveTraits,
@@ -33,11 +36,20 @@ import { type CompsModel } from './useComps';
 export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSplitDesktop: boolean) => {
   const {
     augmentsById, boardStageMap, canShareCard, data, equipsById, expandedRewardKey,
-    expandedUnlockKey, handleSaveInfographic, mobileTransitionOpenId, onInspectEquip,
-    onInspectTrait, onInspectUnit, onSendCompToSandbox, savingImageUrl, setBoardStageMap,
-    setExpandedRewardKey, setExpandedUnlockKey, setLightboxImage, setMobileTransitionOpenId,
-    traitsByName, unitsByName,
+    expandedUnlockKey, guideStageMap, handleSaveInfographic, mobileTransitionOpenId, onInspectEquip,
+    onInspectTrait, onInspectUnit, onOpenDeepGuide, onSendCompToSandbox, savingImageUrl,
+    setBoardStageMap, setExpandedRewardKey, setExpandedUnlockKey, setGuideStageMap,
+    setLightboxImage, setMobileTransitionOpenId, traitsByName, unitsByName,
   } = model;
+  const deepGuide = findDeepGuideForComp(comp.name);
+  const selectedGuideStageId = guideStageMap[comp.id] || 'comp';
+  const activeGuideStage =
+    deepGuide && selectedGuideStageId !== 'comp'
+      ? deepGuide.stages.find((s) => s.id === selectedGuideStageId) || null
+      : null;
+  const activeGuideStageTraits = activeGuideStage
+    ? computeUnitsActiveTraits(activeGuideStage.units, unitsByName, traitsByName, equipsById)
+    : [];
   const compTraits = computeCompActiveTraits(comp, unitsByName, traitsByName, equipsById);
   const gearedList = classifyCompGear(comp, unitsByName, equipsById);
   const gearByUnitName = new Map(gearedList.map((g) => [g.unit.name, g]));
@@ -208,13 +220,15 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
       </div>
       )}
 
-      {/* Official 4x7 Hex Board Positioning */}
-      {hasBoardPos && (
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2">
-          <div className="flex items-center justify-between gap-2">
+      {/* Official 4x7 Hex Board Positioning (+ optional multi-stage Deep Guide switcher) */}
+      {(hasBoardPos || Boolean(deepGuide)) && (
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-semibold text-[var(--text-primary)]">推荐站位</span>
-              {boardStage === 'final' && reconciledFinal.mode !== 'official' && (
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
+                {activeGuideStage ? activeGuideStage.phaseBadge : '推荐站位'}
+              </span>
+              {!activeGuideStage && boardStage === 'final' && reconciledFinal.mode !== 'official' && (
                 <span
                   title={
                     reconciledFinal.mode === 'patched'
@@ -227,45 +241,163 @@ export const renderCompDetailSections = (model: CompsModel, comp: MetaComp, isSp
                 </span>
               )}
             </div>
-            {finalPosUnits.length > 0 && earlyPosUnits.length > 0 && (
-              <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[11px]">
+            <div className="flex items-center gap-1.5">
+              {deepGuide && onOpenDeepGuide && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setBoardStageMap((m) => ({ ...m, [comp.id]: 'final' }))
-                  }
-                  className={`rounded-md px-2 py-0.5 font-medium transition ${
-                    boardStage === 'final'
-                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                      : 'text-[var(--text-secondary)]'
-                  }`}
+                  onClick={() => onOpenDeepGuide(deepGuide.id)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-emerald)] transition hover:opacity-90"
                 >
-                  成型站位
+                  <BookOpen className="h-3 w-3" />
+                  完整图文攻略
                 </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setBoardStageMap((m) => ({ ...m, [comp.id]: 'early' }))
-                  }
-                  className={`rounded-md px-2 py-0.5 font-medium transition ${
-                    boardStage === 'early'
-                      ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                      : 'text-[var(--text-secondary)]'
-                  }`}
-                >
-                  前期过渡
-                </button>
-              </div>
-            )}
+              )}
+              {!deepGuide && finalPosUnits.length > 0 && earlyPosUnits.length > 0 && (
+                <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBoardStageMap((m) => ({ ...m, [comp.id]: 'final' }))
+                    }
+                    className={`rounded-md px-2 py-0.5 font-medium transition ${
+                      boardStage === 'final'
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    成型站位
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBoardStageMap((m) => ({ ...m, [comp.id]: 'early' }))
+                    }
+                    className={`rounded-md px-2 py-0.5 font-medium transition ${
+                      boardStage === 'early'
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    前期过渡
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
+
+          {deepGuide && (
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setGuideStageMap((m) => ({ ...m, [comp.id]: 'comp' }))}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                  !activeGuideStage
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                    : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                成型站位
+              </button>
+              {deepGuide.stages.map((st) => {
+                const active = activeGuideStage?.id === st.id;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setGuideStageMap((m) => ({ ...m, [comp.id]: st.id }))}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                      active
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                        : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {st.tabLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <HexBoardView
-            units={boardStage === 'early' ? earlyPosUnits : finalPosUnits}
+            units={
+              activeGuideStage
+                ? activeGuideStage.units
+                : boardStage === 'early'
+                  ? earlyPosUnits
+                  : finalPosUnits
+            }
             unitsByName={unitsByName}
             equipsById={equipsById}
-            fallbackEquipsByUnit={boardStage === 'final' ? fallbackEquipsByUnit : undefined}
+            fallbackEquipsByUnit={
+              !activeGuideStage && boardStage === 'final' ? fallbackEquipsByUnit : undefined
+            }
             onInspectUnit={onInspectUnit}
             onInspectEquip={onInspectEquip}
           />
+
+          {activeGuideStage && (
+            <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-xs font-bold text-[var(--text-primary)]">
+                  {activeGuideStage.title}
+                </span>
+                <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-[var(--text-secondary)] border border-[var(--border-hairline)]">
+                  {activeGuideStage.units.length} 人口 ·{' '}
+                  {activeGuideStageTraits.filter((t) => !t.trait.isUnique).length} 非单人羁绊
+                </span>
+              </div>
+
+              {activeGuideStageTraits.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {activeGuideStageTraits.map(({ trait, displayCount }) => (
+                    <button
+                      key={trait.id}
+                      type="button"
+                      onClick={() => onInspectTrait?.(trait.name)}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+                    >
+                      <TraitIcon trait={trait} className="h-3 w-3" />
+                      <span>
+                        {displayCount} {trait.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeGuideStage.showInactiveEmblemRule && (
+                <div className="flex items-center gap-1.5 rounded-lg border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--accent-emerald)]">
+                  <Zap className="h-3.5 w-3.5 shrink-0" />
+                  <span>未激活非单人羁绊仅剩「1 主宰 + 1 迅击鼓手」→ 史密奇必发其一！</span>
+                </div>
+              )}
+
+              {activeGuideStage.addSuggestions && activeGuideStage.addSuggestions.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10.5px] font-semibold text-[var(--text-muted)]">补位卡：</span>
+                  {activeGuideStage.addSuggestions.map((uName) => {
+                    const u = unitsByName[uName];
+                    if (!u) return null;
+                    return (
+                      <button
+                        key={uName}
+                        type="button"
+                        onClick={() => onInspectUnit?.(uName)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] pl-1 pr-2 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-blue)]"
+                      >
+                        <UnitAvatar unit={u} size="xs" />
+                        <span>{u.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <p className="text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                {activeGuideStage.tip}
+              </p>
+            </div>
+          )}
         </div>
       )}
 

@@ -1,3 +1,4 @@
+import type { DeepGuide } from '../../data/deepGuides';
 import type { Notice } from '../../engine/operations';
 import type { SandboxEntry } from '../../store/useAppStore';
 import type {
@@ -27,6 +28,8 @@ export interface CompsTabProps {
   onOpenNotices?: () => void;
   communityNotice?: Notice | null;
   onOpenCommunityNotice?: () => void;
+  deepGuides?: DeepGuide[];
+  onOpenDeepGuide?: (guideId?: string) => void;
   onPinComp?: (compId: string) => void;
   onRefreshMeta: () => void;
   onSendCompToPivot: (unitNames: string[], threeStarUnits?: string[]) => void;

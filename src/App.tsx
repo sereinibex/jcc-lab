@@ -21,6 +21,7 @@ import './types/desktop';
 import { s19Data } from './bundledData';
 import './work.css';
 import {CommunityBar} from './components/ui/CommunityBar';
+import { DEEP_GUIDES } from './data/deepGuides';
 import { platform } from './engine/useCommunity';
 import type { Notice } from './engine/operations';
 import { useApp } from './useApp';
@@ -41,6 +42,8 @@ const loadFloatingOverlayCard = () =>
   import('./components/desktop/FloatingOverlayCard').then((m) => ({ default: m.FloatingOverlayCard }));
 const loadNoticesSheet = () =>
   import('./components/ui/NoticesSheet').then((m) => ({ default: m.NoticesSheet }));
+const loadDeepGuideModal = () =>
+  import('./components/ui/DeepGuideModal').then((m) => ({ default: m.DeepGuideModal }));
 
 const Advisor = React.lazy(loadAdvisor);
 const CuratedAdminModal = React.lazy(loadCuratedAdminModal);
@@ -52,12 +55,16 @@ const UnlocksTab = React.lazy(loadUnlocksTab);
 const SandboxTab = React.lazy(loadSandboxTab);
 const FloatingOverlayCard = React.lazy(loadFloatingOverlayCard);
 const NoticesSheet = React.lazy(loadNoticesSheet);
+const DeepGuideModal = React.lazy(loadDeepGuideModal);
 
 export const App: React.FC = () => {
   const model = useApp();
   const [feedback, showFeedback] = React.useState(false);
   const [unreadFeedbackCount, setUnreadFeedbackCount] = React.useState(0);
   const [manualCommunityNotice, setManualCommunityNotice] = React.useState<Notice | null>(null);
+  const [deepGuideModal, setDeepGuideModal] = React.useState<{ open: boolean; guideId?: string }>({
+    open: false,
+  });
   const main = React.useRef<HTMLElement>(null);
   React.useLayoutEffect(() => { main.current?.scrollTo(0, 0); }, [model.state.tab]);
   const [adminLoaded, setAdminLoaded] = React.useState(false);
@@ -180,6 +187,23 @@ export const App: React.FC = () => {
       {downloadModalOpen && <ClientDownloadModal
         open={downloadModalOpen}
         onClose={() => setDownloadModalOpen(false)}
+      />}
+
+      {deepGuideModal.open && <DeepGuideModal
+        open={deepGuideModal.open}
+        guides={DEEP_GUIDES}
+        initialGuideId={deepGuideModal.guideId}
+        data={s19Data}
+        onClose={() => setDeepGuideModal({ open: false })}
+        onJumpToComp={(compName) => {
+          const matched = overlayMetaData.comps.find((c) => c.name === compName);
+          if (matched) handleOpenCompDetail(matched);
+          else setTab('comps');
+        }}
+        onInspectUnit={inspectUnit}
+        onInspectTrait={inspectTrait}
+        onInspectEquip={inspectEquip}
+        onToast={showToast}
       />}
 
       {renderDetailModals()}
@@ -489,6 +513,10 @@ export const App: React.FC = () => {
                   communityNotice={activeCommunityNotice}
                   onOpenCommunityNotice={() =>
                     activeCommunityNotice && setManualCommunityNotice(activeCommunityNotice)
+                  }
+                  deepGuides={DEEP_GUIDES}
+                  onOpenDeepGuide={(guideId) =>
+                    setDeepGuideModal({ open: true, guideId: guideId || DEEP_GUIDES[0]?.id })
                   }
                   onPinComp={(compId) => void enterOverlay('comps', { compId })}
                   onRefreshMeta={() => void handleRefreshMeta(false)}
