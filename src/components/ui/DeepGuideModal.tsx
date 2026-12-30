@@ -184,7 +184,7 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
   );
   const [earlyTab, setEarlyTab] = useState(0);
   const [unlockTab, setUnlockTab] = useState(0);
-  const [activeNavId, setActiveNavId] = useState('dg-sec-equip');
+  const [activeNavId, setActiveNavId] = useState('dg-sec-early');
 
   useEffect(() => {
     if (!open) return;
@@ -195,7 +195,7 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
     }
     setEarlyTab(0);
     setUnlockTab(0);
-    setActiveNavId('dg-sec-equip');
+    setActiveNavId('dg-sec-early');
   }, [open, initialGuideId, guides, selectedGuideId]);
 
   const guide = useMemo(
@@ -220,6 +220,10 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
     () => new Map((data.equips || []).map((e) => [e.id, e])),
     [data.equips],
   );
+  const augmentDescByName = useMemo<Map<string, string>>(
+    () => new Map((data.augments || []).map((a) => [a.name, a.desc])),
+    [data.augments],
+  );
 
   if (!open || !guide) return null;
 
@@ -232,15 +236,22 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
   const activeEarly = earlyStages[earlyTab] || earlyStages[0] || null;
   const activeUnlock = unlockStages[unlockTab] || unlockStages[0] || null;
 
+  const cnNum = (index: number) => ['一', '二', '三', '四', '五', '六', '七', '八'][index] || `${index + 1}`;
+  let secIdx = 0;
+  const earlyCn = activeEarly ? cnNum(secIdx++) : '';
+  const unlockCn = activeUnlock ? cnNum(secIdx++) : '';
+  const lateCnList = lateStages.map(() => cnNum(secIdx++));
+  const equipCn = cnNum(secIdx++);
+
   const navItems = [
-    { id: 'dg-sec-equip', short: '装备海克斯', full: '一、装备与海克斯' },
-    ...(activeEarly ? [{ id: 'dg-sec-early', short: '前期打工', full: '二、前期打工过渡' }] : []),
-    ...(activeUnlock ? [{ id: 'dg-sec-unlock', short: '8级解锁', full: '三、8级解锁公式' }] : []),
+    ...(activeEarly ? [{ id: 'dg-sec-early', short: '前期打工', full: `${earlyCn}、前期打工过渡` }] : []),
+    ...(activeUnlock ? [{ id: 'dg-sec-unlock', short: '8级解锁', full: `${unlockCn}、8级解锁公式` }] : []),
     ...lateStages.map((st, idx) => ({
       id: `dg-sec-${st.id}`,
       short: st.tabLabel,
-      full: `${['四', '五', '六', '七'][idx] || idx + 4}、${st.tabLabel}`,
+      full: `${lateCnList[idx]}、${st.tabLabel}`,
     })),
+    { id: 'dg-sec-equip', short: '装备海克斯', full: `${equipCn}、装备与海克斯` },
   ];
 
   const scrollToSection = (id: string) => {
@@ -264,7 +275,7 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="flex max-h-full sm:max-h-[92dvh] w-full sm:max-w-3xl lg:max-w-5xl flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="flex max-h-full sm:max-h-[92dvh] w-full sm:max-w-3xl lg:max-w-6xl xl:max-w-[1320px] flex-col rounded-t-3xl sm:rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Fixed Header */}
@@ -368,7 +379,7 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
 
         {/* Body: Desktop Left TOC + Centered Article Flow */}
         <div className="flex-1 min-h-0 flex overflow-hidden">
-          <aside className="hidden lg:flex w-44 shrink-0 flex-col gap-1 border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 p-3.5 overflow-y-auto">
+          <aside className="hidden lg:flex w-48 xl:w-52 shrink-0 flex-col gap-1 border-r border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35 p-4 overflow-y-auto">
             <div className="px-2 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               攻略目录
             </div>
@@ -391,8 +402,8 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
             })}
           </aside>
 
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-8 py-4 sm:py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-            <article className="mx-auto max-w-3xl space-y-6 sm:space-y-7">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-8 lg:px-10 py-4 sm:py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+            <article className="mx-auto max-w-5xl space-y-6 sm:space-y-7">
               {/* Lead Summary Callout */}
               <div className="rounded-2xl border-l-4 border-[var(--accent-emerald)] border-y border-r border-y-[var(--border-hairline)] border-r-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5 sm:p-4 space-y-2">
                 <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-primary)]">
@@ -400,10 +411,107 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
                 </p>
               </div>
 
-              {/* Chapter 1: Equips & Augments */}
+              {/* Chapter 1: Stage 1 Early Game */}
+              {activeEarly && (
+                <section id="dg-sec-early" className="scroll-mt-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      {earlyCn}、前期连胜保血打工（2~3 阶段）
+                    </h3>
+                    {earlyStages.length > 1 && (
+                      <div className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+                        {earlyStages.map((s, idx) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setEarlyTab(idx)}
+                            className={`rounded-lg px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
+                              earlyTab === idx
+                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {s.tabLabel}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <StageBoardCard
+                    stage={activeEarly}
+                    unitsByName={unitsByName}
+                    traitsByName={traitsByName}
+                    equipsById={equipsById}
+                    onInspectUnit={onInspectUnit}
+                    onInspectTrait={onInspectTrait}
+                    onInspectEquip={onInspectEquip}
+                  />
+                </section>
+              )}
+
+              {/* Chapter 2: Stage 2 8-slot Smeech Unlock Formulas */}
+              {activeUnlock && (
+                <section id="dg-sec-unlock" className="scroll-mt-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                      {unlockCn}、8 人口解锁史密奇公式（3 选 1）
+                    </h3>
+                    {unlockStages.length > 1 && (
+                      <div className="inline-flex flex-wrap rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+                        {unlockStages.map((s, idx) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setUnlockTab(idx)}
+                            className={`rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
+                              unlockTab === idx
+                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
+                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {s.tabLabel}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="rounded-xl border border-[var(--accent-blue)]/30 bg-[var(--accent-blue-soft)] px-3 py-2 text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-primary)]">
+                    <b>4-2 左右拉 8 不 D 牌</b>扛血量，双经济最快 <b>4-5 直接上 9</b>；血量告急时果断迫降「爵士天使」或「薇恩」吃分。
+                  </div>
+                  <StageBoardCard
+                    stage={activeUnlock}
+                    unitsByName={unitsByName}
+                    traitsByName={traitsByName}
+                    equipsById={equipsById}
+                    onInspectUnit={onInspectUnit}
+                    onInspectTrait={onInspectTrait}
+                    onInspectEquip={onInspectEquip}
+                  />
+                </section>
+              )}
+
+              {/* Chapters 3 & 4: Lv9 Emblem Control + Final Board */}
+              {lateStages.map((st, idx) => (
+                <section id={`dg-sec-${st.id}`} key={st.id} className="scroll-mt-3 space-y-2.5">
+                  <h3 className="border-b border-[var(--border-hairline)] pb-1.5 text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                    {lateCnList[idx]}、{st.phaseBadge}
+                  </h3>
+                  <StageBoardCard
+                    stage={st}
+                    unitsByName={unitsByName}
+                    traitsByName={traitsByName}
+                    equipsById={equipsById}
+                    onInspectUnit={onInspectUnit}
+                    onInspectTrait={onInspectTrait}
+                    onInspectEquip={onInspectEquip}
+                  />
+                </section>
+              ))}
+
+              {/* Final Chapter: Equips & Augments */}
               <section id="dg-sec-equip" className="scroll-mt-3 space-y-3.5">
                 <h3 className="border-b border-[var(--border-hairline)] pb-1.5 text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                  一、核心装备与海克斯优先级
+                  {equipCn}、核心装备与海克斯优先级
                 </h3>
 
                 {/* MOBILE (< sm): Zero-horizontal-scroll clean equip cards */}
@@ -576,6 +684,7 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
                         {row.items.map((name) => (
                           <span
                             key={name}
+                            title={augmentDescByName.get(name) || undefined}
                             className={`rounded-md border px-2 py-0.5 text-[11px] sm:text-[11.5px] font-semibold ${row.cls}`}
                           >
                             {name}
@@ -586,106 +695,6 @@ export const DeepGuideModal: React.FC<DeepGuideModalProps> = ({
                   </div>
                 </div>
               </section>
-
-              {/* Chapter 2: Stage 1 Early Game */}
-              {activeEarly && (
-                <section id="dg-sec-early" className="scroll-mt-3 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
-                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                      二、前期连胜保血打工（2~3 阶段）
-                    </h3>
-                    {earlyStages.length > 1 && (
-                      <div className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
-                        {earlyStages.map((s, idx) => (
-                          <button
-                            key={s.id}
-                            type="button"
-                            onClick={() => setEarlyTab(idx)}
-                            className={`rounded-lg px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
-                              earlyTab === idx
-                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                            }`}
-                          >
-                            {s.tabLabel}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <StageBoardCard
-                    stage={activeEarly}
-                    unitsByName={unitsByName}
-                    traitsByName={traitsByName}
-                    equipsById={equipsById}
-                    onInspectUnit={onInspectUnit}
-                    onInspectTrait={onInspectTrait}
-                    onInspectEquip={onInspectEquip}
-                  />
-                </section>
-              )}
-
-              {/* Chapter 3: Stage 2 8-slot Smeech Unlock Formulas */}
-              {activeUnlock && (
-                <section id="dg-sec-unlock" className="scroll-mt-3 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
-                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                      三、8 人口解锁史密奇公式（3 选 1）
-                    </h3>
-                    {unlockStages.length > 1 && (
-                      <div className="inline-flex flex-wrap rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
-                        {unlockStages.map((s, idx) => (
-                          <button
-                            key={s.id}
-                            type="button"
-                            onClick={() => setUnlockTab(idx)}
-                            className={`rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
-                              unlockTab === idx
-                                ? 'bg-[var(--accent-solid)] text-[var(--accent-solid-fg)]'
-                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                            }`}
-                          >
-                            {s.tabLabel}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div className="rounded-xl border border-[var(--accent-blue)]/30 bg-[var(--accent-blue-soft)] px-3 py-2 text-[11.5px] sm:text-xs leading-relaxed text-[var(--text-primary)]">
-                    <b>4-2 左右拉 8 不 D 牌</b>扛血量，双经济最快 <b>4-5 直接上 9</b>；血量告急时果断迫降「爵士天使」或「薇恩」吃分。
-                  </div>
-                  <StageBoardCard
-                    stage={activeUnlock}
-                    unitsByName={unitsByName}
-                    traitsByName={traitsByName}
-                    equipsById={equipsById}
-                    onInspectUnit={onInspectUnit}
-                    onInspectTrait={onInspectTrait}
-                    onInspectEquip={onInspectEquip}
-                  />
-                </section>
-              )}
-
-              {/* Chapters 4 & 5: Lv9 Emblem Control + Final Board */}
-              {lateStages.map((st, idx) => {
-                const cnNum = ['四', '五', '六', '七'][idx] || `${idx + 4}`;
-                return (
-                  <section id={`dg-sec-${st.id}`} key={st.id} className="scroll-mt-3 space-y-2.5">
-                    <h3 className="border-b border-[var(--border-hairline)] pb-1.5 text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                      {cnNum}、{st.phaseBadge}
-                    </h3>
-                    <StageBoardCard
-                      stage={st}
-                      unitsByName={unitsByName}
-                      traitsByName={traitsByName}
-                      equipsById={equipsById}
-                      onInspectUnit={onInspectUnit}
-                      onInspectTrait={onInspectTrait}
-                      onInspectEquip={onInspectEquip}
-                    />
-                  </section>
-                );
-              })}
             </article>
           </div>
         </div>
