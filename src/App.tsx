@@ -21,6 +21,8 @@ import './types/desktop';
 import { s19Data } from './bundledData';
 import './work.css';
 import {CommunityBar} from './components/ui/CommunityBar';
+import { lazyWithRetry } from './components/ui/AppErrorBoundary';
+import { CompsTab } from './components/tabs/CompsTab';
 import { DEEP_GUIDES } from './data/deepGuides';
 import { platform } from './engine/useCommunity';
 import type { Notice } from './engine/operations';
@@ -34,7 +36,6 @@ const loadCuratedAdminModal = () =>
 const loadClientDownloadModal = () =>
   import('./components/ui/ClientDownloadModal').then((m) => ({ default: m.ClientDownloadModal }));
 const loadSmeechTab = () => import('./components/tabs/SmeechTab').then((m) => ({ default: m.SmeechTab }));
-const loadCompsTab = () => import('./components/tabs/CompsTab').then((m) => ({ default: m.CompsTab }));
 const loadWikiTab = () => import('./components/tabs/WikiTab').then((m) => ({ default: m.WikiTab }));
 const loadUnlocksTab = () => import('./components/tabs/UnlocksTab').then((m) => ({ default: m.UnlocksTab }));
 const loadSandboxTab = () => import('./components/tabs/SandboxTab').then((m) => ({ default: m.SandboxTab }));
@@ -45,17 +46,16 @@ const loadNoticesSheet = () =>
 const loadDeepGuideModal = () =>
   import('./components/ui/DeepGuideModal').then((m) => ({ default: m.DeepGuideModal }));
 
-const Advisor = React.lazy(loadAdvisor);
-const CuratedAdminModal = React.lazy(loadCuratedAdminModal);
-const ClientDownloadModal = React.lazy(loadClientDownloadModal);
-const SmeechTab = React.lazy(loadSmeechTab);
-const CompsTab = React.lazy(loadCompsTab);
-const WikiTab = React.lazy(loadWikiTab);
-const UnlocksTab = React.lazy(loadUnlocksTab);
-const SandboxTab = React.lazy(loadSandboxTab);
-const FloatingOverlayCard = React.lazy(loadFloatingOverlayCard);
-const NoticesSheet = React.lazy(loadNoticesSheet);
-const DeepGuideModal = React.lazy(loadDeepGuideModal);
+const Advisor = lazyWithRetry(loadAdvisor);
+const CuratedAdminModal = lazyWithRetry(loadCuratedAdminModal);
+const ClientDownloadModal = lazyWithRetry(loadClientDownloadModal);
+const SmeechTab = lazyWithRetry(loadSmeechTab);
+const WikiTab = lazyWithRetry(loadWikiTab);
+const UnlocksTab = lazyWithRetry(loadUnlocksTab);
+const SandboxTab = lazyWithRetry(loadSandboxTab);
+const FloatingOverlayCard = lazyWithRetry(loadFloatingOverlayCard);
+const NoticesSheet = lazyWithRetry(loadNoticesSheet);
+const DeepGuideModal = lazyWithRetry(loadDeepGuideModal);
 
 export const App: React.FC = () => {
   const model = useApp();
@@ -70,10 +70,9 @@ export const App: React.FC = () => {
   const [adminLoaded, setAdminLoaded] = React.useState(false);
   React.useEffect(() => { if (model.adminModalOpen) setAdminLoaded(true); }, [model.adminModalOpen]);
 
-  // Silently preload all tab chunks after first paint so switching tabs is 0ms with zero loading flash
+  // Silently preload secondary tab chunks after first paint so switching tabs is 0ms with zero loading flash
   React.useEffect(() => {
     const timer = window.setTimeout(() => {
-      void loadCompsTab();
       void loadSmeechTab();
       void loadAdvisor();
       void loadWikiTab();
@@ -469,7 +468,13 @@ export const App: React.FC = () => {
 
         <main ref={main} className="flex-1 min-w-0 overflow-y-auto px-3.5 lg:px-5 pt-3.5 pb-24 lg:pb-6">
           <div className="w-full">
-            <React.Suspense fallback={null}>
+            <React.Suspense
+              fallback={
+                <div className="py-12 text-center text-xs text-[var(--text-muted)]">
+                  页面模块加载中…
+                </div>
+              }
+            >
               {state.tab === 'advisor'&&<Advisor data={s19Data} meta={overlayMetaData} owned={state.owned} unlocked={state.unlocked}
                 weights={community.config.weights} limit={community.config.limit} onInspect={inspectUnit} onEquip={inspectEquip}
                 onViewComp={handleOpenCompDetail} onToast={showToast}

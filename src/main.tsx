@@ -2,20 +2,23 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import {
+  AppErrorBoundary,
+  clearAppCachesAndReload,
+  isChunkLoadError,
+} from './components/ui/AppErrorBoundary';
 import './index.css';
 
 // Guard against stale lazy-chunk hashes after a silent SW upgrade
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();
-  try {
-    const key = 'jcc_preload_reload_ts';
-    const last = Number(sessionStorage.getItem(key) || '0');
-    if (Date.now() - last > 15000) {
-      sessionStorage.setItem(key, String(Date.now()));
-      window.location.reload();
-    }
-  } catch {
-    window.location.reload();
+  void clearAppCachesAndReload(true);
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  if (isChunkLoadError(event.reason)) {
+    event.preventDefault();
+    void clearAppCachesAndReload(true);
   }
 });
 
@@ -36,8 +39,12 @@ if ('serviceWorker' in navigator && window.location.protocol.startsWith('http'))
   });
 }
 
+(window as unknown as { __JCC_BOOTED__?: boolean }).__JCC_BOOTED__ = true;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>
   </StrictMode>
 );

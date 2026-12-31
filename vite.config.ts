@@ -40,11 +40,26 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,ico,svg}', 'icons/*.png'],
-        globIgnores: ['ota/**', 'guides/**', 'data/s19-meta.json', 'data/jcc-notices.json'],
-        navigateFallbackDenylist: [/^\/ota\//, /^\/api\//],
+        globPatterns: ['**/*.{js,css,ico,svg}', 'icons/*.png'],
+        globIgnores: ['ota/**', 'guides/**', 'data/s19-meta.json', 'data/jcc-notices.json', '404.html'],
+        navigateFallback: null,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'jcc-pages-v1',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 8,
+                maxAgeSeconds: 7 * 24 * 60 * 60,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
           {
             urlPattern: /\/assets\/(?:units|equips|traits)\/.*\.(?:png|jpg|jpeg|webp|svg)$/i,
             handler: 'CacheFirst',
