@@ -578,6 +578,72 @@ async function fetchJccRewardTables(unitsByChessId) {
   return tables;
 }
 
+function buildMaomiSkeletonFromExisting(existing) {
+  if (!existing || !Array.isArray(existing.units) || !Array.isArray(existing.traits)) {
+    return null;
+  }
+  const ensemble = existing.ensemble || {};
+  return {
+    meta: { version: existing.meta?.version || 's19' },
+    units: existing.units.map((u) => ({
+      pbe_id: u.id,
+      api_name: u.id,
+      name: u.name,
+      name_en: u.nameEn || '',
+      cost: u.cost,
+      traits: Array.isArray(u.races) ? u.races : u.traits || [],
+      classes: Array.isArray(u.classes) ? u.classes : [],
+      aliases: Array.isArray(u.aliases) ? u.aliases : [],
+      need_unlock: Boolean(u.needUnlock),
+      unlock: u.unlockDesc || '',
+      abilityName: u.abilityName || '',
+      abilityDesc: u.abilityDesc || '',
+      _localIcon: u.icon || '',
+    })),
+    traits: existing.traits.map((t) => ({
+      api_name: t.id,
+      name: t.name,
+      type: t.type,
+      breakpoints: t.breakpointsRaw || (Array.isArray(t.breakpoints) ? t.breakpoints.join('/') : ''),
+      desc: t.desc || '',
+      _localIcon: t.icon || '',
+      ...(t.name === '合奏'
+        ? {
+            pool: Array.isArray(ensemble.pool) ? ensemble.pool : [],
+            lineups: Array.isArray(ensemble.lineups)
+              ? ensemble.lineups.map((lu) => ({ n: lu.label, units: lu.units || [] }))
+              : [],
+          }
+        : {}),
+    })),
+  };
+}
+
+async function fetchMaomiStaticData(existingData) {
+  console.log('Fetching S19 static dataset from maomitft...');
+  try {
+    const res = await fetch(MAOMI_STATIC_URL, {
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'application/json, text/plain, */*',
+        Referer: 'https://maomitft.com/',
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    const fallback = buildMaomiSkeletonFromExisting(existingData);
+    if (fallback) {
+      console.warn(
+        `Warning: maomitft fetch failed (${err instanceof Error ? err.message : err}); falling back to existing local s19-data.json skeleton.`
+      );
+      return fallback;
+    }
+    throw new Error(`Failed maomitft fetch (${err instanceof Error ? err.message : err}) and no local skeleton available`);
+  }
+}
+
 async function main() {
   const ifChangedOnly = process.argv.includes('--if-changed');
   ensureDir(path.dirname(OUT_DATA_PATH));
@@ -586,11 +652,14 @@ async function main() {
   ensureDir(EMBLEMS_DIR);
   ensureDir(EQUIPS_DIR);
 
+  let existingData = null;
   let existingMeta = null;
   if (fs.existsSync(OUT_DATA_PATH)) {
     try {
-      existingMeta = JSON.parse(fs.readFileSync(OUT_DATA_PATH, 'utf-8'))?.meta || null;
+      existingData = JSON.parse(fs.readFileSync(OUT_DATA_PATH, 'utf-8'));
+      existingMeta = existingData?.meta || null;
     } catch {
+      existingData = null;
       existingMeta = null;
     }
   }
@@ -611,11 +680,7 @@ async function main() {
     return;
   }
 
-  console.log('Fetching S19 static dataset from maomitft...');
-  const maomi = await fetch(MAOMI_STATIC_URL).then((r) => {
-    if (!r.ok) throw new Error(`Failed maomitft fetch: ${r.status}`);
-    return r.json();
-  });
+  const maomi = await fetchMaomiStaticData(existingData);
 
   // Build datatft lookup by normalized name + disambiguation for Akali
   const dtByName = new Map();
@@ -678,9 +743,9 @@ async function main() {
     const jccCode = dt && dt.code ? String(dt.code) : '';
 
     const remoteIconPath = u.squareIcon || u.icon || '';
-    const ext = path.extname(remoteIconPath.split('?')[0]) || '.jpg';
+    const ext = path.extname((u._localIcon || remoteIconPath).split('?')[0]) || '.jpg';
     const localFileName = `${id}${ext}`;
-    const localRelIcon = `./assets/units/${localFileName}`;
+    const localRelIcon = u._localIcon || `./assets/units/${localFileName}`;
     if (remoteIconPath) {
       const remoteUrl = remoteIconPath.startsWith('http') ? remoteIconPath : `${MAOMI_ORIGIN}${remoteIconPath}`;
       downloadTasks.push(() => downloadFile(remoteUrl, path.join(UNITS_DIR, localFileName)));
@@ -796,9 +861,9 @@ async function main() {
 
     const apiKey = EMBLEM_API[name] || safeSlug(t.api_name || name, `trait_${i}`);
     const remoteIconPath = t.icon || '';
-    const ext = path.extname(remoteIconPath.split('?')[0]) || '.png';
+    const ext = path.extname((t._localIcon || remoteIconPath).split('?')[0]) || '.png';
     const localFileName = `${apiKey}${ext}`;
-    const localRelIcon = `./assets/traits/${localFileName}`;
+    const localRelIcon = t._localIcon || `./assets/traits/${localFileName}`;
     if (remoteIconPath) {
       const remoteUrl = remoteIconPath.startsWith('http') ? remoteIconPath : `${MAOMI_ORIGIN}${remoteIconPath}`;
       downloadTasks.push(() => downloadFile(remoteUrl, path.join(TRAITS_DIR, localFileName)));
